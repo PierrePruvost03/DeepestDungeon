@@ -1,11 +1,11 @@
 /*
-** EPITECH PROJECT, 2023
-** my_rpg
+** EPITECH PROJECT, 2024
+** rpg
 ** File description:
-** displays.c
+** display/display_game.c
 */
 
-#include "my.h"
+#include "game.h"
 
 void display(sfRenderWindow *window, sprite_t *sprites)
 {

@@ -1,9 +1,10 @@
 /*
 ** EPITECH PROJECT, 2024
-** B-MUL-200-PAR-2-1-myrpg-pierre.pruvost
+** rpg
 ** File description:
-** free_arr.c
+** lib/my/free_arr.c
 */
+
 #include <stddef.h>
 #include <stdlib.h>
 

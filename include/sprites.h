@@ -1,8 +1,8 @@
 /*
 ** EPITECH PROJECT, 2024
-** paint
+** rpg
 ** File description:
-** statics.h
+** sprites.h
 */
 
 #include <SFML/Audio.h>

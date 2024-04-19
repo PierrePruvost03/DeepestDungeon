@@ -1,10 +1,12 @@
 /*
-** EPITECH PROJECT, 2023
-** my_str_to_word_arr.c
+** EPITECH PROJECT, 2024
+** rpg
 ** File description:
-** split a string into words
+** lib/my/my_str_to_word_array.c
 */
-#include "my.h"
+
+#include <stdio.h>
+#include <stdlib.h>
 
 char *malloc_word(char const *str, int i, int length_word)
 {

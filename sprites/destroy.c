@@ -1,11 +1,11 @@
 /*
-** EPITECH PROJECT, 2023
-** paint
+** EPITECH PROJECT, 2024
+** rpg
 ** File description:
-** sprites_destroy.c
+** sprites/destroy.c
 */
 
-#include "my.h"
+#include "game.h"
 #include "sprites.h"
 
 void destroy_sprites(sprite_t *sprites)

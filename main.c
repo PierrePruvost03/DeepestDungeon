@@ -1,11 +1,11 @@
 /*
 ** EPITECH PROJECT, 2024
-** my_rpg
+** rpg
 ** File description:
 ** main.c
 */
 
-#include "my.h"
+#include "game.h"
 #include "sprites.h"
 
 int main(void)

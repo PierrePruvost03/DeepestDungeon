@@ -1,6 +1,6 @@
 /*
 ** EPITECH PROJECT, 2024
-** paint
+** rpg
 ** File description:
 ** statics.h
 */

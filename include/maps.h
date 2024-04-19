@@ -1,6 +1,6 @@
 /*
 ** EPITECH PROJECT, 2024
-** B-MUL-200-PAR-2-1-myrpg-pierre.pruvost
+** rpg
 ** File description:
 ** maps.h
 */

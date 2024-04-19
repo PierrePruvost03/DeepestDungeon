@@ -1,19 +1,24 @@
 /*
-** EPITECH PROJECT, 2023
-** event_manage.c
+** EPITECH PROJECT, 2024
+** rpg
 ** File description:
-** managing event
+** events/manage_events.c
 */
 
-#include "my.h"
+#include "game.h"
 #include "sprites.h"
 
-static void manage_keyboard_click(sfRenderWindow *window, sprite_t *sprites)
+static void manage_keyboard_click(sfRenderWindow *window, sprite_t *sprites,
+    player_t *player)
 {
-    int a = 0;
-
-    if (sfKeyboard_isKeyPressed(sfKeyF))
-        a = 1;
+    if (sfKeyboard_isKeyPressed(sfKeyZ))
+        player->pos[1] -= 1;
+    if (sfKeyboard_isKeyPressed(sfKeyS))
+        player->pos[1] += 1;
+    if (sfKeyboard_isKeyPressed(sfKeyQ))
+        player->pos[0] -= 1;
+    if (sfKeyboard_isKeyPressed(sfKeyD))
+        player->pos[0] += 1;
 }
 
 static void manage_mouse_click(sfRenderWindow *window, sprite_t *sprites)
@@ -21,7 +26,8 @@ static void manage_mouse_click(sfRenderWindow *window, sprite_t *sprites)
     sfVector2i pos = sfMouse_getPositionRenderWindow(window);
 }
 
-void event_listener(sfRenderWindow *window, sprite_t *sprites)
+void event_listener(sfRenderWindow *window, sprite_t *sprites,
+    player_t *player)
 {
     sfEvent event;
 
@@ -31,6 +37,6 @@ void event_listener(sfRenderWindow *window, sprite_t *sprites)
         if (event.type == sfEvtMouseButtonPressed)
             manage_mouse_click(window, sprites);
         if (event.type == sfEvtKeyPressed)
-            manage_keyboard_click(window, sprites);
+            manage_keyboard_click(window, sprites, player);
     }
 }

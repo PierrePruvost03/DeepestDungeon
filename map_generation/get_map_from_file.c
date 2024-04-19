@@ -1,9 +1,10 @@
 /*
 ** EPITECH PROJECT, 2024
-** B-MUL-200-PAR-2-1-myrpg-pierre.pruvost
+** rpg
 ** File description:
-** get_map_from_file.c
+** map_generation/get_map_from_file.c
 */
+
 #include <stdio.h>
 #include "maps.h"
 

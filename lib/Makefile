@@ -5,26 +5,30 @@
 ## compile my lib
 ##
 
+## FILES SOURCES
 FILES 	=	my/my_str_to_word_arr.c	\
 			my/free_arr.c	\
 
+## NORMAL COMPILATION OBJECTS
 LIB	=	$(FILES:.c=.o)
 
+## COMMON FLAGS
 CPPFLAGS 	=	-I ../include
-
 NAME_LIB	=	libmy.a
 
+## NORMAL LIB COMPILATION
 all:	init
 
 init:	$(LIB)
 	ar rc $(NAME_LIB) $(LIB)
 
+re: fclean all
+
+## CLEANING RULES
 clean:
 	rm -f $(LIB)
 
 fclean:	clean
 	rm -f $(NAME_LIB)
-
-re: fclean all
 
 .PHONY: all init re clean fclean

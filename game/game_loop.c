@@ -1,20 +1,20 @@
 /*
 ** EPITECH PROJECT, 2024
-** my_paint.c
+** rpg
 ** File description:
-** my hunter game
+** game/gameloop.c
 */
 
-#include "my.h"
+#include "game.h"
 #include "sprites.h"
 #include "statics.h"
 
-int game(sfRenderWindow *window, sprite_t *sprites)
+int game(sfRenderWindow *window, sprite_t *sprites, player_t *player)
 {
     if (!window)
         return 84;
     while (sfRenderWindow_isOpen(window)) {
-        event_listener(window, sprites);
+        event_listener(window, sprites, player);
         display(window, sprites);
         sfRenderWindow_display(window);
         sfRenderWindow_clear(window, sfBlack);

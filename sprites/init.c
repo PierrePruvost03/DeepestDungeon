@@ -1,11 +1,11 @@
 /*
-** EPITECH PROJECT, 2023
-** paint
+** EPITECH PROJECT, 2024
+** rpg
 ** File description:
-** sprites_init.c
+** sprites/init.c
 */
 
-#include "my.h"
+#include "game.h"
 #include "sprites.h"
 
 static void init_sprites_params(sprite_t *sprites)

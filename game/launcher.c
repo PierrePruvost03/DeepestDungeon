@@ -1,11 +1,11 @@
 /*
 ** EPITECH PROJECT, 2024
-** my_paint.c
+** rpg
 ** File description:
-** my hunter game
+** game_loop/launcher.c
 */
 
-#include "my.h"
+#include "game.h"
 #include "sprites.h"
 #include "statics.h"
 
@@ -26,11 +26,32 @@ void display_loading(sfRenderWindow *window)
     sfTexture_destroy(t);
 }
 
+static player_t *init_player(sprite_t *sprites)
+{
+    player_t *player = malloc(sizeof(player_t));
+    int role = KNIGHT;
+
+    player->role = role;
+    player->attack_1 = 1;
+    player->attack_2 = 3;
+    player->attack_3 = 5;
+    player->attack_4 = 10;
+    player->player_sprite = sprites[KNIGHT];
+    player->speed = 2;
+    player->health = 70;
+    player->energy = 0;
+    player->pos = malloc(sizeof(int) * 2);
+    player->pos[0] = 0;
+    player->pos[1] = 1;
+    return player;
+}
+
 int game_launcher(void)
 {
     int status = 0;
     sfRenderWindow* window = NULL;
     sprite_t *sprites = NULL;
+    player_t *player = NULL;
 
     window = sfRenderWindow_create((sfVideoMode){WIN_SIZE[0], WIN_SIZE[1], 32},
         "MY PAINT", sfResize | sfClose, NULL);
@@ -39,8 +60,10 @@ int game_launcher(void)
     sfRenderWindow_setFramerateLimit(window, FPS);
     display_loading(window);
     sprites = init_spritesarray();
-    status = game(window, sprites);
+    player = init_player(sprites);
+    status = game(window, sprites, player);
     destroy_sprites(sprites);
     sfRenderWindow_destroy(window);
+    free(player);
     return status;
 }
