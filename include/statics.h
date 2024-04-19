@@ -5,9 +5,6 @@
 ** statics.h
 */
 
-#include <SFML/Audio.h>
-#include <SFML/Graphics.h>
-
 #ifndef STATICS_H_
     #define STATICS_H_
 

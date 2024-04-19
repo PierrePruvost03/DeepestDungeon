@@ -5,11 +5,6 @@
 ** my.h
 */
 
-#include <unistd.h>
-#include <stdlib.h>
-#include <SFML/Audio.h>
-#include <SFML/Graphics.h>
-
 #ifndef MY_H_
     #define MY_H_
 

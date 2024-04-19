@@ -4,8 +4,6 @@
 ** File description:
 ** sprites.h
 */
-
-#include <SFML/Audio.h>
 #include <SFML/Graphics.h>
 
 #ifndef SPRITES_H_

@@ -4,12 +4,6 @@
 ** File description:
 ** game.h
 */
-
-#include <unistd.h>
-#include <stdlib.h>
-#include <SFML/Audio.h>
-#include <SFML/Graphics.h>
-
 #include "sprites.h"
 #include "statics.h"
 #include "player.h"
