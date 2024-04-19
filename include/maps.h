@@ -17,9 +17,9 @@ enum MAPS_ENUM {
 };
 
 static char *MAPS_FILEPATH[] = {
-    "assets/battle_maps/map1",
-    "assets/battle_maps/map2",
-    "assets/battle_maps/map3"
+    "../assets/battle_maps/map1",
+    "../assets/battle_maps/map2",
+    "../assets/battle_maps/map3"
 };
 
 #endif
