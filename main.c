@@ -1,12 +1,14 @@
 /*
 ** EPITECH PROJECT, 2024
-** main.c
+** my_rpg
 ** File description:
-** main of the project
+** main.c
 */
+
 #include "my.h"
+#include "sprites.h"
 
 int main(void)
 {
-    return 0;
+    return game_launcher();
 }

@@ -1,37 +1,63 @@
 ##
-## EPITECH PROJECT, 2023
-## Makefile
+## EPITECH PROJECT, 2024
+## makefile
 ## File description:
-## compile my project
+## noice
 ##
 
-SRC     =		./main.c								\
-				./my/free_arr.c							\
+## FILES SOURCES
+MAIN	=	main.c	\
 
-OBJ     =       $(SRC:.c=.o)
+SRC	=	game/launcher.c	\
+		game/game_loop.c	\
+		sprites/init.c	\
+		sprites/destroy.c	\
+		display/display_game.c	\
+		events/manage_events.c	\
 
-CC      =       gcc
+## NORMAL COMPILATION OBJECTS
+OBJ	=	$(SRC:.c=.o) $(MAIN:.c=.o)
+NAME	=	my_rpg
 
-RM      ?=      rm -f
+## COMMON FLAGS
+CPPFLAGS =	-I include
+LDLIBS	=	-Llib -lmy -lcsfml-graphics -lcsfml-window -lcsfml-system -lm
 
-NAME    =		my_rpg
+## UNIT-TESTS OBJECTS
+TESTS   =       -lcriterion --coverage
+TEST_NAME =     unit_tests
+I 	=	$(CPPFLAGS)
+TESTS_FILES =   tests/test.c
 
-CPPFLAGS        +=      -I include
+## NORMAL MAIN COMPILATION
+all: $(NAME)
 
-all:        $(NAME)
-
-$(NAME):    $(OBJ)
-	$(CC) $(OBJ) -o $(NAME) $(LIB)
-
-clean:
-	$(RM) $(OBJ)
-
-fclean:	clean
-	$(RM) $(NAME)
-
-tests_run:
-	$(RM) $(NAME)
+$(NAME):	$(OBJ)
+		$(MAKE) -C lib -j
+		$(CC) -o $(NAME) $(OBJ) $(LDLIBS)
 
 re:     fclean all
 
-.PHONY: all clean fclean re
+## DEBUG FLAG FOR VALGRIND
+debug: CPPFLAGS += -g3
+debug: re
+
+## UNIT-TESTS COMPILATION
+tests_run: CPPFLAGS += --coverage
+tests_run: fclean
+	$(MAKE) -C lib -j
+	$(CC) -o $(TEST_NAME) $(TESTS_FILES) $(SRC) $(LDLIBS) $(TESTS) $(I)
+	./$(TEST_NAME)
+
+## CLEANING RULES
+clean:
+	$(MAKE) clean -C lib
+	$(RM) -f *.gcno *.gcda
+	$(RM) $(OBJ)
+
+fclean: clean
+	$(MAKE) fclean -C lib
+	$(RM) $(TEST_NAME)
+	$(RM) $(NAME)
+
+.PHONY: all re debug tests_run clean fclean

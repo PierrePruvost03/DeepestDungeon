@@ -1,4 +1,6 @@
 *.o
 *.a
+*.gcno
+*.gcda
 my_rpg
 coding-style-reports.log

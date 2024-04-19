@@ -5,8 +5,8 @@
 ** maps.h
 */
 
-#ifndef MY_H_
-    #define MY_H_
+#ifndef MAPS_H_
+    #define MAPS_H_
 
 //////////////// ENUM ////////////////
 
