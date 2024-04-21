@@ -11,15 +11,18 @@
 //////////////// ENUM ////////////////
 
 enum MAPS_ENUM {
-    map1,
-    map2,
-    map3
+    MAP_1,
+    MAP_2,
+    MAP_3
 };
 
 static char *MAPS_FILEPATH[] = {
-    "../assets/battle_maps/map1",
-    "../assets/battle_maps/map2",
-    "../assets/battle_maps/map3"
+    "assets/battle_maps/map1",
+    "assets/battle_maps/map2",
+    "assets/battle_maps/map3"
 };
+
+//////////////// FUNCTION ////////////////
+char **get_map_from_file(int map_enum);
 
 #endif
