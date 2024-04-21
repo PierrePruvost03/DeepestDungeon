@@ -25,7 +25,7 @@ void logs(int status, char *line)
     if (status == 1)
         write(fd, "[ERROR]:", 8);
     else
-        write(fd, "[DONE]:", 7);
+        write(fd, "[INFO]:", 7);
     write(fd, line, strlen(line));
     write(fd, "\n", 1);
     close(fd);
