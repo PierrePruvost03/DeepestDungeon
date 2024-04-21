@@ -8,6 +8,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include "my.h"
 #include "maps.h"
 
 static int is_wrong_line(char *line)
@@ -62,12 +63,14 @@ char **get_map_from_file(int map_enum)
     char **map = NULL;
     int length_y = get_length_y_from_file(MAPS_FILEPATH[map_enum]);
 
+    logs(0, "Getting map...");
     stream = fopen(MAPS_FILEPATH[map_enum], "r");
     if (stream == NULL || length_y <= 0) {
-        perror("ERROR: Wrong file reading map\n");
+        logs(1, "Wrong map reading !");
         return NULL;
     }
     map = read_file(stream, length_y);
     fclose(stream);
+    logs(0, "Getting map...DONE");
     return map;
 }

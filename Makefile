@@ -8,12 +8,13 @@
 ## FILES SOURCES
 MAIN	=	main.c	\
 
-SRC	=	game/launcher.c	\
-		game/game_loop.c	\
-		sprites/init.c	\
-		sprites/destroy.c	\
-		display/display_game.c	\
-		events/manage_events.c	\
+SRC	=	game/launcher.c								\
+		game/game_loop.c							\
+		sprites/init.c								\
+		sprites/destroy.c							\
+		display/display_game.c						\
+		events/manage_events.c						\
+		map_generation/get_map_from_file.c 			\
 
 ## NORMAL COMPILATION OBJECTS
 OBJ	=	$(SRC:.c=.o) $(MAIN:.c=.o)

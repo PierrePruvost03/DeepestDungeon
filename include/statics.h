@@ -14,4 +14,7 @@ static const int FPS = 60;
 //Window size when default
 static const double WIN_SIZE[] = {1920, 1080};
 
+//Log file name
+static const char LOG_FILE[] = "rpg.log";
+
 #endif

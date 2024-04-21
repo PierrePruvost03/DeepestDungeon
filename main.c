@@ -7,8 +7,10 @@
 
 #include "game.h"
 #include "sprites.h"
+#include "my.h"
 
 int main(void)
 {
+    setup_logs_file();
     return game_launcher();
 }

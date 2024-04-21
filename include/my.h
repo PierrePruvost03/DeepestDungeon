@@ -10,5 +10,7 @@
 
 void free_arr(char **arr);
 char **my_str_to_word_arr(char const *str, char c);
+void logs(int status, char *line);
+void setup_logs_file(void);
 
 #endif

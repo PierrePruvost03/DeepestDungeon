@@ -8,6 +8,7 @@
 ## FILES SOURCES
 FILES 	=	my/my_str_to_word_arr.c	\
 			my/free_arr.c	\
+			my/log_in_file.c \
 
 ## NORMAL COMPILATION OBJECTS
 LIB	=	$(FILES:.c=.o)
