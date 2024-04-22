@@ -7,9 +7,11 @@
 
 #include "game.h"
 #include "sprites.h"
+#include "my.h"
 
 static void init_sprites_params(sprite_t *sprites)
 {
+    logs(SUCCESS, "Sprites specific parameters initialization");
 }
 
 sprite_t *init_spritesarray(void)
@@ -18,6 +20,7 @@ sprite_t *init_spritesarray(void)
     sprite_t temp;
     sfVector2f size;
 
+    logs(SUCCESS, "Sprites initialization...");
     for (int k = 0; k < SIZE_TAB; k++) {
         temp.sprite = sfSprite_create();
         temp.texture = sfTexture_createFromFile(IMG_PATH[k], NULL);
@@ -28,6 +31,7 @@ sprite_t *init_spritesarray(void)
         sfSprite_scale(temp.sprite, size);
         sprites[k] = temp;
     }
+    logs(SUCCESS, "Sprites initialized");
     init_sprites_params(sprites);
     return sprites;
 }
