@@ -58,7 +58,7 @@ clean:
 
 fclean: clean
 	$(MAKE) fclean -C lib
-	$(RM) $(TEST_NAME)
+	$(RM) $(TEST_NAME) rpg.log
 	$(RM) $(NAME)
 
 .PHONY: all re debug tests_run clean fclean
