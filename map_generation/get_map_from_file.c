@@ -71,6 +71,6 @@ char **get_map_from_file(int map_enum)
     }
     map = read_file(stream, length_y);
     fclose(stream);
-    logs(0, "Getting map...DONE");
+    logs(0, "Getting map OK");
     return map;
 }
