@@ -4,7 +4,7 @@
 ** File description:
 ** player.h
 */
-
+#include "sprites.h"
 #include <unistd.h>
 #include <stdlib.h>
 #include <SFML/Audio.h>
@@ -13,7 +13,7 @@
 #ifndef PLAYER_H_
     #define PLAYER_H_
 
-enum roles {
+enum entity {
     KNIGHT = 0,
     WIZARD = 1,
     ASSASSIN = 2,
@@ -28,9 +28,9 @@ static char *CHAR_INFO_FILEPATH[] = {
 };
 
 // Reading file for setting up
-    #define NAME_LINE_ENTITY "##name"
-    #define STATS_LINE_ENTITY "##stats"
-    #define CPT_LINE_ENTITY "##competences"
+    #define NAME_ENT "##name"
+    #define STATS_ENT "##stats"
+    #define CPT_ENT "##competences"
 
 enum item_type {
     RING,
@@ -65,13 +65,16 @@ typedef struct equipment_s {
 ///////// ENTITY /////////
 
 typedef struct entity_s {
-    sprite_t entity_sprite;
+    sprite_t *entity_sprite;
     int *pos;
-    int role;
     char *name;
     stats_t *stats;
     stats_t *mod;
     equipment_t *equipment;
 } entity_t;
+
+///////// FUNCTIONS /////////
+
+entity_t *setting_entity_from_file(int entity_enum);
 
 #endif

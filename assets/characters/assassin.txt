@@ -1,3 +1,6 @@
-##role assassin
-##stats 10;20;4;5;80;0
-##competences 8;9;10;11
+##name
+assassin
+##stats
+10;20;4;5;80;0
+##competences
+8;9;10;11
