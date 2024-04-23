@@ -117,7 +117,7 @@ static entity_t *set_entity(char **file)
             entity->name = strdup(file[i + 1]);
         if (strcmp(file[i], STATS_ENT) == 0 && file[i + 1] != NULL)
             entity->stats = set_stats(file[i + 1]);
-        if (strcmp(file[i], CPT_ENT) == 0 && file[i + 1] != NULL)
+        if (strcmp(file[i], CAPA_ENT) == 0 && file[i + 1] != NULL)
             i += 1;
     }
     entity->mod = set_mod_empty();

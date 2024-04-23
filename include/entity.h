@@ -30,7 +30,7 @@ static char *CHAR_INFO_FILEPATH[] = {
 // Reading file for setting up
     #define NAME_ENT "##name"
     #define STATS_ENT "##stats"
-    #define CPT_ENT "##competences"
+    #define CAPA_ENT "##capacity"
 
 enum item_type {
     RING,
