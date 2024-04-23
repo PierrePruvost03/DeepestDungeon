@@ -17,7 +17,10 @@ static const double WIN_SIZE[] = {1920, 1080};
 //Log file name
 static const char LOG_FILE[] = "rpg.log";
 
-#define ERROR 1
-#define SUCCESS 0
+    #define ERROR 1
+    #define INFO 0
+
+//Dungeon number of maps
+    #define DUNGEON_NB_MAPS 40
 
 #endif
