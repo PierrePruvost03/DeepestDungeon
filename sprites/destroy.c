@@ -5,6 +5,7 @@
 ** sprites/destroy.c
 */
 
+#include "my.h"
 #include "game.h"
 #include "sprites.h"
 
@@ -15,4 +16,5 @@ void destroy_sprites(sprite_t *sprites)
         sfTexture_destroy(sprites[k].texture);
     }
     free(sprites);
+    logs(SUCCESS, "Sprites destructed");
 }
