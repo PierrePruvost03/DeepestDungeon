@@ -26,26 +26,6 @@ void display_loading(sfRenderWindow *window)
     sfTexture_destroy(t);
 }
 
-static player_t *init_player(sprite_t *sprites)
-{
-    player_t *player = malloc(sizeof(player_t));
-    int role = KNIGHT;
-
-    player->role = role;
-    player->attack_1 = 1;
-    player->attack_2 = 3;
-    player->attack_3 = 5;
-    player->attack_4 = 10;
-    player->player_sprite = sprites[KNIGHT];
-    player->speed = 2;
-    player->health = 70;
-    player->energy = 0;
-    player->pos = malloc(sizeof(int) * 2);
-    player->pos[0] = 0;
-    player->pos[1] = 1;
-    return player;
-}
-
 int game_launcher(void)
 {
     int status = 0;
@@ -60,7 +40,7 @@ int game_launcher(void)
     sfRenderWindow_setFramerateLimit(window, FPS);
     display_loading(window);
     sprites = init_spritesarray();
-    player = init_player(sprites);
+    player = NULL;
     status = game(window, sprites, player);
     destroy_sprites(sprites);
     sfRenderWindow_destroy(window);

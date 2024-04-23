@@ -20,17 +20,26 @@ enum roles {
     ARCHER = 3,
 };
 
+typedef struct stats_s {
+    int ATK;
+    int HP;
+    int SPD;
+    int CRT;
+    int PRE;
+    int PRO;
+} stats_t;
+
+typedef struct equipement_s {
+    int talisment;
+} equipement_t;
+
 typedef struct player_s {
     int role;
+    stats_t *stats;
+    stats_t *mod;
+    equipement_t *equipement;
     sprite_t player_sprite;
     int *pos;
-    int speed;
-    int health;
-    int attack_1;
-    int attack_2;
-    int attack_3;
-    int attack_4;
-    int energy;
 } player_t;
 
 #endif
