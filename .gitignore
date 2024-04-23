@@ -4,3 +4,5 @@
 *.gcda
 my_rpg
 coding-style-reports.log
+rpg.log
+.vscode

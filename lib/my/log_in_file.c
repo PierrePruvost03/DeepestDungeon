@@ -12,6 +12,7 @@
 void setup_logs_file(void)
 {
     int fd = open(LOG_FILE, O_CREAT | O_WRONLY | O_TRUNC, 0644);
+
     write(fd, "LOGS FILE CREATED\n", 18);
     close(fd);
 }

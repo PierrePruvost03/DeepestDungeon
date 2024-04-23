@@ -8,7 +8,9 @@
 #ifndef MAPS_H_
     #define MAPS_H_
 
-//////////////// ENUM ////////////////
+//////////////// STATICS ////////////////
+
+    #define NB_MAPS 3
 
 enum MAPS_ENUM {
     MAP_1,
@@ -22,7 +24,25 @@ static char *MAPS_FILEPATH[] = {
     "assets/battle_maps/map3"
 };
 
+//////////////// STRUCTURE ////////////////
+
+typedef struct maps_s {
+    int id;
+    int id_filepath;
+    char **map;
+    struct maps_s **links;
+} maps_t;
+
+typedef struct dungeon_s {
+    int floor;
+    maps_t **maps;
+} dungeon_t;
+
 //////////////// FUNCTION ////////////////
+
 char **get_map_from_file(int map_enum);
+dungeon_t *setup_dungeon(void);
+maps_t **setup_empty_links(void);
+int setup_links_map(maps_t **maps);
 
 #endif

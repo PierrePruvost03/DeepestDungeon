@@ -6,13 +6,13 @@
 */
 #include "sprites.h"
 #include "statics.h"
-#include "player.h"
+#include "entity.h"
 
 #ifndef GAME_H_
     #define GAME_H_
 
 //game
-int game(sfRenderWindow *window, sprite_t *sprites, player_t *player);
+int game(sfRenderWindow *window, sprite_t *sprites, entity_t *entity);
 int game_launcher(void);
 
 //sprites
@@ -24,6 +24,6 @@ void display(sfRenderWindow *window, sprite_t *sprites);
 
 //events
 void event_listener(sfRenderWindow *window, sprite_t *sprites,
-    player_t *player);
+    entity_t *entity);
 
 #endif

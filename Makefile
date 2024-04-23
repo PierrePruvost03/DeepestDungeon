@@ -15,6 +15,9 @@ SRC	=	game/launcher.c								\
 		display/display_game.c						\
 		events/manage_events.c						\
 		map_generation/get_map_from_file.c 			\
+		map_generation/setup_dungeon.c 				\
+		map_generation/links_maps.c 				\
+		entity_management/setting_entity.c 			\
 
 ## NORMAL COMPILATION OBJECTS
 OBJ	=	$(SRC:.c=.o) $(MAIN:.c=.o)
@@ -58,7 +61,7 @@ clean:
 
 fclean: clean
 	$(MAKE) fclean -C lib
-	$(RM) $(TEST_NAME)
+	$(RM) $(TEST_NAME) rpg.log
 	$(RM) $(NAME)
 
 .PHONY: all re debug tests_run clean fclean
