@@ -31,7 +31,7 @@ int game_launcher(void)
     int status = 0;
     sfRenderWindow* window = NULL;
     sprite_t *sprites = NULL;
-    player_t *player = NULL;
+    entity_t *player = NULL;
 
     window = sfRenderWindow_create((sfVideoMode){WIN_SIZE[0], WIN_SIZE[1], 32},
         "MY PAINT", sfResize | sfClose, NULL);

@@ -11,7 +11,7 @@
 #include "maps.h"
 #include "my.h"
 
-int game(sfRenderWindow *window, sprite_t *sprites, player_t *player)
+int game(sfRenderWindow *window, sprite_t *sprites, entity_t *player)
 {
     dungeon_t *dungeon = setup_dungeon();
 

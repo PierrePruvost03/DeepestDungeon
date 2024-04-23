@@ -9,7 +9,7 @@
 #include "sprites.h"
 
 static void manage_keyboard_click(sfRenderWindow *window, sprite_t *sprites,
-    player_t *player)
+    entity_t *player)
 {
     if (sfKeyboard_isKeyPressed(sfKeyZ))
         player->pos[1] -= 1;
@@ -27,7 +27,7 @@ static void manage_mouse_click(sfRenderWindow *window, sprite_t *sprites)
 }
 
 void event_listener(sfRenderWindow *window, sprite_t *sprites,
-    player_t *player)
+    entity_t *player)
 {
     sfEvent event;
 

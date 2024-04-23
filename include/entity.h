@@ -20,6 +20,18 @@ enum roles {
     ARCHER = 3,
 };
 
+static char *CHAR_INFO_FILEPATH[] = {
+    "assets/characters/knight.txt",
+    "assets/characters/wizard.txt",
+    "assets/characters/assassin.txt",
+    "assets/characters/archer.txt"
+};
+
+// Reading file for setting up
+    #define NAME_LINE_ENTITY "##name"
+    #define STATS_LINE_ENTITY "##stats"
+    #define CPT_LINE_ENTITY "##competences"
+
 enum item_type {
     RING,
     TRINKET
@@ -50,15 +62,16 @@ typedef struct equipment_s {
     item_t *trinket;
 } equipment_t;
 
-///////// PLAYER /////////
+///////// ENTITY /////////
 
-typedef struct player_s {
-    int role;
-    sprite_t player_sprite;
+typedef struct entity_s {
+    sprite_t entity_sprite;
     int *pos;
+    int role;
+    char *name;
     stats_t *stats;
     stats_t *mod;
     equipment_t *equipment;
-} player_t;
+} entity_t;
 
 #endif
