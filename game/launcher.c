@@ -40,7 +40,6 @@ int game_launcher(void)
     sfRenderWindow_setFramerateLimit(window, FPS);
     display_loading(window);
     sprites = init_spritesarray();
-    player = NULL;
     status = game(window, sprites, player);
     destroy_sprites(sprites);
     sfRenderWindow_destroy(window);
