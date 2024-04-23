@@ -45,10 +45,10 @@ typedef struct item_s {
     stats_t *mod;
 } item_t;
 
-typedef struct equipement_s {
+typedef struct equipment_s {
     item_t *ring;
     item_t *trinket;
-} equipement_t;
+} equipment_t;
 
 ///////// PLAYER /////////
 
@@ -58,7 +58,7 @@ typedef struct player_s {
     int *pos;
     stats_t *stats;
     stats_t *mod;
-    equipement_t *equipement;
+    equipment_t *equipment;
 } player_t;
 
 #endif

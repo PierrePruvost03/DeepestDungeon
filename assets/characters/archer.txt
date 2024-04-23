@@ -1,0 +1,6 @@
+##role
+archer
+##stats
+7;25;2;1;90;0
+##competence
+12;13;14;15
