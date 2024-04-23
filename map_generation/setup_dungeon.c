@@ -15,7 +15,6 @@ static maps_t **setup_maps(void)
 {
     maps_t **maps = malloc(sizeof(maps_t *) * DUNGEON_NB_MAPS);
     int random = 0;
-    maps_t *old_map = NULL;
 
     logs(INFO, "Setting up maps...");
     if (maps == NULL) {
