@@ -53,6 +53,7 @@ dungeon_t *setup_dungeon(void)
     }
     if (setup_links_map(dungeon->maps) == 1)
         return NULL;
+    dungeon->id_actuall_map = 0;
     logs(INFO, "Setting up dungeon OK");
     return dungeon;
 }

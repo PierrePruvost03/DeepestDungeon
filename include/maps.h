@@ -39,6 +39,7 @@ typedef struct maps_s {
 
 typedef struct dungeon_s {
     int floor;
+    int id_actuall_map;
     maps_t **maps;
 } dungeon_t;
 
