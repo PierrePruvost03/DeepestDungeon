@@ -10,18 +10,22 @@
 
 //////////////// STATICS ////////////////
 
-    #define NB_MAPS 3
+//Reading map char
+    #define MAP_PNJ 'P'
+    #define MAP_CHEST 'C'
+    #define MAP_MONSTER 'M'
+    #define MAP_BOSS 'B'
+    #define MAP_DOOR 'D'
+    #define MAP_WALL 'X'
 
-enum MAPS_ENUM {
-    MAP_1,
-    MAP_2,
-    MAP_3
-};
+//Number of maps
+    #define NB_MAPS 4
 
 static char *MAPS_FILEPATH[] = {
-    "assets/battle_maps/map1",
-    "assets/battle_maps/map2",
-    "assets/battle_maps/map3"
+    "assets/battle_maps/boss/boss1.txt",
+    "assets/battle_maps/one_door/map1.txt",
+    "assets/battle_maps/two_door/map1.txt",
+    "assets/battle_maps/three_door/map1.txt"
 };
 
 //////////////// STRUCTURE ////////////////

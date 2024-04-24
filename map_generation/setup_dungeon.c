@@ -13,7 +13,7 @@
 
 static maps_t **setup_maps(void)
 {
-    maps_t **maps = malloc(sizeof(maps_t *) * DUNGEON_NB_MAPS);
+    maps_t **maps = malloc(sizeof(maps_t *) * NB_MAPS_LEVEL);
     int random = 0;
 
     logs(INFO, "Setting up maps...");
@@ -21,7 +21,7 @@ static maps_t **setup_maps(void)
         logs(ERROR, "Malloc failed");
         return NULL;
     }
-    for (int i = 0; i < DUNGEON_NB_MAPS; ++i) {
+    for (int i = 0; i < NB_MAPS_LEVEL; ++i) {
         maps[i] = malloc(sizeof(maps_t));
         random = (rand() % NB_MAPS + 1) - 1;
         maps[i]->id_filepath = random;

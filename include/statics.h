@@ -18,6 +18,7 @@ static const double WIN_SIZE[] = {1920, 1080};
 static const char LOG_FILE[] = "rpg.log";
 
 //Dungeon number of maps
-    #define DUNGEON_NB_MAPS 40
+    #define NB_MAPS_LEVEL 8
+    #define NB_LEVELS 3
 
 #endif

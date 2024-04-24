@@ -41,7 +41,7 @@ int setup_links_map(maps_t **maps)
     int nb_door = -1;
 
     logs(INFO, "Setting up links between maps...");
-    for (int i = 0; i < DUNGEON_NB_MAPS - 1; ++i) {
+    for (int i = 0; i < NB_MAPS_LEVEL - 1; ++i) {
         set_link_map(maps[i], maps[i + 1]);
     }
     logs(INFO, "Setting up links between maps OK");
@@ -50,9 +50,9 @@ int setup_links_map(maps_t **maps)
 
 maps_t **setup_empty_links(void)
 {
-    maps_t **links = malloc(sizeof(maps_t *) * DUNGEON_NB_MAPS);
+    maps_t **links = malloc(sizeof(maps_t *) * NB_MAPS_LEVEL);
 
-    for (int i = 0; i < DUNGEON_NB_MAPS; ++i)
+    for (int i = 0; i < NB_MAPS_LEVEL; ++i)
         links[i] = NULL;
     return links;
 }
