@@ -44,7 +44,7 @@ int setup_links_map(maps_t **maps)
     for (int i = 0; i < NB_MAPS_LEVEL - 1; ++i) {
         set_link_map(maps[i], maps[i + 1]);
     }
-    logs(INFO, "Setting up links between maps OK");
+    logs(SUCCESS, "Setting up links between maps OK");
     return 0;
 }
 

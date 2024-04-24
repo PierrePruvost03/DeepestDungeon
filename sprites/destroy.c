@@ -16,5 +16,5 @@ void destroy_sprites(sprite_t *sprites)
         sfTexture_destroy(sprites[k].texture);
     }
     free(sprites);
-    logs(INFO, "Sprites destructed");
+    logs(SUCCESS, "Sprites destructed");
 }

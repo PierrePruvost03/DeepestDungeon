@@ -11,7 +11,7 @@
 
 static void init_sprites_params(sprite_t *sprites)
 {
-    logs(INFO, "Sprites specific parameters initialization");
+    logs(INFO, "Sprites specific parameters initialization...");
 }
 
 sprite_t *init_spritesarray(void)
@@ -31,7 +31,7 @@ sprite_t *init_spritesarray(void)
         sfSprite_scale(temp.sprite, size);
         sprites[k] = temp;
     }
-    logs(INFO, "Sprites initialized");
+    logs(SUCCESS, "Sprites initialized");
     init_sprites_params(sprites);
     return sprites;
 }

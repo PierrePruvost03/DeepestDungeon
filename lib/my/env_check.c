@@ -15,19 +15,19 @@ int check_env(char **env)
 
     logs(INFO, "Checking environment...");
     if (env == NULL) {
-        logs(ERROR, "Environment missing");
+        logs(FAILURE, "Environment missing");
         return 84;
     }
-    logs(INFO, "Environment OK");
+    logs(SUCCESS, "Environment OK");
     logs(INFO, "Checking display...");
     for (int k = 0; env[k] != NULL; k++) {
         line = my_str_to_word_arr(env[k], '=');
         if (strcmp(line[0], "DISPLAY") == 0) {
-            logs(INFO, "Display OK");
+            logs(SUCCESS, "Display OK");
             return 0;
         }
     }
     free(line);
-    logs(ERROR, "Display missing");
+    logs(FAILURE, "Display missing");
     return 84;
 }
