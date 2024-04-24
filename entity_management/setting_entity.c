@@ -132,10 +132,10 @@ entity_t *setting_entity_from_file(int entity_enum)
     FILE *stream = NULL;
     entity_t *entity = NULL;
     char **file_arr = NULL;
-    int nb_lines = get_nb_lines(CHAR_INFO_FILEPATH[entity_enum]);
+    int nb_lines = get_nb_lines(ENTITY_INFO_FILEPATH[entity_enum]);
 
     logs(INFO, "Setting entity from file...");
-    stream = fopen(CHAR_INFO_FILEPATH[entity_enum], "r");
+    stream = fopen(ENTITY_INFO_FILEPATH[entity_enum], "r");
     if (stream == NULL || nb_lines < 6) {
         logs(ERROR, "Wrong file reading");
         return NULL;

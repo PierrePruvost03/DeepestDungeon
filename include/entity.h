@@ -20,11 +20,18 @@ enum entity {
     ARCHER = 3,
 };
 
-static char *CHAR_INFO_FILEPATH[] = {
+static char *ENTITY_INFO_FILEPATH[] = {
     "assets/characters/knight.txt",
     "assets/characters/wizard.txt",
     "assets/characters/assassin.txt",
     "assets/characters/archer.txt"
+};
+
+static char *ENTITY_EXPLO_SPRITE_FILEPATH[] = {
+    "NULL",
+    "NULL",
+    "NULL",
+    "NULL"
 };
 
 // Reading file for setting up
