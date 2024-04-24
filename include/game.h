@@ -7,6 +7,7 @@
 #include "sprites.h"
 #include "statics.h"
 #include "entity.h"
+#include "maps.h"
 
 #ifndef GAME_H_
     #define GAME_H_
@@ -24,6 +25,6 @@ void display(sfRenderWindow *window, sprite_t *sprites);
 
 //events
 void event_listener(sfRenderWindow *window, sprite_t *sprites,
-    entity_t *entity);
+    entity_t *entity, dungeon_t *dungeon);
 
 #endif

@@ -39,7 +39,7 @@ static char *dup_line(char *line)
     }
     for (int i = 0; line[i] != '\0' && line[i] != '\n'; ++i)
         new_line[i] = line[i];
-    new_line[strlen(line)] = '\0';
+    new_line[strlen(line) - 1] = '\0';
     return new_line;
 }
 
@@ -104,7 +104,22 @@ static equipment_t *set_equipment_empty(void)
     return equipment;
 }
 
-static entity_t *set_entity(char **file)
+static void set_entity_sprite(entity_t *entity, int entity_enum)
+{
+    entity->sprite = malloc(sizeof(sprite_t));
+
+    entity->sprite->texture = sfTexture_createFromFile(
+        ENTITY_EXPLO_SPRITE_FILEPATH[entity_enum], NULL
+    );
+    entity->sprite->sprite = sfSprite_create();
+    entity->rect = (sfIntRect){40, 50, 220, 220};
+    sfSprite_setTexture(entity->sprite->sprite, entity->sprite->texture, sfTrue);
+    sfSprite_setPosition(entity->sprite->sprite, (sfVector2f){550, 100});
+    sfSprite_setTextureRect(entity->sprite->sprite, entity->rect);
+    sfSprite_setScale(entity->sprite->sprite, (sfVector2f){0.3, 0.3});
+}
+
+static entity_t *set_entity(char **file, int entity_enum)
 {
     entity_t *entity = malloc(sizeof(entity_t));
 
@@ -122,8 +137,8 @@ static entity_t *set_entity(char **file)
     }
     entity->mod = set_mod_empty();
     entity->equipment = set_equipment_empty();
-    entity->entity_sprite = NULL;
-    entity->pos = NULL;
+    set_entity_sprite(entity, entity_enum);
+    entity->pos = malloc(sizeof(int) * 2);
     return entity;
 }
 
@@ -144,7 +159,7 @@ entity_t *setting_entity_from_file(int entity_enum)
     fclose(stream);
     if (file_arr == NULL)
         return NULL;
-    entity = set_entity(file_arr);
+    entity = set_entity(file_arr, entity_enum);
     if (entity == NULL)
         return NULL;
     logs(INFO, "Entity set OK");

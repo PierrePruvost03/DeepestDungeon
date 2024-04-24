@@ -29,7 +29,7 @@ static char *ENTITY_INFO_FILEPATH[] = {
 
 static char *ENTITY_EXPLO_SPRITE_FILEPATH[] = {
     "NULL",
-    "NULL",
+    "assets/characters/explo_sprites/wizard.png",
     "NULL",
     "NULL"
 };
@@ -72,7 +72,8 @@ typedef struct equipment_s {
 ///////// ENTITY /////////
 
 typedef struct entity_s {
-    sprite_t *entity_sprite;
+    sprite_t *sprite;
+    sfIntRect rect;
     int *pos;
     char *name;
     stats_t *stats;

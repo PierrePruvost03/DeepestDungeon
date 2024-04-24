@@ -9,16 +9,20 @@
 #include "sprites.h"
 
 static void manage_keyboard_click(sfRenderWindow *window, sprite_t *sprites,
-    entity_t *player)
+    entity_t *player, dungeon_t *dungeon)
 {
     if (sfKeyboard_isKeyPressed(sfKeyZ))
-        player->pos[1] -= 1;
+        if (player->pos[1] > 0)
+            player->pos[1] -= 1;
     if (sfKeyboard_isKeyPressed(sfKeyS))
-        player->pos[1] += 1;
+        if (player->pos[1] < 19)
+            player->pos[1] += 1;
     if (sfKeyboard_isKeyPressed(sfKeyQ))
-        player->pos[0] -= 1;
+        if (player->pos[0] > 0)
+            player->pos[0] -= 1;
     if (sfKeyboard_isKeyPressed(sfKeyD))
-        player->pos[0] += 1;
+        if (player->pos[0] < 19)
+            player->pos[0] += 1;
 }
 
 static void manage_mouse_click(sfRenderWindow *window, sprite_t *sprites)
@@ -27,7 +31,7 @@ static void manage_mouse_click(sfRenderWindow *window, sprite_t *sprites)
 }
 
 void event_listener(sfRenderWindow *window, sprite_t *sprites,
-    entity_t *player)
+    entity_t *player, dungeon_t *dungeon)
 {
     sfEvent event;
 
@@ -37,6 +41,6 @@ void event_listener(sfRenderWindow *window, sprite_t *sprites,
         if (event.type == sfEvtMouseButtonPressed)
             manage_mouse_click(window, sprites);
         if (event.type == sfEvtKeyPressed)
-            manage_keyboard_click(window, sprites, player);
+            manage_keyboard_click(window, sprites, player, dungeon);
     }
 }
