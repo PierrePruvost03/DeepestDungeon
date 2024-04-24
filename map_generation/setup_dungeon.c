@@ -23,7 +23,7 @@ static maps_t **setup_maps(void)
     }
     for (int i = 0; i < NB_MAPS_LEVEL; ++i) {
         maps[i] = malloc(sizeof(maps_t));
-        random = (rand() % NB_MAPS + 1) - 1;
+        random = (arc4random() % NB_MAPS + 1) - 1;
         maps[i]->id_filepath = random;
         maps[i]->id = i;
         maps[i]->map = get_map_from_file(random);

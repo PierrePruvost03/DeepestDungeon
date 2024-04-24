@@ -47,7 +47,7 @@ static char *dup_line(char *line)
     }
     for (int i = 0; line[i] != '\0' && line[i] != '\n'; ++i)
         new_line[i] = line[i];
-    new_line[strlen(line)] = '\0';
+    new_line[strlen(line) - 1] = '\0';
     return new_line;
 }
 

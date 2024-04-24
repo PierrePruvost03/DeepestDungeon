@@ -17,6 +17,7 @@
     #define MAP_BOSS 'B'
     #define MAP_DOOR 'D'
     #define MAP_WALL 'X'
+    #define MAP_FLOOR ' '
 
 //Number of maps
     #define NB_MAPS 4
