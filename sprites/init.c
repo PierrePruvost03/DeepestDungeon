@@ -12,6 +12,7 @@
 static void init_sprites_params(sprite_t *sprites)
 {
     logs(INFO, "Sprites specific parameters initialization...");
+    logs(SUCCESS, "Sprites specific parameters initialized");
 }
 
 sprite_t *init_spritesarray(void)

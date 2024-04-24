@@ -18,7 +18,7 @@ static maps_t **setup_maps(void)
 
     logs(INFO, "Setting up maps...");
     if (maps == NULL) {
-        logs(FAILURE, "Malloc failed");
+        logs(ERROR, "Malloc failed");
         return NULL;
     }
     for (int i = 0; i < NB_MAPS_LEVEL; ++i) {
@@ -42,13 +42,13 @@ dungeon_t *setup_dungeon(void)
     logs(INFO, "Setting up dungeon...");
     dungeon = malloc(sizeof(dungeon_t));
     if (dungeon == NULL) {
-        logs(FAILURE, "Malloc failed");
+        logs(ERROR, "Malloc failed");
         return NULL;
     }
     dungeon->floor = 0;
     dungeon->maps = setup_maps();
     if (dungeon->maps == NULL) {
-        logs(FAILURE, "Could not link maps to dungeon");
+        logs(ERROR, "Could not link maps to dungeon");
         return NULL;
     }
     if (setup_links_map(dungeon->maps) == 1)

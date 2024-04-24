@@ -14,7 +14,7 @@
 static int is_wrong_line(char *line)
 {
     if (strlen(line) < 3) {
-        logs(FAILURE, "Line error setting map");
+        logs(ERROR, "Line error setting map");
         return 0;
     }
     return 1;
@@ -28,7 +28,7 @@ static int get_length_y_from_file(char const *filepath)
     size_t size;
 
     if (stream == NULL) {
-        logs(FAILURE, "Could not open map file");
+        logs(ERROR, "Could not open map file");
         return -1;
     }
     while (getline(&line, &size, stream) != -1)
@@ -42,7 +42,7 @@ static char *dup_line(char *line)
     char *new_line = malloc(sizeof(char) * strlen(line));
 
     if (new_line == NULL) {
-        logs(FAILURE, "Malloc failed");
+        logs(ERROR, "Malloc failed");
         return NULL;
     }
     for (int i = 0; line[i] != '\0' && line[i] != '\n'; ++i)
@@ -77,7 +77,7 @@ char **get_map_from_file(int map_enum)
 
     stream = fopen(MAPS_FILEPATH[map_enum], "r");
     if (stream == NULL || length_y <= 2) {
-        logs(FAILURE, "Wrong map reading");
+        logs(ERROR, "Wrong map reading");
         return NULL;
     }
     map = read_file(stream, length_y);

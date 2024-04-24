@@ -10,7 +10,7 @@
 
     #define INFO 0
     #define SUCCESS 1
-    #define FAILURE -1
+    #define ERROR -1
 
 void free_arr(char **arr);
 char **my_str_to_word_arr(char const *str, char c);

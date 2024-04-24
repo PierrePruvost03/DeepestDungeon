@@ -17,14 +17,14 @@ static int get_nb_lines(char const *filepath)
     size_t size;
 
     if (stream == NULL) {
-        logs(FAILURE, "Could not open map file");
+        logs(ERROR, "Could not open map file");
         return -1;
     }
     while (getline(&line, &size, stream) != -1)
         if (line[0] != '\n')
             nb_lines += 1;
     if (nb_lines < 6)
-        logs(FAILURE, "Missing info entity file");
+        logs(ERROR, "Missing info entity file");
     fclose(stream);
     return nb_lines;
 }
@@ -34,7 +34,7 @@ static char *dup_line(char *line)
     char *new_line = malloc(sizeof(char) * strlen(line));
 
     if (new_line == NULL) {
-        logs(FAILURE, "Malloc failed");
+        logs(ERROR, "Malloc failed");
         return NULL;
     }
     for (int i = 0; line[i] != '\0' && line[i] != '\n'; ++i)
@@ -51,7 +51,7 @@ static char **get_file_as_arr(FILE *stream, int nb_lines)
 
     file = malloc(sizeof(char *) * (nb_lines + 1));
     if (file == NULL) {
-        logs(FAILURE, "Malloc failed");
+        logs(ERROR, "Malloc failed");
         return NULL;
     }
     for (int i = 0; getline(&line, &size, stream) != -1; ++i)
@@ -67,7 +67,7 @@ static stats_t *set_stats(char *line)
     stats_t *stats = NULL;
 
     if (len_arr(line_arr) != 6) {
-        logs(FAILURE, "Wrong line entity stats");
+        logs(ERROR, "Wrong line entity stats");
         free_arr(line_arr);
         return NULL;
     }
@@ -124,7 +124,7 @@ static entity_t *set_entity(char **file, int entity_enum)
     entity_t *entity = malloc(sizeof(entity_t));
 
     if (entity == NULL) {
-        logs(FAILURE, "Malloc failed");
+        logs(ERROR, "Malloc failed");
         return NULL;
     }
     for (int i = 0; file[i] != NULL; ++i) {
@@ -152,7 +152,7 @@ entity_t *setting_entity_from_file(int entity_enum)
     logs(INFO, "Setting entity from file...");
     stream = fopen(ENTITY_INFO_FILEPATH[entity_enum], "r");
     if (stream == NULL || nb_lines < 6) {
-        logs(FAILURE, "Wrong file reading");
+        logs(ERROR, "Wrong file reading");
         return NULL;
     }
     file_arr = get_file_as_arr(stream, nb_lines);

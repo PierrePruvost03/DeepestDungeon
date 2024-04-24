@@ -15,7 +15,7 @@ int check_env(char **env)
 
     logs(INFO, "Checking environment...");
     if (env == NULL) {
-        logs(FAILURE, "Environment missing");
+        logs(ERROR, "Environment missing");
         return 84;
     }
     logs(SUCCESS, "Environment OK");
@@ -28,6 +28,6 @@ int check_env(char **env)
         }
     }
     free(line);
-    logs(FAILURE, "Display missing");
+    logs(ERROR, "Display missing");
     return 84;
 }

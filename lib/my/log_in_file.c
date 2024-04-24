@@ -13,7 +13,7 @@ void setup_logs_file(void)
 {
     int fd = open(LOG_FILE, O_CREAT | O_WRONLY | O_TRUNC, 0644);
 
-    write(fd, "[INFO]: Logs file created\n", 26);
+    write(fd, "[INFO] Logs file created\n", 25);
     close(fd);
 }
 
@@ -24,11 +24,11 @@ void logs(int status, char *line)
     if (fd == -1)
         return;
     if (status == -1)
-        write(fd, "[FAILURE]:", 10);
+        write(fd, "[ERROR] ", 8);
     else if (status == 1)
-        write(fd, "[SUCCESS]:", 10);
+        write(fd, "[SUCCESS] ", 10);
     else
-        write(fd, "[INFO]:", 7);
+        write(fd, "[INFO] ", 7);
     write(fd, line, strlen(line));
     write(fd, "\n", 1);
     close(fd);
