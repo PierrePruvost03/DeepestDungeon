@@ -8,20 +8,36 @@
 #include "game.h"
 #include "sprites.h"
 
+static maps_t *get_actual_map(dungeon_t *dungeon)
+{
+    maps_t *looking = NULL;
+
+    for (int k = 0; k < NB_MAPS; k++) {
+        looking = dungeon->maps[k];
+        if (dungeon->id_actuall_map == looking->id)
+            return looking;
+    }
+    return NULL;
+}
+
 static void manage_keyboard_click(sfRenderWindow *window, sprite_t *sprites,
     entity_t *player, dungeon_t *dungeon)
 {
+    maps_t *map = get_actual_map(dungeon);
+    int pos_x = player->pos[0];
+    int pos_y = player->pos[1];
+ 
     if (sfKeyboard_isKeyPressed(sfKeyZ))
-        if (player->pos[1] > 0)
+        if (player->pos[1] > 0 && map->map[pos_y - 1][pos_x] != 'X')
             player->pos[1] -= 1;
     if (sfKeyboard_isKeyPressed(sfKeyS))
-        if (player->pos[1] < 19)
+        if (player->pos[1] < 19 && map->map[pos_y + 1][pos_x] != 'X')
             player->pos[1] += 1;
     if (sfKeyboard_isKeyPressed(sfKeyQ))
-        if (player->pos[0] > 0)
+        if (player->pos[0] > 0  && map->map[pos_y][pos_x - 1] != 'X')
             player->pos[0] -= 1;
     if (sfKeyboard_isKeyPressed(sfKeyD))
-        if (player->pos[0] < 19)
+        if (player->pos[0] < 19 && map->map[pos_y][pos_x + 1] != 'X')
             player->pos[0] += 1;
     //Set visible screen
     dungeon->rect.left = player->pos[0] * MAP_SQUARE;

@@ -25,9 +25,6 @@
     #define MAP_WALL 'X'
     #define MAP_FLOOR ' '
 
-//Number of maps
-    #define NB_MAPS 8
-
 static char *MAPS_FILEPATH[] = {
     "assets/battle_maps/boss/boss1.txt",
     "assets/battle_maps/one_door/map1.txt",
@@ -38,6 +35,10 @@ static char *MAPS_FILEPATH[] = {
     "assets/battle_maps/three_door/map1.txt",
     "assets/battle_maps/three_door/map2.txt"
 };
+//Number of maps
+static const int NB_MAPS = sizeof(MAPS_FILEPATH) / sizeof(char *);
+
+
 
 //////////////// STRUCTURE ////////////////
 
