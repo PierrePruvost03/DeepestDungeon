@@ -13,18 +13,16 @@
 ///////////////////TEST DEBUT//////////////////////
 static void draw_square_in_image(sfImage *image, sfColor color, int map_x, int map_y)
 {
-    for (int x = 0; x < 40; ++x) {
-        for (int y = 0; y < 40; ++y) {
-            sfImage_setPixel(image, map_x * 40 + x, map_y * 40 + y, color);
+    for (int x = 0; x < MAP_SQUARE; ++x) {
+        for (int y = 0; y < MAP_SQUARE; ++y) {
+            sfImage_setPixel(image, map_x * MAP_SQUARE + x + MAP_VISIBLE_X / 2, map_y * MAP_SQUARE + y + MAP_VISIBLE_Y / 2, color);
         } 
     }
 }
 
-static sfSprite *get_sprite_map_test(dungeon_t *dungeon, entity_t *player)
+static void get_sprite_map_test(dungeon_t *dungeon, entity_t *player)
 {
-    sfSprite *sprite = sfSprite_create();
-    sfTexture *texture = NULL;
-    sfImage *image = sfImage_createFromColor(40 * 20, 40 * 20, sfBlack);
+    sfImage *image = sfImage_createFromColor(MAP_VISIBLE_X * 2, MAP_VISIBLE_Y * 2, sfBlack);
     char **map = dungeon->maps[dungeon->id_actuall_map]->map;
 
     for (int x = 0; map[x] != NULL; ++x) {
@@ -54,27 +52,31 @@ static sfSprite *get_sprite_map_test(dungeon_t *dungeon, entity_t *player)
     }
     player->pos[0] = 10;
     player->pos[1] = 10;
-    texture = sfTexture_createFromImage(image, NULL);
-    sfSprite_setTexture(sprite, texture, sfFalse);
-    sfSprite_setPosition(sprite, (sfVector2f){550, 100});
-    return sprite;
+    dungeon->display = malloc(sizeof(sprite_t));
+    dungeon->display->sprite = sfSprite_create();
+    dungeon->rect = (sfIntRect){0, 0, MAP_VISIBLE_X, MAP_VISIBLE_Y};
+    dungeon->display->texture = sfTexture_createFromImage(image, NULL);
+    sfSprite_setTexture(dungeon->display->sprite, dungeon->display->texture, sfFalse);
+    
+    //Set Visible screen
+    dungeon->rect.left = player->pos[0] * MAP_SQUARE;
+    dungeon->rect.top = player->pos[1] * MAP_SQUARE;
+    sfSprite_setTextureRect(dungeon->display->sprite, dungeon->rect);
 }
 
-static void display_player_test(sfRenderWindow *window, entity_t *player)
-{
-    sfSprite_setPosition(player->sprite->sprite, (sfVector2f){550 + 40 * player->pos[0], 100 + 40 * player->pos[1]});
-    sfRenderWindow_drawSprite(window, player->sprite->sprite, NULL);
-}
-
-static void change_map(dungeon_t *dungeon, entity_t *player, sfSprite *map_test)
+static void change_map(dungeon_t *dungeon, entity_t *player)
 {
     if (dungeon->maps[dungeon->id_actuall_map]->map[player->pos[1]][player->pos[0]] == MAP_DOOR) {
-        free(map_test);
+        if (dungeon->display != NULL) {
+            sfSprite_destroy(dungeon->display->sprite);
+            sfTexture_destroy(dungeon->display->texture);
+            free(dungeon->display);
+        }
         if (dungeon->id_actuall_map == NB_MAPS_LEVEL - 1)
             dungeon->id_actuall_map = 0;
         else
             dungeon->id_actuall_map += 1;
-        map_test = get_sprite_map_test(dungeon, player);
+        get_sprite_map_test(dungeon, player);
     }
 }
 ///////////////////TEST FIN//////////////////////
@@ -82,17 +84,17 @@ static void change_map(dungeon_t *dungeon, entity_t *player, sfSprite *map_test)
 int game(sfRenderWindow *window, sprite_t *sprites, entity_t *player)
 {
     dungeon_t *dungeon = setup_dungeon();
-    sfSprite *map_test = get_sprite_map_test(dungeon, player);
 
+    get_sprite_map_test(dungeon, player);
     if (!window || dungeon == NULL)
         return 84;
     while (sfRenderWindow_isOpen(window)) {
         event_listener(window, sprites, player, dungeon);
         display(window, sprites);
         //TESTS//
-        change_map(dungeon, player, map_test);
-        sfRenderWindow_drawSprite(window, map_test, NULL);
-        display_player_test(window, player);
+        change_map(dungeon, player);
+        sfRenderWindow_drawSprite(window, dungeon->display->sprite, NULL);
+        sfRenderWindow_drawSprite(window, player->display->sprite, NULL);
         /////////
         sfRenderWindow_display(window);
         sfRenderWindow_clear(window, sfBlack);

@@ -6,6 +6,7 @@
 */
 #include "entity.h"
 #include "my.h"
+#include "maps.h"
 #include <stdio.h>
 #include <string.h>
 
@@ -106,17 +107,20 @@ static equipment_t *set_equipment_empty(void)
 
 static void set_entity_sprite(entity_t *entity, int entity_enum)
 {
-    entity->sprite = malloc(sizeof(sprite_t));
+    entity->display = malloc(sizeof(sprite_t));
 
-    entity->sprite->texture = sfTexture_createFromFile(
+    entity->display->texture = sfTexture_createFromFile(
         ENTITY_EXPLO_SPRITE_FILEPATH[entity_enum], NULL
     );
-    entity->sprite->sprite = sfSprite_create();
-    entity->rect = (sfIntRect){40, 50, 220, 220};
-    sfSprite_setTexture(entity->sprite->sprite, entity->sprite->texture, sfTrue);
-    sfSprite_setPosition(entity->sprite->sprite, (sfVector2f){550, 100});
-    sfSprite_setTextureRect(entity->sprite->sprite, entity->rect);
-    sfSprite_setScale(entity->sprite->sprite, (sfVector2f){0.3, 0.3});
+    entity->display->sprite = sfSprite_create();
+    entity->rect = (sfIntRect){45, 55, 220, 220};
+    sfSprite_setTexture(entity->display->sprite,
+        entity->display->texture, sfTrue);
+    sfSprite_setPosition(entity->display->sprite, (sfVector2f){
+        MAP_VISIBLE_X / 2, MAP_VISIBLE_Y / 2
+    });
+    sfSprite_setTextureRect(entity->display->sprite, entity->rect);
+    sfSprite_setScale(entity->display->sprite, (sfVector2f){0.38, 0.38});
 }
 
 static entity_t *set_entity(char **file, int entity_enum)

@@ -72,7 +72,7 @@ typedef struct equipment_s {
 ///////// ENTITY /////////
 
 typedef struct entity_s {
-    sprite_t *sprite;
+    sprite_t *display;
     sfIntRect rect;
     int *pos;
     char *name;

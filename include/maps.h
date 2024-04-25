@@ -4,11 +4,17 @@
 ** File description:
 ** maps.h
 */
+#include "sprites.h"
 
 #ifndef MAPS_H_
     #define MAPS_H_
 
 //////////////// STATICS ////////////////
+
+//Map display utils
+    #define MAP_SQUARE 50
+    #define MAP_VISIBLE_X 1920
+    #define MAP_VISIBLE_Y 1080
 
 //Reading map char
     #define MAP_PNJ 'P'
@@ -45,6 +51,8 @@ typedef struct maps_s {
 typedef struct dungeon_s {
     int floor;
     int id_actuall_map;
+    sfIntRect rect;
+    sprite_t *display;
     maps_t **maps;
 } dungeon_t;
 

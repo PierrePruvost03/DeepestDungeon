@@ -23,6 +23,10 @@ static void manage_keyboard_click(sfRenderWindow *window, sprite_t *sprites,
     if (sfKeyboard_isKeyPressed(sfKeyD))
         if (player->pos[0] < 19)
             player->pos[0] += 1;
+    //Set visible screen
+    dungeon->rect.left = player->pos[0] * MAP_SQUARE;
+    dungeon->rect.top = player->pos[1] * MAP_SQUARE;
+    sfSprite_setTextureRect(dungeon->display->sprite, dungeon->rect);
 }
 
 static void manage_mouse_click(sfRenderWindow *window, sprite_t *sprites)
