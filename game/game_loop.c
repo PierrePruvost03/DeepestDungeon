@@ -11,51 +11,52 @@
 #include "my.h"
 
 ///////////////////TEST DEBUT//////////////////////
-static void draw_square_in_image(sfImage *image, sfColor color, int map_x, int map_y)
+static void draw_background_square(sfTexture *texture, int bg_asset, int map_x, int map_y)
 {
-    for (int x = 0; x < MAP_SQUARE; ++x) {
-        for (int y = 0; y < MAP_SQUARE; ++y) {
-            sfImage_setPixel(image, map_x * MAP_SQUARE + x + MAP_VISIBLE_X / 2, map_y * MAP_SQUARE + y + MAP_VISIBLE_Y / 2, color);
-        } 
+    sfImage *image = sfImage_createFromFile(BG_FILEPATH_ASSETS[bg_asset]);
+
+    if (bg_asset == CHEST) {
+        sfTexture_updateFromImage(texture, sfImage_createFromFile(BG_FILEPATH_ASSETS[ROCK_GROUND_1]),  map_x * MAP_SQUARE + MAP_VISIBLE_X / 2, map_y * MAP_SQUARE + MAP_VISIBLE_Y / 2);
     }
+    sfTexture_updateFromImage(texture, image,  map_x * MAP_SQUARE + MAP_VISIBLE_X / 2, map_y * MAP_SQUARE + MAP_VISIBLE_Y / 2);
+    sfImage_destroy(image);
 }
 
 static void get_sprite_map_test(dungeon_t *dungeon, entity_t *player)
 {
-    sfImage *image = sfImage_createFromColor(MAP_VISIBLE_X * 2, MAP_VISIBLE_Y * 2, sfBlack);
     char **map = dungeon->maps[dungeon->id_actuall_map]->map;
 
+    dungeon->display = malloc(sizeof(sprite_t));
+    dungeon->display->texture = sfTexture_create(MAP_VISIBLE_X * 2, MAP_VISIBLE_Y * 2);
     for (int x = 0; map[x] != NULL; ++x) {
         for (int y = 0; map[x][y] != '\0'; ++y) {
-            if (map[x][y] == MAP_WALL) {
-                draw_square_in_image(image, (sfColor){50,50,50,255}, y, x);
+            if (map[x][y] == MAP_WALL && x != 0 && y != 0 && x != 19 && y != 19) {
+                draw_background_square(dungeon->display->texture, TOP_WALL, y, x);
             }
             if (map[x][y] == MAP_FLOOR) {
-                draw_square_in_image(image, (sfColor){150,150,150,255}, y, x);
+                draw_background_square(dungeon->display->texture, ROCK_GROUND_1, y, x);
             }
             if (map[x][y] == MAP_CHEST) {
-                draw_square_in_image(image, (sfColor){255,220,20,255}, y, x);
+                draw_background_square(dungeon->display->texture, CHEST, y, x);
             }
             if (map[x][y] == MAP_MONSTER) {
-                draw_square_in_image(image, (sfColor){20,100,30,255}, y, x);
+                draw_background_square(dungeon->display->texture, ROCK_GROUND_3, y, x);
             }
             if (map[x][y] == MAP_PNJ) {
-                draw_square_in_image(image, (sfColor){0,0,150,255}, y, x);
+                draw_background_square(dungeon->display->texture, ROCK_GROUND_2, y, x);
             }
             if (map[x][y] == MAP_BOSS) {
-                draw_square_in_image(image, (sfColor){210,0,0,255}, y, x);
+                draw_background_square(dungeon->display->texture, ROCK_GROUND_1, y, x);
             }
             if (map[x][y] == MAP_DOOR) {
-                draw_square_in_image(image, (sfColor){110,40,0,255}, y, x);
+                draw_background_square(dungeon->display->texture, ROCK_GROUND_4, y, x);
             }
         }
     }
     player->pos[0] = 10;
     player->pos[1] = 10;
-    dungeon->display = malloc(sizeof(sprite_t));
     dungeon->display->sprite = sfSprite_create();
     dungeon->rect = (sfIntRect){0, 0, MAP_VISIBLE_X, MAP_VISIBLE_Y};
-    dungeon->display->texture = sfTexture_createFromImage(image, NULL);
     sfSprite_setTexture(dungeon->display->sprite, dungeon->display->texture, sfFalse);
     
     //Set Visible screen

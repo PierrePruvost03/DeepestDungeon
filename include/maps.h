@@ -41,16 +41,22 @@ static const int NB_MAPS = sizeof(MAPS_FILEPATH) / sizeof(char *);
 //////////////// STATICS BACKGROUND ////////////////
 
 //Assets display
-    #define BG_FILEPATH "assets/battle_maps/background/Tiles.txt"
-
 enum bg_assets {
-    ROCK_WALL,
-    ROCK_GROUND
+    ROCK_GROUND_1,
+    ROCK_GROUND_2,
+    ROCK_GROUND_3,
+    ROCK_GROUND_4,
+    TOP_WALL,
+    CHEST,
 };
 
-static sfIntRect MAP_BG_ASSETS[] = {
-    {0, 0, 50, 50},
-    {0, 50, 50, 50}
+static char *BG_FILEPATH_ASSETS[] = {
+    "assets/battle_maps/background/ground1.png",
+    "assets/battle_maps/background/ground2.png",
+    "assets/battle_maps/background/ground3.png",
+    "assets/battle_maps/background/ground4.png",
+    "assets/battle_maps/background/wall.png",
+    "assets/battle_maps/background/chest.png"
 };
 
 //////////////// STRUCTURE ////////////////
