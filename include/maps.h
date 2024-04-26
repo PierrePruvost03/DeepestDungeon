@@ -38,8 +38,6 @@ static char *MAPS_FILEPATH[] = {
 //Number of maps
 static const int NB_MAPS = sizeof(MAPS_FILEPATH) / sizeof(char *);
 
-
-
 //////////////// STATICS BACKGROUND ////////////////
 
 //Assets display
