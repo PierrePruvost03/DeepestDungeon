@@ -9,7 +9,7 @@
 #ifndef MAPS_H_
     #define MAPS_H_
 
-//////////////// STATICS ////////////////
+//////////////// STATICS MAP READ ////////////////
 
 //Map display utils
     #define MAP_SQUARE 50
@@ -37,6 +37,21 @@ static char *MAPS_FILEPATH[] = {
     "assets/battle_maps/two_door/map2.txt",
     "assets/battle_maps/three_door/map1.txt",
     "assets/battle_maps/three_door/map2.txt"
+};
+
+//////////////// STATICS BACKGROUND ////////////////
+
+//Assets display
+    #define BG_FILEPATH "assets/battle_maps/background/Tiles.txt"
+
+enum bg_assets {
+    ROCK_WALL,
+    ROCK_GROUND
+};
+
+static sfIntRect MAP_BG_ASSETS[] = {
+    {0, 0, 50, 50},
+    {0, 50, 50, 50}
 };
 
 //////////////// STRUCTURE ////////////////
