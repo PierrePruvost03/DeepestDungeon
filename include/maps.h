@@ -42,6 +42,7 @@ static const int NB_MAPS = sizeof(MAPS_FILEPATH) / sizeof(char *);
 
 //Assets display
 enum bg_assets {
+    EMPTY,
     ROCK_GROUND_1,
     ROCK_GROUND_2,
     WALL_CORNER,
@@ -51,6 +52,7 @@ enum bg_assets {
 };
 
 static char *BG_FILEPATH_ASSETS[] = {
+    "none",
     "assets/battle_maps/background/ground1.png",
     "assets/battle_maps/background/ground2.png",
     "assets/battle_maps/background/wall_corner.png",

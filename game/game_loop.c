@@ -25,7 +25,9 @@ static void draw_background_square(sfTexture *texture, int bg_asset, int map_x, 
             image = sfImage_createFromFile(BG_FILEPATH_ASSETS[WALL_LEFT]);
         else 
             image = sfImage_createFromFile(BG_FILEPATH_ASSETS[WALL]);
-    } else
+    } else if (bg_asset == EMPTY)
+        image = sfImage_createFromColor(MAP_SQUARE, MAP_SQUARE, (sfColor){24, 19, 39, 255});
+    else
         image = sfImage_createFromFile(BG_FILEPATH_ASSETS[bg_asset]);
     sfTexture_updateFromImage(texture, image,  map_x * MAP_SQUARE + MAP_VISIBLE_X / 2, map_y * MAP_SQUARE + MAP_VISIBLE_Y / 2);
     sfImage_destroy(image);
@@ -42,24 +44,26 @@ static void get_sprite_map_test(dungeon_t *dungeon, entity_t *player)
             if (map[x][y] == MAP_WALL && x != 0 && y != 0 && x != 19 && y != 19) {
                 draw_background_square(dungeon->display->texture, WALL, y, x);
             }
-            if (map[x][y] == MAP_FLOOR) {
+            else if (map[x][y] == MAP_FLOOR) {
                 draw_background_square(dungeon->display->texture, ROCK_GROUND_1, y, x);
             }
-            if (map[x][y] == MAP_CHEST) {
+            else if (map[x][y] == MAP_CHEST) {
                 draw_background_square(dungeon->display->texture, CHEST, y, x);
             }
-            if (map[x][y] == MAP_MONSTER) {
+            else if (map[x][y] == MAP_MONSTER) {
                 draw_background_square(dungeon->display->texture, ROCK_GROUND_2, y, x);
             }
-            if (map[x][y] == MAP_PNJ) {
+            else if (map[x][y] == MAP_PNJ) {
                 draw_background_square(dungeon->display->texture, ROCK_GROUND_2, y, x);
             }
-            if (map[x][y] == MAP_BOSS) {
+            else if (map[x][y] == MAP_BOSS) {
                 draw_background_square(dungeon->display->texture, ROCK_GROUND_1, y, x);
             }
-            if (map[x][y] == MAP_DOOR) {
+            else if (map[x][y] == MAP_DOOR) {
                 draw_background_square(dungeon->display->texture, ROCK_GROUND_2, y, x);
             }
+            else
+                draw_background_square(dungeon->display->texture, EMPTY, y, x);
         }
     }
     player->pos[0] = 10;
