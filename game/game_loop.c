@@ -13,11 +13,20 @@
 ///////////////////TEST DEBUT//////////////////////
 static void draw_background_square(sfTexture *texture, int bg_asset, int map_x, int map_y)
 {
-    sfImage *image = sfImage_createFromFile(BG_FILEPATH_ASSETS[bg_asset]);
+    sfImage *image = NULL;
 
     if (bg_asset == CHEST) {
         sfTexture_updateFromImage(texture, sfImage_createFromFile(BG_FILEPATH_ASSETS[ROCK_GROUND_1]),  map_x * MAP_SQUARE + MAP_VISIBLE_X / 2, map_y * MAP_SQUARE + MAP_VISIBLE_Y / 2);
     }
+    if (bg_asset == WALL) {
+        if (map_x == 1 && map_y == 1)
+            image = sfImage_createFromFile(BG_FILEPATH_ASSETS[WALL_CORNER]);
+        else if (map_x == 1)
+            image = sfImage_createFromFile(BG_FILEPATH_ASSETS[WALL_LEFT]);
+        else 
+            image = sfImage_createFromFile(BG_FILEPATH_ASSETS[WALL]);
+    } else
+        image = sfImage_createFromFile(BG_FILEPATH_ASSETS[bg_asset]);
     sfTexture_updateFromImage(texture, image,  map_x * MAP_SQUARE + MAP_VISIBLE_X / 2, map_y * MAP_SQUARE + MAP_VISIBLE_Y / 2);
     sfImage_destroy(image);
 }
@@ -31,7 +40,7 @@ static void get_sprite_map_test(dungeon_t *dungeon, entity_t *player)
     for (int x = 0; map[x] != NULL; ++x) {
         for (int y = 0; map[x][y] != '\0'; ++y) {
             if (map[x][y] == MAP_WALL && x != 0 && y != 0 && x != 19 && y != 19) {
-                draw_background_square(dungeon->display->texture, TOP_WALL, y, x);
+                draw_background_square(dungeon->display->texture, WALL, y, x);
             }
             if (map[x][y] == MAP_FLOOR) {
                 draw_background_square(dungeon->display->texture, ROCK_GROUND_1, y, x);
@@ -40,7 +49,7 @@ static void get_sprite_map_test(dungeon_t *dungeon, entity_t *player)
                 draw_background_square(dungeon->display->texture, CHEST, y, x);
             }
             if (map[x][y] == MAP_MONSTER) {
-                draw_background_square(dungeon->display->texture, ROCK_GROUND_3, y, x);
+                draw_background_square(dungeon->display->texture, ROCK_GROUND_2, y, x);
             }
             if (map[x][y] == MAP_PNJ) {
                 draw_background_square(dungeon->display->texture, ROCK_GROUND_2, y, x);
@@ -49,7 +58,7 @@ static void get_sprite_map_test(dungeon_t *dungeon, entity_t *player)
                 draw_background_square(dungeon->display->texture, ROCK_GROUND_1, y, x);
             }
             if (map[x][y] == MAP_DOOR) {
-                draw_background_square(dungeon->display->texture, ROCK_GROUND_4, y, x);
+                draw_background_square(dungeon->display->texture, ROCK_GROUND_2, y, x);
             }
         }
     }
