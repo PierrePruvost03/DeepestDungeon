@@ -17,7 +17,11 @@ static sfImage *draw_wall_square(sfTexture *texture, int x, int y, char **map)
 
     if (x == 1 && y == 1)
         image = sfImage_createFromFile(BG_FILEPATH_ASSETS[WALL_CORNER]);
-    else if (map[x - 1][y] == MAP_WALL && map[x + 1][y] != MAP_WALL && map[x][y + 1] == MAP_WALL && map[x][y - 1] == MAP_WALL)
+    //marche
+    else if (map[y - 1][x] != MAP_WALL && map[y][x + 1] != MAP_WALL && map[y - 1][x + 1] != MAP_WALL)
+        image = sfImage_createFromFile(BG_FILEPATH_ASSETS[WALL_TOP_RIGHT]);
+    //marche pas
+    else if (map[y - 1][x] == MAP_WALL && map[y + 1][x] != MAP_WALL)
         image = sfImage_createFromFile(BG_FILEPATH_ASSETS[WALL_LEFT]);
     else 
         image = sfImage_createFromFile(BG_FILEPATH_ASSETS[WALL]);
