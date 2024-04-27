@@ -3,15 +3,15 @@ XXXXXXXXXXXXXXX XXXX
 XXC               XX
 XX  M             XX
 XXXXXXX           XX
-XXXXXXX           XX
+XXXXXXXXX         XX
+XXXXXXXXX         XX
 XXXXX             XX
-XX                XX
 XX P              XX
 XX      XXX        D
 XX      XXX       XX
 XX                XX
 XX                XX
-XX                XX
+XXXXXXX           XX
 XXXXXXX           XX
 XX   XX   M       XX
 D                 XX

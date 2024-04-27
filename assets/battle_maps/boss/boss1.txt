@@ -8,7 +8,7 @@ XX                XX
 XX             P  XX
 XX                XX
 XX                XX
-XX                XX
+XXXXXX    XXXXXXXXXX
 XXXXXX    XXXXXXXXXX
 XX                XX
 XX                XX
