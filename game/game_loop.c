@@ -11,21 +11,25 @@
 #include "my.h"
 
 ///////////////////TEST DEBUT//////////////////////
-static sfImage *draw_wall_square(sfTexture *texture, int x, int y, char **map)
+static sfImage *draw_wall_square(int x, int y, char **map)
 {
-    sfImage *image = NULL;
-
     if (x == 1 && y == 1)
-        image = sfImage_createFromFile(BG_FILEPATH_ASSETS[WALL_CORNER]);
-    //marche
-    else if (map[y - 1][x] != MAP_WALL && map[y][x + 1] != MAP_WALL && map[y - 1][x + 1] != MAP_WALL)
-        image = sfImage_createFromFile(BG_FILEPATH_ASSETS[WALL_TOP_RIGHT]);
-    //marche pas
-    else if (map[y - 1][x] == MAP_WALL && map[y + 1][x] != MAP_WALL)
-        image = sfImage_createFromFile(BG_FILEPATH_ASSETS[WALL_LEFT]);
-    else 
-        image = sfImage_createFromFile(BG_FILEPATH_ASSETS[WALL]);
-    return image;
+        return sfImage_createFromFile(BG_FILEPATH_ASSETS[WALL_TOP_LEFT]);
+    if (x == 18 && y == 1)
+        return sfImage_createFromFile(BG_FILEPATH_ASSETS[WALL_TOP_RIGHT]);
+    if (x == 18 && y == 17)
+        return sfImage_createFromFile(BG_FILEPATH_ASSETS[WALL_BOTTOM_RIGHT]);
+    if (x == 1 && y == 17)
+        return sfImage_createFromFile(BG_FILEPATH_ASSETS[WALL_BOTTOM_LEFT]);
+    if (x == 18 && (y > 1 && y < 18))
+        return sfImage_createFromFile(BG_FILEPATH_ASSETS[WALL_RIGHT]);
+    if (x == 1 && (y > 1 && y < 18))
+        return sfImage_createFromFile(BG_FILEPATH_ASSETS[WALL_LEFT]);
+    if (y == 18 && (x > 1 && x < 18))
+        return sfImage_createFromFile(BG_FILEPATH_ASSETS[WALL_BOTTOM]);
+    if ((x == 1 && y == 18) || (x == 18 && y == 18))
+        return sfImage_createFromColor(MAP_SQUARE, MAP_SQUARE, (sfColor){24, 19, 39, 255});
+    return sfImage_createFromFile(BG_FILEPATH_ASSETS[WALL]);
 }
 
 static sfImage *draw_ground_square(sfTexture *texture, int map_x, int map_y)
@@ -47,11 +51,10 @@ static void draw_background_square(dungeon_t *dungeon, int bg_asset, int map_x, 
 {
     sfImage *image = NULL;
 
-    if (bg_asset == CHEST) {
+    if (bg_asset == CHEST)
         sfTexture_updateFromImage(dungeon->display->texture, sfImage_createFromFile(BG_FILEPATH_ASSETS[ROCK_GROUND_1]),  map_x * MAP_SQUARE + MAP_VISIBLE_X / 2, map_y * MAP_SQUARE + MAP_VISIBLE_Y / 2);
-    }
     if (bg_asset == WALL)
-        image = draw_wall_square(dungeon->display->texture, map_x, map_y, dungeon->maps[dungeon->id_actuall_map]->map);
+        image = draw_wall_square(map_x, map_y, dungeon->maps[dungeon->id_actuall_map]->map);
     else if (bg_asset == EMPTY)
         image = sfImage_createFromColor(MAP_SQUARE, MAP_SQUARE, (sfColor){24, 19, 39, 255});
     else if (bg_asset == ROCK_GROUND_1)
