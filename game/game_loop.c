@@ -83,7 +83,7 @@ static void get_sprite_map_test(dungeon_t *dungeon, entity_t *player)
                 draw_background_square(dungeon, CHEST, y, x);
             }
             else if (map[x][y] == MAP_MONSTER) {
-                draw_background_square(dungeon, ROCK_GROUND_2, y, x);
+                draw_background_square(dungeon, MONSTER, y, x);
             }
             else if (map[x][y] == MAP_PNJ) {
                 draw_background_square(dungeon, ROCK_GROUND_2, y, x);

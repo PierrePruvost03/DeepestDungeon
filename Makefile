@@ -18,6 +18,8 @@ SRC	=	game/launcher.c								\
 		map_generation/setup_dungeon.c 				\
 		map_generation/links_maps.c 				\
 		entity_management/setting_entity.c 			\
+		combat/main_loop.c 							\
+		combat/event/main_event.c 					\
 
 ## NORMAL COMPILATION OBJECTS
 OBJ	=	$(SRC:.c=.o) $(MAIN:.c=.o)

@@ -6,7 +6,7 @@
 */
 
 #include "game.h"
-#include "sprites.h"
+#include "combat.h"
 
 static maps_t *get_actual_map(dungeon_t *dungeon)
 {
@@ -42,6 +42,8 @@ static void manage_keyboard_click(sfRenderWindow *window, sprite_t *sprites,
     //Set visible screen
     dungeon->rect.left = player->pos[0] * MAP_SQUARE;
     dungeon->rect.top = player->pos[1] * MAP_SQUARE;
+    if (is_combat_start(dungeon, player) == sfTrue)
+        combat_loop(window, player);
     sfSprite_setTextureRect(dungeon->display->sprite, dungeon->rect);
 }
 
