@@ -12,6 +12,13 @@
 //////////////// STATICS ////////////////
 
     #define COMBAT_BG "assets/combat_bg.jpg"
+    #define NB_ENTITY_COMBAT 8
+
+//////////////// STRUCTURE ////////////////
+
+typedef struct combat_s {
+    entity_t **field;
+} combat_t;
 
 //////////////// FUNCTION ////////////////
 /* Main loop */

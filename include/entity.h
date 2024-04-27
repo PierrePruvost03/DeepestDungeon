@@ -7,7 +7,6 @@
 #include "sprites.h"
 #include <unistd.h>
 #include <stdlib.h>
-#include <SFML/Audio.h>
 #include <SFML/Graphics.h>
 
 #ifndef PLAYER_H_
