@@ -45,8 +45,11 @@ enum bg_assets {
     EMPTY,
     ROCK_GROUND_1,
     ROCK_GROUND_2,
+    ROCK_GROUND_3,
     WALL_CORNER,
     WALL_LEFT,
+    WALL_TOP_LEFT,
+    WALL_TOP_RIGHT,
     WALL,
     CHEST,
 };
@@ -55,8 +58,11 @@ static char *BG_FILEPATH_ASSETS[] = {
     "none",
     "assets/battle_maps/background/ground1.png",
     "assets/battle_maps/background/ground2.png",
+    "assets/battle_maps/background/ground3.png",
     "assets/battle_maps/background/wall_corner.png",
     "assets/battle_maps/background/wall_left.png",
+    "assets/battle_maps/background/wall_top_left.png",
+    "assets/battle_maps/background/wall_top_right.png",
     "assets/battle_maps/background/wall.png",
     "assets/battle_maps/background/chest.png"
 };
