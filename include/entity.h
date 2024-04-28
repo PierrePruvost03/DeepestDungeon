@@ -33,6 +33,13 @@ static char *ENTITY_EXPLO_SPRITE_FILEPATH[] = {
     "NULL"
 };
 
+static char *ENTITY_COMBAT_SPRITE_FILEPATH[] = {
+    "NULL",
+    "assets/characters/combat_sprites/wizard.jpg",
+    "NULL",
+    "NULL"
+};
+
 // Reading file for setting up
     #define NAME_ENT "##name"
     #define STATS_ENT "##stats"
@@ -78,6 +85,7 @@ typedef struct entity_s {
     stats_t *stats;
     stats_t *mod;
     equipment_t *equipment;
+    struct entity_s **squad;
 } entity_t;
 
 ///////// FUNCTIONS /////////

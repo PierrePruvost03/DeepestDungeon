@@ -20,6 +20,8 @@ SRC	=	game/launcher.c								\
 		entity_management/setting_entity.c 			\
 		combat/main_loop.c 							\
 		combat/event/main_event.c 					\
+		combat/setup_combat.c 						\
+		combat/display_combat.c 					\
 
 ## NORMAL COMPILATION OBJECTS
 OBJ	=	$(SRC:.c=.o) $(MAIN:.c=.o)

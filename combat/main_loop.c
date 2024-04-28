@@ -33,46 +33,29 @@ static void free_combat(sprite_t *backgrond, combat_t *combat)
     free(combat);
 }
 
-static sprite_t *set_background(void)
+static void reset_explo_sprites(entity_t *entity)
 {
-    sprite_t *background = NULL;
-
-    logs(INFO, "Setting background map...");
-    background = malloc(sizeof(sprite_t));
-    background->sprite = sfSprite_create();
-    background->texture = sfTexture_createFromFile(COMBAT_BG, NULL);
-    sfSprite_setTexture(background->sprite, background->texture, sfTrue);
-    sfSprite_setScale(background->sprite, (sfVector2f){3, 3});
-    sfSprite_setPosition(background->sprite, (sfVector2f){-200, 0});
-    logs(SUCCESS, "Bacground set OK");
-    return background;
-}
-
-static combat_t *set_combat(entity_t *player)
-{
-    combat_t *combat = malloc(sizeof(combat_t));
-
-    logs(INFO, "Setting combat info...");
-    combat->field = malloc(sizeof(entity_t) * NB_ENTITY_COMBAT);
-    for (int i = 0; i < NB_ENTITY_COMBAT; ++i)
-        combat->field[i] = NULL;
-    logs(SUCCESS, "Combat set OK");
-    return combat;
+    sfSprite_setPosition(entity->display->sprite, (sfVector2f){
+        MAP_VISIBLE_X / 2, MAP_VISIBLE_Y / 2
+    });
+    sfSprite_setTextureRect(entity->display->sprite, entity->rect);
+    sfSprite_setScale(entity->display->sprite, (sfVector2f){0.38, 0.38});
 }
 
 void combat_loop(sfRenderWindow *window, entity_t *player)
 {
-    sprite_t *background = set_background();
     combat_t *info = set_combat(player);
+    sprite_t *background = set_background(info);
 
     logs(INFO, "Combat loop start");
     while (sfRenderWindow_isOpen(window) &&
         is_combat_finished(player) != sfTrue) {
         combat_event_manager(window, player);
         sfRenderWindow_clear(window, sfBlack);
-        sfRenderWindow_drawSprite(window, background->sprite, NULL);
+        draw_combat(window, info, background);
         sfRenderWindow_display(window);
     }
     logs(INFO, "Combat loop end");
     free_combat(background, info);
+    reset_explo_sprites(player);
 }
