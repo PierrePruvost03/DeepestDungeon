@@ -5,6 +5,7 @@
 ** setting_entity.c
 */
 #include "entity.h"
+#include "combat.h"
 #include "my.h"
 #include "maps.h"
 #include <stdio.h>
@@ -108,7 +109,6 @@ static equipment_t *set_equipment_empty(void)
 static void set_entity_sprite(entity_t *entity, int entity_enum)
 {
     entity->display = malloc(sizeof(sprite_t));
-
     entity->display->texture = sfTexture_createFromFile(
         ENTITY_EXPLO_SPRITE_FILEPATH[entity_enum], NULL
     );
@@ -121,6 +121,16 @@ static void set_entity_sprite(entity_t *entity, int entity_enum)
     });
     sfSprite_setTextureRect(entity->display->sprite, entity->rect);
     sfSprite_setScale(entity->display->sprite, (sfVector2f){0.38, 0.38});
+}
+
+static entity_t **set_entity_squad(entity_t *actuall_entity)
+{
+    entity_t **squad = malloc(sizeof(entity_t *) * NB_ENTITY_SQUAD);
+
+    for (int i = 0; i < NB_ENTITY_SQUAD - 1; ++i)
+        squad[i] = actuall_entity;
+    squad[NB_ENTITY_SQUAD - 1] = actuall_entity;
+    return squad;
 }
 
 static entity_t *set_entity(char **file, int entity_enum)
@@ -143,6 +153,7 @@ static entity_t *set_entity(char **file, int entity_enum)
     entity->equipment = set_equipment_empty();
     set_entity_sprite(entity, entity_enum);
     entity->pos = malloc(sizeof(int) * 2);
+    entity->squad = set_entity_squad(entity);
     return entity;
 }
 

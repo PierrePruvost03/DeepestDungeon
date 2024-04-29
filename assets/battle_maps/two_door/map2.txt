@@ -1,19 +1,19 @@
 XXXXXXXXXXXXXXXXXXXX
 XXXXXXXXXXXXXXXXXXXX
 XX   C            XX
-XX       XXX  M   XX
-XX     XXXXXXX    XX
-XX      XXX  XX   XX
-D                 XX
+XX     XXXXXXXM   XX
+XX    XXXXXXXXX   XX
+XX    XXXXXXXXX   XX
+D        XXX      XX
 XX           M    XX
-XX                XX
+XX   XXXX         XX
 XX   XXXXXX       XX
 XX     CXXX       XX
-XX     XXX        XX
-XXXX              XX
-XXXXXX      XX    XX
+XX     XXXX       XX
+XXXX   XXX        XX
+XXXX       XXX    XX
 XX         XXX    XX
-XX   XX            D
+XX   XX     XX     D
 XX   XX           XX
 XX C XX           XX
 XXXXXXXXXXXXXXXXXXXX

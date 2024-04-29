@@ -1,10 +1,10 @@
 XXXXXXXXXXXXXXXXXXXX
 XXXXXXXXXXXXXXXXXXXX
 XX      XXXX      XX
-XX        XX  PC  XX
+XX      XXXX  PC  XX
 D              M  XX
-XX              XXXX
-XX                XX
+XX            XXXXXX
+XX            XXXXXX
 XX           M    XX
 XX                XX
 XX      XXX       XX

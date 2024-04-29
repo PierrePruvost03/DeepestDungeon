@@ -9,7 +9,7 @@
 #ifndef MAPS_H_
     #define MAPS_H_
 
-//////////////// STATICS ////////////////
+//////////////// STATICS MAP READ ////////////////
 
 //Map display utils
     #define MAP_SQUARE 50
@@ -35,10 +35,46 @@ static char *MAPS_FILEPATH[] = {
     "assets/battle_maps/three_door/map1.txt",
     "assets/battle_maps/three_door/map2.txt"
 };
+
 //Number of maps
 static const int NB_MAPS = sizeof(MAPS_FILEPATH) / sizeof(char *);
 
+//////////////// STATICS BACKGROUND ////////////////
 
+//Assets display
+enum bg_assets {
+    EMPTY,
+    ROCK_GROUND_1,
+    ROCK_GROUND_2,
+    ROCK_GROUND_3,
+    WALL_LEFT,
+    WALL_RIGHT,
+    WALL_TOP_LEFT,
+    WALL_TOP_RIGHT,
+    WALL_BOTTOM_LEFT,
+    WALL_BOTTOM_RIGHT,
+    WALL_BOTTOM,
+    WALL,
+    CHEST,
+    MONSTER
+};
+
+static char *BG_FILEPATH_ASSETS[] = {
+    "none",
+    "assets/battle_maps/background/ground1.png",
+    "assets/battle_maps/background/ground2.png",
+    "assets/battle_maps/background/ground3.png",
+    "assets/battle_maps/background/wall_left.png",
+    "assets/battle_maps/background/wall_right.jpg",
+    "assets/battle_maps/background/wall_top_left.png",
+    "assets/battle_maps/background/wall_top_right.jpg",
+    "assets/battle_maps/background/wall_bottom_left.jpg",
+    "assets/battle_maps/background/wall_bottom_right.jpg",
+    "assets/battle_maps/background/wall_bottom.jpg",
+    "assets/battle_maps/background/wall.png",
+    "assets/battle_maps/background/chest.png",
+    "assets/battle_maps/background/monster.png"
+};
 
 //////////////// STRUCTURE ////////////////
 
