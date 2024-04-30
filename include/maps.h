@@ -35,6 +35,7 @@ static char *MAPS_FILEPATH[] = {
     "assets/battle_maps/three_door/map1.txt",
     "assets/battle_maps/three_door/map2.txt"
 };
+
 //Number of maps
 static const int NB_MAPS = sizeof(MAPS_FILEPATH) / sizeof(char *);
 
@@ -55,6 +56,7 @@ enum bg_assets {
     WALL_BOTTOM,
     WALL,
     CHEST,
+    MONSTER
 };
 
 static char *BG_FILEPATH_ASSETS[] = {
@@ -70,7 +72,8 @@ static char *BG_FILEPATH_ASSETS[] = {
     "assets/battle_maps/background/wall_bottom_right.jpg",
     "assets/battle_maps/background/wall_bottom.jpg",
     "assets/battle_maps/background/wall.png",
-    "assets/battle_maps/background/chest.png"
+    "assets/battle_maps/background/chest.png",
+    "assets/battle_maps/background/monster.png"
 };
 
 //////////////// STRUCTURE ////////////////

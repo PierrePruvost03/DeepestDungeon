@@ -7,7 +7,6 @@
 #include "sprites.h"
 #include <unistd.h>
 #include <stdlib.h>
-#include <SFML/Audio.h>
 #include <SFML/Graphics.h>
 
 #ifndef PLAYER_H_
@@ -30,6 +29,13 @@ static char *ENTITY_INFO_FILEPATH[] = {
 static char *ENTITY_EXPLO_SPRITE_FILEPATH[] = {
     "NULL",
     "assets/characters/explo_sprites/wizard.png",
+    "NULL",
+    "NULL"
+};
+
+static char *ENTITY_COMBAT_SPRITE_FILEPATH[] = {
+    "NULL",
+    "assets/characters/combat_sprites/wizard.jpg",
     "NULL",
     "NULL"
 };
@@ -79,6 +85,7 @@ typedef struct entity_s {
     stats_t *stats;
     stats_t *mod;
     equipment_t *equipment;
+    struct entity_s **squad;
 } entity_t;
 
 ///////// FUNCTIONS /////////
