@@ -12,11 +12,16 @@
 #ifndef PLAYER_H_
     #define PLAYER_H_
 
+//Sprite for entitys
+    #define EXPLO_STATE 0
+    #define COMBAT_STATE 1
+
 enum entity {
     KNIGHT = 0,
     WIZARD = 1,
     ASSASSIN = 2,
     ARCHER = 3,
+    SQ_WARRIR = 4,
 };
 
 static char *ENTITY_INFO_FILEPATH[] = {
@@ -29,13 +34,6 @@ static char *ENTITY_INFO_FILEPATH[] = {
 static char *ENTITY_EXPLO_SPRITE_FILEPATH[] = {
     "NULL",
     "assets/characters/explo_sprites/wizard.png",
-    "NULL",
-    "NULL"
-};
-
-static char *ENTITY_COMBAT_SPRITE_FILEPATH[] = {
-    "NULL",
-    "assets/characters/combat_sprites/wizard.jpg",
     "NULL",
     "NULL"
 };
@@ -78,8 +76,10 @@ typedef struct equipment_s {
 ///////// ENTITY /////////
 
 typedef struct entity_s {
-    sprite_t *display;
+    int id;
+    sprite_t *display[2];
     sfIntRect rect;
+    int animation;
     int *pos;
     char *name;
     stats_t *stats;

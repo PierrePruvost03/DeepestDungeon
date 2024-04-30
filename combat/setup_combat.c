@@ -44,10 +44,18 @@ combat_t *set_combat(entity_t *player)
 
     logs(INFO, "Setting combat info...");
     combat->field = malloc(sizeof(entity_t) * NB_ENTITY_SQUAD * 2);
-    for (int i = 0; i < NB_ENTITY_SQUAD; ++i)
-        combat->field[i] = player->squad[i];
-    for (int i = 4; i < NB_ENTITY_SQUAD * 2; ++i)
+    for (int i = 0; i < NB_ENTITY_SQUAD; ++i) {
+        if (player->squad[i] != NULL) {
+            combat->field[i] = player->squad[i];
+            combat->field[i]->animation = 0;
+        } else
+            combat->field[i] = NULL;
+    }
+    for (int i = 4; i < NB_ENTITY_SQUAD * 2; ++i) {
         combat->field[i] = NULL;
+    }
+    combat->clock = sfClock_create();
+    combat->index_clock = 0;
     logs(SUCCESS, "Combat set OK");
     return combat;
 }

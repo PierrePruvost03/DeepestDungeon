@@ -106,21 +106,33 @@ static equipment_t *set_equipment_empty(void)
     return equipment;
 }
 
-static void set_entity_sprite(entity_t *entity, int entity_enum)
+static void set_entity_sprite(entity_t *entity, int entity_enum, int state)
 {
-    entity->display = malloc(sizeof(sprite_t));
-    entity->display->texture = sfTexture_createFromFile(
-        ENTITY_EXPLO_SPRITE_FILEPATH[entity_enum], NULL
-    );
-    entity->display->sprite = sfSprite_create();
-    entity->rect = (sfIntRect){45, 55, 220, 220};
-    sfSprite_setTexture(entity->display->sprite,
-        entity->display->texture, sfTrue);
-    sfSprite_setPosition(entity->display->sprite, (sfVector2f){
-        MAP_VISIBLE_X / 2, MAP_VISIBLE_Y / 2
-    });
-    sfSprite_setTextureRect(entity->display->sprite, entity->rect);
-    sfSprite_setScale(entity->display->sprite, (sfVector2f){0.38, 0.38});
+    entity->display[state] = malloc(sizeof(sprite_t));
+    entity->display[state]->sprite = sfSprite_create();
+    if (state == EXPLO_STATE) {
+        entity->display[state]->texture = sfTexture_createFromFile(
+            ENTITY_EXPLO_SPRITE_FILEPATH[entity_enum], NULL
+        );
+        entity->rect = (sfIntRect){45, 55, 220, 220};
+        sfSprite_setTexture(entity->display[state]->sprite,
+            entity->display[state]->texture, sfTrue);
+        sfSprite_setPosition(entity->display[state]->sprite, (sfVector2f){
+            MAP_VISIBLE_X / 2, MAP_VISIBLE_Y / 2
+        });
+        sfSprite_setTextureRect(entity->display[state]->sprite, entity->rect);
+        sfSprite_setScale(entity->display[state]->sprite, (sfVector2f){0.38, 0.38});
+    }
+    if (state == COMBAT_STATE) {
+        entity->display[state]->texture = sfTexture_createFromFile(
+            COMBAT_ANIMATION[entity_enum]->path, NULL
+        );
+        entity->rect = (sfIntRect){0, 0, 128, 128};
+        sfSprite_setTexture(entity->display[state]->sprite,
+            entity->display[state]->texture, sfTrue);
+        sfSprite_setTextureRect(entity->display[state]->sprite, entity->rect);
+        sfSprite_setScale(entity->display[state]->sprite, (sfVector2f){3, 3});
+    }
 }
 
 static entity_t **set_entity_squad(entity_t *actuall_entity)
@@ -128,7 +140,7 @@ static entity_t **set_entity_squad(entity_t *actuall_entity)
     entity_t **squad = malloc(sizeof(entity_t *) * NB_ENTITY_SQUAD);
 
     for (int i = 0; i < NB_ENTITY_SQUAD - 1; ++i)
-        squad[i] = actuall_entity;
+        squad[i] = NULL;
     squad[NB_ENTITY_SQUAD - 1] = actuall_entity;
     return squad;
 }
@@ -137,6 +149,7 @@ static entity_t *set_entity(char **file, int entity_enum)
 {
     entity_t *entity = malloc(sizeof(entity_t));
 
+    entity->id = entity_enum;
     if (entity == NULL) {
         logs(ERROR, "Malloc failed");
         return NULL;
@@ -151,7 +164,8 @@ static entity_t *set_entity(char **file, int entity_enum)
     }
     entity->mod = set_mod_empty();
     entity->equipment = set_equipment_empty();
-    set_entity_sprite(entity, entity_enum);
+    set_entity_sprite(entity, entity_enum, EXPLO_STATE);
+    set_entity_sprite(entity, entity_enum, COMBAT_STATE);
     entity->pos = malloc(sizeof(int) * 2);
     entity->squad = set_entity_squad(entity);
     return entity;

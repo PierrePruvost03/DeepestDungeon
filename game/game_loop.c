@@ -140,7 +140,7 @@ int game(sfRenderWindow *window, sprite_t *sprites, entity_t *player)
         //TESTS//
         change_map(dungeon, player);
         sfRenderWindow_drawSprite(window, dungeon->display->sprite, NULL);
-        sfRenderWindow_drawSprite(window, player->display->sprite, NULL);
+        sfRenderWindow_drawSprite(window, player->display[EXPLO_STATE]->sprite, NULL);
         /////////
         sfRenderWindow_display(window);
         sfRenderWindow_clear(window, sfBlack);

@@ -14,10 +14,15 @@
     #define COMBAT_BG "assets/combat_bg.jpg"
     #define NB_ENTITY_SQUAD 4
 
+    #define CLOCK_RESTART 5.0
+    #define ANIMATION_SPEED 0.2
+
 //////////////// STRUCTURE ////////////////
 
 typedef struct combat_s {
     entity_t **field;
+    int index_clock;
+    sfClock *clock;
 } combat_t;
 
 //////////////// FUNCTION ////////////////
@@ -35,5 +40,45 @@ sprite_t *set_background(combat_t *info);
 
 /* Display */
 void draw_combat(sfRenderWindow *window, combat_t *info, sprite_t *background);
+
+/* Animation */
+void anim_idle_field(combat_t *info);
+
+//////////////// ANIMATION ////////////////
+void anim_idle_field(combat_t *info);
+
+    #define NB_ANIMATION_ENTITY 9
+
+//Combat animation
+enum combat_anim {
+    IDLE,
+    DEAD,
+    HURT,
+    WALK,
+    RUN,
+    ATTACK_1,
+    ATTACK_2,
+    ATTACK_3,
+    SPECIAL
+};
+
+typedef struct animation_s {
+    char *path;
+    int nb_anim;
+    int x_max;
+} animation_t;
+
+
+static animation_t COMBAT_ANIMATION[4][NB_ANIMATION_ENTITY] = {
+    {NULL},
+    {
+        {"assets/characters/combat_sprites/wanderer_magician/Idle.png",
+            8, 1024},
+        {"assets/characters/combat_sprites/wanderer_magician/Dead.png",
+            4, 512},
+    },
+    {NULL},
+    {NULL},
+};
 
 #endif

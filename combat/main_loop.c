@@ -24,22 +24,27 @@ static sfBool is_combat_finished(entity_t *player)
     return sfFalse;
 }
 
-static void free_combat(sprite_t *backgrond, combat_t *combat)
+static void free_combat(sprite_t *backgrond, combat_t *info)
 {
     sfSprite_destroy(backgrond->sprite);
     sfTexture_destroy(backgrond->texture);
     free(backgrond);
-    free(combat->field);
-    free(combat);
+    free(info->field);
+    sfClock_destroy(info->clock);
+    free(info);
 }
 
-static void reset_explo_sprites(entity_t *entity)
+static void clock_restart(combat_t *info)
 {
-    sfSprite_setPosition(entity->display->sprite, (sfVector2f){
-        MAP_VISIBLE_X / 2, MAP_VISIBLE_Y / 2
-    });
-    sfSprite_setTextureRect(entity->display->sprite, entity->rect);
-    sfSprite_setScale(entity->display->sprite, (sfVector2f){0.38, 0.38});
+    sfTime time;
+    float seconds;
+
+    time = sfClock_getElapsedTime(info->clock);
+    seconds = time.microseconds / 1000000.0;
+    if (seconds > CLOCK_RESTART) {
+        info->index_clock = 0;
+        sfClock_restart(info->clock);
+    }
 }
 
 void combat_loop(sfRenderWindow *window, entity_t *player)
@@ -52,10 +57,11 @@ void combat_loop(sfRenderWindow *window, entity_t *player)
         is_combat_finished(player) != sfTrue) {
         combat_event_manager(window, player);
         sfRenderWindow_clear(window, sfBlack);
+        clock_restart(info);
+        anim_idle_field(info);
         draw_combat(window, info, background);
         sfRenderWindow_display(window);
     }
     logs(INFO, "Combat loop end");
     free_combat(background, info);
-    reset_explo_sprites(player);
 }
