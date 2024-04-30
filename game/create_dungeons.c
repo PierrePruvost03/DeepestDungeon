@@ -32,7 +32,6 @@ static int get_random_nb(int n, int m)
         return -1;
     random_nb = arc4random() % (m - n + 1);
     random_nb += n;
-    printf("random_room: %d\n", random_nb);
     return random_nb;
 }
 
@@ -53,19 +52,78 @@ static room_t get_room(status_t status[4], room_t start, room_t end)
 
 static void set_empty_map(room_t rooms[21][21])
 {
-    status_t status[4] = {MAY_DOOR, MAY_DOOR, MAY_DOOR, MAY_DOOR};
-
     for (size_t i = 0; i <= 20; i++) {
         for (size_t j = 0; j <= 20; j++) {
-            rooms[i][j] = get_room(status, NO_ROOM, ROOM_ALL);
+            rooms[i][j] = NO_ROOM;
         }
+    }
+}
+
+static void where_to_go(room_t rooms[21][21], size_t *x, size_t *y)
+{
+    bool moved = false;
+
+    if (is_good_room(rooms[*y][*x], left_door, IS_DOOR) == true && rooms[*y][*x - 1] == NO_ROOM && moved == false) {
+        *x -= 1;
+        moved = true;
+    }
+    if (is_good_room(rooms[*y][*x], top_door, IS_DOOR) == true && rooms[*y - 1][*x] == NO_ROOM && moved == false) {
+        *y -= 1;
+        moved = true;
+    }
+    if (is_good_room(rooms[*y][*x], right_door, IS_DOOR) == true && rooms[*y][*x + 1] == NO_ROOM && moved == false) {
+        *x += 1;
+        moved = true;
+    }
+    if (is_good_room(rooms[*y][*x], bot_door, IS_DOOR) == true && rooms[*y + 1][*x] == NO_ROOM && moved == false) {
+        *y += 1;
+        moved = true;
     }
 }
 
 static void set_rooms(room_t rooms[21][21])
 {
-    rooms[10][10] = get_random_nb(ONE_DOOR_START, ONE_DOOR_END);
+    status_t status[4] = {MAY_DOOR, MAY_DOOR, MAY_DOOR, MAY_DOOR};
+    size_t x = 10;
+    size_t y = 10;
+    rooms[y][x] = get_room(status, ONE_DOOR_START, ONE_DOOR_END);
 
+    for (size_t count_rooms = 0; count_rooms < 7; count_rooms++) {
+        where_to_go(rooms, &x, &y);
+        rooms[y][x] = get_room(status, TWO_DOOR_START, THREE_DOOR_END);
+    }
+}
+
+static void print_top(room_t room, size_t k)
+{
+    if (k == 0)
+        if (is_good_room(room, top_door, IS_DOOR) == true)
+            printf(" ^ ");
+        else
+            printf("   ");
+}
+
+static void print_mid(room_t room, size_t k)
+{
+    if (k == 1) {
+        if (is_good_room(room, left_door, IS_DOOR) == true)
+            printf("<o");
+        else
+            printf(" o");
+        if (is_good_room(room, right_door, IS_DOOR) == true)
+            printf(">");
+        else
+            printf(" ");
+    }
+}
+
+static void print_bot(room_t room, size_t k)
+{
+    if (k == 2)
+        if (is_good_room(room, bot_door, IS_DOOR) == true)
+            printf(" v ");
+        else
+            printf("   ");
 }
 
 static void algo(void)
@@ -75,12 +133,14 @@ static void algo(void)
     set_empty_map(rooms);
     set_rooms(rooms);
     for (size_t i = 0; i <= 20; i++) {
-        for (size_t j = 0; j <= 20; j++) {
-            printf("|%d", rooms[i][j]);
-            if (rooms[i][j] < 10)
-                printf(" ");
+        for (size_t k = 0; k <= 2; k++) {
+           for (size_t j = 0; j <= 20; j++) {
+                print_top(rooms[i][j], k);
+                print_mid(rooms[i][j], k);
+                print_bot(rooms[i][j], k);
+            }
+            printf("\n");
         }
-        printf("|\n");
     }
 }
 
