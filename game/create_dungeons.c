@@ -32,6 +32,7 @@ static int get_random_nb(int n, int m)
         return -1;
     random_nb = arc4random() % (m - n + 1);
     random_nb += n;
+    printf("random_room: %d\n", random_nb);
     return random_nb;
 }
 
@@ -47,11 +48,12 @@ static room_t get_room(status_t status[4], room_t start, room_t end)
         return (get_room(status, start, end));
     if (is_good_room(room, bot_door, BOT) == false)
         return (get_room(status, start, end));
+    return room;
 }
 
 static void set_empty_map(room_t rooms[21][21])
 {
-    status_t status[4] = {1, 1, 1, 1};
+    status_t status[4] = {MAY_DOOR, MAY_DOOR, MAY_DOOR, MAY_DOOR};
 
     for (size_t i = 0; i <= 20; i++) {
         for (size_t j = 0; j <= 20; j++) {
@@ -75,6 +77,8 @@ static void algo(void)
     for (size_t i = 0; i <= 20; i++) {
         for (size_t j = 0; j <= 20; j++) {
             printf("|%d", rooms[i][j]);
+            if (rooms[i][j] < 10)
+                printf(" ");
         }
         printf("|\n");
     }
