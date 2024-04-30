@@ -11,12 +11,13 @@ static void move_rect_sprite(entity_t *entity)
 {
     if (entity == NULL)
         return;
-    if (entity->rect.left + 129 > COMBAT_ANIMATION[entity->id]->x_max) {
+    if (entity->rect.left + COMBAT_ANIMATION[entity->id]->frame_x + 1 >
+        COMBAT_ANIMATION[entity->id]->x_max) {
         entity->rect.left = 0;
         sfSprite_setTextureRect(entity->display[COMBAT_STATE]->sprite,
             entity->rect);
     } else {
-        entity->rect.left += 128;
+        entity->rect.left += COMBAT_ANIMATION[entity->id]->frame_x;
         sfSprite_setTextureRect(entity->display[COMBAT_STATE]->sprite,
             entity->rect);
     }

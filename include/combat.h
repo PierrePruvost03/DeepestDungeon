@@ -15,7 +15,7 @@
     #define NB_ENTITY_SQUAD 4
 
     #define CLOCK_RESTART 5.0
-    #define ANIMATION_SPEED 0.2
+    #define ANIMATION_SPEED 0.16
 
 //////////////// STRUCTURE ////////////////
 
@@ -66,36 +66,43 @@ typedef struct animation_s {
     char *path;
     int nb_anim;
     int x_max;
+    int y_max;
+    double frame_x;
 } animation_t;
 
 
 static animation_t COMBAT_ANIMATION[7][NB_ANIMATION_ENTITY] = {
-    {NULL},
+    {
+        {"assets/characters/combat_sprites/knight/Idle.png",
+            4, 290, 86, 72},
+        {"assets/characters/combat_sprites/knight/Dead.png",
+            6, 480, 86, 72},
+    },
     {
         {"assets/characters/combat_sprites/wanderer_magician/Idle.png",
-            8, 1024},
+            8, 1024, 128, 128},
         {"assets/characters/combat_sprites/wanderer_magician/Dead.png",
-            4, 512},
+            4, 512, 128, 128},
     },
     {NULL},
     {NULL},
     {
         {"assets/characters/combat_sprites/skeleton_warrior/Idle.png",
-            7, 896},
+            7, 896, 128, 128},
         {"assets/characters/combat_sprites/skeleton_warrior/Dead.png",
-            4, 512},
+            4, 512, 128, 128},
     },
     {
         {"assets/characters/combat_sprites/skeleton_spearman/Idle.png",
-            7, 896},
+            7, 896, 128, 128},
         {"assets/characters/combat_sprites/skeleton_spearman/Dead.png",
-            5, 640},
+            5, 640, 128, 128},
     },
     {
         {"assets/characters/combat_sprites/skeleton_archer/Idle.png",
-            7, 896},
+            7, 896, 128, 128},
         {"assets/characters/combat_sprites/skeleton_warrior/Dead.png",
-            5, 640},
+            5, 640, 128, 128},
     },
 };
 

@@ -28,7 +28,8 @@ static void set_field_player(combat_t *combat, entity_t *player)
         if (player->squad[i] != NULL) {
             combat->field[i] = player->squad[i];
             player->squad[i]->rect.left =
-                arc4random() % COMBAT_ANIMATION[player->id]->nb_anim * 128;
+                arc4random() % COMBAT_ANIMATION[player->id]->nb_anim *
+                COMBAT_ANIMATION[player->id]->y_max;
             sfSprite_setPosition(combat->field[i]->
                 display[COMBAT_STATE]->sprite,
                 (sfVector2f){(50 + (i * 60) + 80) * 3 - 320, 150 * 3 - 100});
@@ -46,7 +47,8 @@ static void set_field_monster(combat_t *combat, entity_t *monster)
             sfSprite_setScale(monster->squad[i - NB_ENTITY_SQUAD]->
                 display[COMBAT_STATE]->sprite, (sfVector2f){-3, 3});
             monster->squad[i - NB_ENTITY_SQUAD]->rect.left =
-                arc4random() % COMBAT_ANIMATION[monster->id]->nb_anim * 128;
+                arc4random() % COMBAT_ANIMATION[monster->id]->nb_anim *
+                COMBAT_ANIMATION[monster->id]->y_max;
             combat->field[ind] = monster->squad[i - NB_ENTITY_SQUAD];
             sfSprite_setPosition(combat->field[ind]->
                 display[COMBAT_STATE]->sprite,

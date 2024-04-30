@@ -34,7 +34,9 @@ void set_entity_sprite_combat(entity_t *entity, int entity_enum)
     entity->display[COMBAT_STATE]->texture = sfTexture_createFromFile(
         COMBAT_ANIMATION[entity_enum]->path, NULL
     );
-    entity->rect = (sfIntRect){0, 0, 128, 128};
+    entity->rect = (sfIntRect){0, 0,
+        COMBAT_ANIMATION[entity_enum]->frame_x,
+        COMBAT_ANIMATION[entity_enum]->y_max};
     sfSprite_setTexture(entity->display[COMBAT_STATE]->sprite,
         entity->display[COMBAT_STATE]->texture, sfTrue);
     sfSprite_setTextureRect(entity->display[COMBAT_STATE]->sprite,
