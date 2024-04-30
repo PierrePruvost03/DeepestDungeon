@@ -9,12 +9,13 @@
 
 static void move_rect_sprite(entity_t *entity)
 {
+    if (entity == NULL)
+        return;
     if (entity->rect.left + 129 > COMBAT_ANIMATION[entity->id]->x_max) {
         entity->rect.left = 0;
         sfSprite_setTextureRect(entity->display[COMBAT_STATE]->sprite,
             entity->rect);
-    }
-    else {
+    } else {
         entity->rect.left += 128;
         sfSprite_setTextureRect(entity->display[COMBAT_STATE]->sprite,
             entity->rect);
@@ -28,11 +29,10 @@ void anim_idle_field(combat_t *info)
 
     time = sfClock_getElapsedTime(info->clock);
     seconds = time.microseconds / 1000000.0;
-    for (int i = 0; i < NB_ENTITY_SQUAD * 2; ++i) {
-        if (info->field[i] != NULL && seconds >
-            (ANIMATION_SPEED * info->index_clock)) {
+    if (seconds > (ANIMATION_SPEED * info->index_clock)) {
+        for (int i = 0; i < NB_ENTITY_SQUAD * 2; ++i) {
             move_rect_sprite(info->field[i]);
-            info->index_clock += 1;
         }
+    info->index_clock += 1;
     }
 }

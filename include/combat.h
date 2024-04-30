@@ -35,7 +35,7 @@ sfBool is_combat_start(dungeon_t *dungeon, entity_t *player);
 void combat_event_manager(sfRenderWindow *window, entity_t *player);
 
 /* Set up */
-combat_t *set_combat(entity_t *player);
+combat_t *set_combat(entity_t *player, entity_t *monster);
 sprite_t *set_background(combat_t *info);
 
 /* Display */
@@ -69,7 +69,7 @@ typedef struct animation_s {
 } animation_t;
 
 
-static animation_t COMBAT_ANIMATION[4][NB_ANIMATION_ENTITY] = {
+static animation_t COMBAT_ANIMATION[7][NB_ANIMATION_ENTITY] = {
     {NULL},
     {
         {"assets/characters/combat_sprites/wanderer_magician/Idle.png",
@@ -79,6 +79,24 @@ static animation_t COMBAT_ANIMATION[4][NB_ANIMATION_ENTITY] = {
     },
     {NULL},
     {NULL},
+    {
+        {"assets/characters/combat_sprites/skeleton_warrior/Idle.png",
+            7, 896},
+        {"assets/characters/combat_sprites/skeleton_warrior/Dead.png",
+            4, 512},
+    },
+    {
+        {"assets/characters/combat_sprites/skeleton_spearman/Idle.png",
+            7, 896},
+        {"assets/characters/combat_sprites/skeleton_spearman/Dead.png",
+            5, 640},
+    },
+    {
+        {"assets/characters/combat_sprites/skeleton_archer/Idle.png",
+            7, 896},
+        {"assets/characters/combat_sprites/skeleton_warrior/Dead.png",
+            5, 640},
+    },
 };
 
 #endif

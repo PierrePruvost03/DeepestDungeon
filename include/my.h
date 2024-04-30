@@ -4,7 +4,6 @@
 ** File description:
 ** my.h
 */
-
 #ifndef MY_H_
     #define MY_H_
 
@@ -18,5 +17,6 @@ void logs(int status, char *line);
 void setup_logs_file(void);
 int check_env(char **env);
 int len_arr(char **arr);
+char **get_file_as_arr(char const *filepath);
 
 #endif

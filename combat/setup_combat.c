@@ -7,21 +7,6 @@
 #include "combat.h"
 #include "my.h"
 
-static void set_background_entity(combat_t *info, sfTexture *texture)
-{
-    sfImage *entity_palce = sfImage_createFromColor(50, 100, sfRed);
-
-    for (int i = 0; i < NB_ENTITY_SQUAD; ++i) {
-        sfTexture_updateFromImage(texture, entity_palce,
-            50 + (i * 60) + 80, 150);
-    }
-    for (int i = 0; i < NB_ENTITY_SQUAD; ++i) {
-        sfTexture_updateFromImage(texture, entity_palce,
-            50 + (i * 60) + 360, 150);
-    }
-    free(entity_palce);
-}
-
 sprite_t *set_background(combat_t *info)
 {
     sprite_t *background = NULL;
@@ -30,7 +15,6 @@ sprite_t *set_background(combat_t *info)
     background = malloc(sizeof(sprite_t));
     background->sprite = sfSprite_create();
     background->texture = sfTexture_createFromFile(COMBAT_BG, NULL);
-    set_background_entity(info, background->texture);
     sfSprite_setTexture(background->sprite, background->texture, sfTrue);
     sfSprite_setScale(background->sprite, (sfVector2f){3, 3});
     sfSprite_setPosition(background->sprite, (sfVector2f){-200, 0});
@@ -38,22 +22,49 @@ sprite_t *set_background(combat_t *info)
     return background;
 }
 
-combat_t *set_combat(entity_t *player)
+static void set_field_player(combat_t *combat, entity_t *player)
+{
+    for (int i = 0; i < NB_ENTITY_SQUAD; ++i) {
+        if (player->squad[i] != NULL) {
+            combat->field[i] = player->squad[i];
+            player->squad[i]->rect.left =
+                arc4random() % COMBAT_ANIMATION[player->id]->nb_anim * 128;
+            sfSprite_setPosition(combat->field[i]->
+                display[COMBAT_STATE]->sprite,
+                (sfVector2f){(50 + (i * 60) + 80) * 3 - 320, 150 * 3 - 100});
+        } else
+            combat->field[i] = NULL;
+    }
+}
+
+static void set_field_monster(combat_t *combat, entity_t *monster)
+{
+    int ind = NB_ENTITY_SQUAD;
+
+    for (int i = 7; i > NB_ENTITY_SQUAD - 1; --i) {
+        if (monster->squad[i - NB_ENTITY_SQUAD] != NULL) {
+            sfSprite_setScale(monster->squad[i - NB_ENTITY_SQUAD]->
+                display[COMBAT_STATE]->sprite, (sfVector2f){-3, 3});
+            monster->squad[i - NB_ENTITY_SQUAD]->rect.left =
+                arc4random() % COMBAT_ANIMATION[monster->id]->nb_anim * 128;
+            combat->field[ind] = monster->squad[i - NB_ENTITY_SQUAD];
+            sfSprite_setPosition(combat->field[ind]->
+                display[COMBAT_STATE]->sprite,
+                (sfVector2f){(50 + (ind * 60) + 80) * 3 + 180, 150 * 3 - 100});
+        } else
+            combat->field[ind] = NULL;
+        ind += 1;
+    }
+}
+
+combat_t *set_combat(entity_t *player, entity_t *monster)
 {
     combat_t *combat = malloc(sizeof(combat_t));
 
     logs(INFO, "Setting combat info...");
     combat->field = malloc(sizeof(entity_t) * NB_ENTITY_SQUAD * 2);
-    for (int i = 0; i < NB_ENTITY_SQUAD; ++i) {
-        if (player->squad[i] != NULL) {
-            combat->field[i] = player->squad[i];
-            combat->field[i]->animation = 0;
-        } else
-            combat->field[i] = NULL;
-    }
-    for (int i = 4; i < NB_ENTITY_SQUAD * 2; ++i) {
-        combat->field[i] = NULL;
-    }
+    set_field_player(combat, player);
+    set_field_monster(combat, monster);
     combat->clock = sfClock_create();
     combat->index_clock = 0;
     logs(SUCCESS, "Combat set OK");

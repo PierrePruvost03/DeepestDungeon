@@ -11,19 +11,13 @@ static void draw_filed_entity(sfRenderWindow *window, combat_t *info)
 {
     for (int i = 0; i < NB_ENTITY_SQUAD; ++i)
         if (info->field[i] != NULL) {
-            sfSprite_setPosition(info->field[i]->display[COMBAT_STATE]->sprite,
-                (sfVector2f){(50 + (i * 60) + 80) * 3 - 320, 150 * 3 - 100});
             sfRenderWindow_drawSprite(window, info->field[i]->
-                display[COMBAT_STATE]->sprite,
-                NULL);
+                display[COMBAT_STATE]->sprite, NULL);
         }
     for (int i = 4; i < NB_ENTITY_SQUAD * 2; ++i)
         if (info->field[i] != NULL) {
-            sfSprite_setPosition(info->field[i]->display[COMBAT_STATE]->sprite,
-                (sfVector2f){(50 + (i * 60) + 360) * 3 - 320, 150 * 3 - 100});
             sfRenderWindow_drawSprite(window, info->field[i]->
-                display[COMBAT_STATE]->sprite,
-                NULL);
+                display[COMBAT_STATE]->sprite, NULL);
         }
 }
 

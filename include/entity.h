@@ -21,21 +21,29 @@ enum entity {
     WIZARD = 1,
     ASSASSIN = 2,
     ARCHER = 3,
-    SQ_WARRIR = 4,
+    SQ_WARRIOR = 4,
+    SQ_SPEAR = 5,
+    SQ_ARC = 6,
 };
 
 static char *ENTITY_INFO_FILEPATH[] = {
     "assets/characters/knight.txt",
     "assets/characters/wizard.txt",
     "assets/characters/assassin.txt",
-    "assets/characters/archer.txt"
+    "assets/characters/archer.txt",
+    "assets/characters/knight.txt",
+    "assets/characters/knight.txt",
+    "assets/characters/knight.txt"
 };
 
 static char *ENTITY_EXPLO_SPRITE_FILEPATH[] = {
-    "NULL",
     "assets/characters/explo_sprites/wizard.png",
-    "NULL",
-    "NULL"
+    "assets/characters/explo_sprites/wizard.png",
+    "assets/characters/explo_sprites/wizard.png",
+    "assets/characters/explo_sprites/wizard.png",
+    "assets/characters/explo_sprites/wizard.png",
+    "assets/characters/explo_sprites/wizard.png",
+    "assets/characters/explo_sprites/wizard.png",
 };
 
 // Reading file for setting up
@@ -79,7 +87,6 @@ typedef struct entity_s {
     int id;
     sprite_t *display[2];
     sfIntRect rect;
-    int animation;
     int *pos;
     char *name;
     stats_t *stats;
@@ -90,6 +97,13 @@ typedef struct entity_s {
 
 ///////// FUNCTIONS /////////
 
+/* Setting up */
 entity_t *setting_entity_from_file(int entity_enum);
+void set_entity_sprite_combat(entity_t *entity, int entity_enum);
+void set_entity_sprite_explo(entity_t *entity, int entity_enum);
+
+/* Other */
+void add_entity_to_squad(entity_t *entity_squad, entity_t *new_entity,
+    int pose);
 
 #endif

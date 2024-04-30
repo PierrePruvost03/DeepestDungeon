@@ -47,9 +47,29 @@ static void clock_restart(combat_t *info)
     }
 }
 
+//TEST
+static entity_t *set_random_monster_squad(void)
+{
+    entity_t *monster = setting_entity_from_file(SQ_WARRIOR);
+    int random_monster = 0;
+
+    for (int i = 0; i < NB_ENTITY_SQUAD - 1; ++i) {
+        random_monster = arc4random() % 2;
+        if (random_monster != 0) {
+            if (i < 2) {
+                add_entity_to_squad(monster, setting_entity_from_file(SQ_ARC), i);
+            } else
+                add_entity_to_squad(monster, setting_entity_from_file(random_monster + 4), i);
+        }
+    }
+    return monster;
+}
+//TEST FIN
+
 void combat_loop(sfRenderWindow *window, entity_t *player)
 {
-    combat_t *info = set_combat(player);
+    entity_t *monster = set_random_monster_squad();
+    combat_t *info = set_combat(player, monster);
     sprite_t *background = set_background(info);
 
     logs(INFO, "Combat loop start");

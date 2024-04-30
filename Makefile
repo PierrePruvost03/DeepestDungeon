@@ -18,6 +18,8 @@ SRC	=	game/launcher.c								\
 		map_generation/setup_dungeon.c 				\
 		map_generation/links_maps.c 				\
 		entity_management/setting_entity.c 			\
+		entity_management/set_display_entity.c 		\
+		entity_management/add_entity_to_squad.c 	\
 		combat/main_loop.c 							\
 		combat/event/main_event.c 					\
 		combat/setup_combat.c 						\
