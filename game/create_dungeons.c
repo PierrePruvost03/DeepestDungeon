@@ -10,18 +10,34 @@
 #include <stdbool.h>
 #include <stdlib.h>
 
+static void print_rooms(room_t rooms[21][21])
+{
+    for (size_t i = 0; i <= 20; i++) {
+        for (size_t j = 0; j <= 20; j++) {
+            if (rooms[i][j] < 10)
+                printf("|%d ", rooms[i][j]);
+            else
+                printf("|%d", rooms[i][j]);
+        }
+        printf("|\n");
+    }
+    printf("Printend\n");
+}
+
 static bool is_good_room(room_t room, const room_t directions[], status_t status)
 {
-    for (size_t i = 0; status == NO_DOOR && directions[i] != NUMBER_ROOMS; i++)
-        if (room == directions[i])
+    for (size_t i = 0; status == NO_DOOR && directions[i] < NUMBER_ROOMS; i++)
+        if (room == directions[i]) {
             return false;
-    for (size_t i = 0; status == IS_DOOR && directions[i] != NUMBER_ROOMS; i++)
-        if (room == directions[i])
+        }
+    for (size_t i = 0; status == IS_DOOR && directions[i] < NUMBER_ROOMS; i++)
+        if (room == directions[i]) {
             return true;
-    if (status == IS_DOOR)
+        }
+    if (status == IS_DOOR) {
         return false;
+    }
     return true;
-    
 }
 
 static int get_random_nb(int n, int m)
@@ -126,6 +142,17 @@ static void print_bot(room_t room, size_t k)
             printf("   ");
 }
 
+static void print_ref(size_t i, size_t k)
+{
+    if (k == 1) {
+        if (i < 10)
+            printf("%ld :", i);
+        else
+            printf("%ld:", i);
+    } else
+        printf("   ");
+}
+
 static void algo(void)
 {
     room_t rooms[21][21];
@@ -134,7 +161,8 @@ static void algo(void)
     set_rooms(rooms);
     for (size_t i = 0; i <= 20; i++) {
         for (size_t k = 0; k <= 2; k++) {
-           for (size_t j = 0; j <= 20; j++) {
+            print_ref(i, k);
+            for (size_t j = 0; j <= 20; j++) {
                 print_top(rooms[i][j], k);
                 print_mid(rooms[i][j], k);
                 print_bot(rooms[i][j], k);
@@ -144,10 +172,10 @@ static void algo(void)
     }
 }
 
-void main(void)
+int main(void)
 {
     algo();
-
+    return 0;
 }
 
 /*dungeon_t *create_dungeon(void)
