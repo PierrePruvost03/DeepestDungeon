@@ -40,15 +40,25 @@ static int get_random_nb(int n, int m)
 static room_t get_room(status_t status[4], room_t start, room_t end)
 {
     room_t room = get_random_nb(start, end);
+    printf("what a room! %d, looking for %d %d %d %d\n", room, LEFT, TOP, RIGHT, BOT);
 
-    if (is_good_room(room, left_door, LEFT) == false)
+    if (is_good_room(room, left_door, LEFT) == false) {
+        printf("Left error\n");
         return (get_room(status, start, end));
-    if (is_good_room(room, top_door, TOP) == false)
+    }
+    if (is_good_room(room, top_door, TOP) == false) {
+        printf("Top error\n");
         return (get_room(status, start, end));
-    if (is_good_room(room, right_door, RIGHT) == false)
+    }
+    if (is_good_room(room, right_door, RIGHT) == false) {
+        printf("Right error\n");
         return (get_room(status, start, end));
-    if (is_good_room(room, bot_door, BOT) == false)
+    }
+    if (is_good_room(room, bot_door, BOT) == false) {
+        printf("Bot error\n");
         return (get_room(status, start, end));
+    }
+    printf("i'm out!\n");
     return room;
 }
 
@@ -129,6 +139,53 @@ static void set_rooms(room_t rooms[21][21])
     }
 }
 
+static bool has_a_neighboor(room_t rooms[21][21], size_t x, size_t y)
+{
+    if (rooms[y][x - 1] != NO_ROOM)
+        return true;
+    if (rooms[y - 1][x] != NO_ROOM)
+        return true;
+    if (rooms[y][x + 1] != NO_ROOM)
+        return true;
+    if (rooms[y + 1][x] != NO_ROOM)
+        return true;
+    return false;
+}
+
+static void end_path(room_t rooms[21][21], size_t x, size_t y, status_t status[4])
+{
+    LEFT = NO_DOOR;
+    TOP = NO_DOOR;
+    RIGHT = NO_DOOR;
+    BOT = NO_DOOR;
+    if (is_good_room(rooms[y][x - 1], right_door, IS_DOOR) == true && rooms[y][x - 1] != NO_ROOM) {
+        LEFT = IS_DOOR;
+    }
+    if (is_good_room(rooms[y - 1][x], bot_door, IS_DOOR) == true && rooms[y - 1][x] != NO_ROOM) {
+        TOP = IS_DOOR;
+    }
+    if (is_good_room(rooms[y][x + 1], left_door, IS_DOOR) == true  && rooms[y][x + 1] != NO_ROOM) {
+        RIGHT = IS_DOOR;
+    }
+    if (is_good_room(rooms[y + 1][x], top_door, IS_DOOR) == true && rooms[y + 1][x] != NO_ROOM) {
+        BOT = IS_DOOR;
+    }
+}
+
+static void set_ends(room_t rooms[21][21])
+{
+    status_t status[4] = {NO_DOOR, NO_DOOR, NO_DOOR, NO_DOOR};
+
+    for (size_t y = 1; y < 20; y++) {
+        for (size_t x = 1; x < 20; x++) {
+            if (has_a_neighboor(rooms, x, y) == true) {
+                end_path(rooms, x, y, status);
+                rooms[y][x] = get_room(status, NO_ROOM, ROOM_ALL);
+            }
+        }
+    }
+}
+
 static void print_top(room_t room, size_t k)
 {
     if (k == 0)
@@ -178,6 +235,7 @@ static void algo(void)
 
     set_empty_map(rooms);
     set_rooms(rooms);
+    set_ends(rooms);
     for (size_t i = 0; i <= 20; i++) {
         for (size_t k = 0; k <= 2; k++) {
             print_ref(i, k);
