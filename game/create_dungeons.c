@@ -61,33 +61,57 @@ static void set_empty_map(room_t rooms[21][21])
     }
 }
 
-static void where_to_go(room_t rooms[21][21], size_t *x, size_t *y, status_t status[4])
+static void where_to_go(room_t rooms[21][21], size_t *x, size_t *y)
 {
     bool moved = false;
 
-    LEFT = MAY_DOOR;
-    TOP = MAY_DOOR;
-    RIGHT = MAY_DOOR;
-    BOT = MAY_DOOR;
     if (is_good_room(rooms[*y][*x], left_door, IS_DOOR) == true && rooms[*y][*x - 1] == NO_ROOM && moved == false) {
         *x -= 1;
-        RIGHT = IS_DOOR;
         moved = true;
     }
     if (is_good_room(rooms[*y][*x], top_door, IS_DOOR) == true && rooms[*y - 1][*x] == NO_ROOM && moved == false) {
         *y -= 1;
-        BOT = IS_DOOR;
         moved = true;
     }
     if (is_good_room(rooms[*y][*x], right_door, IS_DOOR) == true && rooms[*y][*x + 1] == NO_ROOM && moved == false) {
         *x += 1;
-        LEFT = IS_DOOR;
         moved = true;
     }
     if (is_good_room(rooms[*y][*x], bot_door, IS_DOOR) == true && rooms[*y + 1][*x] == NO_ROOM && moved == false) {
         *y += 1;
-        TOP = IS_DOOR;
         moved = true;
+    }
+}
+
+static void where_can_go(room_t rooms[21][21], size_t x, size_t y, status_t status[4])
+{
+    LEFT = MAY_DOOR;
+    TOP = MAY_DOOR;
+    RIGHT = MAY_DOOR;
+    BOT = MAY_DOOR;
+    if (is_good_room(rooms[y][x - 1], right_door, IS_DOOR) == true && rooms[y][x - 1] != NO_ROOM) {
+        LEFT = IS_DOOR;
+    }
+    if (is_good_room(rooms[y - 1][x], bot_door, IS_DOOR) == true && rooms[y - 1][x] != NO_ROOM) {
+        TOP = IS_DOOR;
+    }
+    if (is_good_room(rooms[y][x + 1], left_door, IS_DOOR) == true  && rooms[y][x + 1] != NO_ROOM) {
+        RIGHT = IS_DOOR;
+    }
+    if (is_good_room(rooms[y + 1][x], top_door, IS_DOOR) == true && rooms[y + 1][x] != NO_ROOM) {
+        BOT = IS_DOOR;
+    }
+    if (is_good_room(rooms[y][x - 1], right_door, NO_DOOR) == true && rooms[y][x - 1] != NO_ROOM) {
+        LEFT = NO_DOOR;
+    }
+    if (is_good_room(rooms[y - 1][x], bot_door, NO_DOOR) == true && rooms[y - 1][x] != NO_ROOM) {
+        TOP = NO_DOOR;
+    }
+    if (is_good_room(rooms[y][x + 1], left_door, NO_DOOR) == true && rooms[y][x + 1] != NO_ROOM) {
+        RIGHT = NO_DOOR;
+    }
+    if (is_good_room(rooms[y + 1][x], top_door, NO_DOOR) == true && rooms[y + 1][x] != NO_ROOM) {
+        BOT = NO_DOOR;
     }
 }
 
@@ -98,8 +122,9 @@ static void set_rooms(room_t rooms[21][21])
     size_t y = 10;
     rooms[y][x] = get_room(status, ONE_DOOR_START, ONE_DOOR_END);
 
-    for (size_t count_rooms = 0; count_rooms < 7; count_rooms++) {
-        where_to_go(rooms, &x, &y, status);
+    for (size_t count_rooms = 0; count_rooms < 8; count_rooms++) {
+        where_to_go(rooms, &x, &y);
+        where_can_go(rooms, x, y, status);
         rooms[y][x] = get_room(status, TWO_DOOR_START, THREE_DOOR_END);
     }
 }
