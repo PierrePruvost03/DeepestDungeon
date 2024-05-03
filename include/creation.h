@@ -66,17 +66,6 @@ static const room_t top_door[] = {
     ROOM_ALL
 };
 
-static const room_t bot_door[] = {
-    ROOM_BOT,
-    ROOM_BOT_LEFT,
-    ROOM_RIGHT_BOT,
-    ROOM_BOT_LEFT,
-    ROOM_TOP_RIGHT_BOT,
-    ROOM_RIGHT_BOT_LEFT,
-    ROOM_BOT_LEFT_TOP,
-    ROOM_ALL
-};
-
 static const room_t right_door[] = {
     ROOM_RIGHT,
     ROOM_LEFT_RIGHT,
@@ -85,6 +74,17 @@ static const room_t right_door[] = {
     ROOM_LEFT_TOP_RIGHT,
     ROOM_TOP_RIGHT_BOT,
     ROOM_RIGHT_BOT_LEFT,
+    ROOM_ALL
+};
+
+static const room_t bot_door[] = {
+    ROOM_BOT,
+    ROOM_TOP_BOT,
+    ROOM_RIGHT_BOT,
+    ROOM_BOT_LEFT,
+    ROOM_TOP_RIGHT_BOT,
+    ROOM_RIGHT_BOT_LEFT,
+    ROOM_BOT_LEFT_TOP,
     ROOM_ALL
 };
 
