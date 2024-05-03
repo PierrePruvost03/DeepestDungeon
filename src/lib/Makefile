@@ -17,7 +17,7 @@ FILES 	=	my/my_str_to_word_arr.c	\
 LIB	=	$(FILES:.c=.o)
 
 ## COMMON FLAGS
-CPPFLAGS 	=	-I ../include
+CPPFLAGS 	=	-I ../../include
 NAME_LIB	=	libmy.a
 
 ## NORMAL LIB COMPILATION

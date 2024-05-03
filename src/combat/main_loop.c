@@ -30,6 +30,7 @@ static void free_combat(sprite_t *backgrond, combat_t *info)
     sfTexture_destroy(backgrond->texture);
     free(backgrond);
     free(info->field);
+    free(info->played);
     sfClock_destroy(info->clock);
     free(info);
 }

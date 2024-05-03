@@ -8,23 +8,25 @@
 ## FILES SOURCES
 MAIN	=	main.c	\
 
-SRC	=	game/launcher.c								\
-		game/game_loop.c							\
-		sprites/init.c								\
-		sprites/destroy.c							\
-		display/display_game.c						\
-		events/manage_events.c						\
-		map_generation/get_map_from_file.c 			\
-		map_generation/setup_dungeon.c 				\
-		map_generation/links_maps.c 				\
-		entity_management/setting_entity.c 			\
-		entity_management/set_display_entity.c 		\
-		entity_management/add_entity_to_squad.c 	\
-		combat/main_loop.c 							\
-		combat/event/main_event.c 					\
-		combat/setup_combat.c 						\
-		combat/display_combat.c 					\
-		combat/animation/idle_animation.c 			\
+
+SRC_PATH 	=	./src
+SRC	=	$(SRC_PATH)/game/launcher.c								\
+		$(SRC_PATH)/game/game_loop.c							\
+		$(SRC_PATH)/sprites/init.c								\
+		$(SRC_PATH)/sprites/destroy.c							\
+		$(SRC_PATH)/display/display_game.c						\
+		$(SRC_PATH)/events/manage_events.c						\
+		$(SRC_PATH)/map_generation/get_map_from_file.c 			\
+		$(SRC_PATH)/map_generation/setup_dungeon.c 				\
+		$(SRC_PATH)/map_generation/links_maps.c 				\
+		$(SRC_PATH)/entity_management/setting_entity.c 			\
+		$(SRC_PATH)/entity_management/set_display_entity.c 		\
+		$(SRC_PATH)/entity_management/add_entity_to_squad.c 	\
+		$(SRC_PATH)/combat/main_loop.c 							\
+		$(SRC_PATH)/combat/event/main_event.c 					\
+		$(SRC_PATH)/combat/setup_combat.c 						\
+		$(SRC_PATH)/combat/display_combat.c 					\
+		$(SRC_PATH)/combat/animation/idle_animation.c 			\
 
 ## NORMAL COMPILATION OBJECTS
 OBJ	=	$(SRC:.c=.o) $(MAIN:.c=.o)
@@ -32,7 +34,7 @@ NAME	=	my_rpg
 
 ## COMMON FLAGS
 CPPFLAGS =	-I include
-LDLIBS	=	-Llib -lmy -lcsfml-graphics -lcsfml-window -lcsfml-system -lm
+LDLIBS	=	-L$(SRC_PATH)/lib -lmy -lcsfml-graphics -lcsfml-window -lcsfml-system -lm
 
 ## UNIT-TESTS OBJECTS
 TESTS   =       -lcriterion --coverage
@@ -44,7 +46,7 @@ TESTS_FILES =   tests/test.c
 all: $(NAME)
 
 $(NAME):	$(OBJ)
-		$(MAKE) -C lib -j
+		$(MAKE) -C $(SRC_PATH)/lib -j
 		$(CC) -o $(NAME) $(OBJ) $(LDLIBS)
 
 re:     fclean all
@@ -56,18 +58,18 @@ debug: re
 ## UNIT-TESTS COMPILATION
 tests_run: CPPFLAGS += --coverage
 tests_run: fclean
-	$(MAKE) -C lib -j
+	$(MAKE) -C $(SRC_PATH)/lib -j
 	$(CC) -o $(TEST_NAME) $(TESTS_FILES) $(SRC) $(LDLIBS) $(TESTS) $(I)
 	./$(TEST_NAME)
 
 ## CLEANING RULES
 clean:
-	$(MAKE) clean -C lib
+	$(MAKE) clean -C $(SRC_PATH)/lib
 	$(RM) -f *.gcno *.gcda
 	$(RM) $(OBJ)
 
 fclean: clean
-	$(MAKE) fclean -C lib
+	$(MAKE) fclean -C $(SRC_PATH)/lib
 	$(RM) $(TEST_NAME) rpg.log
 	$(RM) $(NAME)
 

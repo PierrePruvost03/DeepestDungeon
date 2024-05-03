@@ -15,7 +15,7 @@
     #define NB_ENTITY_SQUAD 4
 
     #define CLOCK_RESTART 5.0
-    #define ANIMATION_SPEED 0.16
+    #define ANIMATION_SPEED 0.2
 
 //////////////// STRUCTURE ////////////////
 
@@ -23,6 +23,7 @@ typedef struct combat_s {
     entity_t **field;
     int index_clock;
     sfClock *clock;
+    int *played;
 } combat_t;
 
 //////////////// FUNCTION ////////////////
