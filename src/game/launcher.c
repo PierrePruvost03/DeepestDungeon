@@ -58,7 +58,7 @@ int game_launcher(void)
     sfRenderWindow_setFramerateLimit(window, FPS);
     display_loading(window);
     sprites = init_spritesarray();
-    player = setting_entity_from_file(WIZARD);
+    player = setting_entity_from_file(WIZARD_WANDERER);
     logs(SUCCESS, "Game entities launched");
     status = game(window, sprites, player);
     destroy_entities(sprites, window, player);

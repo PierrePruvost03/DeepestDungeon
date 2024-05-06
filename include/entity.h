@@ -18,7 +18,7 @@
 
 enum entity {
     KNIGHT = 0,
-    WIZARD = 1,
+    WIZARD_WANDERER = 1,
     ASSASSIN = 2,
     ARCHER = 3,
     SQ_WARRIOR = 4,
@@ -91,6 +91,7 @@ typedef struct entity_s {
     char *name;
     stats_t *stats;
     stats_t *mod;
+    sfRectangleShape **spells;
     equipment_t *equipment;
     struct entity_s **squad;
 } entity_t;
