@@ -27,4 +27,7 @@ void display(sfRenderWindow *window, sprite_t *sprites);
 void event_listener(sfRenderWindow *window, sprite_t *sprites,
     entity_t *entity, dungeon_t *dungeon);
 
+//menus
+void parameters(sfRenderWindow *window, sprite_t *sprites);
+
 #endif

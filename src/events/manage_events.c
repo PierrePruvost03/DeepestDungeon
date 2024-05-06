@@ -27,6 +27,8 @@ static void manage_keyboard_click(sfRenderWindow *window, sprite_t *sprites,
     int pos_x = player->pos[0];
     int pos_y = player->pos[1];
  
+    if (sfKeyboard_isKeyPressed(sfKeyEscape))
+        parameters(window, sprites);
     if (sfKeyboard_isKeyPressed(sfKeyZ))
         if (player->pos[1] > 0 && map->map[pos_y - 1][pos_x] != 'X')
             player->pos[1] -= 1;

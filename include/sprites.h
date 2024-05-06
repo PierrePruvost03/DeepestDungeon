@@ -18,11 +18,17 @@ typedef struct sprite_s {
 // sprites
 enum sprites {
     TEST_BACKGROUND = 0,
+    TEST_MENU = 1,
+    CROSS = 2,
+    COVER = 3,
 };
 
 //Images paths
 static const char *IMG_PATH[] = {
-    "assets/test_background.jpg"
+    "assets/test_background.jpg",
+    "assets/menu_param.jpg",
+    "assets/cross.png",
+    "assets/cover.png"
 };
 
 static const int SIZE_TAB = sizeof(IMG_PATH) / sizeof(char *);
@@ -30,17 +36,26 @@ static const int SIZE_TAB = sizeof(IMG_PATH) / sizeof(char *);
 //Image real size
 //fill with real .png/.jpg image size {x, y}
 static const int IMG_SIZE[][3] = {
+    {1920, 1080},
+    {861, 404},
+    {360, 360},
     {1920, 1080}
 };
 
 //Image desired size
 //fill with the targeted size you want for the sprite {x, y}
 static const sfVector2f RESIZE[] = {
+    {1920, 1080},
+    {861, 404},
+    {50, 50},
     {1920, 1080}
 };
 
 //sprite position
 static const sfVector2f POSITION[] = {
+    {0, 0},
+    {400, 200},
+    {1000, 500},
     {0, 0}
 };
 
