@@ -64,7 +64,7 @@ static int *set_played_indicator(void)
     int *indicator = malloc(sizeof(int) * (NB_ENTITY_SQUAD * 2));
 
     for (int i = 0; i < NB_ENTITY_SQUAD * 2; ++i)
-        indicator[i] = 0;
+        indicator[i] = WAIT;
     return indicator;
 }
 
@@ -78,6 +78,7 @@ combat_t *set_combat(entity_t *player, entity_t *monster)
     set_field_monster(combat, monster);
     combat->clock = sfClock_create();
     combat->index_clock = 0;
+    combat->turn = -1;
     combat->played = set_played_indicator();
     logs(SUCCESS, "Combat set OK");
     return combat;

@@ -67,6 +67,26 @@ static entity_t *set_random_monster_squad(void)
 }
 //TEST FIN
 
+static void next_turn(combat_t *info)
+{
+    int highest_spd = 0;
+    int index = 0;
+
+    if (info->turn != -1) {
+        info->played[info->turn] = PLAYED;
+    }
+    for (int i = 0; i < NB_ENTITY_SQUAD * 2; ++i) {
+        if (info->field[i] != NULL && info->field[i]->stats->SPD +
+            info->field[i]->mod->SPD > highest_spd && info->played[i] == WAIT) 
+            {
+            index = i;
+            highest_spd = info->field[i]->stats->SPD +
+                info->field[i]->mod->SPD;
+        }
+    }
+    info->turn = index;
+}
+
 void combat_loop(sfRenderWindow *window, entity_t *player)
 {
     entity_t *monster = set_random_monster_squad();
@@ -74,6 +94,7 @@ void combat_loop(sfRenderWindow *window, entity_t *player)
     sprite_t *background = set_background(info);
 
     logs(INFO, "Combat loop start");
+    next_turn(info);
     while (sfRenderWindow_isOpen(window) &&
         is_combat_finished(player) != sfTrue) {
         combat_event_manager(window, player);

@@ -34,8 +34,9 @@ OBJ	=	$(SRC:.c=.o) $(MAIN:.c=.o)
 NAME	=	my_rpg
 
 ## COMMON FLAGS
+CSFML_CPL	=	-lcsfml-graphics -lcsfml-window -lcsfml-system
 CPPFLAGS =	-I include
-LDLIBS	=	-L$(SRC_PATH)/lib -lmy -lcsfml-graphics -lcsfml-window -lcsfml-system -lm
+LDLIBS	=	-L$(SRC_PATH)/lib -lmy $(CSFML_CPL) -lm
 
 ## UNIT-TESTS OBJECTS
 TESTS   =       -lcriterion --coverage

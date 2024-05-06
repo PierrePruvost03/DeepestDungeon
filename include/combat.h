@@ -14,8 +14,19 @@
     #define COMBAT_BG "assets/combat_bg.jpg"
     #define NB_ENTITY_SQUAD 4
 
+// Animation clock
     #define CLOCK_RESTART 5.0
     #define ANIMATION_SPEED 0.2
+
+// Played status
+    #define PLAYED 1
+    #define WAIT 0
+
+// Capacity spots
+    #define CAPA_SQUARE_SIZE 80
+    #define CAPA_SQUARE_POS_X 300
+    #define CAPA_SQUARE_POS_Y 865
+    #define CAPA_SQUARE_SPLIT 20
 
 //////////////// STRUCTURE ////////////////
 
@@ -23,6 +34,7 @@ typedef struct combat_s {
     entity_t **field;
     int index_clock;
     sfClock *clock;
+    int turn;
     int *played;
 } combat_t;
 
