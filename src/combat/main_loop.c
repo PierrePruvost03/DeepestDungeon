@@ -84,6 +84,7 @@ static void next_turn(combat_t *info)
                 info->field[i]->mod->SPD;
         }
     }
+    logs(INFO, "Next turn...");
     info->turn = index;
 }
 
@@ -97,7 +98,7 @@ void combat_loop(sfRenderWindow *window, entity_t *player)
     next_turn(info);
     while (sfRenderWindow_isOpen(window) &&
         is_combat_finished(player) != sfTrue) {
-        combat_event_manager(window, player);
+        combat_event_manager(window, info);
         sfRenderWindow_clear(window, sfBlack);
         clock_restart(info);
         anim_idle_field(info);

@@ -45,7 +45,7 @@ void combat_loop(sfRenderWindow *window, entity_t *player);
 sfBool is_combat_start(dungeon_t *dungeon, entity_t *player);
 
 /* Events */
-void combat_event_manager(sfRenderWindow *window, entity_t *player);
+void combat_event_manager(sfRenderWindow *window, combat_t *info);
 
 /* Set up */
 combat_t *set_combat(entity_t *player, entity_t *monster);
@@ -92,9 +92,9 @@ static animation_t COMBAT_ANIMATION[7][NB_ANIMATION_ENTITY] = {
             6, 480, 86, 72},
     },
     {
-        {"assets/characters/combat_sprites/wanderer_magician/Idle.png",
+        {"assets/characters/combat_sprites/wizard_wanderer/Idle.png",
             8, 1024, 128, 128},
-        {"assets/characters/combat_sprites/wanderer_magician/Dead.png",
+        {"assets/characters/combat_sprites/wizard_wanderer/Dead.png",
             4, 512, 128, 128},
     },
     {NULL},

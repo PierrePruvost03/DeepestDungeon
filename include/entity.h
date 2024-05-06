@@ -28,7 +28,7 @@ enum entity {
 
 static char *ENTITY_INFO_FILEPATH[] = {
     "assets/characters/knight.txt",
-    "assets/characters/wizard.txt",
+    "assets/characters/wizard_wanderer.txt",
     "assets/characters/assassin.txt",
     "assets/characters/archer.txt",
     "assets/characters/knight.txt",

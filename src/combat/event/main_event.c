@@ -5,19 +5,21 @@
 ** main_event.c
 */
 #include "combat.h"
+#include "capacity.h"
 
-static void combat_mouse_click(sfRenderWindow *window)
+static void combat_mouse_click(sfRenderWindow *window, combat_t *info)
 {
+    sfVector2i pos = sfMouse_getPositionRenderWindow(window);
 }
 
-static void combat_keyboard_click(sfRenderWindow *window, entity_t *player)
+static void combat_keyboard_click(sfRenderWindow *window, combat_t *info)
 {
-    if (sfKeyboard_isKeyPressed(sfKeyNum1)) {
-        player->mod->HP -= 10;
+    if (sfKeyboard_isKeyPressed(sfKeyA)) {
+        //CAPACITY[1](info, info->turn, 4);
     }
 }
 
-void combat_event_manager(sfRenderWindow *window, entity_t *player)
+void combat_event_manager(sfRenderWindow *window, combat_t *info)
 {
     sfEvent event;
 
@@ -25,8 +27,8 @@ void combat_event_manager(sfRenderWindow *window, entity_t *player)
         if (event.type == sfEvtClosed)
             sfRenderWindow_close(window);
         if (event.type == sfEvtMouseButtonPressed)
-            combat_mouse_click(window);
+            combat_mouse_click(window, info);
         if (event.type == sfEvtKeyPressed)
-            combat_keyboard_click(window, player);
+            combat_keyboard_click(window, info);
     }
 }

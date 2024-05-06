@@ -27,6 +27,7 @@ SRC	=	$(SRC_PATH)/game/launcher.c								\
 		$(SRC_PATH)/combat/setup_combat.c 						\
 		$(SRC_PATH)/combat/display_combat.c 					\
 		$(SRC_PATH)/combat/animation/idle_animation.c 			\
+		$(SRC_PATH)/combat/capacity/wizard_wanderer.c 			\
 		$(SRC_PATH)/menus/parameters_menu.c						\
 
 ## NORMAL COMPILATION OBJECTS
