@@ -37,13 +37,13 @@ static char *ENTITY_INFO_FILEPATH[] = {
 };
 
 static char *ENTITY_EXPLO_SPRITE_FILEPATH[] = {
-    "assets/characters/explo_sprites/wizard.png",
-    "assets/characters/explo_sprites/wizard.png",
-    "assets/characters/explo_sprites/wizard.png",
-    "assets/characters/explo_sprites/wizard.png",
-    "assets/characters/explo_sprites/wizard.png",
-    "assets/characters/explo_sprites/wizard.png",
-    "assets/characters/explo_sprites/wizard.png",
+    "assets/Heroes/Knight/knight-idle-right.png",
+    "assets/Heroes/Knight/knight-idle-right.png",
+    "assets/Heroes/Knight/knight-idle-right.png",
+    "assets/Heroes/Knight/knight-idle-right.png",
+    "assets/Heroes/Knight/knight-idle-right.png",
+    "assets/Heroes/Knight/knight-idle-right.png",
+    "assets/Heroes/Knight/knight-idle-right.png"
 };
 
 // Reading file for setting up
