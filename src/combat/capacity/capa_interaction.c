@@ -18,8 +18,9 @@ void hit_animation(combat_t *info, int focus)
     }
 }
 
-void launch_capacity(combat_t *info, int focus, int capacity_index)
+void launch_capacity(combat_t *info, int focus, int capacity_index,
+    int capa_id)
 {
+    change_sprite_action(info->field[info->turn], capa_id);
     CAPACITY[capacity_index].func(info, info->turn, focus);
-    change_sprite_action(info->field[info->turn], CAPA_1);
 }

@@ -93,7 +93,7 @@ typedef struct entity_s {
     char *name;                 /*Name of the entity*/
     stats_t *stats;             /*Combat stats*/
     stats_t *mod;               /*Combat stat modifiers*/
-    sfRectangleShape **spells;  /*Capacities of the entity*/
+    int *capacities;            /*ID of the capacities the entity has*/
     equipment_t *equipment;     /*Equipement of the entity*/
     struct entity_s **squad;    /*List of entity linked*/
 } entity_t;

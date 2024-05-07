@@ -13,7 +13,8 @@
 //////////////// FUNCTIONS ////////////////
 
 /* Capacity interaction */
-void launch_capacity(combat_t *info, int focus, int capacity_index);
+void launch_capacity(combat_t *info, int focus, int capacity_index,
+    int capa_id);
 void hit_animation(combat_t *info, int focus);
 
 /* Capacity */
