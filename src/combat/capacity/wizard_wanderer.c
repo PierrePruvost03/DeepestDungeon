@@ -5,11 +5,16 @@
 ** wizard_wanderer.c
 */
 #include "combat.h"
+#include "capacity.h"
 
 void ww_attack_one(combat_t *info, int self, int focus)
 {
-    if (info->field[focus] != NULL) {
-        info->field[focus]->mod->HP -= 10;
+    for (int i = 4; i < NB_ENTITY_SQUAD * 2; ++i) {
+        if (info->field[i] != NULL && info->field[i]->status != DEAD) {
+            info->field[i]->mod->HP -= 10;
+            hit_animation(info, i);
+            return;
+        }
     }
 }
 

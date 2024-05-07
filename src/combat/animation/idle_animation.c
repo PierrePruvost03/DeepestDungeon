@@ -11,15 +11,27 @@ static sfBool dead_animation_over(entity_t *entity)
 {
     if (entity != NULL && is_alive(entity) == sfFalse &&
         entity->rect.left + COMBAT_ANIMATION[entity->id][entity->status]
-            .frame_x + 1 > COMBAT_ANIMATION[entity->id][entity->status].x_max)
+        .frame_x + 1 > COMBAT_ANIMATION[entity->id][entity->status].x_max)
         return sfTrue;
     return sfFalse;
+}
+
+static void short_animation_loop(entity_t *entity)
+{
+    if (entity->status == IDLE)
+        return;
+    if (entity != NULL &&
+        entity->rect.left + COMBAT_ANIMATION[entity->id][entity->status]
+        .frame_x + 1 > COMBAT_ANIMATION[entity->id][entity->status].x_max) {
+        change_sprite_action(entity, IDLE);
+    }
 }
 
 static void move_rect_sprite_combat(entity_t *entity)
 {
     if (entity == NULL || dead_animation_over(entity) == sfTrue)
         return;
+    short_animation_loop(entity);
     if (entity->rect.left + COMBAT_ANIMATION[entity->id][entity->status]
         .frame_x + 1 > COMBAT_ANIMATION[entity->id][entity->status].x_max) {
         entity->rect.left = 0;

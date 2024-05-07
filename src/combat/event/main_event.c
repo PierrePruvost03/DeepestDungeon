@@ -17,10 +17,7 @@ static void combat_keyboard_click(sfRenderWindow *window, combat_t *info)
     int focus = 4;
 
     if (sfKeyboard_isKeyPressed(sfKeyA)) {
-        CAPACITY[1].func(info, info->turn, focus);
-        if (is_alive(info->field[focus]) == sfFalse &&
-            info->field[focus]->status != DEAD)
-            change_sprite_action(info->field[focus], DEAD);
+        launch_capacity(info, focus, 1);
     }
 }
 

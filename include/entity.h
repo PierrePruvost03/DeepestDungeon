@@ -59,12 +59,12 @@ enum item_type {
 ///////// STATS /////////
 
 typedef struct stats_s {
-    int ATK;
-    int HP;
-    int SPD;
-    int CRT;
-    int PRE;
-    int PRO;
+    int ATK;    /*Attack*/
+    int HP;     /*Health*/
+    int SPD;    /*Speed*/
+    int CRT;    /*Critical chance*/
+    int PRE;    /*Precision*/
+    int PRO;    /*Protection*/
 } stats_t;
 
 ///////// EQUIPEMENT /////////
@@ -83,18 +83,19 @@ typedef struct equipment_s {
 
 ///////// ENTITY /////////
 
+/* Structure for the entity */
 typedef struct entity_s {
-    int id;
-    sprite_t *display[2];
-    sfIntRect rect;
-    int status;
-    int *pos;
-    char *name;
-    stats_t *stats;
-    stats_t *mod;
-    sfRectangleShape **spells;
-    equipment_t *equipment;
-    struct entity_s **squad;
+    int id;                     /*ID of the entity*/
+    sprite_t *display[2];       /*Display exploration[0] - Display combat[1]*/
+    sfIntRect rect;             /*Rectangle for display*/
+    int status;                 /*Combat state*/
+    int *pos;                   /*Position in map*/
+    char *name;                 /*Name of the entity*/
+    stats_t *stats;             /*Combat stats*/
+    stats_t *mod;               /*Combat stat modifiers*/
+    sfRectangleShape **spells;  /*Capacities of the entity*/
+    equipment_t *equipment;     /*Equipement of the entity*/
+    struct entity_s **squad;    /*List of entity linked*/
 } entity_t;
 
 ///////// FUNCTIONS /////////

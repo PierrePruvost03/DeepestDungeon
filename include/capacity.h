@@ -12,6 +12,11 @@
 
 //////////////// FUNCTIONS ////////////////
 
+/* Capacity interaction */
+void launch_capacity(combat_t *info, int focus, int capacity_index);
+void hit_animation(combat_t *info, int focus);
+
+/* Capacity */
 void ww_attack_one(combat_t *info, int self, int focus);
 void ww_attack_two(combat_t *info, int self, int focus);
 void ww_attack_three(combat_t *info, int self, int focus);
@@ -25,7 +30,7 @@ typedef struct capa_s {
 
 //////////////// ARRAY ////////////////
 
-capa_t CAPACITY[] = {
+static capa_t CAPACITY[] = {
     NULL,
     {
         &ww_attack_one,

@@ -27,7 +27,11 @@ static void set_rect_back_to_explo(combat_t *info)
 
 static sfBool is_combat_finished(combat_t *info)
 {
-    return sfFalse;
+    for (int i = NB_ENTITY_SQUAD; i < NB_ENTITY_SQUAD * 2; ++i) {
+        if (info->field[i] != NULL && info->field[i]->status != DEAD)
+            return sfFalse;
+    }
+    return sfTrue;
 }
 
 static void free_combat(sprite_t *backgrond, combat_t *info)
