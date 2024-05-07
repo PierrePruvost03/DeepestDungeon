@@ -72,7 +72,6 @@ static entity_t *set_random_monster_squad(void)
     return monster;
 }
 //TEST FIN
-
 static void next_turn(combat_t *info)
 {
     int highest_spd = 0;
@@ -82,9 +81,10 @@ static void next_turn(combat_t *info)
         info->played[info->turn] = PLAYED;
     }
     for (int i = 0; i < NB_ENTITY_SQUAD * 2; ++i) {
-        if (info->field[i] != NULL && info->field[i]->stats->SPD +
-            info->field[i]->mod->SPD > highest_spd && info->played[i] == WAIT) 
-            {
+        if (info->field[i] != NULL &&
+            info->field[i]->stats->SPD +
+            info->field[i]->mod->SPD > highest_spd &&
+            info->played[i] == WAIT) {
             index = i;
             highest_spd = info->field[i]->stats->SPD +
                 info->field[i]->mod->SPD;

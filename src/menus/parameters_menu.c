@@ -70,7 +70,7 @@ static void manage_button_hover(sfRenderWindow *window, sprite_t *sprites,
 
 static void manage_options_hover(sfRenderWindow *window, sprite_t *sprites)
 {
-//    manage_button_hover(window, sprites, CROSS);
+    //manage_button_hover(window, sprites, CROSS);
 }
 
 static int manage_menu_events(sfRenderWindow *window, sprite_t *sprites)
@@ -91,13 +91,12 @@ static int manage_menu_events(sfRenderWindow *window, sprite_t *sprites)
 void parameters(sfRenderWindow *window, sprite_t *sprites)
 {
     int menu = true;
-//    sfIntRect rect = get_rect(BOUTON_MENU, 2);
-
-//    sfSprite_setTextureRect(sprites[BOUTON_MENU].sprite, rect);
+    //sfIntRect rect = get_rect(BOUTON_MENU, 2);
+    //sfSprite_setTextureRect(sprites[BOUTON_MENU].sprite, rect);
     while (sfRenderWindow_isOpen(window) && menu == true) {
         display_menu(window, sprites);
         menu = manage_menu_events(window, sprites);
     }
-//    rect = get_rect(BOUTON_MENU, 0);
-//    sfSprite_setTextureRect(sprites[BOUTON_MENU].sprite, rect);
+    //rect = get_rect(BOUTON_MENU, 0);
+    //sfSprite_setTextureRect(sprites[BOUTON_MENU].sprite, rect);
 }

@@ -11,7 +11,7 @@
 
 static void init_sprites_params(sprite_t *sprites)
 {
-    sfColor color =  {255, 255, 255, 127};
+    sfColor color = {255, 255, 255, 127};
 
     logs(INFO, "Sprites specific parameters initialization...");
     sfSprite_setColor(sprites[COVER].sprite, color);
