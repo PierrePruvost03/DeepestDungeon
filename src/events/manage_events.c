@@ -24,9 +24,6 @@ static void move_rect_sprite(entity_t *entity)
 {
     if (entity == NULL)
         return;
-    entity->rect.top = 0;
-    entity->rect.width = 32;
-    entity->rect.height = 32;
     if (entity->rect.left + 32 > 96)
         entity->rect.left = 0;
     else

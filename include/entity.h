@@ -87,6 +87,7 @@ typedef struct entity_s {
     int id;
     sprite_t *display[2];
     sfIntRect rect;
+    int status;
     int *pos;
     char *name;
     stats_t *stats;

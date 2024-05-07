@@ -57,6 +57,10 @@ void draw_combat(sfRenderWindow *window, combat_t *info, sprite_t *background);
 /* Animation */
 void anim_idle_field(combat_t *info);
 
+/* Status */
+sfBool is_alive(entity_t *entity);
+void change_sprite_action(entity_t *entity, int action);
+
 //////////////// ANIMATION ////////////////
 void anim_idle_field(combat_t *info);
 
@@ -80,7 +84,7 @@ typedef struct animation_s {
     int nb_anim;
     int x_max;
     int y_max;
-    double frame_x;
+    int frame_x;
 } animation_t;
 
 
