@@ -76,7 +76,7 @@ static entity_t *set_random_monster_squad(void)
     return monster;
 }
 //TEST FIN
-static void next_turn(combat_t *info)
+void next_turn(combat_t *info)
 {
     int highest_spd = 0;
     int index = 0;

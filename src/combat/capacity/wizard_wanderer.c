@@ -27,11 +27,11 @@ void ww_attack_two(combat_t *info, int self, int focus)
 
 void ww_attack_three(combat_t *info, int self, int focus)
 {
-    if (info->field[self] != NULL)
+    if (info->field[focus] == NULL)
         return;
-    info->field[self]->mod->HP += 5;
-    if (info->field[self]->mod->HP > 0)
-        info->field[self]->mod->HP = 0;
+    info->field[focus]->mod->HP += 5;
+    if (info->field[focus]->mod->HP > 0)
+        info->field[focus]->mod->HP = 0;
 }
 
 void ww_attack_four(combat_t *info, int self, int focus)

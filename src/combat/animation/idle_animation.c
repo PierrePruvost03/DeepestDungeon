@@ -7,31 +7,25 @@
 
 #include "combat.h"
 
-static sfBool dead_animation_over(entity_t *entity)
-{
-    if (entity != NULL && is_alive(entity) == sfFalse &&
-        entity->rect.left + COMBAT_ANIMATION[entity->id][entity->status]
-        .frame_x + 1 > COMBAT_ANIMATION[entity->id][entity->status].x_max)
-        return sfTrue;
-    return sfFalse;
-}
-
-static void short_animation_loop(entity_t *entity)
+static int short_animation(entity_t *entity)
 {
     if (entity->status == IDLE)
-        return;
+        return CONTINUE;
     if (entity != NULL &&
         entity->rect.left + COMBAT_ANIMATION[entity->id][entity->status]
         .frame_x + 1 > COMBAT_ANIMATION[entity->id][entity->status].x_max) {
+        if (entity->status == DEAD)
+            return STOP;
         change_sprite_action(entity, IDLE);
+        return CONTINUE;
     }
+    return CONTINUE;
 }
 
 static void move_rect_sprite_combat(entity_t *entity)
 {
-    if (entity == NULL || dead_animation_over(entity) == sfTrue)
+    if (entity == NULL || short_animation(entity) == STOP)
         return;
-    short_animation_loop(entity);
     if (entity->rect.left + COMBAT_ANIMATION[entity->id][entity->status]
         .frame_x + 1 > COMBAT_ANIMATION[entity->id][entity->status].x_max) {
         entity->rect.left = 0;
@@ -53,9 +47,8 @@ void anim_idle_field(combat_t *info)
     time = sfClock_getElapsedTime(info->clock);
     seconds = time.microseconds / 1000000.0;
     if (seconds > (ANIMATION_SPEED * info->index_clock)) {
-        for (int i = 0; i < NB_ENTITY_SQUAD * 2; ++i) {
+        for (int i = 0; i < NB_ENTITY_SQUAD * 2; ++i)
             move_rect_sprite_combat(info->field[i]);
-        }
-    info->index_clock += 1;
+        info->index_clock += 1;
     }
 }
