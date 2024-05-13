@@ -4,10 +4,12 @@
 ** File description:
 ** sprites.h
 */
-#include <SFML/Graphics.h>
 
 #ifndef SPRITES_H_
     #define SPRITES_H_
+    #include <SFML/Graphics.h>
+
+sfIntRect get_rect(int index, int offset);
 
 typedef struct sprite_s {
     sfSprite *sprite;
@@ -26,8 +28,8 @@ enum sprites {
 //Images paths
 static const char *IMG_PATH[] = {
     "assets/test_background.jpg",
-    "assets/menu_param.jpg",
-    "assets/cross.png",
+    "assets/menu_param.png",
+    "assets/Cross.png",
     "assets/cover.png"
 };
 
@@ -37,8 +39,8 @@ static const int SIZE_TAB = sizeof(IMG_PATH) / sizeof(char *);
 //fill with real .png/.jpg image size {x, y}
 static const int IMG_SIZE[][3] = {
     {1920, 1080},
-    {861, 404},
-    {360, 360},
+    {1920, 1317},
+    {50, 50},
     {1920, 1080}
 };
 
@@ -46,7 +48,7 @@ static const int IMG_SIZE[][3] = {
 //fill with the targeted size you want for the sprite {x, y}
 static const sfVector2f RESIZE[] = {
     {1920, 1080},
-    {861, 404},
+    {1371, 941},
     {50, 50},
     {1920, 1080}
 };
@@ -54,8 +56,8 @@ static const sfVector2f RESIZE[] = {
 //sprite position
 static const sfVector2f POSITION[] = {
     {0, 0},
-    {400, 200},
-    {1000, 500},
+    {274, 45},
+    {1500, 120},
     {0, 0}
 };
 

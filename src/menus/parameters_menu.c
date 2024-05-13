@@ -10,17 +10,6 @@
 #include "my.h"
 #include "game.h"
 
-sfIntRect get_rect(int index, int offset)
-{
-    sfIntRect rect;
-
-    rect.left = RESIZE[index].x * offset;
-    rect.top = 0;
-    rect.width = RESIZE[index].x;
-    rect.height = RESIZE[index].y;
-    return rect;
-}
-
 static void display_menu(sfRenderWindow *window, sprite_t *sprites)
 {
     sfRenderWindow_clear(window, sfBlack);
