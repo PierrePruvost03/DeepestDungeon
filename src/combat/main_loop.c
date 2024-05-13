@@ -17,11 +17,21 @@ sfBool is_combat_start(dungeon_t *dungeon, entity_t *player)
     return sfFalse;
 }
 
-static sfBool is_combat_finished(entity_t *player)
+static void set_rect_back_to_explo(combat_t *info)
 {
-    if (player->stats->HP + player->mod->HP <= 0)
-        return sfTrue;
-    return sfFalse;
+    for (int i = 0; i < NB_ENTITY_SQUAD * 2; ++i) {
+        if (info->field[i] != NULL)
+            info->field[i]->rect = (sfIntRect){0, 0, 32, 32};
+    }
+}
+
+static sfBool is_combat_finished(combat_t *info)
+{
+    for (int i = NB_ENTITY_SQUAD; i < NB_ENTITY_SQUAD * 2; ++i) {
+        if (info->field[i] != NULL && info->field[i]->status != DEAD)
+            return sfFalse;
+    }
+    return sfTrue;
 }
 
 static void free_combat(sprite_t *backgrond, combat_t *info)
@@ -66,7 +76,6 @@ static entity_t *set_random_monster_squad(void)
     return monster;
 }
 //TEST FIN
-
 static void next_turn(combat_t *info)
 {
     int highest_spd = 0;
@@ -76,9 +85,10 @@ static void next_turn(combat_t *info)
         info->played[info->turn] = PLAYED;
     }
     for (int i = 0; i < NB_ENTITY_SQUAD * 2; ++i) {
-        if (info->field[i] != NULL && info->field[i]->stats->SPD +
-            info->field[i]->mod->SPD > highest_spd && info->played[i] == WAIT) 
-            {
+        if (info->field[i] != NULL &&
+            info->field[i]->stats->SPD +
+            info->field[i]->mod->SPD > highest_spd &&
+            info->played[i] == WAIT) {
             index = i;
             highest_spd = info->field[i]->stats->SPD +
                 info->field[i]->mod->SPD;
@@ -97,7 +107,7 @@ void combat_loop(sfRenderWindow *window, entity_t *player)
     logs(INFO, "Combat loop start");
     next_turn(info);
     while (sfRenderWindow_isOpen(window) &&
-        is_combat_finished(player) != sfTrue) {
+        is_combat_finished(info) != sfTrue) {
         combat_event_manager(window, info);
         sfRenderWindow_clear(window, sfBlack);
         clock_restart(info);
@@ -106,5 +116,6 @@ void combat_loop(sfRenderWindow *window, entity_t *player)
         sfRenderWindow_display(window);
     }
     logs(INFO, "Combat loop end");
+    set_rect_back_to_explo(info);
     free_combat(background, info);
 }

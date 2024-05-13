@@ -31,20 +31,15 @@ static stats_t *set_stats(char *line)
     return stats;
 }
 
-static sfRectangleShape **set_spells(char *line)
+static int *set_spells(char *line)
 {
-    sfRectangleShape **spells = malloc(sizeof(sfRectangleShape *) * 4);
+    int *capa = malloc(sizeof(int) * 4);
+    char **line_arr = my_str_to_word_arr(line, ';');
 
-    for (int i = 0; i < 4; ++i) {
-        spells[i] = sfRectangleShape_create();
-        sfRectangleShape_setSize(spells[i],
-            (sfVector2f){CAPA_SQUARE_SIZE, CAPA_SQUARE_SIZE});
-        sfRectangleShape_setPosition(spells[i],
-            (sfVector2f){CAPA_SQUARE_POS_X + ((CAPA_SQUARE_SIZE +
-            CAPA_SQUARE_SPLIT) * i), CAPA_SQUARE_POS_Y});
-        sfRectangleShape_setFillColor(spells[i], sfRed);
+    for (int i = 0; line_arr[i] != NULL && i < 4; ++i) {
+        capa[i] = atoi(line_arr[i]);
     }
-    return spells;
+    return capa;
 }
 
 static void set_info_file(entity_t *entity, char **file)
@@ -55,7 +50,7 @@ static void set_info_file(entity_t *entity, char **file)
         if (strcmp(file[i], STATS_ENT) == 0 && file[i + 1] != NULL)
             entity->stats = set_stats(file[i + 1]);
         if (strcmp(file[i], CAPA_ENT) == 0 && file[i + 1] != NULL)
-            entity->spells = set_spells(file[i + 1]);
+            entity->capacities = set_spells(file[i + 1]);
     }
 }
 

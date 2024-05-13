@@ -57,6 +57,10 @@ void draw_combat(sfRenderWindow *window, combat_t *info, sprite_t *background);
 /* Animation */
 void anim_idle_field(combat_t *info);
 
+/* Status */
+sfBool is_alive(entity_t *entity);
+void change_sprite_action(entity_t *entity, int action);
+
 //////////////// ANIMATION ////////////////
 void anim_idle_field(combat_t *info);
 
@@ -67,12 +71,12 @@ enum combat_anim {
     IDLE,
     DEAD,
     HURT,
+    CAPA_1,
+    CAPA_2,
+    CAPA_3,
+    CAPA_4,
     WALK,
     RUN,
-    ATTACK_1,
-    ATTACK_2,
-    ATTACK_3,
-    SPECIAL
 };
 
 typedef struct animation_s {
@@ -80,7 +84,7 @@ typedef struct animation_s {
     int nb_anim;
     int x_max;
     int y_max;
-    double frame_x;
+    int frame_x;
 } animation_t;
 
 
@@ -90,12 +94,24 @@ static animation_t COMBAT_ANIMATION[7][NB_ANIMATION_ENTITY] = {
             4, 290, 86, 72},
         {"assets/characters/combat_sprites/knight/Dead.png",
             6, 480, 86, 72},
+        {"assets/characters/combat_sprites/knight/Hurt.png",
+            6, 480, 86, 72},
     },
     {
         {"assets/characters/combat_sprites/wizard_wanderer/Idle.png",
             8, 1024, 128, 128},
         {"assets/characters/combat_sprites/wizard_wanderer/Dead.png",
             4, 512, 128, 128},
+        {"assets/characters/combat_sprites/wizard_wanderer/Hurt.png",
+            4, 512, 128, 128},
+        {"assets/characters/combat_sprites/wizard_wanderer/Attack_1.png",
+            7, 896, 128, 128},
+        {"assets/characters/combat_sprites/wizard_wanderer/Attack_2.png",
+            9, 1152, 128, 128},
+        {"assets/characters/combat_sprites/wizard_wanderer/Magic_arrow.png",
+            6, 768, 128, 128},
+        {"assets/characters/combat_sprites/wizard_wanderer/Magic_sphere.png",
+            16, 2048, 128, 128},
     },
     {NULL},
     {NULL},
@@ -104,17 +120,31 @@ static animation_t COMBAT_ANIMATION[7][NB_ANIMATION_ENTITY] = {
             7, 896, 128, 128},
         {"assets/characters/combat_sprites/skeleton_warrior/Dead.png",
             4, 512, 128, 128},
+        {"assets/characters/combat_sprites/skeleton_warrior/Hurt.png",
+            2, 256, 128, 128},
+        {"assets/characters/combat_sprites/skeleton_warrior/Attack_1.png",
+            5, 640, 128, 128},
+        {"assets/characters/combat_sprites/skeleton_warrior/Attack_2.png",
+            6, 768, 128, 128},
     },
     {
         {"assets/characters/combat_sprites/skeleton_spearman/Idle.png",
             7, 896, 128, 128},
         {"assets/characters/combat_sprites/skeleton_spearman/Dead.png",
             5, 640, 128, 128},
+        {"assets/characters/combat_sprites/skeleton_spearman/Hurt.png",
+            3, 384, 128, 128},
+        {"assets/characters/combat_sprites/skeleton_spearman/Attack_1.png",
+            4, 512, 128, 128},
     },
     {
         {"assets/characters/combat_sprites/skeleton_archer/Idle.png",
             7, 896, 128, 128},
-        {"assets/characters/combat_sprites/skeleton_warrior/Dead.png",
+        {"assets/characters/combat_sprites/skeleton_archer/Dead.png",
+            5, 640, 128, 128},
+        {"assets/characters/combat_sprites/skeleton_archer/Hurt.png",
+            2, 256, 128, 128},
+        {"assets/characters/combat_sprites/skeleton_archer/Attack_1.png",
             5, 640, 128, 128},
     },
 };

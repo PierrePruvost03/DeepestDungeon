@@ -7,6 +7,16 @@
 #include "combat.h"
 #include "my.h"
 
+static void set_rect_to_combat(combat_t *info)
+{
+    for (int i = 0; i < NB_ENTITY_SQUAD * 2; ++i) {
+        if (info->field[i] != NULL)
+            info->field[i]->rect = (sfIntRect){0, 0,
+                COMBAT_ANIMATION[info->field[i]->id]->frame_x,
+                COMBAT_ANIMATION[info->field[i]->id]->y_max};
+    }
+}
+
 sprite_t *set_background(combat_t *info)
 {
     sprite_t *background = NULL;
@@ -80,6 +90,7 @@ combat_t *set_combat(entity_t *player, entity_t *monster)
     combat->index_clock = 0;
     combat->turn = -1;
     combat->played = set_played_indicator();
+    set_rect_to_combat(combat);
     logs(SUCCESS, "Combat set OK");
     return combat;
 }

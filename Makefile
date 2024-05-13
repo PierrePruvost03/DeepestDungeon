@@ -16,18 +16,20 @@ SRC	=	$(SRC_PATH)/game/launcher.c								\
 		$(SRC_PATH)/sprites/destroy.c							\
 		$(SRC_PATH)/display/display_game.c						\
 		$(SRC_PATH)/events/manage_events.c						\
-		$(SRC_PATH)/map_generation/get_map_from_file.c			\
-		$(SRC_PATH)/map_generation/setup_dungeon.c				\
-		$(SRC_PATH)/map_generation/links_maps.c					\
-		$(SRC_PATH)/entity_management/setting_entity.c			\
-		$(SRC_PATH)/entity_management/set_display_entity.c		\
-		$(SRC_PATH)/entity_management/add_entity_to_squad.c		\
-		$(SRC_PATH)/combat/main_loop.c							\
-		$(SRC_PATH)/combat/event/main_event.c					\
-		$(SRC_PATH)/combat/setup_combat.c						\
-		$(SRC_PATH)/combat/display_combat.c						\
-		$(SRC_PATH)/combat/animation/idle_animation.c			\
-		$(SRC_PATH)/combat/capacity/wizard_wanderer.c			\
+		$(SRC_PATH)/map_generation/get_map_from_file.c 			\
+		$(SRC_PATH)/map_generation/setup_dungeon.c 				\
+		$(SRC_PATH)/map_generation/links_maps.c 				\
+		$(SRC_PATH)/entity_management/setting_entity.c 			\
+		$(SRC_PATH)/entity_management/set_display_entity.c 		\
+		$(SRC_PATH)/entity_management/add_entity_to_squad.c 	\
+		$(SRC_PATH)/combat/main_loop.c 							\
+		$(SRC_PATH)/combat/status.c 							\
+		$(SRC_PATH)/combat/event/main_event.c 					\
+		$(SRC_PATH)/combat/setup_combat.c 						\
+		$(SRC_PATH)/combat/display_combat.c 					\
+		$(SRC_PATH)/combat/animation/idle_animation.c 			\
+		$(SRC_PATH)/combat/capacity/capa_interaction.c 			\
+		$(SRC_PATH)/combat/capacity/wizard_wanderer.c 			\
 		$(SRC_PATH)/menus/parameters_menu.c						\
 		$(SRC_PATH)/sprites/get_rect.c							\
 

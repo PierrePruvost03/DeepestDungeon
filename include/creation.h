@@ -12,7 +12,7 @@
     #define TOP status[1]
     #define RIGHT status[2]
     #define BOT status[3]
-    
+
 typedef enum status_e {
     NO_DOOR,
     MAY_DOOR,
