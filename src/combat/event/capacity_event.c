@@ -8,6 +8,34 @@
 #include "combat.h"
 #include "capacity.h"
 
+
+static void close_event(sfRenderWindow *window, sfEvent event)
+{
+    while (sfRenderWindow_pollEvent(window, &event))
+        if (event.type == sfEvtClosed)
+            sfRenderWindow_close(window);
+}
+
+static void interaction_display_loop(sfRenderWindow *window, combat_t *info)
+{
+    sfClock *clock_combat = sfClock_create();
+    sfTime time;
+    float seconds = 0;
+    sfEvent event;
+
+    while (sfRenderWindow_isOpen(window) && seconds < 3) {
+        time = sfClock_getElapsedTime(clock_combat);
+        seconds = time.microseconds / 1000000.0;
+        close_event(window, event);
+        sfRenderWindow_clear(window, sfBlack);
+        clock_restart(info);
+        anim_idle_field(info);
+        draw_combat(window, info);
+        sfRenderWindow_display(window);
+    }
+    sfClock_destroy(clock_combat);
+}
+
 static sfBool chose_focus(combat_t *info, int *focus)
 {
     int chosed = 0;
@@ -16,8 +44,7 @@ static sfBool chose_focus(combat_t *info, int *focus)
     return sfTrue;
 }
 
-
-void capacity_event(combat_t *info, int key)
+void capacity_event(sfRenderWindow *window, combat_t *info, int key)
 {
     int focus = 0;
 
@@ -26,4 +53,5 @@ void capacity_event(combat_t *info, int key)
             info->field[info->turn]->capacities[key - 3], key);
         next_turn(info);
     }
+    interaction_display_loop(window, info);
 }

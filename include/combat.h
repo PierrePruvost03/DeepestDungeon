@@ -35,6 +35,7 @@
 //////////////// STRUCTURE ////////////////
 
 typedef struct combat_s {
+    sprite_t *background;
     entity_t **field;
     int index_clock;
     sfClock *clock;
@@ -47,18 +48,19 @@ typedef struct combat_s {
 /* Main loop */
 void combat_loop(sfRenderWindow *window, entity_t *player);
 sfBool is_combat_start(dungeon_t *dungeon, entity_t *player);
-void next_turn(combat_t *info);
+void clock_restart(combat_t *info);
 
 /* Events */
 void combat_event_manager(sfRenderWindow *window, combat_t *info);
-void capacity_event(combat_t *info, int key);
+void capacity_event(sfRenderWindow *window, combat_t *info, int key);
+void next_turn(combat_t *info);
 
 /* Set up */
 combat_t *set_combat(entity_t *player, entity_t *monster);
-sprite_t *set_background(combat_t *info);
+sprite_t *set_background();
 
 /* Display */
-void draw_combat(sfRenderWindow *window, combat_t *info, sprite_t *background);
+void draw_combat(sfRenderWindow *window, combat_t *info);
 
 /* Animation */
 void anim_idle_field(combat_t *info);

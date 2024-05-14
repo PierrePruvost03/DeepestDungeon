@@ -14,16 +14,16 @@ static void combat_mouse_click(sfRenderWindow *window, combat_t *info)
 
 static void combat_keyboard_click(sfRenderWindow *window, combat_t *info)
 {
-    if (info->turn < NB_ENTITY_SQUAD)
+    if (info->turn >= NB_ENTITY_SQUAD)
         return;
     if (sfKeyboard_isKeyPressed(sfKeyA))
-        capacity_event(info, CAPA_1);
+        capacity_event(window, info, CAPA_1);
     if (sfKeyboard_isKeyPressed(sfKeyZ))
-        capacity_event(info, CAPA_2);
+        capacity_event(window, info, CAPA_2);
     if (sfKeyboard_isKeyPressed(sfKeyE))
-        capacity_event(info, CAPA_3);
+        capacity_event(window, info, CAPA_3);
     if (sfKeyboard_isKeyPressed(sfKeyR))
-        capacity_event(info, CAPA_4);
+        capacity_event(window, info, CAPA_4);
 }
 
 void combat_event_manager(sfRenderWindow *window, combat_t *info)

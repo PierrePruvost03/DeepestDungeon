@@ -33,18 +33,10 @@ typedef struct capa_s {
 
 static capa_t CAPACITY[] = {
     NULL,
-    {
-        &ww_attack_one,
-    },
-    {
-        &ww_attack_two,
-    },
-    {
-        &ww_attack_three,
-    },
-    {
-        &ww_attack_four,
-    },
+    {&ww_attack_one},
+    {&ww_attack_two},
+    {&ww_attack_three},
+    {&ww_attack_four},
 };
 
 #endif

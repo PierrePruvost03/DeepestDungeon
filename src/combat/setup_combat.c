@@ -17,7 +17,7 @@ static void set_rect_to_combat(combat_t *info)
     }
 }
 
-sprite_t *set_background(combat_t *info)
+sprite_t *set_background()
 {
     sprite_t *background = NULL;
 
@@ -83,6 +83,7 @@ combat_t *set_combat(entity_t *player, entity_t *monster)
     combat_t *combat = malloc(sizeof(combat_t));
 
     logs(INFO, "Setting combat info...");
+    combat->background = set_background();
     combat->field = malloc(sizeof(entity_t) * NB_ENTITY_SQUAD * 2);
     set_field_player(combat, player);
     set_field_monster(combat, monster);

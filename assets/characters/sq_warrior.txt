@@ -1,0 +1,6 @@
+##name
+Squeletton Warrior
+##stats
+4;15;2;1;75;0
+##capacity
+1;2;3;4

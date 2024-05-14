@@ -31,9 +31,9 @@ static char *ENTITY_INFO_FILEPATH[] = {
     "assets/characters/wizard_wanderer.txt",
     "assets/characters/assassin.txt",
     "assets/characters/archer.txt",
-    "assets/characters/knight.txt",
-    "assets/characters/knight.txt",
-    "assets/characters/knight.txt"
+    "assets/characters/sq_warrior.txt",
+    "assets/characters/sq_spear.txt",
+    "assets/characters/sq_arc.txt"
 };
 
 static char *ENTITY_EXPLO_SPRITE_FILEPATH[] = {

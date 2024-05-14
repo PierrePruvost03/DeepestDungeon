@@ -21,8 +21,8 @@ static void draw_filed_entity(sfRenderWindow *window, combat_t *info)
         }
 }
 
-void draw_combat(sfRenderWindow *window, combat_t *info, sprite_t *background)
+void draw_combat(sfRenderWindow *window, combat_t *info)
 {
-    sfRenderWindow_drawSprite(window, background->sprite, NULL);
+    sfRenderWindow_drawSprite(window, info->background->sprite, NULL);
     draw_filed_entity(window, info);
 }
