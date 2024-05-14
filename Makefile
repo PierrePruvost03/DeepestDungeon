@@ -32,6 +32,7 @@ SRC	=	$(SRC_PATH)/game/launcher.c								\
 		$(SRC_PATH)/combat/capacity/capa_interaction.c 			\
 		$(SRC_PATH)/combat/capacity/wizard_wanderer.c 			\
 		$(SRC_PATH)/menus/parameters_menu.c						\
+		$(SRC_PATH)/sprites/get_rect.c							\
 
 ## NORMAL COMPILATION OBJECTS
 OBJ	=	$(SRC:.c=.o) $(MAIN:.c=.o)
