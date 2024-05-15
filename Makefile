@@ -23,12 +23,12 @@ SRC	=	$(SRC_PATH)/game/launcher.c								\
 		$(SRC_PATH)/entity_management/set_display_entity.c 		\
 		$(SRC_PATH)/entity_management/add_entity_to_squad.c 	\
 		$(SRC_PATH)/combat/main_loop.c 							\
-		$(SRC_PATH)/combat/status.c 							\
+		$(SRC_PATH)/combat/combat_info.c 						\
+		$(SRC_PATH)/combat/setup_combat.c 						\
 		$(SRC_PATH)/combat/event/main_event.c 					\
 		$(SRC_PATH)/combat/event/capacity_event.c 				\
 		$(SRC_PATH)/combat/event/turn_management.c				\
-		$(SRC_PATH)/combat/setup_combat.c 						\
-		$(SRC_PATH)/combat/display_combat.c 					\
+		$(SRC_PATH)/combat/displays/display_combat.c 			\
 		$(SRC_PATH)/combat/animation/combat_animation.c 		\
 		$(SRC_PATH)/combat/capacity/capa_interaction.c 			\
 		$(SRC_PATH)/combat/capacity/wizard_wanderer.c 			\

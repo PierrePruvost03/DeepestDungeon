@@ -7,33 +7,12 @@
 #include "my.h"
 #include "combat.h"
 
-sfBool is_combat_start(dungeon_t *dungeon, entity_t *player)
-{
-    if (dungeon->maps[dungeon->id_actuall_map]->
-        map[player->pos[1]][player->pos[0]] == MAP_MONSTER) {
-        logs(INFO, "Combat starting...");
-        return sfTrue;
-    }
-    return sfFalse;
-}
-
 static void set_rect_back_to_explo(combat_t *info)
 {
     for (int i = 0; i < NB_ENTITY_SQUAD * 2; ++i) {
         if (info->field[i] != NULL)
             info->field[i]->rect = (sfIntRect){0, 0, 32, 32};
     }
-}
-
-static sfBool is_combat_finished(combat_t *info, entity_t *player)
-{
-    if (player->status == DEAD)
-        return sfTrue;
-    for (int i = NB_ENTITY_SQUAD; i < NB_ENTITY_SQUAD * 2; ++i) {
-        if (info->field[i] != NULL && info->field[i]->status != DEAD)
-            return sfFalse;
-    }
-    return sfTrue;
 }
 
 static void free_combat(combat_t *info)

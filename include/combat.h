@@ -47,16 +47,12 @@ typedef struct combat_s {
 
 /* Main loop */
 void combat_loop(sfRenderWindow *window, entity_t *player);
-sfBool is_combat_start(dungeon_t *dungeon, entity_t *player);
 void clock_restart(combat_t *info);
 
 /* Events */
 void combat_event_manager(sfRenderWindow *window, combat_t *info);
 void capacity_event(sfRenderWindow *window, combat_t *info, int key);
 void next_turn(combat_t *info);
-void draw_turn_entity(sfRenderWindow *window, combat_t *info);
-void display_damage_hit(sfRenderWindow *window, combat_t *info,
-    int hit, sfBool crit);
 
 /* Set up */
 combat_t *set_combat(entity_t *player, entity_t *monster);
@@ -64,14 +60,19 @@ sprite_t *set_background(void);
 
 /* Display */
 void draw_combat(sfRenderWindow *window, combat_t *info);
+void draw_turn_entity(sfRenderWindow *window, combat_t *info);
+void display_damage_hit(sfRenderWindow *window, combat_t *info,
+    int hit, sfBool crit);
 
 /* Animation */
 void anim_idle_field(combat_t *info);
 void hit_animation(combat_t *info, int focus);
 
-/* Status */
+/* Combat Info */
 sfBool is_alive(entity_t *entity);
 void change_sprite_action(entity_t *entity, int action);
+sfBool is_combat_start(dungeon_t *dungeon, entity_t *player);
+sfBool is_combat_finished(combat_t *info, entity_t *player);
 
 //////////////// ANIMATION ////////////////
 

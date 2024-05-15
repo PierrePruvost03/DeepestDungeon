@@ -37,7 +37,7 @@ void sqw_attack_three(combat_t *info, int self, int focus)
 
 void sqw_attack_four(combat_t *info, int self, int focus)
 {
-    for (int i = NB_ENTITY_SQUAD; i < NB_ENTITY_SQUAD * 2; ++i) {
+    for (int i = 0; i < NB_ENTITY_SQUAD; ++i) {
         if (info->field[i] != NULL && info->field[i]->status != DEAD) {
             info->field[i]->mod->HP -= 2;
             hit_animation(info, i);
