@@ -25,4 +25,5 @@ void draw_combat(sfRenderWindow *window, combat_t *info)
 {
     sfRenderWindow_drawSprite(window, info->background->sprite, NULL);
     draw_filed_entity(window, info);
+    draw_turn_entity(window, info);
 }

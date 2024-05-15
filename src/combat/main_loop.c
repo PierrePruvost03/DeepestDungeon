@@ -25,8 +25,10 @@ static void set_rect_back_to_explo(combat_t *info)
     }
 }
 
-static sfBool is_combat_finished(combat_t *info)
+static sfBool is_combat_finished(combat_t *info, entity_t *player)
 {
+    if (player->status == DEAD)
+        return sfTrue;
     for (int i = NB_ENTITY_SQUAD; i < NB_ENTITY_SQUAD * 2; ++i) {
         if (info->field[i] != NULL && info->field[i]->status != DEAD)
             return sfFalse;
@@ -85,10 +87,10 @@ void combat_loop(sfRenderWindow *window, entity_t *player)
     logs(INFO, "Combat loop start");
     next_turn(info);
     while (sfRenderWindow_isOpen(window) &&
-        is_combat_finished(info) != sfTrue) {
+        is_combat_finished(info, player) != sfTrue) {
         combat_event_manager(window, info);
         if (info->turn >= NB_ENTITY_SQUAD)
-            capacity_event(window, info, CAPA_1);
+            capacity_event(window, info, arc4random() % 4 + 3);
         sfRenderWindow_clear(window, sfBlack);
         clock_restart(info);
         anim_idle_field(info);

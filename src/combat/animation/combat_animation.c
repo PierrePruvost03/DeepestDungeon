@@ -22,6 +22,16 @@ static int short_animation(entity_t *entity)
     return CONTINUE;
 }
 
+void hit_animation(combat_t *info, int focus)
+{
+    if (info->field[focus]->status != DEAD) {
+        if (is_alive(info->field[focus]) == sfFalse)
+            change_sprite_action(info->field[focus], DEAD);
+        else
+            change_sprite_action(info->field[focus], HURT);
+    }
+}
+
 static void move_rect_sprite_combat(entity_t *entity)
 {
     if (entity == NULL || short_animation(entity) == STOP)
@@ -52,3 +62,4 @@ void anim_idle_field(combat_t *info)
         info->index_clock += 1;
     }
 }
+

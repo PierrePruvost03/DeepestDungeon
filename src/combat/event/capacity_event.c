@@ -23,7 +23,7 @@ static void interaction_display_loop(sfRenderWindow *window, combat_t *info)
     float seconds = 0;
     sfEvent event;
 
-    while (sfRenderWindow_isOpen(window) && seconds < 3) {
+    while (sfRenderWindow_isOpen(window) && seconds < 2.2) {
         time = sfClock_getElapsedTime(clock_combat);
         seconds = time.microseconds / 1000000.0;
         close_event(window, event);
@@ -31,6 +31,7 @@ static void interaction_display_loop(sfRenderWindow *window, combat_t *info)
         clock_restart(info);
         anim_idle_field(info);
         draw_combat(window, info);
+        display_damage_hit(window, info, 5, sfFalse);
         sfRenderWindow_display(window);
     }
     sfClock_destroy(clock_combat);
@@ -51,7 +52,7 @@ void capacity_event(sfRenderWindow *window, combat_t *info, int key)
     if (chose_focus(info, &focus) == sfTrue) {
         launch_capacity(info, focus,
             info->field[info->turn]->capacities[key - 3], key);
+        interaction_display_loop(window, info);
         next_turn(info);
     }
-    interaction_display_loop(window, info);
 }

@@ -38,7 +38,7 @@ void ww_attack_four(combat_t *info, int self, int focus)
 {
     for (int i = NB_ENTITY_SQUAD; i < NB_ENTITY_SQUAD * 2; ++i) {
         if (info->field[i] != NULL && info->field[i]->status != DEAD) {
-            info->field[i]->mod->HP -= 2;
+            info->field[i]->mod->HP -= 3;
             hit_animation(info, i);
         }
     }

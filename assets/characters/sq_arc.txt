@@ -3,4 +3,4 @@ Squeletton Archer
 ##stats
 8;8;3;1;80;0
 ##capacity
-1;2;3;4
+5;6;7;8
