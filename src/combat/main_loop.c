@@ -7,16 +7,6 @@
 #include "my.h"
 #include "combat.h"
 
-sfBool is_combat_start(dungeon_t *dungeon, entity_t *player)
-{
-    if (dungeon->maps[dungeon->id_actuall_map]->
-        map[player->pos[1]][player->pos[0]] == MAP_MONSTER) {
-        logs(INFO, "Combat starting...");
-        return sfTrue;
-    }
-    return sfFalse;
-}
-
 static void set_rect_back_to_explo(combat_t *info)
 {
     for (int i = 0; i < NB_ENTITY_SQUAD * 2; ++i) {
@@ -25,23 +15,18 @@ static void set_rect_back_to_explo(combat_t *info)
     }
 }
 
-static sfBool is_combat_finished(combat_t *info)
+static void free_combat(combat_t *info)
 {
-    return sfFalse;
-}
-
-static void free_combat(sprite_t *backgrond, combat_t *info)
-{
-    sfSprite_destroy(backgrond->sprite);
-    sfTexture_destroy(backgrond->texture);
-    free(backgrond);
+    sfSprite_destroy(info->background->sprite);
+    sfTexture_destroy(info->background->texture);
+    free(info->background);
     free(info->field);
     free(info->played);
     sfClock_destroy(info->clock);
     free(info);
 }
 
-static void clock_restart(combat_t *info)
+void clock_restart(combat_t *info)
 {
     sfTime time;
     float seconds;
@@ -72,46 +57,26 @@ static entity_t *set_random_monster_squad(void)
     return monster;
 }
 //TEST FIN
-static void next_turn(combat_t *info)
-{
-    int highest_spd = 0;
-    int index = 0;
-
-    if (info->turn != -1) {
-        info->played[info->turn] = PLAYED;
-    }
-    for (int i = 0; i < NB_ENTITY_SQUAD * 2; ++i) {
-        if (info->field[i] != NULL &&
-            info->field[i]->stats->SPD +
-            info->field[i]->mod->SPD > highest_spd &&
-            info->played[i] == WAIT) {
-            index = i;
-            highest_spd = info->field[i]->stats->SPD +
-                info->field[i]->mod->SPD;
-        }
-    }
-    logs(INFO, "Next turn...");
-    info->turn = index;
-}
 
 void combat_loop(sfRenderWindow *window, entity_t *player)
 {
     entity_t *monster = set_random_monster_squad();
     combat_t *info = set_combat(player, monster);
-    sprite_t *background = set_background(info);
 
     logs(INFO, "Combat loop start");
     next_turn(info);
     while (sfRenderWindow_isOpen(window) &&
-        is_combat_finished(info) != sfTrue) {
+        is_combat_finished(info, player) != sfTrue) {
         combat_event_manager(window, info);
+        if (info->turn >= NB_ENTITY_SQUAD)
+            capacity_event(window, info, arc4random() % 4 + 3);
         sfRenderWindow_clear(window, sfBlack);
         clock_restart(info);
         anim_idle_field(info);
-        draw_combat(window, info, background);
+        draw_combat(window, info);
         sfRenderWindow_display(window);
     }
     logs(INFO, "Combat loop end");
     set_rect_back_to_explo(info);
-    free_combat(background, info);
+    free_combat(info);
 }

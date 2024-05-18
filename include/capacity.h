@@ -12,10 +12,23 @@
 
 //////////////// FUNCTIONS ////////////////
 
+/* Capacity interaction */
+void launch_capacity(combat_t *info, int focus, int capacity_index,
+    int capa_id);
+
+//////////////// CAPACITIES ////////////////
+
+/* Wizard Wanderer */
 void ww_attack_one(combat_t *info, int self, int focus);
 void ww_attack_two(combat_t *info, int self, int focus);
 void ww_attack_three(combat_t *info, int self, int focus);
 void ww_attack_four(combat_t *info, int self, int focus);
+
+/* Squeletton Warrior */
+void sqw_basic_attack(combat_t *info, int self, int focus);
+void sqw_attack_two(combat_t *info, int self, int focus);
+void sqw_attack_three(combat_t *info, int self, int focus);
+void sqw_attack_four(combat_t *info, int self, int focus);
 
 //////////////// STRUCTURE ////////////////
 
@@ -25,20 +38,16 @@ typedef struct capa_s {
 
 //////////////// ARRAY ////////////////
 
-capa_t CAPACITY[] = {
+static capa_t CAPACITY[] = {
     NULL,
-    {
-        &ww_attack_one,
-    },
-    {
-        &ww_attack_two,
-    },
-    {
-        &ww_attack_three,
-    },
-    {
-        &ww_attack_four,
-    },
+    {&ww_attack_one},
+    {&ww_attack_two},
+    {&ww_attack_three},
+    {&ww_attack_four},
+    {&sqw_basic_attack},
+    {&sqw_attack_two},
+    {&sqw_attack_three},
+    {&sqw_attack_four},
 };
 
 #endif

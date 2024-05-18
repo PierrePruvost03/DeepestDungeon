@@ -6,7 +6,29 @@
 */
 
 #include "combat.h"
+#include "my.h"
 #include <stdbool.h>
+
+sfBool is_combat_finished(combat_t *info, entity_t *player)
+{
+    if (player->status == DEAD)
+        return sfTrue;
+    for (int i = NB_ENTITY_SQUAD; i < NB_ENTITY_SQUAD * 2; ++i) {
+        if (info->field[i] != NULL && info->field[i]->status != DEAD)
+            return sfFalse;
+    }
+    return sfTrue;
+}
+
+sfBool is_combat_start(dungeon_t *dungeon, entity_t *player)
+{
+    if (dungeon->maps[dungeon->id_actuall_map]->
+        map[player->pos[1]][player->pos[0]] == MAP_MONSTER) {
+        logs(INFO, "Combat starting...");
+        return sfTrue;
+    }
+    return sfFalse;
+}
 
 void change_sprite_action(entity_t *entity, int action)
 {

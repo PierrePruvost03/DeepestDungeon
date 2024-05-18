@@ -14,14 +14,16 @@ static void combat_mouse_click(sfRenderWindow *window, combat_t *info)
 
 static void combat_keyboard_click(sfRenderWindow *window, combat_t *info)
 {
-    int focus = 4;
-
-    if (sfKeyboard_isKeyPressed(sfKeyA)) {
-        CAPACITY[1].func(info, info->turn, focus);
-        if (is_alive(info->field[focus]) == sfFalse &&
-            info->field[focus]->status != DEAD)
-            change_sprite_action(info->field[focus], DEAD);
-    }
+    if (info->turn >= NB_ENTITY_SQUAD)
+        return;
+    if (sfKeyboard_isKeyPressed(sfKeyA))
+        capacity_event(window, info, CAPA_1);
+    if (sfKeyboard_isKeyPressed(sfKeyZ))
+        capacity_event(window, info, CAPA_2);
+    if (sfKeyboard_isKeyPressed(sfKeyE))
+        capacity_event(window, info, CAPA_3);
+    if (sfKeyboard_isKeyPressed(sfKeyR))
+        capacity_event(window, info, CAPA_4);
 }
 
 void combat_event_manager(sfRenderWindow *window, combat_t *info)

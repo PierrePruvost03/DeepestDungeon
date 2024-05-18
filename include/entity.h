@@ -33,9 +33,9 @@ static char *ENTITY_INFO_FILEPATH[] = {
     "assets/characters/wizard_wanderer.txt",
     "assets/characters/assassin.txt",
     "assets/characters/archer.txt",
-    "assets/characters/knight.txt",
-    "assets/characters/knight.txt",
-    "assets/characters/knight.txt"
+    "assets/characters/sq_warrior.txt",
+    "assets/characters/sq_spear.txt",
+    "assets/characters/sq_arc.txt"
 };
 
 static char *ENTITY_EXPLO_SPRITE_FILEPATH[] = {
@@ -61,12 +61,12 @@ enum item_type {
 ///////// STATS /////////
 
 typedef struct stats_s {
-    int ATK;
-    int HP;
-    int SPD;
-    int CRT;
-    int PRE;
-    int PRO;
+    int ATK;    /*Attack*/
+    int HP;     /*Health*/
+    int SPD;    /*Speed*/
+    int CRT;    /*Critical chance*/
+    int PRE;    /*Precision*/
+    int PRO;    /*Protection*/
 } stats_t;
 
 ///////// EQUIPEMENT /////////
@@ -85,6 +85,7 @@ typedef struct equipment_s {
 
 ///////// ENTITY /////////
 
+/* Structure for the entity */
 typedef struct entity_s {
     int id;
     sprite_t *display[2];
@@ -95,6 +96,7 @@ typedef struct entity_s {
     stats_t *stats;
     stats_t *mod;
     sfRectangleShape **spells;
+    int *capacities;
     equipment_t *equipment;
     struct entity_s **squad;
     int orientation;
