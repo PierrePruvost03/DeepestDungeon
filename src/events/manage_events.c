@@ -23,6 +23,8 @@ static maps_t *get_actual_map(dungeon_t *dungeon)
 
 static void run_rect_sprite(entity_t *entity, sfRenderWindow *window, dungeon_t *dungeon, sprite_t *sprite)
 {
+    maps_t *map = get_actual_map(dungeon);
+
     for (size_t i = 0; i < 6; i++) {
         if (entity->rect.left + 64 > 336)
             entity->rect.left = 16;
@@ -31,6 +33,12 @@ static void run_rect_sprite(entity_t *entity, sfRenderWindow *window, dungeon_t 
         sfSprite_setTextureRect(entity->display[EXPLO_STATE]->sprite,
             entity->rect);
         usleep(100000);
+        if (entity->orientation == RIGHT)
+            dungeon->rect.left = (entity->pos[0] * MAP_SQUARE) - (35 - (7 * i));
+        else
+            dungeon->rect.left = (entity->pos[0] * MAP_SQUARE) + (35 - (7 * i));
+        dungeon->rect.top = entity->pos[1] * MAP_SQUARE;
+        sfSprite_setTextureRect(dungeon->display->sprite, dungeon->rect);
         sfRenderWindow_drawSprite(window, sprite[TEST_BACKGROUND].sprite, NULL);
         sfRenderWindow_drawSprite(window, dungeon->display->sprite, NULL);
         sfRenderWindow_drawSprite(window, entity->display[EXPLO_STATE]->sprite,
