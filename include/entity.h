@@ -101,6 +101,7 @@ typedef struct entity_s {
     equipment_t *equipment;
     struct entity_s **squad;
     int orientation;
+    sfClock *clock;
 } entity_t;
 
 ///////// FUNCTIONS /////////

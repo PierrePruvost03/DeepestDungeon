@@ -30,7 +30,7 @@ static void run_rect_sprite(entity_t *entity, sfRenderWindow *window, dungeon_t 
             entity->rect.left += 64;
         sfSprite_setTextureRect(entity->display[EXPLO_STATE]->sprite,
             entity->rect);
-        usleep(50000);
+        usleep(100000);
         sfRenderWindow_drawSprite(window, sprite[TEST_BACKGROUND].sprite, NULL);
         sfRenderWindow_drawSprite(window, dungeon->display->sprite, NULL);
         sfRenderWindow_drawSprite(window, entity->display[EXPLO_STATE]->sprite,

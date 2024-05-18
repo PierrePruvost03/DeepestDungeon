@@ -130,6 +130,23 @@ static void change_map(dungeon_t *dungeon, entity_t *player)
         get_sprite_map_test(dungeon, player);
     }
 }
+
+static void move_display_player(sfRenderWindow *window, entity_t *player)
+{
+    sfTime time;
+
+    time = sfClock_getElapsedTime(player->clock);
+    if (time.microseconds > 500000) {
+        if (player->rect.left + 32 > 96)
+            player->rect.left = 0;
+        else
+            player->rect.left += 32;
+        sfSprite_setTextureRect(player->display[EXPLO_STATE]->sprite,
+            player->rect);
+        sfClock_restart(player->clock);
+    }
+    sfRenderWindow_drawSprite(window, player->display[EXPLO_STATE]->sprite, NULL);
+}
 ///////////////////TEST FIN//////////////////////
 int game(sfRenderWindow *window, sprite_t *sprites, entity_t *player)
 {
@@ -144,8 +161,7 @@ int game(sfRenderWindow *window, sprite_t *sprites, entity_t *player)
         //TESTS//
         change_map(dungeon, player);
         sfRenderWindow_drawSprite(window, dungeon->display->sprite, NULL);
-        sfRenderWindow_drawSprite(window, player->display[EXPLO_STATE]->sprite,
-            NULL);
+        move_display_player(window, player);
         /////////
         sfRenderWindow_display(window);
         sfRenderWindow_clear(window, sfBlack);
