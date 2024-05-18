@@ -107,6 +107,7 @@ static entity_t *set_entity(char **file, int entity_enum)
     set_entity_sprite_combat(entity, entity_enum);
     entity->pos = malloc(sizeof(int) * 2);
     entity->squad = set_entity_squad(entity);
+    entity->orientation = RIGHT;
     return entity;
 }
 

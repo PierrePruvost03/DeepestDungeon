@@ -15,6 +15,8 @@
 //Sprite for entitys
     #define EXPLO_STATE 0
     #define COMBAT_STATE 1
+    #define LEFT 0
+    #define RIGHT 1
 
 enum entity {
     KNIGHT = 0,
@@ -37,8 +39,8 @@ static char *ENTITY_INFO_FILEPATH[] = {
 };
 
 static char *ENTITY_EXPLO_SPRITE_FILEPATH[] = {
-    "assets/Heroes/Knight/knight-idle-right.png",
-    "assets/Heroes/Knight/knight-idle-right.png",
+    "assets/Heroes/Knight/knight-run-left.png",
+    "assets/Heroes/Knight/knight-run-right.png",
     "assets/Heroes/Knight/knight-idle-right.png",
     "assets/Heroes/Knight/knight-idle-right.png",
     "assets/Heroes/Knight/knight-idle-right.png",
@@ -95,6 +97,7 @@ typedef struct entity_s {
     sfRectangleShape **spells;
     equipment_t *equipment;
     struct entity_s **squad;
+    int orientation;
 } entity_t;
 
 ///////// FUNCTIONS /////////
