@@ -21,7 +21,7 @@ static maps_t *get_actual_map(dungeon_t *dungeon)
     return NULL;
 }
 
-static void new_move_rect_sprite(entity_t *entity, sfRenderWindow *window, dungeon_t *dungeon, sprite_t *sprite)
+static void run_rect_sprite(entity_t *entity, sfRenderWindow *window, dungeon_t *dungeon, sprite_t *sprite)
 {
     for (size_t i = 0; i < 6; i++) {
         if (entity->rect.left + 64 > 336)
@@ -47,33 +47,54 @@ static void movement_key(entity_t *player, sfRenderWindow *w, dungeon_t *dungeon
     if (sfKeyboard_isKeyPressed(sfKeyZ)) {
         if (player->pos[1] > 0 && map->map[player->pos[1] - 1][player->pos[0]] != 'X') {
             player->pos[1] -= 1;
+            player->rect = (sfIntRect){16, 0, 32, 32};
+            sfSprite_setTextureRect(player->display[EXPLO_STATE]->sprite,
+                player->rect);
+            player->display[EXPLO_STATE]->texture = sfTexture_createFromFile(ENTITY_EXPLO_SPRITE_FILEPATH[player->orientation], NULL);
+            sfSprite_setTexture(player->display[EXPLO_STATE]->sprite, player->display[EXPLO_STATE]->texture, sfTrue);
+            run_rect_sprite(player, w, dungeon, sprite);
         }
-        new_move_rect_sprite(player, w, dungeon, sprite);
     }
     if (sfKeyboard_isKeyPressed(sfKeyS)) {
         if (player->pos[1] < 19 && map->map[player->pos[1] + 1][player->pos[0]] != 'X') {
             player->pos[1] += 1;
+            player->rect = (sfIntRect){16, 0, 32, 32};
+            sfSprite_setTextureRect(player->display[EXPLO_STATE]->sprite,
+                player->rect);
+            player->display[EXPLO_STATE]->texture = sfTexture_createFromFile(ENTITY_EXPLO_SPRITE_FILEPATH[player->orientation], NULL);
+            sfSprite_setTexture(player->display[EXPLO_STATE]->sprite, player->display[EXPLO_STATE]->texture, sfTrue);
+            run_rect_sprite(player, w, dungeon, sprite);
         }
-        new_move_rect_sprite(player, w, dungeon, sprite);
     }
     if (sfKeyboard_isKeyPressed(sfKeyQ)) {
         if (player->pos[0] > 0 && map->map[player->pos[1]][player->pos[0] - 1] != 'X') {
             player->pos[0] -= 1;
             player->orientation = LEFT;
+            player->rect = (sfIntRect){16, 0, 32, 32};
+            sfSprite_setTextureRect(player->display[EXPLO_STATE]->sprite,
+                player->rect);
             player->display[EXPLO_STATE]->texture = sfTexture_createFromFile(ENTITY_EXPLO_SPRITE_FILEPATH[LEFT], NULL);
             sfSprite_setTexture(player->display[EXPLO_STATE]->sprite, player->display[EXPLO_STATE]->texture, sfTrue);
+            run_rect_sprite(player, w, dungeon, sprite);
         }
-        new_move_rect_sprite(player, w, dungeon, sprite);
     }
     if (sfKeyboard_isKeyPressed(sfKeyD)) {
         if (player->pos[0] < 19 && map->map[player->pos[1]][player->pos[0] + 1] != 'X') {
             player->pos[0] += 1;
             player->orientation = RIGHT;
+            player->rect = (sfIntRect){16, 0, 32, 32};
+            sfSprite_setTextureRect(player->display[EXPLO_STATE]->sprite,
+                player->rect);
             player->display[EXPLO_STATE]->texture = sfTexture_createFromFile(ENTITY_EXPLO_SPRITE_FILEPATH[RIGHT], NULL);
             sfSprite_setTexture(player->display[EXPLO_STATE]->sprite, player->display[EXPLO_STATE]->texture, sfTrue);
+            run_rect_sprite(player, w, dungeon, sprite);
         }
-        new_move_rect_sprite(player, w, dungeon, sprite);
     }
+    player->display[EXPLO_STATE]->texture = sfTexture_createFromFile(ENTITY_EXPLO_SPRITE_FILEPATH[IDLE_EXPLO + player->orientation], NULL);
+    sfSprite_setTexture(player->display[EXPLO_STATE]->sprite, player->display[EXPLO_STATE]->texture, sfTrue);
+    player->rect = (sfIntRect){0, 0, 32, 32};
+    sfSprite_setTextureRect(player->display[EXPLO_STATE]->sprite,
+        player->rect);
 }
 
 static void manage_keyboard_click(sfRenderWindow *window, sprite_t *sprites,

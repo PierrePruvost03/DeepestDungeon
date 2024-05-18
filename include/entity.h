@@ -17,6 +17,7 @@
     #define COMBAT_STATE 1
     #define LEFT 0
     #define RIGHT 1
+    #define IDLE_EXPLO 2
 
 enum entity {
     KNIGHT = 0,
@@ -41,7 +42,7 @@ static char *ENTITY_INFO_FILEPATH[] = {
 static char *ENTITY_EXPLO_SPRITE_FILEPATH[] = {
     "assets/Heroes/Knight/knight-run-left.png",
     "assets/Heroes/Knight/knight-run-right.png",
-    "assets/Heroes/Knight/knight-idle-right.png",
+    "assets/Heroes/Knight/knight-idle-left.png",
     "assets/Heroes/Knight/knight-idle-right.png",
     "assets/Heroes/Knight/knight-idle-right.png",
     "assets/Heroes/Knight/knight-idle-right.png",
