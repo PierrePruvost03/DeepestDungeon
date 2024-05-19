@@ -23,7 +23,7 @@ static maps_t *get_actual_map(dungeon_t *dungeon)
 
 static void set_rect_entity(entity_t *p)
 {
-    p->rect = (sfIntRect){16, 0, 32, 32};
+    p->rect = (sfIntRect){16, 32, 32, 32};
     sfSprite_setTextureRect(p->display[EXPLO_STATE]->sprite,
         p->rect);
     p->display[EXPLO_STATE]->texture = sfTexture_createFromFile(
