@@ -17,6 +17,8 @@
     #define COMBAT_STATE 1
     #define LEFT 0
     #define RIGHT 1
+    #define UP 2
+    #define DOWN 3
     #define IDLE_EXPLO 2
 
 enum entity {
@@ -101,6 +103,7 @@ typedef struct entity_s {
     equipment_t *equipment;
     struct entity_s **squad;
     int orientation;
+    int movement;
     sfClock *clock;
 } entity_t;
 
