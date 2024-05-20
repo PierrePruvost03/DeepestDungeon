@@ -7,6 +7,7 @@
 #include "sprites.h"
 #include <unistd.h>
 #include <stdlib.h>
+#include <stdbool.h>
 #include <SFML/Graphics.h>
 
 #ifndef PLAYER_H_
@@ -105,6 +106,7 @@ typedef struct pnj_s {
     char *name;
     int id;
     int id_room;
+    bool is_talking;
     int status_quest;
     char **dialogue;
     int dialogue_line;

@@ -30,4 +30,7 @@ void event_listener(sfRenderWindow *window, sprite_t *sprites,
 //menus
 void parameters(sfRenderWindow *window, sprite_t *sprites);
 
+//utils
+maps_t *get_actual_map(dungeon_t *dungeon);
+
 #endif

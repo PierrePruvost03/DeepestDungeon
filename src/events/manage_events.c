@@ -9,7 +9,7 @@
 #include "combat.h"
 #include "sprites.h"
 
-static maps_t *get_actual_map(dungeon_t *dungeon)
+maps_t *get_actual_map(dungeon_t *dungeon)
 {
     maps_t *looking = NULL;
 

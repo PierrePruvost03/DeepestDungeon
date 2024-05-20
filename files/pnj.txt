@@ -1,4 +1,4 @@
 Salut;
 Help;
-Please;
+Please (y or n);
 Patrick

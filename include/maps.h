@@ -5,6 +5,7 @@
 ** maps.h
 */
 #include "sprites.h"
+#include "entity.h"
 
 #ifndef MAPS_H_
     #define MAPS_H_

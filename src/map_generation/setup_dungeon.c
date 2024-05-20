@@ -63,7 +63,7 @@ static void pars_pnj_file(pnj_t *pnj)
         return;
     if (read(fd, buff, s.st_size) == -1) {
         free(buff);
-        return (NULL);
+        return;
     }
     buff[s.st_size] = '\0';
     close(fd);
@@ -93,6 +93,7 @@ static text_t *set_text(void)
     sfText_setFont(text->text, font);
     sfText_setColor(text->text, sfBlack);
     sfText_setCharacterSize(text->text, 15);
+    text->sprite = set_sprite_txt();
     return text;
 }
 
@@ -102,10 +103,10 @@ static void add_pnj(pnj_t *pnj, int i)
     pnj->id_room = -1;
     pnj->status_quest = NOT_DONE;
     pnj->dialogue_line = 0;
+    pnj->is_talking = false;
     pnj->pos[0] = -1;
     pnj->pos[1] = -1;
     pnj->rect = (sfIntRect){0, 0, 32, 32};
-    pnj->display = set_sprite_txt();
     pnj->text = set_text();
     pars_pnj_file(pnj);
 }
