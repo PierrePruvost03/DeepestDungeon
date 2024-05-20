@@ -16,7 +16,8 @@ static void close_event(sfRenderWindow *window, sfEvent event)
             sfRenderWindow_close(window);
 }
 
-static void interaction_display_loop(sfRenderWindow *window, combat_t *info)
+static void interaction_display_loop(sfRenderWindow *window,
+    combat_t *info, cap_info_t *cap)
 {
     sfClock *clock_combat = sfClock_create();
     sfTime time;
@@ -31,28 +32,19 @@ static void interaction_display_loop(sfRenderWindow *window, combat_t *info)
         clock_restart(info);
         anim_idle_field(info);
         draw_combat(window, info);
-        display_damage_hit(window, info, 5, sfFalse);
+        display_damage_hit(window, info, cap);
         sfRenderWindow_display(window);
     }
     sfClock_destroy(clock_combat);
 }
 
-static sfBool chose_focus(combat_t *info, int *focus)
-{
-    int chosed = 0;
-
-    *focus = 4;
-    return sfTrue;
-}
-
 void capacity_event(sfRenderWindow *window, combat_t *info, int key)
 {
-    int focus = 0;
+    cap_info_t *cap = NULL;
 
-    if (chose_focus(info, &focus) == sfTrue) {
-        launch_capacity(info, focus,
-            info->field[info->turn]->capacities[key - 3], key);
-        interaction_display_loop(window, info);
-        next_turn(info);
-    }
+    cap = launch_capacity(info, 4,
+        info->field[info->turn]->capacities[key - 3], key);
+    interaction_display_loop(window, info, cap);
+    next_turn(info);
+    free(cap);
 }

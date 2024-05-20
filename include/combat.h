@@ -33,6 +33,7 @@
     #define CAPA_SQUARE_SPLIT 20
 
     #define CRIT_DMG 1.5
+    #define IGNORE -42
 
 // Capacity type
 enum capa_type {
@@ -55,6 +56,11 @@ typedef struct combat_s {
     int *played;
 } combat_t;
 
+typedef struct cap_info_s {
+    int entity_hit[NB_ENTITY_SQUAD * 2];
+    int type[NB_ENTITY_SQUAD * 2];
+} cap_info_t;
+
 //////////////// FUNCTION ////////////////
 
 /* Main loop */
@@ -74,7 +80,7 @@ sprite_t *set_background(void);
 void draw_combat(sfRenderWindow *window, combat_t *info);
 void draw_turn_entity(sfRenderWindow *window, combat_t *info);
 void display_damage_hit(sfRenderWindow *window, combat_t *info,
-    int hit, sfBool crit);
+    cap_info_t *cap);
 
 /* Animation */
 void anim_idle_field(combat_t *info);

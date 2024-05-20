@@ -8,39 +8,25 @@
 #include "combat.h"
 #include "capacity.h"
 
-void sqw_basic_attack(combat_t *info, int self, int focus)
+void sqw_breaker(combat_t *info, int self, int focus, cap_info_t *cap)
 {
-    for (int i = 3; i > 0; --i) {
-        if (info->field[i] != NULL && info->field[i]->status != DEAD) {
-            info->field[i]->mod->HP -= 3;
-            hit_animation(info, i);
-            return;
-        }
+    if (info->field[focus] != NULL && info->field[focus]->status != DEAD) {
+        attack_entity(info, self, focus, cap);
+        hit_animation(info, focus);
     }
 }
 
-void sqw_attack_two(combat_t *info, int self, int focus)
+void sqw_bleeder(combat_t *info, int self, int focus, cap_info_t *cap)
 {
-    if (info->field[focus] != NULL) {
-        info->field[focus]->mod->PRE -= 10;
+    if (info->field[focus] != NULL && info->field[focus]->status != DEAD) {
+        attack_entity(info, self, focus, cap);
+        hit_animation(info, focus);
     }
 }
 
-void sqw_attack_three(combat_t *info, int self, int focus)
+void sqw_protect(combat_t *info, int self, int focus, cap_info_t *cap)
 {
-    if (info->field[focus] == NULL)
-        return;
-    info->field[focus]->mod->HP += 5;
-    if (info->field[focus]->mod->HP > 0)
-        info->field[focus]->mod->HP = 0;
-}
-
-void sqw_attack_four(combat_t *info, int self, int focus)
-{
-    for (int i = 0; i < NB_ENTITY_SQUAD; ++i) {
-        if (info->field[i] != NULL && info->field[i]->status != DEAD) {
-            info->field[i]->mod->HP -= 2;
-            hit_animation(info, i);
-        }
-    }
+    info->field[self]->mod->PRO += 10;
+    cap->entity_hit[self] = 10;
+    cap->type[self] = STAT_UP;
 }

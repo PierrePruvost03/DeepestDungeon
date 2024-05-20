@@ -30,14 +30,16 @@ void draw_turn_entity(sfRenderWindow *window, combat_t *info)
 }
 
 void display_damage_hit(sfRenderWindow *window, combat_t *info,
-    int nb_hit, sfBool crit)
+    cap_info_t *cap)
 {
     sfVector2f pos;
     sfText *hit = NULL;
-    sfFont *font = sfFont_createFromFile("assets/font/font.otf");
+    sfFont *font = sfFont_createFromFile(FONT);
+    char hit_nb[100];
 
     for (int i = 0; i < NB_ENTITY_SQUAD * 2; ++i) {
-        if (info->field[i] != NULL && info->field[i]->status == HURT) {
+        if (info->field[i] != NULL && cap->entity_hit[i] != IGNORE) {
+            sprintf(hit_nb, "%d", cap->entity_hit[i]);
             pos = sfSprite_getPosition(info->field[i]->
                 display[COMBAT_STATE]->sprite);
             hit = sfText_create();
@@ -47,9 +49,19 @@ void display_damage_hit(sfRenderWindow *window, combat_t *info,
             else
                 sfText_setPosition(hit,
                     (sfVector2f){pos.x - 150, pos.y + 130});
-            sfText_setColor(hit, sfRed);
+            if (cap->type[i] == HEAL)
+                sfText_setColor(hit, sfGreen);
+            else if (cap->type[i] == STAT_DOWN)
+                sfText_setColor(hit, sfMagenta);
+            else if (cap->type[i] == STAT_UP)
+                sfText_setColor(hit, sfYellow);
+            else
+                sfText_setColor(hit, sfRed);
             sfText_setFont(hit, font);
-            sfText_setString(hit, "5");
+            if (cap->type[i] == MISS)
+                sfText_setString(hit, "MISS");
+            else
+                sfText_setString(hit, hit_nb);
             sfText_setCharacterSize(hit, 40);
             sfRenderWindow_drawText(window, hit, NULL);
             sfText_destroy(hit);
