@@ -32,6 +32,18 @@
     #define CAPA_SQUARE_POS_Y 865
     #define CAPA_SQUARE_SPLIT 20
 
+    #define CRIT_DMG 1.5
+
+// Capacity type
+enum capa_type {
+    MISS,
+    BASIC,
+    CRIT,
+    HEAL,
+    STAT_UP,
+    STAT_DOWN
+};
+
 //////////////// STRUCTURE ////////////////
 
 typedef struct combat_s {
