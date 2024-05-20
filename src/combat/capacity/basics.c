@@ -30,7 +30,7 @@ sfBool crit_chance(entity_t *entity)
 void attack_entity(combat_t *info, int self, int focus, cap_info_t *cap)
 {
     int hit = info->field[self]->stats->ATK +
-        info->field[self]->mod->ATK + (arc4random() % 3 + 1);
+        info->field[self]->mod->ATK + (arc4random() % (1 - (-1) + 1) + (-1));
 
     if (is_hitting(info->field[self]) == sfFalse) {
         cap->entity_hit[focus] = 0;

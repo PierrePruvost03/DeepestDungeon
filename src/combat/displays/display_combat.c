@@ -49,7 +49,7 @@ void display_damage_hit(sfRenderWindow *window, combat_t *info,
             else
                 sfText_setPosition(hit,
                     (sfVector2f){pos.x - 150, pos.y + 130});
-            if (cap->type[i] == HEAL)
+            if (cap->type[i] == HEAL || cap->type[i] == HEAL_CRIT)
                 sfText_setColor(hit, sfGreen);
             else if (cap->type[i] == STAT_DOWN)
                 sfText_setColor(hit, sfMagenta);
@@ -58,11 +58,12 @@ void display_damage_hit(sfRenderWindow *window, combat_t *info,
             else
                 sfText_setColor(hit, sfRed);
             sfText_setFont(hit, font);
-            if (cap->type[i] == MISS)
+            if (cap->type[i] == MISS) {
                 sfText_setString(hit, "MISS");
-            else
+                sfText_setColor(hit, sfBlue);
+            } else
                 sfText_setString(hit, hit_nb);
-            sfText_setCharacterSize(hit, 40);
+            sfText_setCharacterSize(hit, 30);
             sfRenderWindow_drawText(window, hit, NULL);
             sfText_destroy(hit);
         }

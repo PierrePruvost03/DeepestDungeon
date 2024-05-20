@@ -87,7 +87,7 @@ static sprite_t *set_sprite_txt(void)
 static text_t *set_text(void)
 {
     text_t *text = malloc(sizeof(text_t));
-    sfFont *font = sfFont_createFromFile("./font/pixel.otf");
+    sfFont *font = sfFont_createFromFile(FONT);
 
     text->text = sfText_create();
     sfText_setFont(text->text, font);

@@ -1,6 +1,6 @@
 ##name
 Squeleton Spearman
 ##stats
-5;10;2;5;80;0
+3;10;2;5;80;0
 ##capacity
 2;6;7;8

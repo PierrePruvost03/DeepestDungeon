@@ -18,6 +18,8 @@ cap_info_t *launch_capacity(combat_t *info, int focus, int capacity_index,
 
 /* Capacity Usage */
 void attack_entity(combat_t *info, int self, int focus, cap_info_t *cap);
+sfBool crit_chance(entity_t *entity);
+sfBool is_hitting(entity_t *entity);
 
 //////////////// CAPACITIES ////////////////
 

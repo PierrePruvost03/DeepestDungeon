@@ -41,6 +41,7 @@ enum capa_type {
     BASIC,
     CRIT,
     HEAL,
+    HEAL_CRIT,
     STAT_UP,
     STAT_DOWN
 };
