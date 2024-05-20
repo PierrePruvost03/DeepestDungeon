@@ -1,5 +1,5 @@
 ##name
-Squeletton Spearman
+Squeleton Spearman
 ##stats
 5;10;2;5;80;0
 ##capacity
