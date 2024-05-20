@@ -63,6 +63,9 @@ static void draw_bg_square(dungeon_t *dungeon, int bg_asset, int x, int y)
     if (bg_asset == EMPTY)
         img = sfImage_createFromColor(MAP_SQUARE, MAP_SQUARE,
             (sfColor){24, 19, 39, 255});
+    if (bg_asset == PNJ)
+        img = sfImage_createFromColor(MAP_SQUARE, MAP_SQUARE,
+            (sfColor){255, 19, 39, 255});
     if (bg_asset == ROCK_GROUND_1)
         img = draw_ground(dungeon->display->texture, x, y);
     if (img == NULL)
@@ -82,7 +85,7 @@ static void draw_square(dungeon_t *dungeon, char **map, int x, int y)
     if (map[y][x] == MAP_MONSTER)
         return draw_bg_square(dungeon, MONSTER, x, y);
     if (map[y][x] == MAP_PNJ)
-        return draw_bg_square(dungeon, ROCK_GROUND_2, x, y);
+        return draw_bg_square(dungeon, PNJ, x, y);
     if (map[y][x] == MAP_BOSS)
         return draw_bg_square(dungeon, ROCK_GROUND_1, x, y);
     if (map[y][x] == MAP_DOOR)

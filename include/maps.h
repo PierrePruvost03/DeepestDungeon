@@ -56,7 +56,8 @@ enum bg_assets {
     WALL_BOTTOM,
     WALL,
     CHEST,
-    MONSTER
+    MONSTER,
+    PNJ
 };
 
 static char *BG_FILEPATH_ASSETS[] = {
@@ -91,6 +92,7 @@ typedef struct dungeon_s {
     sfIntRect rect;
     sprite_t *display;
     maps_t **maps;
+    pnj_t **pnjs;
 } dungeon_t;
 
 //////////////// FUNCTION ////////////////

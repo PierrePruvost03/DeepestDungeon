@@ -12,6 +12,7 @@ FILES 	=	my/my_str_to_word_arr.c	\
 			my/env_check.c \
 			my/len_arr.c \
 			my/get_file_in_arr.c \
+			my/my_strdup.c \
 
 ## NORMAL COMPILATION OBJECTS
 LIB	=	$(FILES:.c=.o)

@@ -7,9 +7,12 @@
 #include "my.h"
 #include "maps.h"
 #include "statics.h"
+#include "entity.h"
 
 #include <stddef.h>
 #include <stdlib.h>
+#include <fcntl.h>
+#include <sys/stat.h>
 
 static maps_t **setup_maps(void)
 {
@@ -35,6 +38,89 @@ static maps_t **setup_maps(void)
     return maps;
 }
 
+static void pars_info(pnj_t *pnj, char *buff)
+{
+    char **content = my_str_to_word_arr(buff, ';');
+    int len = len_arr(content);
+
+    free(buff);
+    pnj->name = my_strdup(content[len - 1]);
+    free(content[len - 1]);
+    content[len - 1] = NULL;
+    pnj->dialogue = content;
+}
+
+static void pars_pnj_file(pnj_t *pnj)
+{
+    char *buff;
+    struct stat s;
+    int fd = open(PNJS_FILE[pnj->id], O_RDONLY);
+
+    if (fd == -1 || stat(PNJS_FILE[pnj->id], &s) == -1 || s.st_size == 0)
+        return;
+    buff = malloc(sizeof(char) * (s.st_size + 1));
+    if (buff == NULL)
+        return;
+    if (read(fd, buff, s.st_size) == -1) {
+        free(buff);
+        return (NULL);
+    }
+    buff[s.st_size] = '\0';
+    close(fd);
+    pars_info(pnj, buff);
+}
+
+static sprite_t *set_sprite_txt(void)
+{
+    sfVector2f pos = {1920 / 2, 1080 / 2};
+    sfVector2f origin = {320 / 2, 250 / 2};
+    sprite_t *display = malloc(sizeof(sprite_t));
+
+    display->sprite = sfSprite_create();
+    display->texture = sfTexture_createFromFile("assets/popup.png", NULL);
+    sfSprite_setTexture(display->sprite, display->texture, sfTrue);
+    sfSprite_setOrigin(display->sprite, origin);
+    sfSprite_setPosition(display->sprite, pos);
+    return display;
+}
+
+static text_t *set_text(void)
+{
+    text_t *text = malloc(sizeof(text_t));
+    sfFont *font = sfFont_createFromFile("./font/pixel.otf");
+
+    text->text = sfText_create();
+    sfText_setFont(text->text, font);
+    sfText_setColor(text->text, sfBlack);
+    sfText_setCharacterSize(text->text, 15);
+    return text;
+}
+
+static void add_pnj(pnj_t *pnj, int i)
+{
+    pnj->id = i;
+    pnj->id_room = -1;
+    pnj->status_quest = NOT_DONE;
+    pnj->dialogue_line = 0;
+    pnj->pos[0] = -1;
+    pnj->pos[1] = -1;
+    pnj->rect = (sfIntRect){0, 0, 32, 32};
+    pnj->display = set_sprite_txt();
+    pnj->text = set_text();
+    pars_pnj_file(pnj);
+}
+
+static pnj_t **setup_pnjs(void)
+{
+    pnj_t **pnjs = malloc(sizeof(pnj_t *) * NB_PNJ);
+
+    for (size_t i = 0; i < NB_PNJ; i++) {
+        pnjs[i] = malloc(sizeof(pnj_t));
+        add_pnj(pnjs[i], i);
+    }
+    return pnjs;
+}
+
 dungeon_t *setup_dungeon(void)
 {
     dungeon_t *dungeon = NULL;
@@ -54,6 +140,7 @@ dungeon_t *setup_dungeon(void)
     if (setup_links_map(dungeon->maps) == 1)
         return NULL;
     dungeon->id_actuall_map = 0;
+    dungeon->pnjs = setup_pnjs();
     logs(SUCCESS, "Setting up dungeon OK");
     return dungeon;
 }

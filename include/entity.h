@@ -20,6 +20,9 @@
     #define UP 2
     #define DOWN 3
     #define IDLE_EXPLO 2
+    #define NB_PNJ 1
+    #define DONE 0
+    #define NOT_DONE 1
 
 enum entity {
     KNIGHT = 0,
@@ -49,6 +52,10 @@ static char *ENTITY_EXPLO_SPRITE_FILEPATH[] = {
     "assets/Heroes/Knight/knight-idle-right.png",
     "assets/Heroes/Knight/knight-idle-right.png",
     "assets/Heroes/Knight/knight-idle-right.png"
+};
+
+static char *PNJS_FILE[] = {
+    "files/pnjs/pnj.txt"
 };
 
 // Reading file for setting up
@@ -87,6 +94,25 @@ typedef struct equipment_s {
 } equipment_t;
 
 ///////// ENTITY /////////
+
+typedef struct text_s {
+    sfText *text;
+    char *dialogue;
+    sprite_t *sprite;
+} text_t;
+
+typedef struct pnj_s {
+    char *name;
+    int id;
+    int id_room;
+    int status_quest;
+    char **dialogue;
+    int dialogue_line;
+    text_t *text;
+    sprite_t *display[2];
+    sfIntRect rect;
+    int pos[2];
+} pnj_t;
 
 /* Structure for the entity */
 typedef struct entity_s {

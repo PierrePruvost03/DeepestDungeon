@@ -18,5 +18,6 @@ void setup_logs_file(void);
 int check_env(char **env);
 int len_arr(char **arr);
 char **get_file_as_arr(char const *filepath);
+char *my_strdup(char const *src);
 
 #endif
