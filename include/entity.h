@@ -30,7 +30,7 @@
 enum entity {
     KNIGHT = 0,
     WIZARD_WANDERER = 1,
-    ASSASSIN = 2,
+    NINJA_PEASANT = 2,
     SAMURAI = 3,
     SQ_WARRIOR = 4,
     SQ_SPEAR = 5,
@@ -41,12 +41,13 @@ enum entity {
     SAMURAI_ARCHER = 10,
     SAMURAI_COMMANDER = 11,
     NINJA_MONK = 12,
+    KUNOICHI = 13,
 };
 
 static char *ENTITY_INFO_FILEPATH[] = {
     "assets/characters/knight.txt",
     "assets/characters/wizard_wanderer.txt",
-    "assets/characters/assassin.txt",
+    "assets/characters/ninja_peasant.txt",
     "assets/characters/samurai.txt",
     "assets/characters/sq_warrior.txt",
     "assets/characters/sq_spear.txt",
@@ -57,12 +58,14 @@ static char *ENTITY_INFO_FILEPATH[] = {
     "assets/characters/samurai_archer.txt",
     "assets/characters/samurai_commander.txt",
     "assets/characters/ninja_monk.txt",
+    "assets/characters/kunoichi.txt",
 };
 
 static char *ENTITY_EXPLO_SPRITE_FILEPATH[] = {
     "assets/Heroes/Knight/knight-run-left.png",
     "assets/Heroes/Knight/knight-run-right.png",
     "assets/Heroes/Knight/knight-idle-left.png",
+    "assets/Heroes/Knight/knight-idle-right.png",
     "assets/Heroes/Knight/knight-idle-right.png",
     "assets/Heroes/Knight/knight-idle-right.png",
     "assets/Heroes/Knight/knight-idle-right.png",

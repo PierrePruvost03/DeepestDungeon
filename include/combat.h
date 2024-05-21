@@ -121,7 +121,7 @@ typedef struct animation_s {
 } animation_t;
 
 
-static animation_t COMBAT_ANIMATION[13][NB_ANIMATION_ENTITY] = {
+static animation_t COMBAT_ANIMATION[14][NB_ANIMATION_ENTITY] = {
     {
         {"assets/characters/combat_sprites/knight/Idle.png",
             4, 290, 86, 72, 0},
@@ -146,7 +146,22 @@ static animation_t COMBAT_ANIMATION[13][NB_ANIMATION_ENTITY] = {
         {"assets/characters/combat_sprites/wizard_wanderer/Magic_sphere.png",
             16, 2048, 128, 128, 0},
     },
-    {NULL},
+    {
+        {"assets/characters/combat_sprites/ninja_peasant/Idle.png",
+            6, 576, 96, 96, 0},
+        {"assets/characters/combat_sprites/ninja_peasant/Dead.png",
+            4, 384, 96, 96, 0},
+        {"assets/characters/combat_sprites/ninja_peasant/Hurt.png",
+            2, 192, 96, 96, 0},
+        {"assets/characters/combat_sprites/ninja_peasant/Attack_1.png",
+            6, 576, 96, 96, 0},
+        {"assets/characters/combat_sprites/ninja_peasant/Attack_2.png",
+            4, 384, 96, 96, 0},
+        {"assets/characters/combat_sprites/ninja_peasant/Disguise.png",
+            9, 864, 96, 96, 0},
+        {"assets/characters/combat_sprites/ninja_peasant/Shot.png",
+            6, 576, 96, 96, 0},
+    },
     {
         {"assets/characters/combat_sprites/samurai/Idle.png",
             6, 768, 128, 128, 0},
@@ -291,6 +306,22 @@ static animation_t COMBAT_ANIMATION[13][NB_ANIMATION_ENTITY] = {
             6, 576, 96, 96, 0},
         {"assets/characters/combat_sprites/ninja_monk/Cast.png",
             5, 480, 96, 96, 0},
+    },
+    {
+        {"assets/characters/combat_sprites/kunoichi/Idle.png",
+            9, 1152, 128, 128, 0},
+        {"assets/characters/combat_sprites/kunoichi/Dead.png",
+            5, 640, 128, 128, 0},
+        {"assets/characters/combat_sprites/kunoichi/Hurt.png",
+            2, 256, 128, 128, 0},
+        {"assets/characters/combat_sprites/kunoichi/Attack_1.png",
+            6, 768, 128, 128, 0},
+        {"assets/characters/combat_sprites/kunoichi/Attack_2.png",
+            6, 768, 128, 128, 0},
+        {"assets/characters/combat_sprites/kunoichi/Cast.png",
+            6, 768, 128, 128, 0},
+        {"assets/characters/combat_sprites/kunoichi/Eating.png",
+            9, 1152, 128, 128, 0},
     },
 };
 
