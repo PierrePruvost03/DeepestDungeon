@@ -102,5 +102,6 @@ char **get_map_from_file(int map_enum);
 dungeon_t *setup_dungeon(void);
 maps_t **setup_empty_links(void);
 int setup_links_map(maps_t **maps);
+void get_sprite_map(dungeon_t *dungeon, entity_t *player);
 
 #endif

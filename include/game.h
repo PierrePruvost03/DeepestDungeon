@@ -14,6 +14,7 @@
 
 //game
 int game(sfRenderWindow *window, sprite_t *sprites, entity_t *entity);
+void manage_pnj(dungeon_t *d, entity_t *p, sfRenderWindow *w, sprite_t *s);
 int game_launcher(void);
 
 //sprites
@@ -21,7 +22,7 @@ sprite_t *init_spritesarray(void);
 void destroy_sprites(sprite_t *sprites);
 
 //display
-void display(sfRenderWindow *window, sprite_t *sprites);
+void display(dungeon_t *d, entity_t *p, sfRenderWindow *w, sprite_t *sprites);
 
 //events
 void event_listener(sfRenderWindow *window, sprite_t *sprites,

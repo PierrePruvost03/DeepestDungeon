@@ -155,5 +155,6 @@ void event_listener(sfRenderWindow *window, sprite_t *sprites,
             manage_mouse_click(window, sprites);
         if (event.type == sfEvtKeyPressed)
             manage_keyboard_click(window, sprites, player, dungeon);
+        manage_pnj(dungeon, player, window, sprites);
     }
 }

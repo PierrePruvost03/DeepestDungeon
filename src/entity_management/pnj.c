@@ -10,7 +10,7 @@
 
 #include "stdbool.h"
 
-pnj_t *find_pnj(dungeon_t *dungeon)
+static pnj_t *find_pnj(dungeon_t *dungeon)
 {
     maps_t *map = get_actual_map(dungeon);
 
@@ -21,7 +21,7 @@ pnj_t *find_pnj(dungeon_t *dungeon)
     return NULL;
 }
 
-bool is_close_to_pnj(pnj_t *pnj, entity_t *play)
+static bool is_close_to_pnj(pnj_t *pnj, entity_t *play)
 {
     if (pnj->pos[0] == play->pos[0] && (pnj->pos[1] + 1 == play->pos[1] ||
         pnj->pos[1] - 1 == play->pos[1]))
@@ -37,17 +37,40 @@ bool is_close_to_pnj(pnj_t *pnj, entity_t *play)
 
 static void set_next_dialogue(pnj_t *pnj)
 {
-    return;
+    if (pnj->dialogue[pnj->dialogue_line + 1] == NULL)
+        return;
+    else {
+        pnj->dialogue_line++;
+        pnj->text->dialogue = pnj->dialogue[pnj->dialogue_line];
+        sfText_setString(pnj->text->text, pnj->text->dialogue);
+    }
 }
 
-void dialogue_loop(dungeon_t *d, entity_t *p, sfRenderWindow *w, sprite_t *s)
+static void manage_dialogue(pnj_t *pnj, sfEvent e, sfRenderWindow *w)
+{
+    if (e.type == sfEvtClosed)
+        sfRenderWindow_close(w);
+    if (e.type == sfEvtKeyPressed && sfKeyboard_isKeyPressed(sfKeySpace))
+        set_next_dialogue(pnj);
+    if (e.type == sfEvtKeyPressed && sfKeyboard_isKeyPressed(sfKeyY) &&
+        pnj->dialogue[pnj->dialogue_line + 1] == NULL)
+        //start_combat
+    if (e.type == sfEvtKeyPressed && sfKeyboard_isKeyPressed(sfKeyN) &&
+        pnj->dialogue[pnj->dialogue_line + 1] == NULL)
+        pnj->is_talking = false;
+}
+
+static void dialogue(dungeon_t *d, entity_t *p, sfRenderWindow *w, sprite_t *s)
 {
     sfEvent e;
+    pnj_t *pnj = find_pnj(d);
 
-    while (sfRenderWindow_isOpen(w)) {
-        if (e.type == sfEvtKeyPressed && sfKeyboard_isKeyPressed(sfKeySpace))
-            set_next_dialogue(d->pnjs);
-
+    printf("a\n");
+    while (sfRenderWindow_isOpen(w) && pnj->is_talking == true) {
+        while (sfRenderWindow_pollEvent(w, &e)) {
+            manage_dialogue(pnj, e, w);
+        }
+        display(d, p, w, s);
     }
 }
 
@@ -55,8 +78,10 @@ void manage_pnj(dungeon_t *d, entity_t *p, sfRenderWindow *w, sprite_t *s)
 {
     pnj_t *pnj = find_pnj(d);
 
+    printf("deb\n");
     if (pnj == NULL)
         return;
+    printf("aft\n");
     if (sfKeyboard_isKeyPressed(sfKeyE)) {
         if (is_close_to_pnj(pnj, p)) {
             pnj->is_talking = true;
