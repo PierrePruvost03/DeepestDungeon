@@ -91,6 +91,7 @@ combat_t *set_combat(entity_t *player, entity_t *monster)
     combat->index_clock = 0;
     combat->turn = -1;
     combat->played = set_played_indicator();
+    combat->capa_pressed = 0;
     set_rect_to_combat(combat);
     logs(SUCCESS, "Combat set OK");
     return combat;

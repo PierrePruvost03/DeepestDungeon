@@ -53,6 +53,7 @@ typedef struct combat_s {
     entity_t **field;
     int index_clock;
     sfClock *clock;
+    int capa_pressed;
     int turn;
     int *played;
 } combat_t;
@@ -70,7 +71,9 @@ void clock_restart(combat_t *info);
 
 /* Events */
 void combat_event_manager(sfRenderWindow *window, combat_t *info);
-void capacity_event(sfRenderWindow *window, combat_t *info, int key);
+void capacity_event(sfRenderWindow *window, combat_t *info, int key,
+    int focus);
+void monster_capacity_event(sfRenderWindow *window, combat_t *info);
 void next_turn(combat_t *info);
 
 /* Set up */

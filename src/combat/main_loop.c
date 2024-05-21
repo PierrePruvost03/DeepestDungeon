@@ -69,7 +69,7 @@ void combat_loop(sfRenderWindow *window, entity_t *player)
         is_combat_finished(info, player) != sfTrue) {
         combat_event_manager(window, info);
         if (info->turn >= NB_ENTITY_SQUAD)
-            capacity_event(window, info, arc4random() % 4 + 3);
+            monster_capacity_event(window, info);
         sfRenderWindow_clear(window, sfBlack);
         clock_restart(info);
         anim_idle_field(info);

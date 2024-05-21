@@ -38,11 +38,22 @@ static void interaction_display_loop(sfRenderWindow *window,
     sfClock_destroy(clock_combat);
 }
 
-void capacity_event(sfRenderWindow *window, combat_t *info, int key)
+void monster_capacity_event(sfRenderWindow *window, combat_t *info)
+{
+    int random_focus = 0;
+
+    while (info->field[random_focus] == NULL)
+        random_focus = arc4random() % (3 - (0) + 1) + (0);
+    capacity_event(window, info, arc4random() % 4 + 3, random_focus);
+}
+
+void capacity_event(sfRenderWindow *window, combat_t *info, int key,
+    int focus)
 {
     cap_info_t *cap = NULL;
 
-    cap = launch_capacity(info, 4,
+    info->capa_pressed = 0;
+    cap = launch_capacity(info, focus,
         info->field[info->turn]->capacities[key - 3], key);
     interaction_display_loop(window, info, cap);
     next_turn(info);

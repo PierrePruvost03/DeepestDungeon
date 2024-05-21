@@ -12,18 +12,41 @@ static void combat_mouse_click(sfRenderWindow *window, combat_t *info)
     sfVector2i pos = sfMouse_getPositionRenderWindow(window);
 }
 
+static void keyboard_focus_event(sfRenderWindow *window, combat_t *info)
+{
+    if (info->capa_pressed == 0)
+        return;
+    if (sfKeyboard_isKeyPressed(sfKeyNum1))
+        capacity_event(window, info, info->capa_pressed, 0);
+    if (sfKeyboard_isKeyPressed(sfKeyNum2))
+        capacity_event(window, info, info->capa_pressed, 1);
+    if (sfKeyboard_isKeyPressed(sfKeyNum3))
+        capacity_event(window, info, info->capa_pressed, 2);
+    if (sfKeyboard_isKeyPressed(sfKeyNum4))
+        capacity_event(window, info, info->capa_pressed, 3);
+    if (sfKeyboard_isKeyPressed(sfKeyNum5))
+        capacity_event(window, info, info->capa_pressed, 4);
+    if (sfKeyboard_isKeyPressed(sfKeyNum6))
+        capacity_event(window, info, info->capa_pressed, 5);
+    if (sfKeyboard_isKeyPressed(sfKeyNum7))
+        capacity_event(window, info, info->capa_pressed, 6);
+    if (sfKeyboard_isKeyPressed(sfKeyNum8))
+        capacity_event(window, info, info->capa_pressed, 7);
+}
+
 static void combat_keyboard_click(sfRenderWindow *window, combat_t *info)
 {
     if (info->turn >= NB_ENTITY_SQUAD)
         return;
     if (sfKeyboard_isKeyPressed(sfKeyA))
-        capacity_event(window, info, CAPA_1);
+        info->capa_pressed = CAPA_1;
     if (sfKeyboard_isKeyPressed(sfKeyZ))
-        capacity_event(window, info, CAPA_2);
+        info->capa_pressed = CAPA_2;
     if (sfKeyboard_isKeyPressed(sfKeyE))
-        capacity_event(window, info, CAPA_3);
+        info->capa_pressed = CAPA_3;
     if (sfKeyboard_isKeyPressed(sfKeyR))
-        capacity_event(window, info, CAPA_4);
+        info->capa_pressed = CAPA_4;
+    keyboard_focus_event(window, info);
 }
 
 void combat_event_manager(sfRenderWindow *window, combat_t *info)

@@ -6,6 +6,7 @@
 */
 #include "combat.h"
 #include "my.h"
+#include <string.h>
 
 void draw_turn_entity(sfRenderWindow *window, combat_t *info)
 {
@@ -36,6 +37,7 @@ void display_damage_hit(sfRenderWindow *window, combat_t *info,
     sfText *hit = NULL;
     sfFont *font = sfFont_createFromFile(FONT);
     char hit_nb[100];
+    char *result = NULL;
 
     for (int i = 0; i < NB_ENTITY_SQUAD * 2; ++i) {
         if (info->field[i] != NULL && cap->entity_hit[i] != IGNORE) {
@@ -61,14 +63,26 @@ void display_damage_hit(sfRenderWindow *window, combat_t *info,
             if (cap->type[i] == MISS) {
                 sfText_setString(hit, "MISS");
                 sfText_setColor(hit, sfBlue);
-            } else
-                sfText_setString(hit, hit_nb);
+            } else {
+                if (cap->type[i] == HEAL_CRIT || cap->type[i] == CRIT)
+                    result = strcat(hit_nb, "\nCRIT");
+                else
+                    result = strcat(hit_nb, " ");
+                sfText_setString(hit, result);
+            }
             sfText_setCharacterSize(hit, 30);
             sfRenderWindow_drawText(window, hit, NULL);
             sfText_destroy(hit);
         }
     }
     sfFont_destroy(font);
+}
+
+static void draw_focus(sfRenderWindow *window, combat_t *info)
+{
+    if (info->capa_pressed == 0)
+        return;
+    
 }
 
 static void draw_filed_entity(sfRenderWindow *window, combat_t *info)
