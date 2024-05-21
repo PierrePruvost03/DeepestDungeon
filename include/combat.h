@@ -121,7 +121,7 @@ typedef struct animation_s {
 } animation_t;
 
 
-static animation_t COMBAT_ANIMATION[12][NB_ANIMATION_ENTITY] = {
+static animation_t COMBAT_ANIMATION[13][NB_ANIMATION_ENTITY] = {
     {
         {"assets/characters/combat_sprites/knight/Idle.png",
             4, 290, 86, 72, 0},
@@ -275,6 +275,22 @@ static animation_t COMBAT_ANIMATION[12][NB_ANIMATION_ENTITY] = {
             4, 512, 128, 128, 0},
         {"assets/characters/combat_sprites/samurai_commander/Protect.png",
             2, 256, 128, 128, 0},
+    },
+    {
+        {"assets/characters/combat_sprites/ninja_monk/Idle.png",
+            7, 672, 96, 96, 0},
+        {"assets/characters/combat_sprites/ninja_monk/Dead.png",
+            5, 480, 96, 96, 0},
+        {"assets/characters/combat_sprites/ninja_monk/Hurt.png",
+            4, 384, 96, 96, 0},
+        {"assets/characters/combat_sprites/ninja_monk/Attack_1.png",
+            5, 480, 96, 96, 0},
+        {"assets/characters/combat_sprites/ninja_monk/Attack_2.png",
+            5, 480, 96, 96, 0},
+        {"assets/characters/combat_sprites/ninja_monk/Blade.png",
+            6, 576, 96, 96, 0},
+        {"assets/characters/combat_sprites/ninja_monk/Cast.png",
+            5, 480, 96, 96, 0},
     },
 };
 

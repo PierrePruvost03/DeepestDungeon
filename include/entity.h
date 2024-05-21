@@ -40,6 +40,7 @@ enum entity {
     LIGHTNING_MAGE = 9,
     SAMURAI_ARCHER = 10,
     SAMURAI_COMMANDER = 11,
+    NINJA_MONK = 12,
 };
 
 static char *ENTITY_INFO_FILEPATH[] = {
@@ -55,12 +56,14 @@ static char *ENTITY_INFO_FILEPATH[] = {
     "assets/characters/lightning_mage.txt",
     "assets/characters/samurai_archer.txt",
     "assets/characters/samurai_commander.txt",
+    "assets/characters/ninja_monk.txt",
 };
 
 static char *ENTITY_EXPLO_SPRITE_FILEPATH[] = {
     "assets/Heroes/Knight/knight-run-left.png",
     "assets/Heroes/Knight/knight-run-right.png",
     "assets/Heroes/Knight/knight-idle-left.png",
+    "assets/Heroes/Knight/knight-idle-right.png",
     "assets/Heroes/Knight/knight-idle-right.png",
     "assets/Heroes/Knight/knight-idle-right.png",
     "assets/Heroes/Knight/knight-idle-right.png",

@@ -57,7 +57,7 @@ int game_launcher(void)
     sfRenderWindow_setFramerateLimit(window, FPS);
     display_loading(window);
     display = setup_display(window);
-    player = setting_entity_from_file(LIGHTNING_MAGE);
+    player = setting_entity_from_file(NINJA_MONK);
     logs(SUCCESS, "Game entities launched");
     status = game(display, player);
     destroy_entities(display, player);
