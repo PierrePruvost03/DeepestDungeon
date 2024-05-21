@@ -28,11 +28,11 @@ static void set_color_type(sfText *hit, cap_info_t *cap, int i)
 {
     if (cap->type[i] == HEAL || cap->type[i] == HEAL_CRIT)
         sfText_setColor(hit, sfGreen);
-    else if (cap->type[i] == STAT_DOWN)
+    if (cap->type[i] == STAT_DOWN)
         sfText_setColor(hit, sfMagenta);
-    else if (cap->type[i] == STAT_UP)
+    if (cap->type[i] == STAT_UP)
         sfText_setColor(hit, sfYellow);
-    else
+    if (cap->type[i] == BASIC || cap->type[i] == CRIT)
         sfText_setColor(hit, sfRed);
 }
 

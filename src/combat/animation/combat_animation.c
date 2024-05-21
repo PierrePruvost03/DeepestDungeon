@@ -62,4 +62,3 @@ void anim_idle_field(combat_t *info)
         info->index_clock += 1;
     }
 }
-
