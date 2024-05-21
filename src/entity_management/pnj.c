@@ -116,9 +116,7 @@ static void dialogue(dungeon_t *d, entity_t *p, sfRenderWindow *w, sprite_t *s)
 
     while (sfRenderWindow_isOpen(w) && pnj->is_talking == true &&
         pnj->status_quest != DONE) {
-        while (sfRenderWindow_pollEvent(w, &e)) {
-            manage_dialogue(pnj, w, p);
-        }
+        manage_dialogue(pnj, w, p);
         display_p(d, p, w, s);
         sfRenderWindow_drawSprite(w, pnj->text->sprite->sprite, NULL);
         sfRenderWindow_drawText(w, pnj->text->text, NULL);
