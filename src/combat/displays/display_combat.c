@@ -7,7 +7,6 @@
 #include "combat.h"
 #include "capacity.h"
 #include "my.h"
-#include <string.h>
 
 void draw_turn_entity(display_t *display, combat_t *info)
 {
@@ -16,63 +15,30 @@ void draw_turn_entity(display_t *display, combat_t *info)
 
     if (info->turn < NB_ENTITY_SQUAD) {
         sfSprite_setPosition(display->tab[TURN_CHOOSE].sprite,
-            (sfVector2f){pos.x + 140, pos.y + 400});
+            (sfVector2f){pos.x + 130, pos.y + 140});
         sfRenderWindow_drawSprite(display->window,
             display->tab[TURN_CHOOSE].sprite, NULL);
     } else {
         sfSprite_setPosition(display->tab[TURN_CHOOSE].sprite,
-            (sfVector2f){pos.x - 220, pos.y + 400});
+            (sfVector2f){pos.x - 230, pos.y + 140});
         sfRenderWindow_drawSprite(display->window,
             display->tab[TURN_CHOOSE].sprite, NULL);
     }
 }
 
-void display_damage_hit(display_t *display, combat_t *info,
-    cap_info_t *cap)
+static void display_focus_pos(display_t *display, int i)
 {
-    sfVector2f pos;
-    sfText *hit = NULL;
-    sfFont *font = sfFont_createFromFile(FONT);
-    char hit_nb[100];
-    char *result = NULL;
-
-    for (int i = 0; i < NB_ENTITY_SQUAD * 2; ++i) {
-        if (info->field[i] != NULL && cap->entity_hit[i] != IGNORE) {
-            sprintf(hit_nb, "%d", cap->entity_hit[i]);
-            pos = sfSprite_getPosition(info->field[i]->
-                display[COMBAT_STATE]->sprite);
-            hit = sfText_create();
-            if (i < NB_ENTITY_SQUAD)
-                sfText_setPosition(hit,
-                    (sfVector2f){pos.x + 100, pos.y + 130});
-            else
-                sfText_setPosition(hit,
-                    (sfVector2f){pos.x - 150, pos.y + 130});
-            if (cap->type[i] == HEAL || cap->type[i] == HEAL_CRIT)
-                sfText_setColor(hit, sfGreen);
-            else if (cap->type[i] == STAT_DOWN)
-                sfText_setColor(hit, sfMagenta);
-            else if (cap->type[i] == STAT_UP)
-                sfText_setColor(hit, sfYellow);
-            else
-                sfText_setColor(hit, sfRed);
-            sfText_setFont(hit, font);
-            if (cap->type[i] == MISS) {
-                sfText_setString(hit, "MISS");
-                sfText_setColor(hit, sfBlue);
-            } else {
-                if (cap->type[i] == HEAL_CRIT || cap->type[i] == CRIT)
-                    result = strcat(hit_nb, "\nCRIT");
-                else
-                    result = strcat(hit_nb, " ");
-                sfText_setString(hit, result);
-            }
-            sfText_setCharacterSize(hit, 30);
-            sfRenderWindow_drawText(display->window, hit, NULL);
-            sfText_destroy(hit);
-        }
+    if (i < NB_ENTITY_SQUAD) {
+        sfSprite_setPosition(display->tab[SELECT_BUFF].sprite,
+            (sfVector2f){(i * 180) + 190, 750});
+        sfRenderWindow_drawSprite(display->window,
+            display->tab[SELECT_BUFF].sprite, NULL);
+    } else {
+        sfSprite_setPosition(display->tab[SELECT_DMG].sprite,
+            (sfVector2f){(i * 180) + 340, 750});
+        sfRenderWindow_drawSprite(display->window,
+            display->tab[SELECT_DMG].sprite, NULL);
     }
-    sfFont_destroy(font);
 }
 
 static void draw_focus(display_t *display, combat_t *info)
@@ -81,7 +47,8 @@ static void draw_focus(display_t *display, combat_t *info)
         return;
     for (int i = 0; i < NB_ENTITY_SQUAD * 2; ++i) {
         if (CAPACITY[info->field[info->turn]->
-            capacities[info->capa_pressed - 3]].range[i] == 1) {
+            capacities[info->capa_pressed - 3]].focus[i] == 1) {
+            display_focus_pos(display, i);
         }
     }
 }
@@ -106,4 +73,5 @@ void draw_combat(display_t *display, combat_t *info)
         info->background->sprite, NULL);
     draw_filed_entity(display->window, info);
     draw_turn_entity(display, info);
+    draw_focus(display, info);
 }

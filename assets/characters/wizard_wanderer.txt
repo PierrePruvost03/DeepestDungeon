@@ -1,5 +1,5 @@
 ##name
-wizard
+Wizard Wanderer
 ##stats
 4;22;2;1;90;0
 ##capacity
