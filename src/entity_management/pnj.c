@@ -5,11 +5,12 @@
 ** functions to manage_pnj
 */
 
+
+#include <stdbool.h>
+
 #include "entity.h"
 #include "game.h"
 #include "combat.h"
-
-#include <stdbool.h>
 
 void find_p_in_map(maps_t *map, pnj_t *pnj)
 {
@@ -58,26 +59,31 @@ static void set_next_dialogue(pnj_t *pnj)
         pnj->text->dialogue = pnj->dialogue[pnj->dialogue_line];
         sfText_setString(pnj->text->text, pnj->text->dialogue);
     }
-    printf("dialogue: %s\n", pnj->dialogue[pnj->dialogue_line]);
 }
 
-static void manage_dialogue(pnj_t *pnj, sfEvent e, sfRenderWindow *w, entity_t *p)
+static void manage_dialogue(pnj_t *pnj, sfRenderWindow *w, entity_t *p)
 {
-    if (e.type == sfEvtClosed)
-        sfRenderWindow_close(w);
-    if (e.type == sfEvtKeyPressed && sfKeyboard_isKeyPressed(sfKeySpace))
-        set_next_dialogue(pnj);
-    if (e.type == sfEvtKeyPressed && sfKeyboard_isKeyPressed(sfKeyY) &&
-        pnj->dialogue[pnj->dialogue_line + 1] == NULL)
-        combat_loop(w, p);
-    if (e.type == sfEvtKeyPressed && sfKeyboard_isKeyPressed(sfKeyN) &&
-        pnj->dialogue[pnj->dialogue_line + 1] == NULL) {
-        pnj->is_talking = false;
-        pnj->dialogue_line = 0;
+    sfEvent e;
+
+    while (sfRenderWindow_pollEvent(w, &e)) {
+        if (e.type == sfEvtClosed)
+            sfRenderWindow_close(w);
+        if (e.type == sfEvtKeyPressed && sfKeyboard_isKeyPressed(sfKeySpace))
+            set_next_dialogue(pnj);
+        if (e.type == sfEvtKeyPressed && sfKeyboard_isKeyPressed(sfKeyY) &&
+            pnj->dialogue[pnj->dialogue_line + 1] == NULL) {
+            combat_loop(w, p);
+            pnj->status_quest = DONE;
+        }
+        if (e.type == sfEvtKeyPressed && sfKeyboard_isKeyPressed(sfKeyN) &&
+            pnj->dialogue[pnj->dialogue_line + 1] == NULL) {
+            pnj->is_talking = false;
+            pnj->dialogue_line = 0;
+            pnj->text->dialogue = pnj->dialogue[pnj->dialogue_line];
+        }
         pnj->text->dialogue = pnj->dialogue[pnj->dialogue_line];
+        sfText_setString(pnj->text->text, pnj->text->dialogue);
     }
-    pnj->text->dialogue = pnj->dialogue[pnj->dialogue_line];
-    sfText_setString(pnj->text->text, pnj->text->dialogue);
 }
 
 static void display_player(sfRenderWindow *window, entity_t *player)
@@ -106,12 +112,12 @@ void display_p(dungeon_t *d, entity_t *p, sfRenderWindow *w, sprite_t *sprites)
 
 static void dialogue(dungeon_t *d, entity_t *p, sfRenderWindow *w, sprite_t *s)
 {
-    sfEvent e;
     pnj_t *pnj = find_pnj(d);
 
-    while (sfRenderWindow_isOpen(w) && pnj->is_talking == true) {
+    while (sfRenderWindow_isOpen(w) && pnj->is_talking == true &&
+        pnj->status_quest != DONE) {
         while (sfRenderWindow_pollEvent(w, &e)) {
-            manage_dialogue(pnj, e, w, p);
+            manage_dialogue(pnj, w, p);
         }
         display_p(d, p, w, s);
         sfRenderWindow_drawSprite(w, pnj->text->sprite->sprite, NULL);

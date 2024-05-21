@@ -24,6 +24,6 @@ static const char LOG_FILE[] = "rpg.log";
 //Frame animation combat
     #define FRAME_COMBAT 3
 
-    #define FONT "assets/font/pixel.otf"
+    #define FONT "assets/font/pixels.ttf"
 
 #endif
