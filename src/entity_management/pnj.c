@@ -109,6 +109,7 @@ static void dialogue(dungeon_t *d, entity_t *p, display_t *display)
     sfEvent e;
     pnj_t *pnj = find_pnj(d);
 
+<<<<<<< HEAD
     while (sfRenderWindow_isOpen(display->window) && pnj->is_talking == true) {
         while (sfRenderWindow_pollEvent(display->window, &e)) {
             manage_dialogue(pnj, e, display->window, p);
@@ -118,6 +119,16 @@ static void dialogue(dungeon_t *d, entity_t *p, display_t *display)
         sfRenderWindow_drawText(display->window, pnj->text->text, NULL);
         sfRenderWindow_display(display->window);
         sfRenderWindow_clear(display->window, sfBlack);
+=======
+    while (sfRenderWindow_isOpen(w) && pnj->is_talking == true &&
+        pnj->status_quest != DONE) {
+        manage_dialogue(pnj, w, p);
+        display_p(d, p, w, s);
+        sfRenderWindow_drawSprite(w, pnj->text->sprite->sprite, NULL);
+        sfRenderWindow_drawText(w, pnj->text->text, NULL);
+        sfRenderWindow_display(w);
+        sfRenderWindow_clear(w, sfBlack);
+>>>>>>> refs/remotes/origin/main
     }
 }
 
