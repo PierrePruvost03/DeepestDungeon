@@ -25,6 +25,7 @@
     #define NB_PNJ 1
     #define DONE 0
     #define NOT_DONE 1
+    #define PNJ_INDEX 7
 
 enum entity {
     KNIGHT = 0,
@@ -34,6 +35,7 @@ enum entity {
     SQ_WARRIOR = 4,
     SQ_SPEAR = 5,
     SQ_ARC = 6,
+    KNIGHT_PRINCE = 7,
 };
 
 static char *ENTITY_INFO_FILEPATH[] = {
@@ -107,6 +109,7 @@ typedef struct pnj_s {
     char *name;
     int id;
     int id_room;
+    int type;
     bool is_talking;
     int status_quest;
     char **dialogue;

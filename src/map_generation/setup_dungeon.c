@@ -108,6 +108,7 @@ static void add_pnj(pnj_t *pnj, int i)
     pnj->pos[1] = -1;
     pnj->rect = (sfIntRect){0, 0, 32, 32};
     pnj->text = set_text();
+    pnj->type = pnj->id + PNJ_INDEX;
     pars_pnj_file(pnj);
 }
 
