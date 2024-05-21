@@ -121,7 +121,7 @@ typedef struct animation_s {
 } animation_t;
 
 
-static animation_t COMBAT_ANIMATION[7][NB_ANIMATION_ENTITY] = {
+static animation_t COMBAT_ANIMATION[10][NB_ANIMATION_ENTITY] = {
     {
         {"assets/characters/combat_sprites/knight/Idle.png",
             4, 290, 86, 72, 0},
@@ -195,6 +195,39 @@ static animation_t COMBAT_ANIMATION[7][NB_ANIMATION_ENTITY] = {
             15, 1920, 128, 128, 0},
         {"assets/characters/combat_sprites/skeleton_archer/Evasion.png",
             6, 768, 128, 128, 0},
+    },
+    {NULL},
+    {
+        {"assets/characters/combat_sprites/fire_wizard/Idle.png",
+            7, 896, 128, 128, 0},
+        {"assets/characters/combat_sprites/fire_wizard/Dead.png",
+            6, 768, 128, 128, 0},
+        {"assets/characters/combat_sprites/fire_wizard/Hurt.png",
+            3, 384, 128, 128, 0},
+        {"assets/characters/combat_sprites/fire_wizard/Attack_1.png",
+            4, 512, 128, 128, 0},
+        {"assets/characters/combat_sprites/fire_wizard/Attack_2.png",
+            4, 512, 128, 128, 0},
+        {"assets/characters/combat_sprites/fire_wizard/Fireball.png",
+            8, 1024, 128, 128, 0},
+        {"assets/characters/combat_sprites/fire_wizard/Flame_jet.png",
+            14, 1792, 128, 128, 0},
+    },
+    {
+        {"assets/characters/combat_sprites/lightning_mage/Idle.png",
+            7, 896, 128, 128, 0},
+        {"assets/characters/combat_sprites/lightning_mage/Dead.png",
+            5, 640, 128, 128, 0},
+        {"assets/characters/combat_sprites/lightning_mage/Hurt.png",
+            3, 384, 128, 128, 0},
+        {"assets/characters/combat_sprites/lightning_mage/Attack_1.png",
+            10, 1280, 128, 128, 0},
+        {"assets/characters/combat_sprites/lightning_mage/Attack_2.png",
+            4, 512, 128, 128, 0},
+        {"assets/characters/combat_sprites/lightning_mage/Light_ball.png",
+            7, 896, 128, 128, 0},
+        {"assets/characters/combat_sprites/lightning_mage/Light_charge.png",
+            12, 1536, 128, 128, 0},
     },
 };
 

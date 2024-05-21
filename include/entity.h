@@ -36,6 +36,8 @@ enum entity {
     SQ_SPEAR = 5,
     SQ_ARC = 6,
     KNIGHT_PRINCE = 7,
+    FIRE_WIZARD = 8,
+    LIGHTNING_MAGE = 9,
 };
 
 static char *ENTITY_INFO_FILEPATH[] = {
@@ -45,7 +47,10 @@ static char *ENTITY_INFO_FILEPATH[] = {
     "assets/characters/archer.txt",
     "assets/characters/sq_warrior.txt",
     "assets/characters/sq_spear.txt",
-    "assets/characters/sq_arc.txt"
+    "assets/characters/sq_arc.txt",
+    "assets/characters/wizard_wanderer.txt",
+    "assets/characters/fire_wizard.txt",
+    "assets/characters/lightning_mage.txt",
 };
 
 static char *ENTITY_EXPLO_SPRITE_FILEPATH[] = {
@@ -55,7 +60,10 @@ static char *ENTITY_EXPLO_SPRITE_FILEPATH[] = {
     "assets/Heroes/Knight/knight-idle-right.png",
     "assets/Heroes/Knight/knight-idle-right.png",
     "assets/Heroes/Knight/knight-idle-right.png",
-    "assets/Heroes/Knight/knight-idle-right.png"
+    "assets/Heroes/Knight/knight-idle-right.png",
+    "assets/Heroes/Knight/knight-idle-right.png",
+    "assets/Heroes/Knight/knight-idle-right.png",
+    "assets/Heroes/Knight/knight-idle-right.png",
 };
 
 static char *PNJS_FILE[] = {

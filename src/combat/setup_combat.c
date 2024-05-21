@@ -42,7 +42,7 @@ static void set_field_player(combat_t *combat, entity_t *player)
                 COMBAT_ANIMATION[player->id]->y_max;
             sfSprite_setPosition(combat->field[i]->
                 display[COMBAT_STATE]->sprite,
-                (sfVector2f){(50 + (i * 60) + 80) * 3 - 320, 150 * 3 - 100});
+                (sfVector2f){((i * 60) + 130) * 3 - 320, 150 * 3 - 100});
         } else
             combat->field[i] = NULL;
     }

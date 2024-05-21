@@ -31,6 +31,7 @@ SRC	=	$(SRC_PATH)/game/launcher.c								\
 		$(SRC_PATH)/combat/event/capacity_event.c 				\
 		$(SRC_PATH)/combat/event/turn_management.c				\
 		$(SRC_PATH)/combat/displays/display_combat.c 			\
+		$(SRC_PATH)/combat/displays/display_damages.c 			\
 		$(SRC_PATH)/combat/animation/combat_animation.c 		\
 		$(SRC_PATH)/combat/capacity/capa_interaction.c 			\
 		$(SRC_PATH)/combat/capacity/basics.c 					\

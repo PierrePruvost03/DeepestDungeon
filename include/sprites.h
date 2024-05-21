@@ -24,6 +24,8 @@ enum sprites {
     CROSS = 2,
     COVER = 3,
     TURN_CHOOSE = 4,
+    SELECT_BUFF = 5,
+    SELECT_DMG = 6
 };
 
 //Images paths
@@ -32,19 +34,23 @@ static const char *IMG_PATH[] = {
     "assets/menu_param.png",
     "assets/Cross.png",
     "assets/cover.png",
-    "assets/combat/turn_selector.png"
+    "assets/combat/turn_selector.png",
+    "assets/combat/select_buff.png",
+    "assets/combat/select_dmg.png",
 };
 
 static const int SIZE_TAB = sizeof(IMG_PATH) / sizeof(char *);
 
 //Image real size
 //fill with real .png/.jpg image size {x, y}
-static const int IMG_SIZE[][3] = {
+static const int IMG_SIZE[][2] = {
     {1920, 1080},
     {1920, 1317},
     {50, 50},
     {1920, 1080},
-    {78, 12}
+    {78, 12},
+    {26, 6},
+    {26, 6}
 };
 
 //Image desired size
@@ -54,7 +60,9 @@ static const sfVector2f RESIZE[] = {
     {1371, 941},
     {50, 50},
     {1920, 1080},
-    {78, 12}
+    {110, 28},
+    {130, 20},
+    {130, 20}
 };
 
 //sprite position
@@ -62,6 +70,8 @@ static const sfVector2f POSITION[] = {
     {0, 0},
     {274, 45},
     {1500, 120},
+    {0, 0},
+    {0, 0},
     {0, 0},
     {0, 0}
 };

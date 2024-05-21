@@ -62,7 +62,7 @@ static capa_t CAPACITY[] = {
         &monster_basic_attack
     },
     {
-        {1, 1, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 1, 1, 1, 1},
+        {1, 1, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 1, 1, 0},
         &ww_smoke_screen
     },
     {
