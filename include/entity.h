@@ -57,7 +57,7 @@ static char *ENTITY_EXPLO_SPRITE_FILEPATH[] = {
 };
 
 static char *PNJS_FILE[] = {
-    "files/pnjs/pnj.txt"
+    "files/pnj.txt"
 };
 
 // Reading file for setting up

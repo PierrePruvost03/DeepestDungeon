@@ -1,4 +1,1 @@
-Salut;
-Help;
-Please (y or n);
-Patrick
+Salut;Help;Please (y or n);Patrick

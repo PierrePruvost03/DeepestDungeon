@@ -72,14 +72,13 @@ static void pars_pnj_file(pnj_t *pnj)
 
 static sprite_t *set_sprite_txt(void)
 {
-    sfVector2f pos = {1920 / 2, 1080 / 2};
-    sfVector2f origin = {320 / 2, 250 / 2};
+    sfVector2f pos = {0, 765};
     sprite_t *display = malloc(sizeof(sprite_t));
 
     display->sprite = sfSprite_create();
     display->texture = sfTexture_createFromFile("assets/popup.png", NULL);
     sfSprite_setTexture(display->sprite, display->texture, sfTrue);
-    sfSprite_setOrigin(display->sprite, origin);
+    sfSprite_setScale(display->sprite, (sfVector2f){0.98, 0.5});
     sfSprite_setPosition(display->sprite, pos);
     return display;
 }
@@ -90,9 +89,10 @@ static text_t *set_text(void)
     sfFont *font = sfFont_createFromFile(FONT);
 
     text->text = sfText_create();
+    sfText_setPosition(text->text, (sfVector2f){100, 850});
     sfText_setFont(text->text, font);
     sfText_setColor(text->text, sfBlack);
-    sfText_setCharacterSize(text->text, 15);
+    sfText_setCharacterSize(text->text, 40);
     text->sprite = set_sprite_txt();
     return text;
 }

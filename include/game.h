@@ -14,6 +14,7 @@
 
 //game
 int game(sfRenderWindow *window, sprite_t *sprites, entity_t *entity);
+void find_p_in_map(maps_t *map, pnj_t *pnj);
 void manage_pnj(dungeon_t *d, entity_t *p, sfRenderWindow *w, sprite_t *s);
 int game_launcher(void);
 

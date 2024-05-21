@@ -130,10 +130,11 @@ static void change_map(dungeon_t *dungeon, entity_t *player)
         else
             dungeon->id_actuall_map += 1;
         get_sprite_map(dungeon, player);
+        find_p_in_map(dungeon->maps[dungeon->id_actuall_map], dungeon->pnjs[0]);
     }
 }
 
-static void move_display_player(sfRenderWindow *window, entity_t *player)
+static void display_player(sfRenderWindow *window, entity_t *player)
 {
     sfTime time;
 
@@ -155,7 +156,7 @@ void display(dungeon_t *d, entity_t *p, sfRenderWindow *w, sprite_t *sprites)
     sfRenderWindow_drawSprite(w, sprites[TEST_BACKGROUND].sprite, NULL);
     sfRenderWindow_drawSprite(w, d->display->sprite, NULL);
     change_map(d, p);
-    move_display_player(w, p);
+    display_player(w, p);
     sfRenderWindow_display(w);
     sfRenderWindow_clear(w, sfBlack);
 }
