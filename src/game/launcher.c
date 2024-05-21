@@ -27,15 +27,14 @@ void display_loading(sfRenderWindow *window)
     sfTexture_destroy(t);
 }
 
-static void destroy_entities(sprite_t *sprites, sfRenderWindow* window,
-    entity_t *player)
+static void destroy_entities(display_t *display, entity_t *player)
 {
     logs(INFO, "Destroying game entities...");
     logs(INFO, "Starting sprites destruction...");
-    destroy_sprites(sprites);
+    destroy_sprites(display->tab);
     logs(SUCCESS, "All sprites destructed");
     logs(INFO, "Destroying game window...");
-    sfRenderWindow_destroy(window);
+    sfRenderWindow_destroy(display->window);
     logs(SUCCESS, "Game window destroyed");
     logs(INFO, "Destroying player entity...");
     free(player);
@@ -47,7 +46,7 @@ int game_launcher(void)
 {
     int status = 0;
     sfRenderWindow* window = NULL;
-    sprite_t *sprites = NULL;
+    display_t *display = NULL;
     entity_t *player = NULL;
 
     logs(INFO, "Launching game entities...");
@@ -57,10 +56,10 @@ int game_launcher(void)
         return 84;
     sfRenderWindow_setFramerateLimit(window, FPS);
     display_loading(window);
-    sprites = init_spritesarray();
+    display = setup_display(window);
     player = setting_entity_from_file(WIZARD_WANDERER);
     logs(SUCCESS, "Game entities launched");
-    status = game(window, sprites, player);
-    destroy_entities(sprites, window, player);
+    status = game(display, player);
+    destroy_entities(display, player);
     return status;
 }

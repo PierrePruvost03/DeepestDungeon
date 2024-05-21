@@ -58,23 +58,23 @@ static entity_t *set_random_monster_squad(void)
 }
 //TEST FIN
 
-void combat_loop(sfRenderWindow *window, entity_t *player)
+void combat_loop(display_t *display, entity_t *player)
 {
     entity_t *monster = set_random_monster_squad();
     combat_t *info = set_combat(player, monster);
 
     logs(INFO, "Combat loop start");
     next_turn(info);
-    while (sfRenderWindow_isOpen(window) &&
+    while (sfRenderWindow_isOpen(display->window) &&
         is_combat_finished(info, player) != sfTrue) {
-        combat_event_manager(window, info);
+        combat_event_manager(display, info);
         if (info->turn >= NB_ENTITY_SQUAD)
-            monster_capacity_event(window, info);
-        sfRenderWindow_clear(window, sfBlack);
+            monster_capacity_event(display, info);
+        sfRenderWindow_clear(display->window, sfBlack);
         clock_restart(info);
         anim_idle_field(info);
-        draw_combat(window, info);
-        sfRenderWindow_display(window);
+        draw_combat(display, info);
+        sfRenderWindow_display(display->window);
     }
     logs(INFO, "Combat loop end");
     set_rect_back_to_explo(info);

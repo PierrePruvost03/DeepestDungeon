@@ -151,12 +151,13 @@ static void display_player(sfRenderWindow *window, entity_t *player)
     sfRenderWindow_drawSprite(window, player->display[EXPLO_STATE]->sprite, NULL);
 }
 
-void display(dungeon_t *d, entity_t *p, sfRenderWindow *w, sprite_t *sprites)
+void main_display(dungeon_t *dungeon, entity_t *player, display_t *display)
 {
-    sfRenderWindow_drawSprite(w, sprites[TEST_BACKGROUND].sprite, NULL);
-    sfRenderWindow_drawSprite(w, d->display->sprite, NULL);
-    change_map(d, p);
-    display_player(w, p);
-    sfRenderWindow_display(w);
-    sfRenderWindow_clear(w, sfBlack);
+    sfRenderWindow_drawSprite(display->window,
+        display->tab[TEST_BACKGROUND].sprite, NULL);
+    sfRenderWindow_drawSprite(display->window, dungeon->display->sprite, NULL);
+    change_map(dungeon, player);
+    display_player(display->window, player);
+    sfRenderWindow_display(display->window);
+    sfRenderWindow_clear(display->window, sfBlack);
 }

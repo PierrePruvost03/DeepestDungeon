@@ -10,16 +10,16 @@
 #include "statics.h"
 #include "my.h"
 
-int game(sfRenderWindow *window, sprite_t *sprites, entity_t *player)
+int game(display_t *display, entity_t *player)
 {
     dungeon_t *dungeon = setup_dungeon();
 
     get_sprite_map(dungeon, player);
-    if (!window || dungeon == NULL)
+    if (!display->window || dungeon == NULL)
         return 84;
-    while (sfRenderWindow_isOpen(window)) {
-        event_listener(window, sprites, player, dungeon);
-        display(dungeon, player, window, sprites);
+    while (sfRenderWindow_isOpen(display->window)) {
+        event_listener(display, player, dungeon);
+        main_display(dungeon, player, display);
     }
     return 0;
 }

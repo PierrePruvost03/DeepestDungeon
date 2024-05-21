@@ -12,25 +12,33 @@
 #ifndef GAME_H_
     #define GAME_H_
 
+////////// STRUCTURE //////////
+
+typedef struct display_s {
+    sfRenderWindow *window;
+    sprite_t *tab;
+    sfVector2f resolution;
+} display_t;
+
 //game
-int game(sfRenderWindow *window, sprite_t *sprites, entity_t *entity);
+int game(display_t *display, entity_t *entity);
 void find_p_in_map(maps_t *map, pnj_t *pnj);
-void manage_pnj(dungeon_t *d, entity_t *p, sfRenderWindow *w, sprite_t *s);
+void manage_pnj(dungeon_t *d, entity_t *p, display_t *display);
 int game_launcher(void);
 
 //sprites
 sprite_t *init_spritesarray(void);
 void destroy_sprites(sprite_t *sprites);
+display_t *setup_display(sfRenderWindow *window);
 
 //display
-void display(dungeon_t *d, entity_t *p, sfRenderWindow *w, sprite_t *sprites);
+void main_display(dungeon_t *dungeon, entity_t *player, display_t *display);
 
 //events
-void event_listener(sfRenderWindow *window, sprite_t *sprites,
-    entity_t *entity, dungeon_t *dungeon);
+void event_listener(display_t *display, entity_t *entity, dungeon_t *dungeon);
 
 //menus
-void parameters(sfRenderWindow *window, sprite_t *sprites);
+void parameters(display_t *display);
 
 //utils
 maps_t *get_actual_map(dungeon_t *dungeon);

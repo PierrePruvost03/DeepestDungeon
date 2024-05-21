@@ -77,14 +77,14 @@ static int manage_menu_events(sfRenderWindow *window, sprite_t *sprites)
     return menu;
 }
 
-void parameters(sfRenderWindow *window, sprite_t *sprites)
+void parameters(display_t *display)
 {
     int menu = true;
     //sfIntRect rect = get_rect(BOUTON_MENU, 2);
     //sfSprite_setTextureRect(sprites[BOUTON_MENU].sprite, rect);
-    while (sfRenderWindow_isOpen(window) && menu == true) {
-        display_menu(window, sprites);
-        menu = manage_menu_events(window, sprites);
+    while (sfRenderWindow_isOpen(display->window) && menu == true) {
+        display_menu(display->window, display->tab);
+        menu = manage_menu_events(display->window, display->tab);
     }
     //rect = get_rect(BOUTON_MENU, 0);
     //sfSprite_setTextureRect(sprites[BOUTON_MENU].sprite, rect);

@@ -66,14 +66,14 @@ typedef struct cap_info_s {
 //////////////// FUNCTION ////////////////
 
 /* Main loop */
-void combat_loop(sfRenderWindow *window, entity_t *player);
+void combat_loop(display_t *display, entity_t *player);
 void clock_restart(combat_t *info);
 
 /* Events */
-void combat_event_manager(sfRenderWindow *window, combat_t *info);
-void capacity_event(sfRenderWindow *window, combat_t *info, int key,
+void combat_event_manager(display_t *display, combat_t *info);
+void capacity_event(display_t *display, combat_t *info, int key,
     int focus);
-void monster_capacity_event(sfRenderWindow *window, combat_t *info);
+void monster_capacity_event(display_t *display, combat_t *info);
 void next_turn(combat_t *info);
 
 /* Set up */
@@ -81,9 +81,9 @@ combat_t *set_combat(entity_t *player, entity_t *monster);
 sprite_t *set_background(void);
 
 /* Display */
-void draw_combat(sfRenderWindow *window, combat_t *info);
-void draw_turn_entity(sfRenderWindow *window, combat_t *info);
-void display_damage_hit(sfRenderWindow *window, combat_t *info,
+void draw_combat(display_t *display, combat_t *info);
+void draw_turn_entity(display_t *display, combat_t *info);
+void display_damage_hit(display_t *display, combat_t *info,
     cap_info_t *cap);
 
 /* Animation */

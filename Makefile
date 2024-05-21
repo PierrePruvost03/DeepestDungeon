@@ -11,6 +11,7 @@ MAIN	=	main.c	\
 
 SRC_PATH 	=	./src
 SRC	=	$(SRC_PATH)/game/launcher.c								\
+		$(SRC_PATH)/game/init_game.c 							\
 		$(SRC_PATH)/game/game_loop.c							\
 		$(SRC_PATH)/sprites/init.c								\
 		$(SRC_PATH)/sprites/destroy.c							\
@@ -22,7 +23,7 @@ SRC	=	$(SRC_PATH)/game/launcher.c								\
 		$(SRC_PATH)/entity_management/setting_entity.c 			\
 		$(SRC_PATH)/entity_management/set_display_entity.c 		\
 		$(SRC_PATH)/entity_management/add_entity_to_squad.c 	\
-		$(SRC_PATH)/entity_management/pnj.c	\
+		$(SRC_PATH)/entity_management/pnj.c						\
 		$(SRC_PATH)/combat/main_loop.c 							\
 		$(SRC_PATH)/combat/combat_info.c 						\
 		$(SRC_PATH)/combat/setup_combat.c 						\

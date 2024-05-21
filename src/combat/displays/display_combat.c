@@ -5,32 +5,29 @@
 ** display_combat.c
 */
 #include "combat.h"
+#include "capacity.h"
 #include "my.h"
 #include <string.h>
 
-void draw_turn_entity(sfRenderWindow *window, combat_t *info)
+void draw_turn_entity(display_t *display, combat_t *info)
 {
     sfVector2f pos = sfSprite_getPosition(info->field[info->turn]->
         display[COMBAT_STATE]->sprite);
-    sfRectangleShape *rect = sfRectangleShape_create();
 
     if (info->turn < NB_ENTITY_SQUAD) {
-        sfRectangleShape_setSize(rect, (sfVector2f){80, 5});
-        sfRectangleShape_setFillColor(rect, sfRed);
-        sfRectangleShape_setPosition(rect,
+        sfSprite_setPosition(display->tab[TURN_CHOOSE].sprite,
             (sfVector2f){pos.x + 140, pos.y + 400});
-        sfRenderWindow_drawRectangleShape(window, rect, NULL);
+        sfRenderWindow_drawSprite(display->window,
+            display->tab[TURN_CHOOSE].sprite, NULL);
     } else {
-        sfRectangleShape_setSize(rect, (sfVector2f){80, 5});
-        sfRectangleShape_setFillColor(rect, sfRed);
-        sfRectangleShape_setPosition(rect,
+        sfSprite_setPosition(display->tab[TURN_CHOOSE].sprite,
             (sfVector2f){pos.x - 220, pos.y + 400});
-        sfRenderWindow_drawRectangleShape(window, rect, NULL);
+        sfRenderWindow_drawSprite(display->window,
+            display->tab[TURN_CHOOSE].sprite, NULL);
     }
-    sfRectangleShape_destroy(rect);
 }
 
-void display_damage_hit(sfRenderWindow *window, combat_t *info,
+void display_damage_hit(display_t *display, combat_t *info,
     cap_info_t *cap)
 {
     sfVector2f pos;
@@ -71,18 +68,22 @@ void display_damage_hit(sfRenderWindow *window, combat_t *info,
                 sfText_setString(hit, result);
             }
             sfText_setCharacterSize(hit, 30);
-            sfRenderWindow_drawText(window, hit, NULL);
+            sfRenderWindow_drawText(display->window, hit, NULL);
             sfText_destroy(hit);
         }
     }
     sfFont_destroy(font);
 }
 
-static void draw_focus(sfRenderWindow *window, combat_t *info)
+static void draw_focus(display_t *display, combat_t *info)
 {
     if (info->capa_pressed == 0)
         return;
-    
+    for (int i = 0; i < NB_ENTITY_SQUAD * 2; ++i) {
+        if (CAPACITY[info->field[info->turn]->
+            capacities[info->capa_pressed - 3]].range[i] == 1) {
+        }
+    }
 }
 
 static void draw_filed_entity(sfRenderWindow *window, combat_t *info)
@@ -99,9 +100,10 @@ static void draw_filed_entity(sfRenderWindow *window, combat_t *info)
         }
 }
 
-void draw_combat(sfRenderWindow *window, combat_t *info)
+void draw_combat(display_t *display, combat_t *info)
 {
-    sfRenderWindow_drawSprite(window, info->background->sprite, NULL);
-    draw_filed_entity(window, info);
-    draw_turn_entity(window, info);
+    sfRenderWindow_drawSprite(display->window,
+        info->background->sprite, NULL);
+    draw_filed_entity(display->window, info);
+    draw_turn_entity(display, info);
 }

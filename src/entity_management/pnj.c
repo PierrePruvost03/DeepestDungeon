@@ -5,12 +5,11 @@
 ** functions to manage_pnj
 */
 
-
-#include <stdbool.h>
-
 #include "entity.h"
 #include "game.h"
 #include "combat.h"
+
+#include <stdbool.h>
 
 void find_p_in_map(maps_t *map, pnj_t *pnj)
 {
@@ -59,31 +58,26 @@ static void set_next_dialogue(pnj_t *pnj)
         pnj->text->dialogue = pnj->dialogue[pnj->dialogue_line];
         sfText_setString(pnj->text->text, pnj->text->dialogue);
     }
+    printf("dialogue: %s\n", pnj->dialogue[pnj->dialogue_line]);
 }
 
-static void manage_dialogue(pnj_t *pnj, sfRenderWindow *w, entity_t *p)
+static void manage_dialogue(pnj_t *pnj, sfEvent e, display_t *display, entity_t *p)
 {
-    sfEvent e;
-
-    while (sfRenderWindow_pollEvent(w, &e)) {
-        if (e.type == sfEvtClosed)
-            sfRenderWindow_close(w);
-        if (e.type == sfEvtKeyPressed && sfKeyboard_isKeyPressed(sfKeySpace))
-            set_next_dialogue(pnj);
-        if (e.type == sfEvtKeyPressed && sfKeyboard_isKeyPressed(sfKeyY) &&
-            pnj->dialogue[pnj->dialogue_line + 1] == NULL) {
-            combat_loop(w, p);
-            pnj->status_quest = DONE;
-        }
-        if (e.type == sfEvtKeyPressed && sfKeyboard_isKeyPressed(sfKeyN) &&
-            pnj->dialogue[pnj->dialogue_line + 1] == NULL) {
-            pnj->is_talking = false;
-            pnj->dialogue_line = 0;
-            pnj->text->dialogue = pnj->dialogue[pnj->dialogue_line];
-        }
+    if (e.type == sfEvtClosed)
+        sfRenderWindow_close(display->window);
+    if (e.type == sfEvtKeyPressed && sfKeyboard_isKeyPressed(sfKeySpace))
+        set_next_dialogue(pnj);
+    if (e.type == sfEvtKeyPressed && sfKeyboard_isKeyPressed(sfKeyY) &&
+        pnj->dialogue[pnj->dialogue_line + 1] == NULL)
+        combat_loop(display, p);
+    if (e.type == sfEvtKeyPressed && sfKeyboard_isKeyPressed(sfKeyN) &&
+        pnj->dialogue[pnj->dialogue_line + 1] == NULL) {
+        pnj->is_talking = false;
+        pnj->dialogue_line = 0;
         pnj->text->dialogue = pnj->dialogue[pnj->dialogue_line];
-        sfText_setString(pnj->text->text, pnj->text->dialogue);
     }
+    pnj->text->dialogue = pnj->dialogue[pnj->dialogue_line];
+    sfText_setString(pnj->text->text, pnj->text->dialogue);
 }
 
 static void display_player(sfRenderWindow *window, entity_t *player)
@@ -103,31 +97,31 @@ static void display_player(sfRenderWindow *window, entity_t *player)
     sfRenderWindow_drawSprite(window, player->display[EXPLO_STATE]->sprite, NULL);
 }
 
-void display_p(dungeon_t *d, entity_t *p, sfRenderWindow *w, sprite_t *sprites)
+void display_p(dungeon_t *d, entity_t *p, display_t *display)
 {
-    sfRenderWindow_drawSprite(w, sprites[TEST_BACKGROUND].sprite, NULL);
-    sfRenderWindow_drawSprite(w, d->display->sprite, NULL);
-    display_player(w, p);
+    sfRenderWindow_drawSprite(display->window, display->tab[TEST_BACKGROUND].sprite, NULL);
+    sfRenderWindow_drawSprite(display->window, d->display->sprite, NULL);
+    display_player(display->window, p);
 }
 
-static void dialogue(dungeon_t *d, entity_t *p, sfRenderWindow *w, sprite_t *s)
+static void dialogue(dungeon_t *d, entity_t *p, display_t *display)
 {
+    sfEvent e;
     pnj_t *pnj = find_pnj(d);
 
-    while (sfRenderWindow_isOpen(w) && pnj->is_talking == true &&
-        pnj->status_quest != DONE) {
-        while (sfRenderWindow_pollEvent(w, &e)) {
-            manage_dialogue(pnj, w, p);
+    while (sfRenderWindow_isOpen(display->window) && pnj->is_talking == true) {
+        while (sfRenderWindow_pollEvent(display->window, &e)) {
+            manage_dialogue(pnj, e, display->window, p);
         }
-        display_p(d, p, w, s);
-        sfRenderWindow_drawSprite(w, pnj->text->sprite->sprite, NULL);
-        sfRenderWindow_drawText(w, pnj->text->text, NULL);
-        sfRenderWindow_display(w);
-        sfRenderWindow_clear(w, sfBlack);
+        display_p(d, p, display);
+        sfRenderWindow_drawSprite(display->window, pnj->text->sprite->sprite, NULL);
+        sfRenderWindow_drawText(display->window, pnj->text->text, NULL);
+        sfRenderWindow_display(display->window);
+        sfRenderWindow_clear(display->window, sfBlack);
     }
 }
 
-void manage_pnj(dungeon_t *d, entity_t *p, sfRenderWindow *w, sprite_t *s)
+void manage_pnj(dungeon_t *d, entity_t *p, display_t *display)
 {
     pnj_t *pnj = find_pnj(d);
 
@@ -136,7 +130,7 @@ void manage_pnj(dungeon_t *d, entity_t *p, sfRenderWindow *w, sprite_t *s)
     if (sfKeyboard_isKeyPressed(sfKeyE)) {
         if (is_close_to_pnj(pnj, p) == true) {
             pnj->is_talking = true;
-            dialogue(d, p, w, s);
+            dialogue(d, p, display);
         }
     }
 }
