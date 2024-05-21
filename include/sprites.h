@@ -41,7 +41,7 @@ static const int SIZE_TAB = sizeof(IMG_PATH) / sizeof(char *);
 //fill with real .png/.jpg image size {x, y}
 static const int IMG_SIZE[][3] = {
     {1920, 1080},
-    {1920, 1317},
+    {1920, 1080},
     {50, 50},
     {1920, 1080},
     {78, 12}
@@ -51,7 +51,7 @@ static const int IMG_SIZE[][3] = {
 //fill with the targeted size you want for the sprite {x, y}
 static const sfVector2f RESIZE[] = {
     {1920, 1080},
-    {1371, 941},
+    {1920, 1080},
     {50, 50},
     {1920, 1080},
     {78, 12}
@@ -60,8 +60,8 @@ static const sfVector2f RESIZE[] = {
 //sprite position
 static const sfVector2f POSITION[] = {
     {0, 0},
-    {274, 45},
-    {1500, 120},
+    {0, 0},
+    {1820, 50},
     {0, 0},
     {0, 0}
 };
