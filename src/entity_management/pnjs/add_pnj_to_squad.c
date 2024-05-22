@@ -37,7 +37,9 @@ entity_t *transform_pnj_to_entity(pnj_t *pnj)
 
 void add_pnj_to_squad(entity_t *player, pnj_t *pnj)
 {
-    int nb_squad = squad_size(player);
+    int id_empty = find_id_empty(player);
 
-    player->squad[nb_squad + 1] = transform_pnj_to_entity(pnj);
+    if (id_empty == -1 || id_empty > 3)
+        return;
+    player->squad[id_empty] = transform_pnj_to_entity(pnj);
 }

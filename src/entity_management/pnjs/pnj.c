@@ -84,8 +84,11 @@ static void dialogue_if_squad_not_full(pnj_t *pnj, display_t *display,
     if (e.type == sfEvtKeyPressed && sfKeyboard_isKeyPressed(sfKeySpace))
         set_next_dialogue(pnj);
     if (e.type == sfEvtKeyPressed && sfKeyboard_isKeyPressed(sfKeyY) &&
-        pnj->dialogue[pnj->dialogue_line + 1] == NULL)
+        pnj->dialogue[pnj->dialogue_line + 1] == NULL) {
+        add_pnj_to_squad(player, pnj);
         combat_loop(display, player);
+        pnj->is_talking = false;
+    }
     if (e.type == sfEvtKeyPressed && sfKeyboard_isKeyPressed(sfKeyN) &&
         pnj->dialogue[pnj->dialogue_line + 1] == NULL) {
         pnj->is_talking = false;
