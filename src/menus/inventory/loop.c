@@ -135,36 +135,6 @@ static int manage_menu_events(display_t *display, entity_t *player,
     return menu;
 }
 
-static void fake_init(entity_t *player)
-{
-    player->inventory[0] = 0;
-    player->inventory[1] = 1;
-    player->inventory[2] = 2;
-    player->inventory[3] = 3;
-    player->squad[1] = malloc(sizeof(entity_t));
-    player->squad[2] = malloc(sizeof(entity_t));
-    player->squad[0] = malloc(sizeof(entity_t));
-
-    player->squad[1]->stats = malloc(sizeof(stats_t));
-    player->squad[1]->mod = malloc(sizeof(stats_t));
-
-    player->squad[2]->stats = malloc(sizeof(stats_t));
-    player->squad[2]->mod = malloc(sizeof(stats_t));
-
-    player->squad[0]->stats = malloc(sizeof(stats_t));
-    player->squad[0]->mod = malloc(sizeof(stats_t));
-
-    player->squad[1]->name = "Ilias";
-    player->squad[1]->stats->HP = 100;
-    player->squad[1]->mod->HP = -42;
-    player->squad[2]->name = "Thomas";
-    player->squad[2]->stats->HP = 100;
-    player->squad[2]->mod->HP = -99;
-    player->squad[0]->name = "Edouard";
-    player->squad[0]->stats->HP = 84;
-    player->squad[0]->mod->HP = -42;
-}
-
 void inventory(display_t *display, entity_t *player)
 {
     bool menu = true;
@@ -172,7 +142,6 @@ void inventory(display_t *display, entity_t *player)
     sfFont *font = sfFont_createFromFile(FONT);
     sfText *text = init_text(font, (sfVector2f){0, 0}, sfBlack, 25);
 
-    fake_init(player);
     while (sfRenderWindow_isOpen(display->window) && menu == true) {
         display_inventory(display, player, text, selection);
         menu = manage_menu_events(display, player, selection);
