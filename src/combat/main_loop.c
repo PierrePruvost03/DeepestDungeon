@@ -39,24 +39,15 @@ void clock_restart(combat_t *info)
     }
 }
 
-//TEST
 static entity_t *set_random_monster_squad(void)
 {
     entity_t *monster = setting_entity_from_file(SQ_WARRIOR);
-    int random_monster = 0;
 
-    for (int i = 0; i < NB_ENTITY_SQUAD - 1; ++i) {
-        random_monster = arc4random() % 2;
-        if (random_monster != 0) {
-            if (i < 2) {
-                add_entity_to_squad(monster, setting_entity_from_file(SQ_ARC), i);
-            } else
-                add_entity_to_squad(monster, setting_entity_from_file(random_monster + 4), i);
-        }
-    }
+    add_entity_to_squad(monster, setting_entity_from_file(SQ_ARC), 0);
+    add_entity_to_squad(monster, setting_entity_from_file(SQ_ARC), 1);
+    add_entity_to_squad(monster, setting_entity_from_file(SQ_SPEAR), 2);
     return monster;
 }
-//TEST FIN
 
 void combat_loop(display_t *display, entity_t *player)
 {

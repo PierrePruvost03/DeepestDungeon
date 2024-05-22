@@ -15,6 +15,9 @@ static void init_sprites_params(sprite_t *sprites)
 
     logs(INFO, "Sprites specific parameters initialization...");
     sfSprite_setColor(sprites[COVER].sprite, color);
+    for (int k = BLACK_BOOK; k < INVENTORY; k++) {
+        sfSprite_setTextureRect(sprites[k].sprite, get_rect(k, 0));
+    }
     sfSprite_setTextureRect(sprites[CROSS].sprite, get_rect(CROSS, 0));
     logs(SUCCESS, "Sprites specific parameters initialized");
 }
@@ -31,8 +34,8 @@ sprite_t *init_spritesarray(void)
         temp.texture = sfTexture_createFromFile(IMG_PATH[k], NULL);
         sfSprite_setPosition(temp.sprite, POSITION[k]);
         sfSprite_setTexture(temp.sprite, temp.texture, sfTrue);
-        size.x = RESIZE[k].x / IMG_SIZE[k][0];
-        size.y = RESIZE[k].y / IMG_SIZE[k][1];
+        size.x = RESIZE[k].x / IMG_SIZE[k].x;
+        size.y = RESIZE[k].y / IMG_SIZE[k].y;
         sfSprite_scale(temp.sprite, size);
         sprites[k] = temp;
     }

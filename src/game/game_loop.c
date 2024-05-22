@@ -12,7 +12,7 @@
 
 int game(display_t *display, entity_t *player)
 {
-    dungeon_t *dungeon = setup_dungeon();
+    dungeon_t *dungeon = setup_dungeon(player);
 
     get_sprite_map(dungeon, player);
     if (!display->window || dungeon == NULL)

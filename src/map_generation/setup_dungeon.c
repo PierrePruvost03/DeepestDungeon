@@ -15,28 +15,20 @@
 #include "statics.h"
 #include "entity.h"
 
-static maps_t **setup_maps(void)
+static int setup_maps(dungeon_t *dungeon)
 {
-    maps_t **maps = malloc(sizeof(maps_t *) * NB_MAPS_LEVEL);
     int random = 0;
 
     logs(INFO, "Setting up maps...");
-    if (maps == NULL) {
-        logs(ERROR, "Malloc failed");
-        return NULL;
-    }
-    for (int i = 0; i < NB_MAPS_LEVEL; ++i) {
-        maps[i] = malloc(sizeof(maps_t));
-        random = (arc4random() % NB_MAPS + 1) - 1;
-        maps[i]->id_filepath = random;
-        maps[i]->id = i;
-        maps[i]->map = get_map_from_file(random);
-        if (maps[i]->map == NULL)
-            return NULL;
-        maps[i]->links = setup_empty_links();
+    for (int y = 0; y < SIZE_DUNGEON; ++y) {
+        for (int x = 0; x < SIZE_DUNGEON; ++x) {
+            random = (arc4random() % NB_MAPS);
+            dungeon->maps[y][x].id_filepath = random;
+            dungeon->maps[y][x].map = get_map_from_file(random);
+        }
     }
     logs(SUCCESS, "Setting up maps OK");
-    return maps;
+    return SUCCESS;
 }
 
 dungeon_t *setup_dungeon(entity_t *player)
@@ -50,11 +42,9 @@ dungeon_t *setup_dungeon(entity_t *player)
         return NULL;
     }
     dungeon->floor = 0;
-    dungeon->maps = setup_maps();
-    if (dungeon->maps == NULL) {
-        logs(ERROR, "Could not link maps to dungeon");
+    dungeon->co_map = (sfVector2i){10, 10};
+    if (setup_maps(dungeon) == ERROR)
         return NULL;
-    }
     if (setup_links_map(dungeon->maps) == 1)
         return NULL;
     dungeon->id_actuall_map = 0;

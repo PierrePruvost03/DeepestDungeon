@@ -10,11 +10,6 @@
 #include "my.h"
 #include "game.h"
 
-static void display_squad(sfRenderWindow *window, sprite_t *sprites,
-    entity_t *player)
-{
-}
-
 static void display_menu(sfRenderWindow *window, sprite_t *sprites)
 {
     sfRenderWindow_clear(window, sfBlack);
@@ -23,17 +18,6 @@ static void display_menu(sfRenderWindow *window, sprite_t *sprites)
     sfRenderWindow_drawSprite(window, sprites[TEST_MENU].sprite, NULL);
     sfRenderWindow_drawSprite(window, sprites[CROSS].sprite, NULL);
     sfRenderWindow_display(window);
-}
-
-static int is_in_hitbox(sfVector2i pos, int index)
-{
-    int resx = pos.x - POSITION[index].x;
-    int resy = pos.y - POSITION[index].y;
-
-    if (resx < RESIZE[index].x && resx > 0)
-        if (resy < RESIZE[index].y && resy > 0)
-            return true;
-    return false;
 }
 
 static int manage_menu_click(sfRenderWindow *window, sprite_t *sprites)
@@ -64,7 +48,7 @@ static void manage_button_hover(sfRenderWindow *window, sprite_t *sprites,
 
 static void manage_options_hover(sfRenderWindow *window, sprite_t *sprites)
 {
-    //manage_button_hover(window, sprites, CROSS);
+    manage_button_hover(window, sprites, CROSS);
 }
 
 static int manage_menu_events(sfRenderWindow *window, sprite_t *sprites)
@@ -82,11 +66,9 @@ static int manage_menu_events(sfRenderWindow *window, sprite_t *sprites)
     return menu;
 }
 
-void inventory(display_t *display, entity_t *player)
+void parameters(display_t *display)
 {
     int menu = true;
-    sfFont *font = sfFont_createFromFile(FONT);
-    sfText *text = init_text(font);
     //sfIntRect rect = get_rect(BOUTON_MENU, 2);
     //sfSprite_setTextureRect(sprites[BOUTON_MENU].sprite, rect);
     while (sfRenderWindow_isOpen(display->window) && menu == true) {

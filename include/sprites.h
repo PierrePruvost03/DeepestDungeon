@@ -41,6 +41,8 @@ enum sprites {
     INVENTORY = 19,
     USE_BUTTON = 20,
     REM_BUTTON = 21,
+    RED_BAR = 22,
+    GREEN_BAR = 23,
 };
 
 //Images paths
@@ -66,14 +68,16 @@ static const char *IMG_PATH[] = {
     "assets/inventory/items/trophy.png",
     "assets/inventory/inventory_background.png",
     "assets/inventory/remove_button.png",
-    "assets/inventory/use_button.png"
+    "assets/inventory/use_button.png",
+    "assets/inventory/red_hp.png",
+    "assets/inventory/green_hp.png"
 };
 
 static const int SIZE_TAB = sizeof(IMG_PATH) / sizeof(char *);
 
 //Image real size
 //fill with real .png/.jpg image size {x, y}
-static const int IMG_SIZE[][2] = {
+static const sfVector2f IMG_SIZE[] = {
     {1920, 1080},
     {1920, 1080},
     {50, 50},
@@ -85,17 +89,19 @@ static const int IMG_SIZE[][2] = {
     {50, 50},
     {50, 50},
     {50, 50},
+    {50, 50},//
     {50, 50},
     {50, 50},
     {50, 50},
     {50, 50},
-    {50, 50},
-    {50, 50},
+    {50, 50},//
     {50, 50},
     {50, 50},
     {1920, 1080},
     {600, 80},
-    {600, 80}
+    {600, 80},
+    {300, 12},
+    {300, 12}
 };
 
 //Image desired size
@@ -112,16 +118,19 @@ static const sfVector2f RESIZE[] = {
     {100, 100},
     {100, 100},
     {100, 100},
+    {100, 100},//
     {100, 100},
     {100, 100},
     {100, 100},
     {100, 100},
+    {100, 100},//
     {100, 100},
     {100, 100},
-    {100, 100},
-    {100, 100},
+    {1920, 1080},
     {600, 80},
-    {600, 80}
+    {600, 80},
+    {300, 12},
+    {300, 12}
 };
 
 //sprite position
@@ -129,6 +138,8 @@ static const sfVector2f POSITION[] = {
     {0, 0},
     {0, 0},
     {1820, 50},
+    {0, 0},
+    {0, 0},
     {0, 0},
     {0, 0},
     {0, 0},

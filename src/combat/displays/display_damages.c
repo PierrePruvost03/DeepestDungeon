@@ -43,11 +43,11 @@ static void set_string(sfText *hit, cap_info_t *cap, int i)
 
     sprintf(hit_nb, "%d", cap->entity_hit[i]);
     if (cap->type[i] == MISS) {
-        sfText_setString(hit, "MISS");
+        sfText_setString(hit, "Miss");
         sfText_setColor(hit, sfBlue);
     } else {
         if (cap->type[i] == HEAL_CRIT || cap->type[i] == CRIT)
-            result = strcat(hit_nb, "\nCRIT");
+            result = strcat(hit_nb, "\nCrit");
         else
             result = strcat(hit_nb, " ");
         sfText_setString(hit, result);

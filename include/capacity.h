@@ -53,15 +53,45 @@ void nm_kill_front(combat_t *info, int self, int focus, cap_info_t *cap);
 void nm_backblade(combat_t *info, int self, int focus, cap_info_t *cap);
 void nm_canalisation(combat_t *info, int self, int focus, cap_info_t *cap);
 
+/* Ninja Peasant */
+void np_knif(combat_t *info, int self, int focus, cap_info_t *cap);
+void np_bunker(combat_t *info, int self, int focus, cap_info_t *cap);
+void np_dart(combat_t *info, int self, int focus, cap_info_t *cap);
+
+/* Samurai Archer */
+void sa_slash(combat_t *info, int self, int focus, cap_info_t *cap);
+void sa_hit(combat_t *info, int self, int focus, cap_info_t *cap);
+void sa_arrow(combat_t *info, int self, int focus, cap_info_t *cap);
+
+/* Samurai Commander */
+void sc_basic(combat_t *info, int self, int focus, cap_info_t *cap);
+void sc_motivation(combat_t *info, int self, int focus, cap_info_t *cap);
+void sc_protect(combat_t *info, int self, int focus, cap_info_t *cap);
+
+/* Samurai */
+void s_heavy_hit(combat_t *info, int self, int focus, cap_info_t *cap);
+void s_blind(combat_t *info, int self, int focus, cap_info_t *cap);
+void s_protect(combat_t *info, int self, int focus, cap_info_t *cap);
+
+/* Squeleton Archer */
+void sqa_double_arr(combat_t *info, int self, int focus, cap_info_t *cap);
+void sqa_heavy_arrow(combat_t *info, int self, int focus, cap_info_t *cap);
+void sqa_dodge(combat_t *info, int self, int focus, cap_info_t *cap);
+
+/* Squeleton Spear */
+void sqs_reach(combat_t *info, int self, int focus, cap_info_t *cap);
+void sqs_break_gruard(combat_t *info, int self, int focus, cap_info_t *cap);
+void sqs_protect(combat_t *info, int self, int focus, cap_info_t *cap);
+
+/* Squeleton Warrior */
+void sqw_breaker(combat_t *info, int self, int focus, cap_info_t *cap);
+void sqw_bleeder(combat_t *info, int self, int focus, cap_info_t *cap);
+void sqw_protect(combat_t *info, int self, int focus, cap_info_t *cap);
+
 /* Wizard Wanderer */
 void ww_smoke_screen(combat_t *info, int self, int focus, cap_info_t *cap);
 void ww_heal(combat_t *info, int self, int focus, cap_info_t *cap);
 void ww_wind_slash(combat_t *info, int self, int focus, cap_info_t *cap);
-
-/* Squeletton Warrior */
-void sqw_breaker(combat_t *info, int self, int focus, cap_info_t *cap);
-void sqw_bleeder(combat_t *info, int self, int focus, cap_info_t *cap);
-void sqw_protect(combat_t *info, int self, int focus, cap_info_t *cap);
 
 //////////////// STRUCTURE ////////////////
 
@@ -200,6 +230,96 @@ static capa_t CAPACITY[] = {
         SELF,
         {1, 1, 1, 1, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0},
         &nm_canalisation
+    },
+    {
+        SELECT,
+        {1, 1, 1, 1, 0, 0, 0, 0}, {0, 0, 0, 0, 1, 1, 1, 0},
+        &np_knif
+    },
+    {
+        SELF,
+        {1, 1, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0},
+        &np_bunker
+    },
+    {
+        SELECT,
+        {1, 1, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 1, 1, 1, 1},
+        &np_dart
+    },
+    {
+        DEFINED,
+        {0, 0, 1, 1, 0, 0, 0, 0}, {0, 0, 0, 0, 1, 0, 0, 0},
+        &sa_slash
+    },
+    {
+        SELECT,
+        {0, 0, 1, 1, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 1, 1, 0},
+        &sa_hit
+    },
+    {
+        DEFINED,
+        {1, 1, 1, 1, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 1},
+        &sa_arrow
+    },
+    {
+        SELECT,
+        {0, 0, 1, 1, 0, 0, 0, 0}, {0, 0, 0, 0, 1, 1, 1, 0},
+        &sc_basic
+    },
+    {
+        DEFINED,
+        {1, 1, 1, 1, 0, 0, 0, 0}, {1, 1, 1, 1, 0, 0, 0, 0},
+        &sc_motivation
+    },
+    {
+        DEFINED,
+        {1, 1, 1, 1, 0, 0, 0, 0}, {0, 0, 1, 1, 0, 0, 0, 0},
+        &sc_protect
+    },
+    {
+        SELECT,
+        {0, 0, 1, 1, 0, 0, 0, 0}, {0, 0, 0, 0, 1, 1, 0, 0},
+        &s_heavy_hit
+    },
+    {
+        SELECT,
+        {0, 0, 1, 1, 0, 0, 0, 0}, {0, 0, 0, 0, 1, 1, 0, 0},
+        &s_blind
+    },
+    {
+        SELF,
+        {1, 1, 1, 1, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0},
+        &s_protect
+    },
+    {
+        DEFINED,
+        {0, 0, 0, 0, 0, 0, 1, 1}, {1, 1, 0, 0, 0, 0, 0, 0},
+        &sqa_double_arr
+    },
+    {
+        SELECT,
+        {0, 0, 0, 0, 0, 0, 1, 1}, {1, 1, 1, 1, 0, 0, 0, 0},
+        &sqa_heavy_arrow
+    },
+    {
+        SELF,
+        {0, 0, 0, 0, 0, 0, 1, 1}, {0, 0, 0, 0, 0, 0, 0, 0},
+        &sqa_dodge
+    },
+    {
+        SELECT,
+        {0, 0, 0, 0, 1, 1, 1, 0}, {1, 1, 1, 0, 0, 0, 0, 0},
+        &sqs_reach
+    },
+    {
+        SELECT,
+        {0, 0, 0, 0, 1, 1, 1, 0}, {0, 1, 1, 1, 0, 0, 0, 0},
+        &sqs_break_gruard
+    },
+    {
+        SELF,
+        {0, 0, 0, 0, 1, 1, 1, 0}, {0, 0, 0, 0, 0, 0, 0, 0},
+        &sqs_protect
     },
 };
 

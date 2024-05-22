@@ -70,6 +70,8 @@ void clock_restart(combat_t *info);
 
 /* Events */
 void combat_event_manager(display_t *display, combat_t *info);
+sfBool position_capa(combat_t *info, entity_t *entity, int key);
+sfBool can_focus(combat_t *info, int focus);
 void capacity_event(display_t *display, combat_t *info, int key,
     int focus);
 void monster_capacity_event(display_t *display, combat_t *info);
@@ -120,7 +122,7 @@ typedef struct animation_s {
 } animation_t;
 
 
-static animation_t COMBAT_ANIMATION[14][NB_ANIMATION_ENTITY] = {
+static animation_t COMBAT_ANIMATION[13][NB_ANIMATION_ENTITY] = {
     {
         {"assets/characters/combat_sprites/fire_knight/Idle.png",
             8, 768, 96, 96, 0},
@@ -186,55 +188,6 @@ static animation_t COMBAT_ANIMATION[14][NB_ANIMATION_ENTITY] = {
             2, 256, 128, 128, 0},
     },
     {
-        {"assets/characters/combat_sprites/skeleton_warrior/Idle.png",
-            7, 896, 128, 128, 0},
-        {"assets/characters/combat_sprites/skeleton_warrior/Dead.png",
-            4, 512, 128, 128, 0},
-        {"assets/characters/combat_sprites/skeleton_warrior/Hurt.png",
-            2, 256, 128, 128, 0},
-        {"assets/characters/combat_sprites/skeleton_warrior/Attack_1.png",
-            5, 640, 128, 128, 0},
-        {"assets/characters/combat_sprites/skeleton_warrior/Attack_2.png",
-            6, 768, 128, 128, 0},
-        {"assets/characters/combat_sprites/skeleton_warrior/Attack_3.png",
-            4, 512, 128, 128, 0},
-        {"assets/characters/combat_sprites/skeleton_warrior/Protect.png",
-            1, 128, 128, 128, 0},
-    },
-    {
-        {"assets/characters/combat_sprites/skeleton_spearman/Idle.png",
-            7, 896, 128, 128, 0},
-        {"assets/characters/combat_sprites/skeleton_spearman/Dead.png",
-            5, 640, 128, 128, 0},
-        {"assets/characters/combat_sprites/skeleton_spearman/Hurt.png",
-            3, 384, 128, 128, 0},
-        {"assets/characters/combat_sprites/skeleton_spearman/Attack_1.png",
-            4, 512, 128, 128, 0},
-        {"assets/characters/combat_sprites/skeleton_spearman/Attack_2.png",
-            4, 512, 128, 128, 0},
-        {"assets/characters/combat_sprites/skeleton_spearman/Fall.png",
-            6, 768, 128, 128, 0},
-        {"assets/characters/combat_sprites/skeleton_spearman/Protect.png",
-            2, 256, 128, 128, 0},
-    },
-    {
-        {"assets/characters/combat_sprites/skeleton_archer/Idle.png",
-            7, 896, 128, 128, 0},
-        {"assets/characters/combat_sprites/skeleton_archer/Dead.png",
-            5, 640, 128, 128, 0},
-        {"assets/characters/combat_sprites/skeleton_archer/Hurt.png",
-            2, 256, 128, 128, 0},
-        {"assets/characters/combat_sprites/skeleton_archer/Attack_1.png",
-            5, 640, 128, 128, 0},
-        {"assets/characters/combat_sprites/skeleton_archer/Shot_1.png",
-            15, 1920, 128, 128, 0},
-        {"assets/characters/combat_sprites/skeleton_archer/Shot_2.png",
-            15, 1920, 128, 128, 0},
-        {"assets/characters/combat_sprites/skeleton_archer/Evasion.png",
-            6, 768, 128, 128, 0},
-    },
-    {NULL},
-    {
         {"assets/characters/combat_sprites/fire_wizard/Idle.png",
             7, 896, 128, 128, 0},
         {"assets/characters/combat_sprites/fire_wizard/Dead.png",
@@ -288,7 +241,7 @@ static animation_t COMBAT_ANIMATION[14][NB_ANIMATION_ENTITY] = {
         {"assets/characters/combat_sprites/samurai_commander/Dead.png",
             6, 768, 128, 128, 0},
         {"assets/characters/combat_sprites/samurai_commander/Hurt.png",
-            3, 384, 128, 128, 0},
+            2, 256, 128, 128, 0},
         {"assets/characters/combat_sprites/samurai_commander/Attack_1.png",
             4, 512, 128, 128, 0},
         {"assets/characters/combat_sprites/samurai_commander/Attack_2.png",
@@ -329,6 +282,54 @@ static animation_t COMBAT_ANIMATION[14][NB_ANIMATION_ENTITY] = {
             6, 768, 128, 128, 0},
         {"assets/characters/combat_sprites/kunoichi/Eating.png",
             9, 1152, 128, 128, 0},
+    },
+    {
+        {"assets/characters/combat_sprites/skeleton_warrior/Idle.png",
+            7, 896, 128, 128, 0},
+        {"assets/characters/combat_sprites/skeleton_warrior/Dead.png",
+            4, 512, 128, 128, 0},
+        {"assets/characters/combat_sprites/skeleton_warrior/Hurt.png",
+            2, 256, 128, 128, 0},
+        {"assets/characters/combat_sprites/skeleton_warrior/Attack_1.png",
+            5, 640, 128, 128, 0},
+        {"assets/characters/combat_sprites/skeleton_warrior/Attack_2.png",
+            6, 768, 128, 128, 0},
+        {"assets/characters/combat_sprites/skeleton_warrior/Attack_3.png",
+            4, 512, 128, 128, 0},
+        {"assets/characters/combat_sprites/skeleton_warrior/Protect.png",
+            1, 128, 128, 128, 0},
+    },
+    {
+        {"assets/characters/combat_sprites/skeleton_spearman/Idle.png",
+            7, 896, 128, 128, 0},
+        {"assets/characters/combat_sprites/skeleton_spearman/Dead.png",
+            5, 640, 128, 128, 0},
+        {"assets/characters/combat_sprites/skeleton_spearman/Hurt.png",
+            3, 384, 128, 128, 0},
+        {"assets/characters/combat_sprites/skeleton_spearman/Attack_1.png",
+            4, 512, 128, 128, 0},
+        {"assets/characters/combat_sprites/skeleton_spearman/Attack_2.png",
+            4, 512, 128, 128, 0},
+        {"assets/characters/combat_sprites/skeleton_spearman/Fall.png",
+            6, 768, 128, 128, 0},
+        {"assets/characters/combat_sprites/skeleton_spearman/Protect.png",
+            2, 256, 128, 128, 0},
+    },
+    {
+        {"assets/characters/combat_sprites/skeleton_archer/Idle.png",
+            7, 896, 128, 128, 0},
+        {"assets/characters/combat_sprites/skeleton_archer/Dead.png",
+            5, 640, 128, 128, 0},
+        {"assets/characters/combat_sprites/skeleton_archer/Hurt.png",
+            2, 256, 128, 128, 0},
+        {"assets/characters/combat_sprites/skeleton_archer/Attack_1.png",
+            5, 640, 128, 128, 0},
+        {"assets/characters/combat_sprites/skeleton_archer/Shot_1.png",
+            15, 1920, 128, 128, 0},
+        {"assets/characters/combat_sprites/skeleton_archer/Shot_2.png",
+            15, 1920, 128, 128, 0},
+        {"assets/characters/combat_sprites/skeleton_archer/Evasion.png",
+            6, 768, 128, 128, 0},
     },
 };
 

@@ -29,7 +29,7 @@ static int get_nb_door_map(char **maps)
         nb_door = nb_char_in_line(maps[x], 'D');
     return nb_door;
 }
-
+/*
 static void set_link_map(maps_t *map1, maps_t *map2)
 {
     map1->links[map2->id] = map2;
@@ -56,3 +56,4 @@ maps_t **setup_empty_links(void)
         links[i] = NULL;
     return links;
 }
+*/

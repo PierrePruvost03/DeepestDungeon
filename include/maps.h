@@ -4,6 +4,7 @@
 ** File description:
 ** maps.h
 */
+#include <SFML/Graphics.h>
 #include "sprites.h"
 #include "entity.h"
 
@@ -25,6 +26,10 @@
     #define MAP_DOOR 'D'
     #define MAP_WALL 'X'
     #define MAP_FLOOR ' '
+
+//Mapping inside the dungeon
+    #define ACTUAL_MAP dungeon->maps[dungeon->co_map.y][dungeon->co_map.x]
+    #define SIZE_DUNGEON 21
 
 static char *MAPS_FILEPATH[] = {
     "assets/battle_maps/boss/boss1.txt",
@@ -81,18 +86,17 @@ static char *BG_FILEPATH_ASSETS[] = {
 //////////////// STRUCTURE ////////////////
 
 typedef struct maps_s {
-    int id;
+    sfVector2i co_map;
     int id_filepath;
     char **map;
-    struct maps_s **links;
 } maps_t;
 
 typedef struct dungeon_s {
     int floor;
-    int id_actuall_map;
     sfIntRect rect;
     sprite_t *display;
-    maps_t **maps;
+    sfVector2i co_map;
+    maps_t maps[SIZE_DUNGEON][SIZE_DUNGEON];
     pnj_t **pnjs;
 } dungeon_t;
 

@@ -70,8 +70,7 @@ static stats_t *set_mod_empty(void)
 static void set_inventory_empty(entity_t *actuall_entity)
 {    
     for (int k = 0; k < INVENTORY_SIZE; k++) {
-        actuall_entity->inventory[k] = (item_t){0};
-        actuall_entity->inventory[k].id = -1;
+        actuall_entity->inventory[k] = -1;
     }
 }
 
@@ -81,7 +80,7 @@ static entity_t **set_entity_squad(entity_t *actuall_entity)
 
     for (int i = 0; i < NB_ENTITY_SQUAD; ++i)
         squad[i] = NULL;
-    squad[NB_ENTITY_SQUAD - 2] = actuall_entity;
+    squad[NB_ENTITY_SQUAD - 1] = actuall_entity;
     return squad;
 }
 
