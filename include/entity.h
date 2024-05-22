@@ -26,6 +26,7 @@
     #define DONE 0
     #define NOT_DONE 1
     #define PNJ_INDEX 7
+    #define DIALOGUE_SQUAD_FULL "Oh ! Your team is full... Come back later !"
 
 enum entity {
     FIRE_KNIGHT = 0,

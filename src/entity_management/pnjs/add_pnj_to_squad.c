@@ -13,8 +13,18 @@ int squad_size(entity_t *player)
 {
     int nb = 0;
 
-    for (; player->squad[nb] != NULL; nb++);
-    return nb;        
+    for (int i = 0; i < NB_ENTITY_SQUAD; i++)
+        if (player->squad[i] != NULL)
+            nb++;
+    return nb;       
+}
+
+int find_id_empty(entity_t *player)
+{
+    for (int i = 0; i < NB_ENTITY_SQUAD; i++)
+        if (player->squad[i] == NULL)
+            return i;
+    return -1;
 }
 
 entity_t *transform_pnj_to_entity(pnj_t *pnj)
