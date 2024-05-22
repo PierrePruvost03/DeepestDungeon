@@ -12,8 +12,7 @@ void monster_basic_attack(combat_t *info, int self, int focus, cap_info_t *cap)
 {
     for (int i = 3; i > 0; --i) {
         if (info->field[i] != NULL && info->field[i]->status != DEAD) {
-            attack_entity(info, self, i, cap);
-            hit_animation(info, i);
+            attack_entity(info, i, cap, 0);
             return;
         }
     }
@@ -23,8 +22,7 @@ void ally_basic_attack(combat_t *info, int self, int focus, cap_info_t *cap)
 {
     for (int i = 4; i < NB_ENTITY_SQUAD * 2; ++i) {
         if (info->field[i] != NULL && info->field[i]->status != DEAD) {
-            attack_entity(info, self, i, cap);
-            hit_animation(info, i);
+            attack_entity(info, i, cap, 0);
             return;
         }
     }

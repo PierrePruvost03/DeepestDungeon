@@ -17,7 +17,7 @@ cap_info_t *launch_capacity(combat_t *info, int focus, int capacity_index,
     int capa_id);
 
 /* Capacity Usage */
-void attack_entity(combat_t *info, int self, int focus, cap_info_t *cap);
+void attack_entity(combat_t *info, int focus, cap_info_t *cap, int mod);
 sfBool crit_chance(entity_t *entity);
 sfBool is_hitting(entity_t *entity);
 
@@ -28,19 +28,81 @@ void ally_basic_attack(combat_t *info, int self, int focus, cap_info_t *cap);
 void monster_basic_attack(combat_t *info, int self, int focus,
     cap_info_t *cap);
 
+/* Fire Knight */
+void kf_fire_ball(combat_t *info, int self, int focus, cap_info_t *cap);
+void kf_flame_blade(combat_t *info, int self, int focus, cap_info_t *cap);
+void kf_block(combat_t *info, int self, int focus, cap_info_t *cap);
+
+/* Fire Wizard */
+void fw_back_slash(combat_t *info, int self, int focus, cap_info_t *cap);
+void fw_fire_ball(combat_t *info, int self, int focus, cap_info_t *cap);
+void fw_flame_throw(combat_t *info, int self, int focus, cap_info_t *cap);
+
+/* Kunoichi */
+void k_slow(combat_t *info, int self, int focus, cap_info_t *cap);
+void k_heal(combat_t *info, int self, int focus, cap_info_t *cap);
+void k_throw_enscent(combat_t *info, int self, int focus, cap_info_t *cap);
+
+/* Lightning Mage */
+void lm_blind_spark(combat_t *info, int self, int focus, cap_info_t *cap);
+void lm_light_ball(combat_t *info, int self, int focus, cap_info_t *cap);
+void lm_paralyze(combat_t *info, int self, int focus, cap_info_t *cap);
+
+/* Ninja Monk */
+void nm_kill_front(combat_t *info, int self, int focus, cap_info_t *cap);
+void nm_backblade(combat_t *info, int self, int focus, cap_info_t *cap);
+void nm_canalisation(combat_t *info, int self, int focus, cap_info_t *cap);
+
+/* Ninja Peasant */
+void np_knif(combat_t *info, int self, int focus, cap_info_t *cap);
+void np_bunker(combat_t *info, int self, int focus, cap_info_t *cap);
+void np_dart(combat_t *info, int self, int focus, cap_info_t *cap);
+
+/* Samurai Archer */
+void sa_slash(combat_t *info, int self, int focus, cap_info_t *cap);
+void sa_hit(combat_t *info, int self, int focus, cap_info_t *cap);
+void sa_arrow(combat_t *info, int self, int focus, cap_info_t *cap);
+
+/* Samurai Commander */
+void sc_basic(combat_t *info, int self, int focus, cap_info_t *cap);
+void sc_motivation(combat_t *info, int self, int focus, cap_info_t *cap);
+void sc_protect(combat_t *info, int self, int focus, cap_info_t *cap);
+
+/* Samurai */
+void s_heavy_hit(combat_t *info, int self, int focus, cap_info_t *cap);
+void s_blind(combat_t *info, int self, int focus, cap_info_t *cap);
+void s_protect(combat_t *info, int self, int focus, cap_info_t *cap);
+
+/* Squeleton Archer */
+void sqa_double_arr(combat_t *info, int self, int focus, cap_info_t *cap);
+void sqa_heavy_arrow(combat_t *info, int self, int focus, cap_info_t *cap);
+void sqa_dodge(combat_t *info, int self, int focus, cap_info_t *cap);
+
+/* Squeleton Spear */
+void sqs_reach(combat_t *info, int self, int focus, cap_info_t *cap);
+void sqs_break_gruard(combat_t *info, int self, int focus, cap_info_t *cap);
+void sqs_protect(combat_t *info, int self, int focus, cap_info_t *cap);
+
+/* Squeleton Warrior */
+void sqw_breaker(combat_t *info, int self, int focus, cap_info_t *cap);
+void sqw_bleeder(combat_t *info, int self, int focus, cap_info_t *cap);
+void sqw_protect(combat_t *info, int self, int focus, cap_info_t *cap);
+
 /* Wizard Wanderer */
 void ww_smoke_screen(combat_t *info, int self, int focus, cap_info_t *cap);
 void ww_heal(combat_t *info, int self, int focus, cap_info_t *cap);
 void ww_wind_slash(combat_t *info, int self, int focus, cap_info_t *cap);
 
-/* Squeletton Warrior */
-void sqw_breaker(combat_t *info, int self, int focus, cap_info_t *cap);
-void sqw_bleeder(combat_t *info, int self, int focus, cap_info_t *cap);
-void sqw_protect(combat_t *info, int self, int focus, cap_info_t *cap);
-
 //////////////// STRUCTURE ////////////////
 
+enum type_target {
+    SELECT,
+    DEFINED,
+    SELF
+};
+
 typedef struct capa_s {
+    int type;
     int range[NB_ENTITY_SQUAD * 2];
     int focus[NB_ENTITY_SQUAD * 2];
     void (*func)(combat_t *info, int self, int focus, cap_info_t *cap);
@@ -50,40 +112,214 @@ typedef struct capa_s {
 
 static capa_t CAPACITY[] = {
     {
+        0,
         {0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0},
         NULL
     },
     {
+        DEFINED,
         {1, 1, 1, 1, 0, 0, 0, 0}, {0, 0, 0, 0, 1, 1, 1, 1},
         &ally_basic_attack
     },
     {
+        DEFINED,
         {0, 0, 0, 0, 1, 1, 1, 1}, {1, 1, 1, 1, 0, 0, 0, 0},
         &monster_basic_attack
     },
     {
+        DEFINED,
         {1, 1, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 1, 1, 0},
         &ww_smoke_screen
     },
     {
+        SELECT,
         {1, 1, 0, 0, 0, 0, 0, 0}, {1, 1, 1, 1, 0, 0, 0, 0},
         &ww_heal
     },
     {
+        DEFINED,
         {1, 1, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 1, 1, 1, 1},
         &ww_wind_slash
     },
     {
+        SELECT,
         {0, 0, 0, 0, 1, 1, 0, 0}, {0, 1, 1, 1, 0, 0, 0, 0},
         &sqw_bleeder
     },
     {
+        SELECT,
         {0, 0, 0, 0, 1, 1, 0, 0}, {0, 1, 1, 1, 0, 0, 0, 0},
         &sqw_breaker
     },
     {
-        {0, 0, 0, 0, 1, 1, 0, 0}, {0, 0, 0, 0, 1, 1, 0, 0},
+        SELF,
+        {0, 0, 0, 0, 1, 1, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0},
         &sqw_protect
+    },
+    {
+        SELECT,
+        {0, 0, 1, 1, 0, 0, 0, 0}, {0, 0, 0, 0, 1, 1, 0, 0},
+        &kf_fire_ball
+    },
+    {
+        SELECT,
+        {0, 0, 1, 1, 0, 0, 0, 0}, {0, 0, 1, 1, 0, 0, 0, 0},
+        &kf_block
+    },
+    {
+        DEFINED,
+        {0, 0, 1, 1, 0, 0, 0, 0}, {0, 0, 0, 0, 1, 1, 1, 0},
+        &kf_flame_blade
+    },
+    {
+        DEFINED,
+        {1, 1, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 1, 1, 1, 1},
+        &fw_back_slash
+    },
+    {
+        DEFINED,
+        {1, 1, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 1, 1},
+        &fw_fire_ball
+    },
+    {
+        DEFINED,
+        {1, 1, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 1, 1, 0, 0},
+        &fw_flame_throw
+    },
+    {
+        SELECT,
+        {1, 1, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 1, 1, 1, 0},
+        &k_slow
+    },
+    {
+        DEFINED,
+        {1, 1, 0, 0, 0, 0, 0, 0}, {1, 1, 1, 1, 0, 0, 0, 0},
+        &k_throw_enscent
+    },
+    {
+        SELECT,
+        {1, 1, 0, 0, 0, 0, 0, 0}, {1, 1, 1, 1, 0, 0, 0, 0},
+        &k_heal
+    },
+    {
+        DEFINED,
+        {0, 1, 1, 1, 0, 0, 0, 0}, {0, 0, 0, 0, 1, 1, 0, 0},
+        &lm_blind_spark
+    },
+    {
+        DEFINED,
+        {0, 1, 1, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 1, 1, 1, 1},
+        &lm_light_ball
+    },
+    {
+        DEFINED,
+        {0, 1, 1, 1, 0, 0, 0, 0}, {0, 0, 0, 0, 1, 1, 0, 0},
+        &lm_paralyze
+    },
+    {
+        DEFINED,
+        {0, 1, 1, 1, 0, 0, 0, 0}, {0, 0, 0, 0, 1, 0, 0, 0},
+        &nm_kill_front
+    },
+    {
+        SELECT,
+        {0, 0, 1, 1, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 1, 1},
+        &nm_backblade
+    },
+    {
+        SELF,
+        {1, 1, 1, 1, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0},
+        &nm_canalisation
+    },
+    {
+        SELECT,
+        {1, 1, 1, 1, 0, 0, 0, 0}, {0, 0, 0, 0, 1, 1, 1, 0},
+        &np_knif
+    },
+    {
+        SELF,
+        {1, 1, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0},
+        &np_bunker
+    },
+    {
+        SELECT,
+        {1, 1, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 1, 1, 1, 1},
+        &np_dart
+    },
+    {
+        DEFINED,
+        {0, 0, 1, 1, 0, 0, 0, 0}, {0, 0, 0, 0, 1, 0, 0, 0},
+        &sa_slash
+    },
+    {
+        SELECT,
+        {0, 0, 1, 1, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 1, 1, 0},
+        &sa_hit
+    },
+    {
+        DEFINED,
+        {1, 1, 1, 1, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 1},
+        &sa_arrow
+    },
+    {
+        SELECT,
+        {0, 0, 1, 1, 0, 0, 0, 0}, {0, 0, 0, 0, 1, 1, 1, 0},
+        &sc_basic
+    },
+    {
+        DEFINED,
+        {1, 1, 1, 1, 0, 0, 0, 0}, {1, 1, 1, 1, 0, 0, 0, 0},
+        &sc_motivation
+    },
+    {
+        DEFINED,
+        {1, 1, 1, 1, 0, 0, 0, 0}, {0, 0, 1, 1, 0, 0, 0, 0},
+        &sc_protect
+    },
+    {
+        SELECT,
+        {0, 0, 1, 1, 0, 0, 0, 0}, {0, 0, 0, 0, 1, 1, 0, 0},
+        &s_heavy_hit
+    },
+    {
+        SELECT,
+        {0, 0, 1, 1, 0, 0, 0, 0}, {0, 0, 0, 0, 1, 1, 0, 0},
+        &s_blind
+    },
+    {
+        SELF,
+        {1, 1, 1, 1, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0},
+        &s_protect
+    },
+    {
+        DEFINED,
+        {0, 0, 0, 0, 0, 0, 1, 1}, {1, 1, 0, 0, 0, 0, 0, 0},
+        &sqa_double_arr
+    },
+    {
+        SELECT,
+        {0, 0, 0, 0, 0, 0, 1, 1}, {1, 1, 1, 1, 0, 0, 0, 0},
+        &sqa_heavy_arrow
+    },
+    {
+        SELF,
+        {0, 0, 0, 0, 0, 0, 1, 1}, {0, 0, 0, 0, 0, 0, 0, 0},
+        &sqa_dodge
+    },
+    {
+        SELECT,
+        {0, 0, 0, 0, 1, 1, 1, 0}, {1, 1, 1, 0, 0, 0, 0, 0},
+        &sqs_reach
+    },
+    {
+        SELECT,
+        {0, 0, 0, 0, 1, 1, 1, 0}, {0, 1, 1, 1, 0, 0, 0, 0},
+        &sqs_break_gruard
+    },
+    {
+        SELF,
+        {0, 0, 0, 0, 1, 1, 1, 0}, {0, 0, 0, 0, 0, 0, 0, 0},
+        &sqs_protect
     },
 };
 

@@ -22,10 +22,11 @@
     #define UP 2
     #define DOWN 3
     #define IDLE_EXPLO 2
-    #define NB_PNJ 1
+    #define NB_PNJ 10
     #define DONE 0
     #define NOT_DONE 1
     #define PNJ_INDEX 7
+    #define DIALOGUE_SQUAD_FULL "Oh ! Your team is full... Come back later !"
 
 enum entity {
     FIRE_KNIGHT = 0,
@@ -79,7 +80,17 @@ static char *ENTITY_EXPLO_SPRITE_FILEPATH[] = {
 };
 
 static char *PNJS_FILE[] = {
-    "files/pnj.txt"
+    "files/pnjs/pnj1.txt",
+    "files/pnjs/pnj2.txt",
+    "files/pnjs/pnj3.txt",
+    "files/pnjs/pnj4.txt",
+    "files/pnjs/pnj4.txt",
+    "files/pnjs/pnj5.txt",
+    "files/pnjs/pnj6.txt",
+    "files/pnjs/pnj7.txt",
+    "files/pnjs/pnj8.txt",
+    "files/pnjs/pnj9.txt",
+    "files/pnjs/pnj10.txt",
 };
 
 // Reading file for setting up
@@ -119,7 +130,7 @@ typedef struct text_s {
 typedef struct pnj_s {
     char *name;
     int id;
-    int id_room;
+    sfVector2i co_room;
     int type;
     bool is_talking;
     int status_quest;
@@ -157,12 +168,17 @@ entity_t *setting_entity_from_file(int entity_enum);
 void set_entity_sprite_combat(entity_t *entity, int entity_enum);
 void set_entity_sprite_explo(entity_t *entity, int entity_enum);
 
-/* Other */
+/* PNJS */
+void add_pnj(pnj_t *pnj, int i);
 pnj_t **setup_pnjs(void);
 int squad_size(entity_t *player);
 entity_t *transform_pnj_to_entity(pnj_t *pnj);
 void add_pnj_to_squad(entity_t *player, pnj_t *pnj);
 void add_entity_to_squad(entity_t *entity_squad, entity_t *new_entity,
     int pose);
+
+/* Display */
+void display_player(sfRenderWindow *window, entity_t *player);
+
 
 #endif

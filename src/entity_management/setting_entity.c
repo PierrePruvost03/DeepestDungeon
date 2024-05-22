@@ -80,7 +80,7 @@ static entity_t **set_entity_squad(entity_t *actuall_entity)
 
     for (int i = 0; i < NB_ENTITY_SQUAD; ++i)
         squad[i] = NULL;
-    squad[0] = actuall_entity;
+    squad[NB_ENTITY_SQUAD - 1] = actuall_entity;
     return squad;
 }
 

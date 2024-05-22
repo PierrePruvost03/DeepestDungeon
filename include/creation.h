@@ -7,7 +7,7 @@
 
 #ifndef CREATION_H_
     #define CREATION_H_
-    #define NUMBER_ROOMS 14
+    #define NUMBER_ROOMS 17
     #define LEFT status[0]
     #define TOP status[1]
     #define RIGHT status[2]
@@ -43,6 +43,10 @@ typedef enum room_e {
     ROOM_TOP_RIGHT_BOT_3,
     ROOM_RIGHT_BOT_LEFT_3,
     ROOM_BOT_LEFT_TOP_3,
+    ROOM_LEFT_TOP_RIGHT_4,
+    ROOM_TOP_RIGHT_BOT_4,
+    ROOM_RIGHT_BOT_LEFT_4,
+    ROOM_BOT_LEFT_TOP_4,
     ROOM_ALL,
     ONE_DOOR_START = ROOM_LEFT,
     ONE_DOOR_END = ROOM_BOT,
@@ -66,6 +70,9 @@ static const room_t left_door[] = {
     ROOM_LEFT_TOP_RIGHT_3,
     ROOM_RIGHT_BOT_LEFT_3,
     ROOM_BOT_LEFT_TOP_3,
+    ROOM_LEFT_TOP_RIGHT_4,
+    ROOM_RIGHT_BOT_LEFT_4,
+    ROOM_BOT_LEFT_TOP_4,
     ROOM_ALL
 };
 
@@ -83,6 +90,9 @@ static const room_t top_door[] = {
     ROOM_LEFT_TOP_RIGHT_3,
     ROOM_TOP_RIGHT_BOT_3,
     ROOM_BOT_LEFT_TOP_3,
+    ROOM_LEFT_TOP_RIGHT_4,
+    ROOM_TOP_RIGHT_BOT_4,
+    ROOM_BOT_LEFT_TOP_4,
     ROOM_ALL
 };
 
@@ -100,6 +110,9 @@ static const room_t right_door[] = {
     ROOM_LEFT_TOP_RIGHT_3,
     ROOM_TOP_RIGHT_BOT_3,
     ROOM_RIGHT_BOT_LEFT_3,
+    ROOM_LEFT_TOP_RIGHT_4,
+    ROOM_TOP_RIGHT_BOT_4,
+    ROOM_RIGHT_BOT_LEFT_4,
     ROOM_ALL
 };
 
@@ -117,6 +130,9 @@ static const room_t bot_door[] = {
     ROOM_TOP_RIGHT_BOT_3,
     ROOM_RIGHT_BOT_LEFT_3,
     ROOM_BOT_LEFT_TOP_3,
+    ROOM_TOP_RIGHT_BOT_4,
+    ROOM_RIGHT_BOT_LEFT_4,
+    ROOM_BOT_LEFT_TOP_4,
     ROOM_ALL
 };
 
