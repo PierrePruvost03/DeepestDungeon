@@ -1,0 +1,75 @@
+/*
+** EPITECH PROJECT, 2024
+** rpg
+** File description:
+** statics.h
+*/
+
+#ifndef ITEMS_H_
+    #define ITEMS_H_
+    #include "entity.h"
+    #include "sprites.h"
+
+    #define NB_ITEMS 12
+
+static const int ITEM_SPRITE[NB_ITEMS] = {
+    BLACK_BOOK,
+    BLUE_RELIC,
+    BROWN_BOOK,
+    GOLD_RELIC,
+    GREEN_POTION,
+    LETTER,
+    MEDAL,
+    RED_BOOK,
+    RED_POTION,
+    SHIELD,
+    STONE,
+    TROPHY
+};
+
+static const char *ITEM_NAME[NB_ITEMS] = {
+    "Black Book",
+    "Blue Relic",
+    "Brown Book",
+    "Gold Relic",
+    "Green Potion",
+    "Letter",
+    "Medal",
+    "Red Book",
+    "Red Potion",
+    "Shield",
+    "Stone",
+    "Trophy"
+};
+
+static const char *ITEM_DESCRIPTION[NB_ITEMS] = {
+    "Description of the Black Book",
+    "Description of the Blue Relic",
+    "Description of the Brown Book",
+    "Description of the Gold Relic",
+    "Description of the Green Potion",
+    "Description of the Letter",
+    "Description of the Medal",
+    "Description of the Red Book",
+    "Description of the Red Potion",
+    "Description of the Shield",
+    "Description of the Stone",
+    "Description of the Trophy"
+};
+
+static const stats_t ITEM_STATS[NB_ITEMS] = {
+    {0, 0, 0, 0, 0, 0}, //Black Book
+    {0, 0, 0, 0, 0, 0}, //Blue Relic
+    {0, 0, 0, 0, 0, 0}, //Brown Book
+    {0, 0, 0, 0, 0, 0}, //Gold Relic
+    {0, 0, 0, 0, 0, 0}, //Green Potion
+    {0, 0, 0, 0, 0, 0}, //Letter
+    {0, 0, 0, 0, 0, 0}, //Medal
+    {0, 0, 0, 0, 0, 0}, //Red Book
+    {0, 0, 0, 0, 0, 0}, //Red Potion
+    {0, 0, 0, 0, 0, 0}, //Shield
+    {0, 0, 0, 0, 0, 0}, //Stone
+    {0, 0, 0, 0, 0, 0} //Trophy
+};
+
+#endif
