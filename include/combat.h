@@ -31,7 +31,8 @@
     #define CAPA_SQUARE_POS_Y 865
     #define CAPA_SQUARE_SPLIT 20
 
-    #define CRIT_DMG 1.5
+    #define CRIT_RATIO 1.5
+    #define PROT_RATIO 0.1
     #define IGNORE -42
 
 // Capacity type
@@ -67,6 +68,7 @@ typedef struct cap_info_s {
 /* Main loop */
 void combat_loop(display_t *display, entity_t *player);
 void clock_restart(combat_t *info);
+void clear_combat(combat_t *info);
 
 /* Events */
 void combat_event_manager(display_t *display, combat_t *info);

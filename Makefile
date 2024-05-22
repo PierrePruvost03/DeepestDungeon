@@ -22,12 +22,14 @@ SRC	=	$(SRC_PATH)/game/launcher.c											\
 		$(SRC_PATH)/map_generation/links_maps.c 							\
 		$(SRC_PATH)/game/create_dungeons.c									\
 		$(SRC_PATH)/entity_management/setting_entity.c 						\
+		$(SRC_PATH)/entity_management/clear_entity.c 						\
 		$(SRC_PATH)/entity_management/set_display_entity.c 					\
 		$(SRC_PATH)/entity_management/add_entity_to_squad.c 				\
 		$(SRC_PATH)/entity_management/pnjs/pnj.c							\
 		$(SRC_PATH)/entity_management/pnjs/init_pnjs.c 						\
 		$(SRC_PATH)/entity_management/pnjs/add_pnj_to_squad.c   			\
 		$(SRC_PATH)/combat/main_loop.c 										\
+		$(SRC_PATH)/combat/close_combat.c 									\
 		$(SRC_PATH)/combat/combat_info.c 									\
 		$(SRC_PATH)/combat/setup_combat.c 									\
 		$(SRC_PATH)/combat/event/main_event.c 								\

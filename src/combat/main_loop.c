@@ -7,25 +7,6 @@
 #include "my.h"
 #include "combat.h"
 
-static void set_rect_back_to_explo(combat_t *info)
-{
-    for (int i = 0; i < NB_ENTITY_SQUAD * 2; ++i) {
-        if (info->field[i] != NULL)
-            info->field[i]->rect = (sfIntRect){0, 0, 32, 32};
-    }
-}
-
-static void free_combat(combat_t *info)
-{
-    sfSprite_destroy(info->background->sprite);
-    sfTexture_destroy(info->background->texture);
-    free(info->background);
-    free(info->field);
-    free(info->played);
-    sfClock_destroy(info->clock);
-    free(info);
-}
-
 void clock_restart(combat_t *info)
 {
     sfTime time;
@@ -68,6 +49,5 @@ void combat_loop(display_t *display, entity_t *player)
         sfRenderWindow_display(display->window);
     }
     logs(INFO, "Combat loop end");
-    set_rect_back_to_explo(info);
-    free_combat(info);
+    clear_combat(info);
 }

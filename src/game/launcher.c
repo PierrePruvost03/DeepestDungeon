@@ -27,7 +27,7 @@ void display_loading(sfRenderWindow *window)
     sfTexture_destroy(t);
 }
 
-static void destroy_entities(display_t *display, entity_t *player)
+static void destroy_game(display_t *display, entity_t *player)
 {
     logs(INFO, "Destroying game entities...");
     logs(INFO, "Starting sprites destruction...");
@@ -57,9 +57,9 @@ int game_launcher(void)
     sfRenderWindow_setFramerateLimit(window, FPS);
     display_loading(window);
     display = setup_display(window);
-    player = setting_entity_from_file(SAMURAI_ARCHER);
+    player = setting_entity_from_file(SAMURAI_COMMANDER);
     logs(SUCCESS, "Game entities launched");
     status = game(display, player);
-    destroy_entities(display, player);
+    destroy_game(display, player);
     return status;
 }

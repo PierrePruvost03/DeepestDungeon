@@ -9,12 +9,14 @@
     #define SPRITES_H_
     #include <SFML/Graphics.h>
 
-sfIntRect get_rect(int index, int offset);
-
 typedef struct sprite_s {
     sfSprite *sprite;
     sfTexture *texture;
 } sprite_t;
+
+sprite_t *init_spritesarray(void);
+void destroy_sprites(sprite_t *sprites);
+sfIntRect get_rect(int index, int offset);
 
 //ENUMS
 // sprites

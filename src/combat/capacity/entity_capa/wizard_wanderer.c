@@ -24,7 +24,7 @@ void ww_heal(combat_t *info, int self, int focus, cap_info_t *cap)
     if (info->field[focus] == NULL)
         return;
     if (crit_chance(info->field[self]) == sfTrue) {
-        heal += 5 * CRIT_DMG;
+        heal += 5 * CRIT_RATIO;
         cap->type[focus] = HEAL_CRIT;
     } else {
         heal += 5;
