@@ -67,13 +67,12 @@ static stats_t *set_mod_empty(void)
     return stats;
 }
 
-static equipment_t *set_equipment_empty(void)
-{
-    equipment_t *equipment = malloc(sizeof(equipment_t));
-
-    equipment->ring = NULL;
-    equipment->trinket = NULL;
-    return equipment;
+static void set_inventory_empty(entity_t *actuall_entity)
+{    
+    for (int k = 0; k < INVENTORY_SIZE; k++) {
+        actuall_entity->inventory[k] = (item_t){0};
+        actuall_entity->inventory[k].id = -1;
+    }
 }
 
 static entity_t **set_entity_squad(entity_t *actuall_entity)
@@ -97,7 +96,7 @@ static entity_t *set_entity(char **file, int entity_enum)
     entity->id = entity_enum;
     set_info_file(entity, file);
     entity->mod = set_mod_empty();
-    entity->equipment = set_equipment_empty();
+    set_inventory_empty(entity);
     set_entity_sprite_explo(entity, entity_enum);
     set_entity_sprite_combat(entity, entity_enum);
     entity->pos = malloc(sizeof(int) * 2);

@@ -6,6 +6,7 @@
 */
 
 #include <SFML/Graphics.h>
+#include <stdbool.h>
 #include "my.h"
 #include "sprites.h"
 
@@ -18,4 +19,15 @@ sfText *init_text(sfFont *font)
     sfText_setFont(text, font);
     sfText_setCharacterSize(text, 25);
     return text;
+}
+
+int is_in_hitbox(sfVector2i pos, int index)
+{
+    int resx = pos.x - POSITION[index].x;
+    int resy = pos.y - POSITION[index].y;
+
+    if (resx < RESIZE[index].x && resx > 0)
+        if (resy < RESIZE[index].y && resy > 0)
+            return true;
+    return false;
 }

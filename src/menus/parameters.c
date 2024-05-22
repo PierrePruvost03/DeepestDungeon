@@ -20,17 +20,6 @@ static void display_menu(sfRenderWindow *window, sprite_t *sprites)
     sfRenderWindow_display(window);
 }
 
-static int is_in_hitbox(sfVector2i pos, int index)
-{
-    int resx = pos.x - POSITION[index].x;
-    int resy = pos.y - POSITION[index].y;
-
-    if (resx < RESIZE[index].x && resx > 0)
-        if (resy < RESIZE[index].y && resy > 0)
-            return true;
-    return false;
-}
-
 static int manage_menu_click(sfRenderWindow *window, sprite_t *sprites)
 {
     sfVector2i pos = sfMouse_getPosition((sfWindow *)window);
