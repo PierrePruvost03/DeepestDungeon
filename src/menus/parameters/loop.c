@@ -13,7 +13,6 @@
 static void display_menu(sfRenderWindow *window, sprite_t *sprites)
 {
     sfRenderWindow_clear(window, sfBlack);
-    sfRenderWindow_drawSprite(window, sprites[TEST_BACKGROUND].sprite, NULL);
     sfRenderWindow_drawSprite(window, sprites[COVER].sprite, NULL);
     sfRenderWindow_drawSprite(window, sprites[TEST_MENU].sprite, NULL);
     sfRenderWindow_drawSprite(window, sprites[CROSS].sprite, NULL);
@@ -69,12 +68,9 @@ static int manage_menu_events(sfRenderWindow *window, sprite_t *sprites)
 void parameters(display_t *display)
 {
     int menu = true;
-    //sfIntRect rect = get_rect(BOUTON_MENU, 2);
-    //sfSprite_setTextureRect(sprites[BOUTON_MENU].sprite, rect);
+
     while (sfRenderWindow_isOpen(display->window) && menu == true) {
         display_menu(display->window, display->tab);
         menu = manage_menu_events(display->window, display->tab);
     }
-    //rect = get_rect(BOUTON_MENU, 0);
-    //sfSprite_setTextureRect(sprites[BOUTON_MENU].sprite, rect);
 }
