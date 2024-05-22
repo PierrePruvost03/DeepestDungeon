@@ -38,6 +38,9 @@ enum sprites {
     SHIELD = 16,
     STONE = 17,
     TROPHY = 18,
+    INVENTORY = 19,
+    USE_BUTTON = 20,
+    REM_BUTTON = 21,
 };
 
 //Images paths
