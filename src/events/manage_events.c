@@ -117,7 +117,7 @@ static void manage_keyboard_click(display_t *display,
 
     if (sfKeyboard_isKeyPressed(sfKeyEscape))
         parameters(display);
-    if (sfKeyboard_isKeyPressed(sfKeyB))
+    if (sfKeyboard_isKeyPressed(sfKeyTab))
         inventory(display, player);
     move_key(player, display, dungeon);
     dungeon->rect.left = player->pos[0] * MAP_SQUARE;
