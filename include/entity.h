@@ -22,7 +22,7 @@
     #define UP 2
     #define DOWN 3
     #define IDLE_EXPLO 2
-    #define NB_PNJ 1
+    #define NB_PNJ 10
     #define DONE 0
     #define NOT_DONE 1
     #define PNJ_INDEX 7
@@ -79,7 +79,17 @@ static char *ENTITY_EXPLO_SPRITE_FILEPATH[] = {
 };
 
 static char *PNJS_FILE[] = {
-    "files/pnj.txt"
+    "files/pnjs/pnj1.txt",
+    "files/pnjs/pnj2.txt",
+    "files/pnjs/pnj3.txt",
+    "files/pnjs/pnj4.txt",
+    "files/pnjs/pnj4.txt",
+    "files/pnjs/pnj5.txt",
+    "files/pnjs/pnj6.txt",
+    "files/pnjs/pnj7.txt",
+    "files/pnjs/pnj8.txt",
+    "files/pnjs/pnj9.txt",
+    "files/pnjs/pnj10.txt",
 };
 
 // Reading file for setting up

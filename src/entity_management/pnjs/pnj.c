@@ -60,7 +60,6 @@ static void set_next_dialogue(pnj_t *pnj)
         pnj->text->dialogue = pnj->dialogue[pnj->dialogue_line];
         sfText_setString(pnj->text->text, pnj->text->dialogue);
     }
-    printf("dialogue: %s\n", pnj->dialogue[pnj->dialogue_line]);
 }
 
 static void manage_dialogue(pnj_t *pnj, display_t *display, entity_t *p)
