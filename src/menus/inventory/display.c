@@ -1,0 +1,107 @@
+/*
+** EPITECH PROJECT, 2024
+** event_menu_file.c
+** File description:
+** managing event
+*/
+
+#include <stdbool.h>
+#include <stdio.h>
+
+#include "my.h"
+#include "game.h"
+#include "entity.h"
+#include "items.h"
+
+static void display_items(sfRenderWindow *window, sprite_t *sprites,
+    entity_t *player)
+{
+    int id = 0;
+    sfVector2f pos = {0, 260};
+
+    for (int k = 0; k < INVENTORY_SIZE; k++) {
+        id = player->inventory[k];
+        if (id != -1) {
+            pos.x = 643 + (k * 119);
+            sfSprite_setPosition(sprites[ITEM_SPRITE[id]].sprite, pos);
+            sfRenderWindow_drawSprite(window, sprites[ITEM_SPRITE[id]].sprite, NULL);
+        }
+    }
+}
+
+static void display_health_bar(sfRenderWindow *window, sprite_t *sprites,
+    entity_t *member, int nb)
+{
+    double act_hp = member->stats->HP + member->mod->HP;
+    sfVector2f ratio = {(act_hp / member->stats->HP), 1};
+    sfVector2f pos = {10, 230 + (nb * 140)};
+
+    sfSprite_setPosition(sprites[RED_BAR].sprite, pos);
+    sfRenderWindow_drawSprite(window, sprites[RED_BAR].sprite, NULL);
+    sfSprite_setScale(sprites[GREEN_BAR].sprite, ratio);
+    sfSprite_setPosition(sprites[GREEN_BAR].sprite, pos);
+    sfRenderWindow_drawSprite(window, sprites[GREEN_BAR].sprite, NULL);
+}
+
+static void display_squad(sfRenderWindow *window, sprite_t *sprites,
+    entity_t *player, sfText *text)
+{
+    for (int k = 0; k < NB_ENTITY_SQUAD; k++) {
+        if (player->squad[k] == NULL)
+            return;
+        sfText_setString(text, player->squad[k]->name);
+        sfText_setCharacterSize(text, 50);
+        sfText_setPosition(text, (sfVector2f){10, 170 + (k * 140)});
+        sfRenderWindow_drawText(window, text, NULL);
+        display_health_bar(window, sprites, player->squad[k], k);
+    }
+}
+
+static void display_member_details(display_t *display, entity_t *member,
+    sfText *text)
+{
+    int max_hp = member->stats->HP;
+    int act_hp = max_hp + member->mod->HP;
+    char str[256];
+
+    sprintf(str, "HP : %i / %i", act_hp, max_hp);
+    sfText_setString(text, str);
+    sfText_setCharacterSize(text, 30);
+    sfText_setPosition(text, (sfVector2f){10, 740});
+    sfRenderWindow_drawText(display->window, text, NULL);
+}
+
+static void display_item_details(display_t *display, int id, sfText *text)
+{
+    sfText_setString(text, ITEM_NAME[id]);
+    sfText_setCharacterSize(text, 40);
+    sfText_setPosition(text, (sfVector2f){643, 560});
+    sfRenderWindow_drawText(display->window, text, NULL);
+    sfText_setString(text, ITEM_DESCRIPTION[id]);
+    sfText_setCharacterSize(text, 25);
+    sfText_setPosition(text, (sfVector2f){643, 630});
+    sfRenderWindow_drawText(display->window, text, NULL);
+}
+
+static void display_selection(display_t *display, entity_t *player,
+    sfText *text, int *selection)
+{
+    if (selection[0] != -1)
+        display_member_details(display, player->squad[selection[0]], text);
+    if (selection[1] != -1)
+        display_item_details(display, player->inventory[selection[1]], text);
+}
+
+void display_inventory(display_t *display, entity_t *player, sfText *text,
+    int *selection)
+{
+    sfRenderWindow_clear(display->window, sfBlack);
+    sfRenderWindow_drawSprite(display->window,
+        display->tab[INVENTORY].sprite, NULL);
+    display_items(display->window, display->tab, player);
+    display_squad(display->window, display->tab, player, text);
+    display_selection(display, player, text, selection);
+    sfRenderWindow_drawSprite(display->window,
+        display->tab[CROSS].sprite, NULL);
+    sfRenderWindow_display(display->window);
+}

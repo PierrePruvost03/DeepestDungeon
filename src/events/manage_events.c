@@ -34,15 +34,15 @@ static void set_rect_entity(entity_t *p)
 
 static void actu_rect_dungeon(dungeon_t *d, entity_t *entity, int i)
 {
-        if (entity->movement == RIGHT)
-            d->rect.left = (entity->pos[0] * MAP_SQUARE) - (35 - (7 * i));
-        if (entity->movement == LEFT)
-            d->rect.left = (entity->pos[0] * MAP_SQUARE) + (35 - (7 * i));
-        if (entity->movement == UP)
-            d->rect.top = (entity->pos[1] * MAP_SQUARE) + (35 - (7 * i));
-        if (entity->movement == DOWN)
-            d->rect.top = (entity->pos[1] * MAP_SQUARE) - (35 - (7 * i));
-        sfSprite_setTextureRect(d->display->sprite, d->rect);
+    if (entity->movement == RIGHT)
+        d->rect.left = (entity->pos[0] * MAP_SQUARE) - (35 - (7 * i));
+    if (entity->movement == LEFT)
+        d->rect.left = (entity->pos[0] * MAP_SQUARE) + (35 - (7 * i));
+    if (entity->movement == UP)
+        d->rect.top = (entity->pos[1] * MAP_SQUARE) + (35 - (7 * i));
+    if (entity->movement == DOWN)
+        d->rect.top = (entity->pos[1] * MAP_SQUARE) - (35 - (7 * i));
+    sfSprite_setTextureRect(d->display->sprite, d->rect);
 }
 
 static void run_rect_sprite(entity_t *entity, display_t *display,
@@ -130,6 +130,8 @@ static void manage_keyboard_click(display_t *display,
 
     if (sfKeyboard_isKeyPressed(sfKeyEscape))
         parameters(display);
+    if (sfKeyboard_isKeyPressed(sfKeyB))
+        inventory(display, player);
     move_key(player, display, dungeon);
     dungeon->rect.left = player->pos[0] * MAP_SQUARE;
     dungeon->rect.top = player->pos[1] * MAP_SQUARE;

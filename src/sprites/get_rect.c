@@ -12,9 +12,9 @@ sfIntRect get_rect(int index, int offset)
 {
     sfIntRect rect;
 
-    rect.left = RESIZE[index].x * offset;
+    rect.left = IMG_SIZE[index].x * offset;
     rect.top = 0;
-    rect.width = RESIZE[index].x;
-    rect.height = RESIZE[index].y;
+    rect.width = IMG_SIZE[index].x;
+    rect.height = IMG_SIZE[index].y;
     return rect;
 }
