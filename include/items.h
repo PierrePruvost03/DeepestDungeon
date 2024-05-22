@@ -11,6 +11,8 @@
     #include "sprites.h"
 
     #define NB_ITEMS 12
+    #define ACTIVE 1
+    #define PASSIVE 2
 
 static const int ITEM_SPRITE[NB_ITEMS] = {
     BLACK_BOOK,
@@ -70,6 +72,21 @@ static const stats_t ITEM_STATS[NB_ITEMS] = {
     {0, 0, 0, 0, 0, 0}, //Shield
     {0, 0, 0, 0, 0, 0}, //Stone
     {0, 0, 0, 0, 0, 0} //Trophy
+};
+
+static const int ITEM_STATS[NB_ITEMS] = {
+    PASSIVE, //Black Book
+    ACTIVE, //Blue Relic
+    PASSIVE, //Brown Book
+    ACTIVE, //Gold Relic
+    ACTIVE, //Green Potion
+    PASSIVE, //Letter
+    PASSIVE, //Medal
+    PASSIVE, //Red Book
+    ACTIVE, //Red Potion
+    PASSIVE, //Shield
+    ACTIVE, //Stone
+    PASSIVE //Trophy
 };
 
 #endif
