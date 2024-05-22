@@ -39,7 +39,7 @@ static maps_t **setup_maps(void)
     return maps;
 }
 
-dungeon_t *setup_dungeon(void)
+dungeon_t *setup_dungeon(entity_t *player)
 {
     dungeon_t *dungeon = NULL;
 
@@ -58,7 +58,7 @@ dungeon_t *setup_dungeon(void)
     if (setup_links_map(dungeon->maps) == 1)
         return NULL;
     dungeon->id_actuall_map = 0;
-    dungeon->pnjs = setup_pnjs();
+    dungeon->pnjs = setup_pnjs(player);
     logs(SUCCESS, "Setting up dungeon OK");
     return dungeon;
 }
