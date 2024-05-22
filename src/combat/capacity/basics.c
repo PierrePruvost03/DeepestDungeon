@@ -7,22 +7,28 @@
 
 #include "combat.h"
 
-sfBool is_hitting(entity_t *entity)
+sfBool is_hitting(entity_t *attack, entity_t *defend)
 {
     int hit = 0;
+    int prot = 0;
 
+    if (defend != NULL)
+        prot = (defend->stats->PRO + defend->mod->PRO) * PROT_RATIO;
     hit = arc4random() % 100;
-    if (hit > entity->stats->PRE + entity->mod->PRE)
+    if (hit > attack->stats->PRE + attack->mod->PRE + prot)
         return sfFalse;
     return sfTrue;
 }
 
-sfBool crit_chance(entity_t *entity)
+sfBool crit_chance(entity_t *attack, entity_t *defend)
 {
     int crit = 0;
+    int prot = 0;
 
+    if (defend != NULL)
+        prot = (defend->stats->PRO + defend->mod->PRO) * PROT_RATIO;
     crit = arc4random() % 100;
-    if (crit < entity->stats->CRT + entity->mod->CRT)
+    if (crit < attack->stats->CRT + attack->mod->CRT + prot)
         return sfTrue;
     return sfFalse;
 }
@@ -34,14 +40,14 @@ void attack_entity(combat_t *info, int focus, cap_info_t *cap, int mod)
 
     if (hit < 0)
         hit = 0;
-    if (is_hitting(info->field[info->turn]) == sfFalse) {
+    if (is_hitting(info->field[info->turn], info->field[focus]) == sfFalse) {
         cap->entity_hit[focus] = 0;
         cap->type[focus] = MISS;
         return;
     }
-    if (crit_chance(info->field[info->turn]) == sfTrue) {
-        info->field[focus]->mod->HP -= hit * CRIT_DMG;
-        cap->entity_hit[focus] = hit * CRIT_DMG;
+    if (crit_chance(info->field[info->turn], info->field[focus]) == sfTrue) {
+        info->field[focus]->mod->HP -= hit * CRIT_RATIO;
+        cap->entity_hit[focus] = hit * CRIT_RATIO;
         cap->type[focus] = CRIT;
     } else {
         info->field[focus]->mod->HP -= hit;

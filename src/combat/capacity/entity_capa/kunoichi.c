@@ -23,7 +23,7 @@ void k_heal(combat_t *info, int self, int focus, cap_info_t *cap)
     if (info->field[focus] == NULL && info->field[focus]->status == DEAD)
         return;
     if (crit_chance(info->field[self]) == sfTrue) {
-        heal += 5 * CRIT_DMG;
+        heal += 5 * CRIT_RATIO;
         cap->type[focus] = HEAL_CRIT;
     } else {
         heal += 5;
@@ -42,7 +42,7 @@ static void heal_entity(combat_t *info, int self, int i, cap_info_t *cap)
     int heal = arc4random() % (1 - (-1) + 1) + (-1);
 
     if (crit_chance(info->field[self]) == sfTrue) {
-        heal += 3 * CRIT_DMG;
+        heal += 3 * CRIT_RATIO;
         cap->type[i] = HEAL_CRIT;
     } else {
         heal += 3;

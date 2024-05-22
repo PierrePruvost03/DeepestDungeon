@@ -90,7 +90,7 @@ void sqw_protect(combat_t *info, int self, int focus, cap_info_t *cap);
 
 /* Wizard Wanderer */
 void ww_smoke_screen(combat_t *info, int self, int focus, cap_info_t *cap);
-void ww_heal(combat_t *info, int self, int focus, cap_info_t *cap);
+void ww_air_speed(combat_t *info, int self, int focus, cap_info_t *cap);
 void ww_wind_slash(combat_t *info, int self, int focus, cap_info_t *cap);
 
 //////////////// STRUCTURE ////////////////
@@ -132,9 +132,9 @@ static capa_t CAPACITY[] = {
         &ww_smoke_screen
     },
     {
-        SELECT,
+        DEFINED,
         {1, 1, 0, 0, 0, 0, 0, 0}, {1, 1, 1, 1, 0, 0, 0, 0},
-        &ww_heal
+        &ww_air_speed
     },
     {
         DEFINED,

@@ -16,26 +16,15 @@ void ww_smoke_screen(combat_t *info, int self, int focus, cap_info_t *cap)
     cap->type[focus] = STAT_DOWN;
 }
 
-void ww_heal(combat_t *info, int self, int focus, cap_info_t *cap)
+void ww_air_speed(combat_t *info, int self, int focus, cap_info_t *cap)
 {
-    int overflow = 0;
-    int heal = arc4random() % (1 - (-1) + 1) + (-1);
-
-    if (info->field[focus] == NULL)
-        return;
-    if (crit_chance(info->field[self]) == sfTrue) {
-        heal += 5 * CRIT_DMG;
-        cap->type[focus] = HEAL_CRIT;
-    } else {
-        heal += 5;
-        cap->type[focus] = HEAL;
+    for (int i = 0; i < NB_ENTITY_SQUAD; ++i) {
+        if (info->field[i] != NULL && info->field[i]->status != DEAD) {
+            info->field[i]->mod->SPD += 1;
+            cap->entity_hit[i] = 1;
+            cap->type[i] = STAT_UP;
+        }
     }
-    info->field[focus]->mod->HP += heal;
-    if (info->field[focus]->mod->HP > 0) {
-        heal = heal - info->field[focus]->mod->HP;
-        info->field[focus]->mod->HP = 0;
-    }
-    cap->entity_hit[focus] = heal;
 }
 
 void ww_wind_slash(combat_t *info, int self, int focus, cap_info_t *cap)

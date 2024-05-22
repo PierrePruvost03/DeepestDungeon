@@ -148,7 +148,6 @@ typedef struct entity_s {
     char *name;
     stats_t *stats;
     stats_t *mod;
-    sfRectangleShape **spells;
     int *capacities;
     int inventory[INVENTORY_SIZE];
     struct entity_s **squad;
@@ -163,6 +162,9 @@ typedef struct entity_s {
 entity_t *setting_entity_from_file(int entity_enum);
 void set_entity_sprite_combat(entity_t *entity, int entity_enum);
 void set_entity_sprite_explo(entity_t *entity, int entity_enum);
+
+/* Clear */
+void destroy_entities(entity_t *entity);
 
 /* PNJS */
 void add_pnj(pnj_t **pnj, int i, int player_id);
