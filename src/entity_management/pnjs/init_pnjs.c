@@ -28,9 +28,9 @@ static void pars_pnj_file(pnj_t *pnj)
 {
     char *buff;
     struct stat s;
-    int fd = open(PNJS_FILE[pnj->id], O_RDONLY);
+    int fd = open(PNJS_FILE[pnj->type], O_RDONLY);
 
-    if (fd == -1 || stat(PNJS_FILE[pnj->id], &s) == -1 || s.st_size == 0)
+    if (fd == -1 || stat(PNJS_FILE[pnj->type], &s) == -1 || s.st_size == 0)
         return;
     buff = malloc(sizeof(char) * (s.st_size + 1));
     if (buff == NULL)
@@ -71,28 +71,36 @@ static text_t *set_text(void)
     return text;
 }
 
-void add_pnj(pnj_t *pnj, int i)
+static int get_pnj_type(pnj_t **pnjs, int i, int player_id)
 {
-    pnj->id = i;
-    pnj->co_room = (sfVector2i){0, 0};
-    pnj->status_quest = NOT_DONE;
-    pnj->dialogue_line = 0;
-    pnj->is_talking = false;
-    pnj->pos[0] = -1;
-    pnj->pos[1] = -1;
-    pnj->rect = (sfIntRect){0, 0, 32, 32};
-    pnj->text = set_text();
-    pnj->type = pnj->id + PNJ_INDEX;
-    pars_pnj_file(pnj);
+    if (i == player_id)
+        return i + 1;
+    if (i == 0)
+        return i;
+    return pnjs[i - 1]->type + 1;
 }
 
-pnj_t **setup_pnjs(void)
+void add_pnj(pnj_t **pnjs, int i, int player_id)
+{
+    pnjs[i]->co_room = (sfVector2i){0, 0};
+    pnjs[i]->status_quest = NOT_DONE;
+    pnjs[i]->dialogue_line = 0;
+    pnjs[i]->is_talking = false;
+    pnjs[i]->pos[0] = -1;
+    pnjs[i]->pos[1] = -1;
+    pnjs[i]->rect = (sfIntRect){0, 0, 32, 32};
+    pnjs[i]->text = set_text();
+    pnjs[i]->type = get_pnj_type(pnjs, i, player_id);
+    pars_pnj_file(pnjs[i]);
+}
+
+pnj_t **setup_pnjs(entity_t *player)
 {
     pnj_t **pnjs = malloc(sizeof(pnj_t *) * NB_PNJ);
 
     for (size_t i = 0; i < NB_PNJ; i++) {
         pnjs[i] = malloc(sizeof(pnj_t));
-        add_pnj(pnjs[i], i);
+        add_pnj(pnjs, i, player->id);
     }
     return pnjs;
 }

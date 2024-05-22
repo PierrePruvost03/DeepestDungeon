@@ -33,16 +33,15 @@ enum entity {
     WIZARD_WANDERER = 1,
     NINJA_PEASANT = 2,
     SAMURAI = 3,
-    SQ_WARRIOR = 4,
-    SQ_SPEAR = 5,
-    SQ_ARC = 6,
-    KNIGHT_PRINCE = 7,
-    FIRE_WIZARD = 8,
-    LIGHTNING_MAGE = 9,
-    SAMURAI_ARCHER = 10,
-    SAMURAI_COMMANDER = 11,
-    NINJA_MONK = 12,
-    KUNOICHI = 13,
+    FIRE_WIZARD = 4,
+    LIGHTNING_MAGE = 5,
+    SAMURAI_ARCHER = 6,
+    SAMURAI_COMMANDER = 7,
+    NINJA_MONK = 8,
+    KUNOICHI = 9,
+    SQ_WARRIOR = 10,
+    SQ_SPEAR = 11,
+    SQ_ARC = 12,
 };
 
 static char *ENTITY_INFO_FILEPATH[] = {
@@ -50,16 +49,15 @@ static char *ENTITY_INFO_FILEPATH[] = {
     "assets/characters/wizard_wanderer.txt",
     "assets/characters/ninja_peasant.txt",
     "assets/characters/samurai.txt",
-    "assets/characters/sq_warrior.txt",
-    "assets/characters/sq_spear.txt",
-    "assets/characters/sq_arc.txt",
-    "assets/characters/wizard_wanderer.txt",
     "assets/characters/fire_wizard.txt",
     "assets/characters/lightning_mage.txt",
     "assets/characters/samurai_archer.txt",
     "assets/characters/samurai_commander.txt",
     "assets/characters/ninja_monk.txt",
     "assets/characters/kunoichi.txt",
+    "assets/characters/sq_warrior.txt",
+    "assets/characters/sq_spear.txt",
+    "assets/characters/sq_arc.txt",
 };
 
 static char *ENTITY_EXPLO_SPRITE_FILEPATH[] = {
@@ -76,14 +74,12 @@ static char *ENTITY_EXPLO_SPRITE_FILEPATH[] = {
     "assets/Heroes/Knight/knight-idle-right.png",
     "assets/Heroes/Knight/knight-idle-right.png",
     "assets/Heroes/Knight/knight-idle-right.png",
-    "assets/Heroes/Knight/knight-idle-right.png",
 };
 
 static char *PNJS_FILE[] = {
     "files/pnjs/pnj1.txt",
     "files/pnjs/pnj2.txt",
     "files/pnjs/pnj3.txt",
-    "files/pnjs/pnj4.txt",
     "files/pnjs/pnj4.txt",
     "files/pnjs/pnj5.txt",
     "files/pnjs/pnj6.txt",
@@ -115,13 +111,6 @@ typedef struct stats_s {
 } stats_t;
 
 ///////// EQUIPEMENT /////////
-
-typedef struct item_s {
-    char *name;
-    int id;
-    int type;
-    stats_t *mod;
-} item_t;
 
     #define INVENTORY_SIZE 10
     #define NB_ENTITY_SQUAD 4
@@ -161,7 +150,7 @@ typedef struct entity_s {
     stats_t *mod;
     sfRectangleShape **spells;
     int *capacities;
-    item_t inventory[INVENTORY_SIZE];
+    int inventory[INVENTORY_SIZE];
     struct entity_s **squad;
     int orientation;
     int movement;
@@ -176,8 +165,8 @@ void set_entity_sprite_combat(entity_t *entity, int entity_enum);
 void set_entity_sprite_explo(entity_t *entity, int entity_enum);
 
 /* PNJS */
-void add_pnj(pnj_t *pnj, int i);
-pnj_t **setup_pnjs(void);
+void add_pnj(pnj_t **pnj, int i, int player_id);
+pnj_t **setup_pnjs(entity_t *player);
 int squad_size(entity_t *player);
 entity_t *transform_pnj_to_entity(pnj_t *pnj);
 void add_pnj_to_squad(entity_t *player, pnj_t *pnj);
