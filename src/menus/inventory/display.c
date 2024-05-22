@@ -12,6 +12,7 @@
 #include "game.h"
 #include "entity.h"
 #include "items.h"
+#include "inventory.h"
 
 static void display_items(sfRenderWindow *window, sprite_t *sprites,
     entity_t *player)
@@ -34,8 +35,10 @@ static void display_health_bar(sfRenderWindow *window, sprite_t *sprites,
 {
     double act_hp = member->stats->HP + member->mod->HP;
     sfVector2f ratio = {(act_hp / member->stats->HP), 1};
-    sfVector2f pos = {10, 230 + (nb * 140)};
+    sfVector2f pos = MEMBER_POS[nb];
 
+    pos.y += HP_BAR_OFST.y;
+    pos.x += HP_BAR_OFST.x;
     sfSprite_setPosition(sprites[RED_BAR].sprite, pos);
     sfRenderWindow_drawSprite(window, sprites[RED_BAR].sprite, NULL);
     sfSprite_setScale(sprites[GREEN_BAR].sprite, ratio);
@@ -52,7 +55,8 @@ static void display_squad(sfRenderWindow *window, sprite_t *sprites,
         if (player->squad[k] != NULL) {
             sfText_setString(text, player->squad[k]->name);
             sfText_setCharacterSize(text, 50);
-            pos.y = 170 + ((NB_ENTITY_SQUAD - (k + 1))  * 140);
+            pos = MEMBER_POS[k];
+            pos = (sfVector2f){pos.x + NAME_OFST.x, pos.y + NAME_OFST.y};
             sfText_setPosition(text, pos);
             sfRenderWindow_drawText(window, text, NULL);
             display_health_bar(window, sprites, player->squad[k], k);

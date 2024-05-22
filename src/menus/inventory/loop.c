@@ -12,6 +12,7 @@
 #include "game.h"
 #include "entity.h"
 #include "items.h"
+#include "inventory.h"
 
 static bool is_on_item(int nb, sfVector2i pos)
 {
@@ -25,10 +26,10 @@ static bool is_on_item(int nb, sfVector2i pos)
 
 static bool is_on_member(int nb, sfVector2i pos)
 {
-    int delim_y = pos.y - (160 + (140 * nb));
+    sfVector2f delim = {pos.x - MEMBER_POS[nb].x, pos.y - MEMBER_POS[nb].y};
 
-    if (delim_y <= 140 && delim_y >= 0)
-        if (pos.x >= 0 && pos.x <= 540)
+    if (delim.y <= 140 && delim.y >= 0)
+        if (delim.x >= 0 && delim.x <= 540)
             return true;
     return false;
 }
@@ -114,6 +115,16 @@ static void manage_options_hover(display_t *display, entity_t *player,
             manage_item_hover(display, player, k, pos);
 }
 
+static bool manage_keyboard_click(display_t *display, entity_t *player,
+    int *selection)
+{
+    if (sfKeyboard_isKeyPressed(sfKeyTab))
+        return false;
+    if (sfKeyboard_isKeyPressed(sfKeyEscape))
+        return false;
+    return true;
+}
+
 static int manage_menu_events(display_t *display, entity_t *player,
     int *selection)
 {
@@ -128,8 +139,9 @@ static int manage_menu_events(display_t *display, entity_t *player,
         manage_options_hover(display, player, selection);
         if (event.type == sfEvtMouseButtonPressed)
             menu = manage_menu_click(display, player, selection);
-        if (event.type == sfEvtKeyPressed &&
-        sfKeyboard_isKeyPressed(sfKeyEscape))
+        if (event.type == sfEvtKeyPressed)
+            menu = manage_keyboard_click(display, player, selection);
+        if (menu == false)
             return false;
     }
     return menu;
