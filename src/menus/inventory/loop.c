@@ -62,6 +62,18 @@ static bool manage_click_members(display_t *display, entity_t *player,
     return true;
 }
 
+static bool manage_item(display_t *display, entity_t *player,
+    int *selection, sfVector2i pos)
+{
+    if (ITEM_USE[player->inventory[selection[1]]] == ACTIVE)
+        if (is_in_hitbox(pos, USE_BUTTON) == true)
+            player->inventory[selection[1]] = -1;
+    if (is_in_hitbox(pos, REM_BUTTON) == true)
+            player->inventory[selection[1]] = -1;
+
+    return true;
+}
+
 static bool manage_menu_click(display_t *display, entity_t *player,
     int *selection)
 {
@@ -71,6 +83,8 @@ static bool manage_menu_click(display_t *display, entity_t *player,
         return false;
     if (is_in_hitbox(pos, CROSS) == true)
         return false;
+    if (selection[1] != -1)
+        manage_item(display, player, selection, pos);
     manage_click_items(display, player, selection, pos);
     manage_click_members(display, player, selection, pos);
     return true;
@@ -110,6 +124,8 @@ static void manage_options_hover(display_t *display, entity_t *player,
     sfVector2i pos = sfMouse_getPosition((sfWindow *)display->window);
 
     manage_button_hover(display, CROSS, pos);
+    manage_button_hover(display, USE_BUTTON, pos);
+    manage_button_hover(display, REM_BUTTON, pos);
     for (int k = 0; k < INVENTORY_SIZE; k++)
         if (player->inventory[k] != -1 && selection[1] != k)
             manage_item_hover(display, player, k, pos);
@@ -154,10 +170,14 @@ void inventory(display_t *display, entity_t *player)
     sfFont *font = sfFont_createFromFile(FONT);
     sfText *text = init_text(font, (sfVector2f){0, 0}, sfBlack, 25);
 
+    player->inventory[0] = 1;
+    player->inventory[1] = 11;
     while (sfRenderWindow_isOpen(display->window) && menu == true) {
         display_inventory(display, player, text, selection);
         menu = manage_menu_events(display, player, selection);
     }
+    player->inventory[0] = -1;
+    player->inventory[1] = -1;
     sfText_destroy(text);
     sfFont_destroy(font);
 }

@@ -90,6 +90,11 @@ static void display_item_details(display_t *display, int id, sfText *text)
     sfText_setCharacterSize(text, 25);
     sfText_setPosition(text, (sfVector2f){643, 630});
     sfRenderWindow_drawText(display->window, text, NULL);
+    if (ITEM_USE[id] == ACTIVE)
+        sfRenderWindow_drawSprite(display->window,
+            display->tab[USE_BUTTON].sprite, NULL);
+    sfRenderWindow_drawSprite(display->window,
+        display->tab[REM_BUTTON].sprite, NULL);
 }
 
 static void display_selection(display_t *display, entity_t *player,

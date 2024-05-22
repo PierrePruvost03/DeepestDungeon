@@ -15,9 +15,10 @@ static void init_sprites_params(sprite_t *sprites)
 
     logs(INFO, "Sprites specific parameters initialization...");
     sfSprite_setColor(sprites[COVER].sprite, color);
-    for (int k = BLACK_BOOK; k < INVENTORY; k++) {
+    for (int k = BLACK_BOOK; k < INVENTORY; k++)
         sfSprite_setTextureRect(sprites[k].sprite, get_rect(k, 0));
-    }
+    for (int k = USE_BUTTON; k <= REM_BUTTON; k++)
+        sfSprite_setTextureRect(sprites[k].sprite, get_rect(k, 0));
     sfSprite_setTextureRect(sprites[CROSS].sprite, get_rect(CROSS, 0));
     logs(SUCCESS, "Sprites specific parameters initialized");
 }

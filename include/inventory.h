@@ -20,4 +20,7 @@ static const sfVector2f MEMBER_POS[NB_ENTITY_SQUAD] = {
 static const sfVector2f NAME_OFST = {20, 30};
 static const sfVector2f HP_BAR_OFST = {20, 90};
 
+static const sfVector2f USE_POS = {1350, 920};
+static const sfVector2f REM_POS = {1600, 920};
+
 #endif
