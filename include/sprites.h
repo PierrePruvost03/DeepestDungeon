@@ -57,7 +57,7 @@ static const char *IMG_PATH[] = {
     "assets/combat/select_buff.png",
     "assets/combat/select_dmg.png",
     "assets/inventory/items/black_book.png",
-    "assets/inventory/items/blue_relic.png", 
+    "assets/inventory/items/blue_relic.png",
     "assets/inventory/items/brown_book.png",
     "assets/inventory/items/gold_relic.png",
     "assets/inventory/items/green_potion.png",
@@ -91,12 +91,12 @@ static const sfVector2f IMG_SIZE[] = {
     {50, 50},
     {50, 50},
     {50, 50},
-    {50, 50},//
     {50, 50},
     {50, 50},
     {50, 50},
     {50, 50},
-    {50, 50},//
+    {50, 50},
+    {50, 50},
     {50, 50},
     {50, 50},
     {1920, 1080},
@@ -120,12 +120,12 @@ static const sfVector2f RESIZE[] = {
     {100, 100},
     {100, 100},
     {100, 100},
-    {100, 100},//
     {100, 100},
     {100, 100},
     {100, 100},
     {100, 100},
-    {100, 100},//
+    {100, 100},
+    {100, 100},
     {100, 100},
     {100, 100},
     {1920, 1080},

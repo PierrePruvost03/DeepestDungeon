@@ -89,7 +89,7 @@ static void manage_button_hover(display_t *display, int k, sfVector2i pos)
     }
 }
 
-static void manage_item_hover(display_t * display, entity_t *player, int nb,
+static void manage_item_hover(display_t *display, entity_t *player, int nb,
     sfVector2i pos)
 {
     int id = ITEM_SPRITE[player->inventory[nb]];

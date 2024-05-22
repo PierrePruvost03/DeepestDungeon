@@ -18,14 +18,16 @@ static void display_items(sfRenderWindow *window, sprite_t *sprites,
     entity_t *player)
 {
     int id = 0;
+    int tab_id = 0;
     sfVector2f pos = {0, 260};
 
     for (int k = 0; k < INVENTORY_SIZE; k++) {
         id = player->inventory[k];
         if (id != -1) {
             pos.x = 643 + (k * 119);
-            sfSprite_setPosition(sprites[ITEM_SPRITE[id]].sprite, pos);
-            sfRenderWindow_drawSprite(window, sprites[ITEM_SPRITE[id]].sprite, NULL);
+            tab_id = ITEM_SPRITE[id];
+            sfSprite_setPosition(sprites[tab_id].sprite, pos);
+            sfRenderWindow_drawSprite(window, sprites[tab_id].sprite, NULL);
         }
     }
 }
