@@ -5,11 +5,13 @@
 ** functions to manage_pnj
 */
 
+#include <stdio.h>
+#include <stdbool.h>
+
 #include "entity.h"
 #include "game.h"
 #include "combat.h"
 
-#include <stdbool.h>
 
 void find_p_in_map(maps_t *map, pnj_t *pnj)
 {
