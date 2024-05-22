@@ -111,8 +111,6 @@ static void manage_dialogue(pnj_t *pnj, display_t *display, entity_t *player)
 void display_dialogue(dungeon_t *dungeon, entity_t *player,
     display_t *display, pnj_t *pnj)
 {
-    sfRenderWindow_drawSprite(display->window,
-        display->tab[TEST_BACKGROUND].sprite, NULL);
     sfRenderWindow_drawSprite(display->window, dungeon->display->sprite, NULL);
     display_player(display->window, player);
     sfRenderWindow_drawSprite(display->window, pnj->text->sprite->sprite, NULL);

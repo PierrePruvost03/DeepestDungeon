@@ -19,7 +19,7 @@ typedef struct sprite_s {
 //ENUMS
 // sprites
 enum sprites {
-    TEST_BACKGROUND = 0,
+    BACKGROUND = 0,
     TEST_MENU = 1,
     CROSS = 2,
     COVER = 3,

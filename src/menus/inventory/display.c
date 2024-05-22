@@ -46,11 +46,14 @@ static void display_health_bar(sfRenderWindow *window, sprite_t *sprites,
 static void display_squad(sfRenderWindow *window, sprite_t *sprites,
     entity_t *player, sfText *text)
 {
+    sfVector2f pos = {10, 0};
+
     for (int k = 0; k < NB_ENTITY_SQUAD; k++) {
         if (player->squad[k] != NULL) {
             sfText_setString(text, player->squad[k]->name);
             sfText_setCharacterSize(text, 50);
-            sfText_setPosition(text, (sfVector2f){10, 170 + (k * 140)});
+            pos.y = 170 + ((NB_ENTITY_SQUAD - (k + 1))  * 140);
+            sfText_setPosition(text, pos);
             sfRenderWindow_drawText(window, text, NULL);
             display_health_bar(window, sprites, player->squad[k], k);
         }
