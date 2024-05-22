@@ -20,6 +20,7 @@ SRC	=	$(SRC_PATH)/game/launcher.c											\
 		$(SRC_PATH)/map_generation/get_map_from_file.c 						\
 		$(SRC_PATH)/map_generation/setup_dungeon.c 							\
 		$(SRC_PATH)/map_generation/links_maps.c 							\
+		$(SRC_PATH)/game/create_dungeons.c									\
 		$(SRC_PATH)/entity_management/setting_entity.c 						\
 		$(SRC_PATH)/entity_management/set_display_entity.c 					\
 		$(SRC_PATH)/entity_management/add_entity_to_squad.c 				\

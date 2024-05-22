@@ -22,7 +22,7 @@ sfBool is_combat_finished(combat_t *info, entity_t *player)
 
 sfBool is_combat_start(dungeon_t *dungeon, entity_t *player)
 {
-    if (ACTUAL_MAP.map[player->pos[1]][player->pos[0]] == MAP_MONSTER) {
+    if (ACTUAL_MAP.char_map[player->pos[1]][player->pos[0]] == MAP_MONSTER) {
         logs(INFO, "Combat starting...");
         return sfTrue;
     }

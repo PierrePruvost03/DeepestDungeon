@@ -1,13 +1,13 @@
-XXXXXXXXXXXXXXXDXXXX
-XXXXXXXXXXXXXXX XXXX
-XXC               XX
+XXXXXXXXXXXXXXXXXXXX
+XXXXXXXXXXXXXXXXXXXX
+XXC                D
 XX  M             XX
 XXXXXXX           XX
 XXXXXXXXX         XX
 XXXXXXXXX         XX
 XXXXX             XX
 XX P              XX
-XX      XXX        D
+XX      XXX       XX
 XX      XXX       XX
 XX                XX
 XX                XX
@@ -16,5 +16,5 @@ XXXXXXX           XX
 XX   XX   M       XX
 D                 XX
 XX   XX           XX
-XXXXXXXXXXXXXXXXXXXX
-XXXXXXXXXXXXXXXXXXXX
+XXXXXXXXXXXXXXXX XXX
+XXXXXXXXXXXXXXXXDXXX

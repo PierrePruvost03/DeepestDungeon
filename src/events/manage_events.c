@@ -61,14 +61,14 @@ static void up_down(entity_t *p, display_t *display, dungeon_t *dungeon)
     maps_t map = ACTUAL_MAP;
 
     if (sfKeyboard_isKeyPressed(sfKeyZ)) {
-        if (p->pos[1] > 0 && map.map[p->pos[1] - 1][p->pos[0]] != 'X') {
+        if (p->pos[1] > 0 && map.char_map[p->pos[1] - 1][p->pos[0]] != 'X') {
             p->pos[1] -= 1;
             p->movement = UP;
             run_rect_sprite(p, display, dungeon);
         }
     }
     if (sfKeyboard_isKeyPressed(sfKeyS)) {
-        if (p->pos[1] < 19 && map.map[p->pos[1] + 1][p->pos[0]] != 'X') {
+        if (p->pos[1] < 19 && map.char_map[p->pos[1] + 1][p->pos[0]] != 'X') {
             p->pos[1] += 1;
             p->movement = DOWN;
             run_rect_sprite(p, display, dungeon);
@@ -81,7 +81,7 @@ static void r_left(entity_t *p, display_t *display, dungeon_t *dungeon)
     maps_t map = ACTUAL_MAP;
 
     if (sfKeyboard_isKeyPressed(sfKeyQ)) {
-        if (p->pos[0] > 0 && map.map[p->pos[1]][p->pos[0] - 1] != 'X') {
+        if (p->pos[0] > 0 && map.char_map[p->pos[1]][p->pos[0] - 1] != 'X') {
             p->pos[0] -= 1;
             p->orientation = LEFT;
             p->movement = LEFT;
@@ -89,7 +89,7 @@ static void r_left(entity_t *p, display_t *display, dungeon_t *dungeon)
         }
     }
     if (sfKeyboard_isKeyPressed(sfKeyD)) {
-        if (p->pos[0] < 19 && map.map[p->pos[1]][p->pos[0] + 1] != 'X') {
+        if (p->pos[0] < 19 && map.char_map[p->pos[1]][p->pos[0] + 1] != 'X') {
             p->pos[0] += 1;
             p->orientation = RIGHT;
             p->movement = RIGHT;

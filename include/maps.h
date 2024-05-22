@@ -31,15 +31,31 @@
     #define ACTUAL_MAP dungeon->maps[dungeon->co_map.y][dungeon->co_map.x]
     #define SIZE_DUNGEON 21
 
+typedef enum much_doors_e {
+    L_T_R = 10,
+    T_R_B,
+    R_B_L,
+    B_L_T,
+    ALL
+} much_doors_t;
+
+
 static char *MAPS_FILEPATH[] = {
-    "assets/battle_maps/boss/boss1.txt",
-    "assets/battle_maps/one_door/map1.txt",
-    "assets/battle_maps/one_door/map2.txt",
-    "assets/battle_maps/one_door/map3.txt",
-    "assets/battle_maps/two_door/map1.txt",
-    "assets/battle_maps/two_door/map2.txt",
-    "assets/battle_maps/three_door/map1.txt",
-    "assets/battle_maps/three_door/map2.txt"
+    "assets/battle_maps/one_door/map_door_left.txt",
+    "assets/battle_maps/one_door/map_door_top.txt",
+    "assets/battle_maps/one_door/map_door_right.txt",
+    "assets/battle_maps/one_door/map_door_bot.txt",
+    "assets/battle_maps/two_door/map_door_left_right.txt",
+    "assets/battle_maps/two_door/map_door_top_bot.txt",
+    "assets/battle_maps/two_door/map_door_left_top.txt",
+    "assets/battle_maps/two_door/map_door_top_right.txt",
+    "assets/battle_maps/two_door/map_door_right_bot.txt",
+    "assets/battle_maps/two_door/map_door_bot_left.txt",
+    "assets/battle_maps/three_door/map_door_left_top_right.txt",
+    "assets/battle_maps/three_door/map_door_top_right_bot.txt",
+    "assets/battle_maps/three_door/map_door_right_bot_left.txt",
+    "assets/battle_maps/three_door/map_door_bot_left_top.txt",
+    "assets/battle_maps/four_door/map_door_all.txt"
 };
 
 //Number of maps
@@ -88,7 +104,7 @@ static char *BG_FILEPATH_ASSETS[] = {
 typedef struct maps_s {
     sfVector2i co_map;
     int id_filepath;
-    char **map;
+    char **char_map;
 } maps_t;
 
 typedef struct dungeon_s {

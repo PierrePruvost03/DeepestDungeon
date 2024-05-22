@@ -58,7 +58,7 @@ void draw_bg_square(dungeon_t *dungeon, int bg_asset, int x, int y)
         sfImage_createFromFile(BG_FILEPATH_ASSETS[ROCK_GROUND_1]),
         size_x, size_y);
     if (bg_asset == WALL)
-        img = draw_wall(x, y, ACTUAL_MAP.map);
+        img = draw_wall(x, y, ACTUAL_MAP.char_map);
     if (bg_asset == EMPTY)
         img = sfImage_createFromColor(MAP_SQUARE, MAP_SQUARE,
             (sfColor){24, 19, 39, 255});
@@ -94,7 +94,7 @@ void draw_square(dungeon_t *dungeon, char **map, int x, int y)
 
 void get_sprite_map(dungeon_t *dungeon, entity_t *player)
 {
-    char **map = ACTUAL_MAP.map;
+    char **map = ACTUAL_MAP.char_map;
 
     dungeon->display = malloc(sizeof(sprite_t));
     dungeon->display->texture = sfTexture_create(MAP_VISIBLE_X * 2,
@@ -129,14 +129,14 @@ void change_coordinates(dungeon_t *dungeon, entity_t *player)
             dungeon->co_map.y -= 1;
             break;
         case DOWN:
-            dungeon->co_map.y -= 1;
+            dungeon->co_map.y += 1;
             break;
     }
 }
 
 void change_map(dungeon_t *dungeon, entity_t *player)
 {
-    if (ACTUAL_MAP.map[player->pos[1]]
+    if (ACTUAL_MAP.char_map[player->pos[1]]
         [player->pos[0]] == MAP_DOOR) {
         if (dungeon->display != NULL) {
             sfSprite_destroy(dungeon->display->sprite);

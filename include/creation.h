@@ -8,10 +8,10 @@
 #ifndef CREATION_H_
     #define CREATION_H_
     #define NUMBER_ROOMS 17
-    #define LEFT status[0]
-    #define TOP status[1]
-    #define RIGHT status[2]
-    #define BOT status[3]
+    #define LEFT_ST status[0]
+    #define TOP_ST status[1]
+    #define RIGHT_ST status[2]
+    #define BOT_ST status[3]
     
 typedef enum status_e {
     NO_DOOR,
@@ -20,7 +20,6 @@ typedef enum status_e {
 } status_t;
 
 typedef enum room_e {
-    NO_ROOM,
     ROOM_LEFT,
     ROOM_TOP,
     ROOM_RIGHT,
@@ -32,21 +31,22 @@ typedef enum room_e {
     ROOM_RIGHT_BOT,
     ROOM_BOT_LEFT,
     ROOM_LEFT_TOP_RIGHT,
-    ROOM_TOP_RIGHT_BOT,
-    ROOM_RIGHT_BOT_LEFT,
-    ROOM_BOT_LEFT_TOP,
     ROOM_LEFT_TOP_RIGHT_2,
-    ROOM_TOP_RIGHT_BOT_2,
-    ROOM_RIGHT_BOT_LEFT_2,
-    ROOM_BOT_LEFT_TOP_2,
     ROOM_LEFT_TOP_RIGHT_3,
-    ROOM_TOP_RIGHT_BOT_3,
-    ROOM_RIGHT_BOT_LEFT_3,
-    ROOM_BOT_LEFT_TOP_3,
     ROOM_LEFT_TOP_RIGHT_4,
+    ROOM_TOP_RIGHT_BOT,
+    ROOM_TOP_RIGHT_BOT_2,
+    ROOM_TOP_RIGHT_BOT_3,
     ROOM_TOP_RIGHT_BOT_4,
+    ROOM_RIGHT_BOT_LEFT,
+    ROOM_RIGHT_BOT_LEFT_2,
+    ROOM_RIGHT_BOT_LEFT_3,
     ROOM_RIGHT_BOT_LEFT_4,
+    ROOM_BOT_LEFT_TOP,
+    ROOM_BOT_LEFT_TOP_2,
+    ROOM_BOT_LEFT_TOP_3,
     ROOM_BOT_LEFT_TOP_4,
+    NO_ROOM,
     ROOM_ALL,
     ONE_DOOR_START = ROOM_LEFT,
     ONE_DOOR_END = ROOM_BOT,
@@ -135,5 +135,9 @@ static const room_t bot_door[] = {
     ROOM_BOT_LEFT_TOP_4,
     ROOM_ALL
 };
+
+//Functions to use
+
+void generate_room(room_t rooms[21][21]);
 
 #endif /* !CREATION_H_ */

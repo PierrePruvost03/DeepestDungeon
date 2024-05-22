@@ -18,7 +18,7 @@ void find_p_in_map(maps_t *map, pnj_t *pnj)
 {
     for (size_t i = 1; i < 20; i++) {
         for (size_t j = 1; j < 20; j++) {
-            if (map->map[i][j] == MAP_PNJ) {
+            if (map->char_map[i][j] == MAP_PNJ) {
                 pnj->co_room = map->co_map;
                 pnj->pos[0] = j;
                 pnj->pos[1] = i;

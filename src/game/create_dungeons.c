@@ -6,11 +6,9 @@
 */
 
 #include <stdio.h>
-#include "../../include/creation.h"
+#include "creation.h"
 #include <stdbool.h>
 #include <stdlib.h>
-
-void print_dungeon(room_t rooms[21][21]);
 
 bool is_good_room(room_t room, const room_t directions[], status_t status)
 {
@@ -52,13 +50,13 @@ static room_t get_room(status_t status[4], room_t start, room_t end)
 {
     room_t room = get_random_nb(start, end);
 
-    if (is_good_room(room, left_door, LEFT) == false)
+    if (is_good_room(room, left_door, LEFT_ST) == false)
         return (get_room(status, start, end));
-    if (is_good_room(room, top_door, TOP) == false)
+    if (is_good_room(room, top_door, TOP_ST) == false)
         return (get_room(status, start, end));
-    if (is_good_room(room, right_door, RIGHT) == false)
+    if (is_good_room(room, right_door, RIGHT_ST) == false)
         return (get_room(status, start, end));
-    if (is_good_room(room, bot_door, BOT) == false)
+    if (is_good_room(room, bot_door, BOT_ST) == false)
         return (get_room(status, start, end));
     return room;
 }
@@ -114,22 +112,22 @@ static void where_to_go(room_t rooms[21][21], size_t *x, size_t *y)
 static void where_can_go(room_t rooms[21][21], size_t x,
     size_t y, status_t status[4])
 {
-    LEFT = MAY_DOOR;
-    TOP = MAY_DOOR;
-    RIGHT = MAY_DOOR;
-    BOT = MAY_DOOR;
+    LEFT_ST = MAY_DOOR;
+    TOP_ST = MAY_DOOR;
+    RIGHT_ST = MAY_DOOR;
+    BOT_ST = MAY_DOOR;
     if (is_good_room(rooms[y][x - 1], right_door, IS_DOOR) == true &&
         rooms[y][x - 1] != NO_ROOM)
-        LEFT = IS_DOOR;
+        LEFT_ST = IS_DOOR;
     if (is_good_room(rooms[y - 1][x], bot_door, IS_DOOR) == true &&
         rooms[y - 1][x] != NO_ROOM)
-        TOP = IS_DOOR;
+        TOP_ST = IS_DOOR;
     if (is_good_room(rooms[y][x + 1], left_door, IS_DOOR) == true &&
         rooms[y][x + 1] != NO_ROOM)
-        RIGHT = IS_DOOR;
+        RIGHT_ST = IS_DOOR;
     if (is_good_room(rooms[y + 1][x], top_door, IS_DOOR) == true &&
         rooms[y + 1][x] != NO_ROOM)
-        BOT = IS_DOOR;
+        BOT_ST = IS_DOOR;
 }
 
 static void where_can_not_go(room_t rooms[21][21], size_t x,
@@ -137,16 +135,16 @@ static void where_can_not_go(room_t rooms[21][21], size_t x,
 {
     if (is_good_room(rooms[y][x - 1], right_door, NO_DOOR) == true &&
         rooms[y][x - 1] != NO_ROOM)
-        LEFT = NO_DOOR;
+        LEFT_ST = NO_DOOR;
     if (is_good_room(rooms[y - 1][x], bot_door, NO_DOOR) == true &&
         rooms[y - 1][x] != NO_ROOM)
-        TOP = NO_DOOR;
+        TOP_ST = NO_DOOR;
     if (is_good_room(rooms[y][x + 1], left_door, NO_DOOR) == true &&
         rooms[y][x + 1] != NO_ROOM)
-        RIGHT = NO_DOOR;
+        RIGHT_ST = NO_DOOR;
     if (is_good_room(rooms[y + 1][x], top_door, NO_DOOR) == true &&
         rooms[y + 1][x] != NO_ROOM)
-        BOT = NO_DOOR;
+        BOT_ST = NO_DOOR;
 }
 
 static void set_rooms(room_t rooms[21][21])
@@ -180,22 +178,22 @@ static bool has_a_neighboor(room_t rooms[21][21], size_t x, size_t y)
 static void end_path(room_t rooms[21][21], size_t x,
     size_t y, status_t status[4])
 {
-    LEFT = NO_DOOR;
-    TOP = NO_DOOR;
-    RIGHT = NO_DOOR;
-    BOT = NO_DOOR;
+    LEFT_ST = NO_DOOR;
+    TOP_ST = NO_DOOR;
+    RIGHT_ST = NO_DOOR;
+    BOT_ST = NO_DOOR;
     if (is_good_room(rooms[y][x - 1], right_door, IS_DOOR) == true &&
         rooms[y][x - 1] != NO_ROOM)
-        LEFT = IS_DOOR;
+        LEFT_ST = IS_DOOR;
     if (is_good_room(rooms[y - 1][x], bot_door, IS_DOOR) == true &&
         rooms[y - 1][x] != NO_ROOM)
-        TOP = IS_DOOR;
+        TOP_ST = IS_DOOR;
     if (is_good_room(rooms[y][x + 1], left_door, IS_DOOR) == true &&
         rooms[y][x + 1] != NO_ROOM)
-        RIGHT = IS_DOOR;
+        RIGHT_ST = IS_DOOR;
     if (is_good_room(rooms[y + 1][x], top_door, IS_DOOR) == true &&
         rooms[y + 1][x] != NO_ROOM)
-        BOT = IS_DOOR;
+        BOT_ST = IS_DOOR;
 }
 
 static void end_room(room_t rooms[21][21], size_t x, size_t y,
@@ -203,7 +201,7 @@ static void end_room(room_t rooms[21][21], size_t x, size_t y,
 {
     if (has_a_neighboor(rooms, x, y) == true) {
         end_path(rooms, x, y, status);
-        rooms[y][x] = get_room(status, NO_ROOM, ROOM_ALL);
+        rooms[y][x] = get_room(status, ONE_DOOR_START, ROOM_ALL);
     }
 }
 
@@ -218,31 +216,9 @@ static void set_ends(room_t rooms[21][21])
     }
 }
 
-static void algo(void)
+void generate_room(room_t rooms[21][21])
 {
-    room_t rooms[21][21];
-
     set_empty_map(rooms);
     set_rooms(rooms);
     set_ends(rooms);
-    print_dungeon(rooms);
 }
-
-int main(void)
-{
-    algo();
-    return 0;
-}
-
-/*dungeon_t *create_dungeon(void)
-{
-    dungeon_t *dungeon = malloc(sizeof(dungeon_t));
-    char **dungeon_map = malloc(sizeof(char *) * 22);
-    int **tab_rooms = malloc(sizeof(int *) * 17);
-
-    if (dungeon_map == NULL || dungeon == NULL || tab_rooms == NULL)
-        return NULL;
-    set_tab_rooms(tab_rooms);
-    set_empty_map(dungeon_map);
-    algo(dungeon_map);
-}*/
