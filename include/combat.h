@@ -122,12 +122,14 @@ typedef struct animation_s {
 
 static animation_t COMBAT_ANIMATION[14][NB_ANIMATION_ENTITY] = {
     {
-        {"assets/characters/combat_sprites/knight/Idle.png",
-            4, 290, 86, 72, 0},
-        {"assets/characters/combat_sprites/knight/Dead.png",
-            6, 480, 86, 72, 0},
-        {"assets/characters/combat_sprites/knight/Hurt.png",
-            6, 480, 86, 72, 0},
+        {"assets/characters/combat_sprites/fire_knight/Idle.png",
+            8, 768, 96, 96, 0},
+        {"assets/characters/combat_sprites/fire_knight/Dead.png",
+            6, 480, 96, 96, 0},
+        {"assets/characters/combat_sprites/fire_knight/Hurt.png",
+            5, 480, 96, 96, 0},
+        {"assets/characters/combat_sprites/fire_knight/Attack_1.png",
+            10, 960, 96, 96, 0},
     },
     {
         {"assets/characters/combat_sprites/wizard_wanderer/Idle.png",

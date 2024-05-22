@@ -28,7 +28,7 @@
     #define PNJ_INDEX 7
 
 enum entity {
-    KNIGHT = 0,
+    FIRE_KNIGHT = 0,
     WIZARD_WANDERER = 1,
     NINJA_PEASANT = 2,
     SAMURAI = 3,
@@ -45,7 +45,7 @@ enum entity {
 };
 
 static char *ENTITY_INFO_FILEPATH[] = {
-    "assets/characters/knight.txt",
+    "assets/characters/fire_knight.txt",
     "assets/characters/wizard_wanderer.txt",
     "assets/characters/ninja_peasant.txt",
     "assets/characters/samurai.txt",
