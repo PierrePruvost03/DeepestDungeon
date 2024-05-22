@@ -104,8 +104,6 @@ void get_sprite_map(dungeon_t *dungeon, entity_t *player)
             draw_square(dungeon, map, x, y);
         }
     }
-    player->pos[0] = 10;
-    player->pos[1] = 10;
     dungeon->display->sprite = sfSprite_create();
     dungeon->rect = (sfIntRect){0, 0, MAP_VISIBLE_X, MAP_VISIBLE_Y};
     sfSprite_setTexture(dungeon->display->sprite, dungeon->display->texture,
@@ -116,20 +114,54 @@ void get_sprite_map(dungeon_t *dungeon, entity_t *player)
     sfSprite_setTextureRect(dungeon->display->sprite, dungeon->rect);
 }
 
+static void set_pos_up_down(char **map, entity_t *player, int pos)
+{
+    int y = 1;
+    
+    if (pos == DOWN)
+        y = 18;
+    for (size_t x = 0; x < 19; x++) {
+        if (map[y + 1][x] == MAP_DOOR || map[y - 1][x] == MAP_DOOR) {
+            player->pos[0] = x;
+            player->pos[1] = y;
+            return;
+        }
+    }
+}
+
+static void set_pos_side(char **map, entity_t *player, int pos)
+{
+    int x = 1;
+    
+    if (pos == RIGHT)
+        x = 18;
+    for (size_t y = 0; y < 19; y++) {
+        if (map[y][x + 1] == MAP_DOOR || map[y][x - 1] == MAP_DOOR) {
+            player->pos[0] = x;
+            player->pos[1] = y;
+            return;
+        }
+    }
+}
+
 void change_coordinates(dungeon_t *dungeon, entity_t *player)
 {
     switch (player->movement) {
         case LEFT:
             dungeon->co_map.x -= 1;
+            set_pos_side(ACTUAL_MAP.char_map, player, RIGHT);
             break;
         case RIGHT:
             dungeon->co_map.x += 1;
+            set_pos_side(ACTUAL_MAP.char_map, player, LEFT);
             break;
         case UP:
             dungeon->co_map.y -= 1;
+            set_pos_up_down(ACTUAL_MAP.char_map, player, DOWN);
             break;
         case DOWN:
             dungeon->co_map.y += 1;
+            set_pos_up_down(ACTUAL_MAP.char_map, player, UP);
             break;
     }
 }
