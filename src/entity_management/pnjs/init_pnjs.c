@@ -82,7 +82,7 @@ static int get_pnj_type(pnj_t **pnjs, int i, int player_id)
 
 void add_pnj(pnj_t **pnjs, int i, int player_id)
 {
-    pnjs[i]->id_room = -1;
+    pnjs[i]->co_room = (sfVector2i){0, 0};
     pnjs[i]->status_quest = NOT_DONE;
     pnjs[i]->dialogue_line = 0;
     pnjs[i]->is_talking = false;

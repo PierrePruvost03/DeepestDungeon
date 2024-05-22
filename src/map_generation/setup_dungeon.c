@@ -45,9 +45,6 @@ dungeon_t *setup_dungeon(entity_t *player)
     dungeon->co_map = (sfVector2i){10, 10};
     if (setup_maps(dungeon) == ERROR)
         return NULL;
-    if (setup_links_map(dungeon->maps) == 1)
-        return NULL;
-    dungeon->id_actuall_map = 0;
     dungeon->pnjs = setup_pnjs(player);
     logs(SUCCESS, "Setting up dungeon OK");
     return dungeon;
