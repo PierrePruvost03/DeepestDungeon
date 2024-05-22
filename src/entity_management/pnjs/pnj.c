@@ -18,7 +18,7 @@ void find_p_in_map(maps_t *map, pnj_t *pnj)
     for (size_t i = 1; i < 20; i++) {
         for (size_t j = 1; j < 20; j++) {
             if (map->map[i][j] == MAP_PNJ) {
-                pnj->id_room = map->id;
+                pnj->co_room = map->co_map;
                 pnj->pos[0] = j;
                 pnj->pos[1] = i;
             }
@@ -28,10 +28,10 @@ void find_p_in_map(maps_t *map, pnj_t *pnj)
 
 static pnj_t *find_pnj(dungeon_t *dungeon)
 {
-    maps_t *map = get_actual_map(dungeon);
+    maps_t map = ACTUAL_MAP;
 
     for (size_t i = 0; i < NB_PNJ; i++) {
-        if (dungeon->pnjs[i]->id_room == map->id)
+        if (dungeon->pnjs[i]->co_room.x == map.co_map.x && dungeon->pnjs[i]->co_room.y == map.co_map.y)
             return dungeon->pnjs[i];
     }
     return NULL;

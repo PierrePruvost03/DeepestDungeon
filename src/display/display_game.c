@@ -58,7 +58,7 @@ void draw_bg_square(dungeon_t *dungeon, int bg_asset, int x, int y)
         sfImage_createFromFile(BG_FILEPATH_ASSETS[ROCK_GROUND_1]),
         size_x, size_y);
     if (bg_asset == WALL)
-        img = draw_wall(x, y, dungeon->maps[dungeon->id_actuall_map]->map);
+        img = draw_wall(x, y, ACTUAL_MAP.map);
     if (bg_asset == EMPTY)
         img = sfImage_createFromColor(MAP_SQUARE, MAP_SQUARE,
             (sfColor){24, 19, 39, 255});
@@ -94,7 +94,7 @@ void draw_square(dungeon_t *dungeon, char **map, int x, int y)
 
 void get_sprite_map(dungeon_t *dungeon, entity_t *player)
 {
-    char **map = dungeon->maps[dungeon->id_actuall_map]->map;
+    char **map = ACTUAL_MAP.map;
 
     dungeon->display = malloc(sizeof(sprite_t));
     dungeon->display->texture = sfTexture_create(MAP_VISIBLE_X * 2,
@@ -118,19 +118,19 @@ void get_sprite_map(dungeon_t *dungeon, entity_t *player)
 
 void change_map(dungeon_t *dungeon, entity_t *player)
 {
-    if (dungeon->maps[dungeon->id_actuall_map]->map[player->pos[1]]
+    if (ACTUAL_MAP.map[player->pos[1]]
         [player->pos[0]] == MAP_DOOR) {
         if (dungeon->display != NULL) {
             sfSprite_destroy(dungeon->display->sprite);
             sfTexture_destroy(dungeon->display->texture);
             free(dungeon->display);
         }
-        if (dungeon->id_actuall_map == NB_MAPS_LEVEL - 1)
+/*        if (dungeon->id_actuall_map == NB_MAPS_LEVEL - 1)
             dungeon->id_actuall_map = 0;
         else
-            dungeon->id_actuall_map += 1;
+            dungeon->id_actuall_map += 1;*/
         get_sprite_map(dungeon, player);
-        find_p_in_map(dungeon->maps[dungeon->id_actuall_map], dungeon->pnjs[0]);
+        find_p_in_map(&ACTUAL_MAP, dungeon->pnjs[0]);
     }
 }
 

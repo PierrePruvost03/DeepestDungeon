@@ -136,7 +136,7 @@ typedef struct text_s {
 typedef struct pnj_s {
     char *name;
     int id;
-    int id_room;
+    sfVector2i co_room;
     int type;
     bool is_talking;
     int status_quest;
