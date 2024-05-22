@@ -20,5 +20,6 @@ int len_arr(char **arr);
 char **get_file_as_arr(char const *filepath);
 char *my_strdup(char const *src);
 int my_strlen(char *str);
+int my_strcmp(char *s1, char *s2);
 
 #endif
