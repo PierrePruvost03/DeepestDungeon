@@ -42,5 +42,7 @@ void parameters(display_t *display);
 
 //utils
 maps_t *get_actual_map(dungeon_t *dungeon);
+sfText *init_text(sfFont *font, sfVector2f pos, sfColor color, int size);
+int is_in_hitbox(sfVector2i pos, int index);
 
 #endif

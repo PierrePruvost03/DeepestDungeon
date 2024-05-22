@@ -10,14 +10,14 @@
 #include "my.h"
 #include "sprites.h"
 
-sfText *init_text(sfFont *font)
+sfText *init_text(sfFont *font, sfVector2f pos, sfColor color, int size)
 {
     sfText *text = sfText_create();
 
-    sfText_setColor(text, sfBlack);
-    sfText_setPosition(text, (sfVector2f){725, 523});
+    sfText_setColor(text, color);
+    sfText_setPosition(text, pos);
     sfText_setFont(text, font);
-    sfText_setCharacterSize(text, 25);
+    sfText_setCharacterSize(text, size);
     return text;
 }
 
