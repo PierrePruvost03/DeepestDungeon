@@ -3,4 +3,4 @@ Ninja Peasant
 ##stats
 5;18;4;5;90;0
 ##capacity
-1;3;4;5
+1;24;25;26

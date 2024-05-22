@@ -12,7 +12,6 @@ void sqw_breaker(combat_t *info, int self, int focus, cap_info_t *cap)
 {
     if (info->field[focus] != NULL && info->field[focus]->status != DEAD) {
         attack_entity(info, focus, cap, -1);
-        hit_animation(info, focus);
     }
 }
 
@@ -20,7 +19,6 @@ void sqw_bleeder(combat_t *info, int self, int focus, cap_info_t *cap)
 {
     if (info->field[focus] != NULL && info->field[focus]->status != DEAD) {
         attack_entity(info, focus, cap, -1);
-        hit_animation(info, focus);
     }
 }
 

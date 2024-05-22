@@ -42,8 +42,14 @@ SRC	=	$(SRC_PATH)/game/launcher.c											\
 		$(SRC_PATH)/combat/capacity/entity_capa/kunoichi.c 					\
 		$(SRC_PATH)/combat/capacity/entity_capa/lightning_mage.c 			\
 		$(SRC_PATH)/combat/capacity/entity_capa/ninja_monk.c 				\
+		$(SRC_PATH)/combat/capacity/entity_capa/ninja_peasant.c 			\
+		$(SRC_PATH)/combat/capacity/entity_capa/samurai_archer.c 			\
+		$(SRC_PATH)/combat/capacity/entity_capa/samurai_commander.c 		\
+		$(SRC_PATH)/combat/capacity/entity_capa/samurai.c 					\
+		$(SRC_PATH)/combat/capacity/entity_capa/squeleton_archer.c 			\
+		$(SRC_PATH)/combat/capacity/entity_capa/squeleton_warrior.c 		\
+		$(SRC_PATH)/combat/capacity/entity_capa/squeleton_spear.c	 		\
 		$(SRC_PATH)/combat/capacity/entity_capa/wizard_wanderer.c 			\
-		$(SRC_PATH)/combat/capacity/entity_capa/squeletton_warrior.c 		\
 		$(SRC_PATH)/menus/parameters.c										\
 		$(SRC_PATH)/sprites/get_rect.c										\
 		$(SRC_PATH)/utils.c													\

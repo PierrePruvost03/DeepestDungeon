@@ -49,5 +49,4 @@ void attack_entity(combat_t *info, int focus, cap_info_t *cap, int mod)
         cap->type[focus] = BASIC;
     }
     hit_animation(info, focus);
-    return;
 }

@@ -58,7 +58,6 @@ static void heal_entity(combat_t *info, int self, int i, cap_info_t *cap)
 
 void k_throw_enscent(combat_t *info, int self, int focus, cap_info_t *cap)
 {
-
     for (int i = 0; i < NB_ENTITY_SQUAD; ++i) {
         if (info->field[i] != NULL && info->field[i]->status != DEAD) {
             heal_entity(info, self, i, cap);

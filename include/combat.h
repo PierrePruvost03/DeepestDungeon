@@ -288,7 +288,7 @@ static animation_t COMBAT_ANIMATION[14][NB_ANIMATION_ENTITY] = {
         {"assets/characters/combat_sprites/samurai_commander/Dead.png",
             6, 768, 128, 128, 0},
         {"assets/characters/combat_sprites/samurai_commander/Hurt.png",
-            3, 384, 128, 128, 0},
+            2, 256, 128, 128, 0},
         {"assets/characters/combat_sprites/samurai_commander/Attack_1.png",
             4, 512, 128, 128, 0},
         {"assets/characters/combat_sprites/samurai_commander/Attack_2.png",

@@ -49,6 +49,11 @@ static void draw_focus(display_t *display, combat_t *info)
 {
     if (info->capa_pressed == 0)
         return;
+    if (CAPACITY[info->field[info->turn]->capacities
+        [info->capa_pressed - 3]].type == SELF) {
+        display_focus_pos(display, info->turn);
+        return;
+    }
     for (int i = 0; i < NB_ENTITY_SQUAD * 2; ++i) {
         if (CAPACITY[info->field[info->turn]->
             capacities[info->capa_pressed - 3]].focus[i] == 1) {
