@@ -112,10 +112,8 @@ typedef struct item_s {
     stats_t *mod;
 } item_t;
 
-typedef struct equipment_s {
-    item_t *ring;
-    item_t *trinket;
-} equipment_t;
+    #define INVENTORY_SIZE 10
+    #define NB_ENTITY_SQUAD 4
 
 ///////// ENTITY /////////
 
@@ -152,7 +150,7 @@ typedef struct entity_s {
     stats_t *mod;
     sfRectangleShape **spells;
     int *capacities;
-    equipment_t *equipment;
+    item_t inventory[INVENTORY_SIZE];
     struct entity_s **squad;
     int orientation;
     int movement;

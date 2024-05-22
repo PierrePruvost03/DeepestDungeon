@@ -12,7 +12,6 @@
 //////////////// STATICS ////////////////
 
     #define COMBAT_BG "assets/combat_bg.jpg"
-    #define NB_ENTITY_SQUAD 4
 
 // Animation clock
     #define CLOCK_RESTART 5.0
