@@ -63,10 +63,10 @@ static text_t *set_text(void)
     sfFont *font = sfFont_createFromFile(FONT);
 
     text->text = sfText_create();
-    sfText_setPosition(text->text, (sfVector2f){100, 850});
+    sfText_setPosition(text->text, (sfVector2f){100, 830});
     sfText_setFont(text->text, font);
     sfText_setColor(text->text, sfBlack);
-    sfText_setCharacterSize(text->text, 40);
+    sfText_setCharacterSize(text->text, 50);
     text->sprite = set_sprite_txt();
     return text;
 }
