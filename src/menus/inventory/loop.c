@@ -46,10 +46,8 @@ static bool manage_click_items(display_t *display, entity_t *player,
             sfSprite_setTextureRect(display->tab[id].sprite, rect2);
             selection[1] = k;
             return true;
-        } else {
+        } else
             sfSprite_setTextureRect(display->tab[id].sprite, rect0);
-            selection[1] = -1;
-        }
     }
     return false;
 }
@@ -57,9 +55,9 @@ static bool manage_click_items(display_t *display, entity_t *player,
 static bool manage_click_members(display_t *display, entity_t *player,
     int *selection, sfVector2i pos)
 {
-    for (int k = 0; k < NB_ENTITY_SQUAD && player->squad[k] != NULL; k++)
-            if (is_on_member(k, pos))
-                selection[0] = k;
+    for (int k = 0; k < NB_ENTITY_SQUAD; k++)
+        if (player->squad[k] != NULL && is_on_member(k, pos))
+            selection[0] = k;
     return true;
 }
 

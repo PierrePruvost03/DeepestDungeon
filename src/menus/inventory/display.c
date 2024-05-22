@@ -47,13 +47,13 @@ static void display_squad(sfRenderWindow *window, sprite_t *sprites,
     entity_t *player, sfText *text)
 {
     for (int k = 0; k < NB_ENTITY_SQUAD; k++) {
-        if (player->squad[k] == NULL)
-            return;
-        sfText_setString(text, player->squad[k]->name);
-        sfText_setCharacterSize(text, 50);
-        sfText_setPosition(text, (sfVector2f){10, 170 + (k * 140)});
-        sfRenderWindow_drawText(window, text, NULL);
-        display_health_bar(window, sprites, player->squad[k], k);
+        if (player->squad[k] != NULL) {
+            sfText_setString(text, player->squad[k]->name);
+            sfText_setCharacterSize(text, 50);
+            sfText_setPosition(text, (sfVector2f){10, 170 + (k * 140)});
+            sfRenderWindow_drawText(window, text, NULL);
+            display_health_bar(window, sprites, player->squad[k], k);
+        }
     }
 }
 
