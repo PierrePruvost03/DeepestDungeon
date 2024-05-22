@@ -38,13 +38,46 @@ static void interaction_display_loop(display_t *display,
     sfClock_destroy(clock_combat);
 }
 
+sfBool can_focus(combat_t *info, int focus)
+{
+    if (info->field[focus] == NULL || info->field[focus]->status == DEAD)
+        return sfFalse;
+    if (CAPACITY[info->field[info->turn]->capacities[info->capa_pressed - 3]]
+        .type == SELF && info->turn == focus)
+        return sfTrue;
+    if (CAPACITY[info->field[info->turn]->capacities[info->capa_pressed - 3]]
+        .focus[focus] == 1)
+        return sfTrue;
+    return sfFalse;
+}
+
+sfBool position_capa(combat_t *info, entity_t *entity, int key)
+{
+    if (CAPACITY[entity->capacities[key - 3]].range[info->turn] == 1)
+        return sfTrue;
+    return sfFalse;
+}
+
+static sfBool can_hit_someone(combat_t *info, int capa)
+{
+    for (int i = 0; i < NB_ENTITY_SQUAD * 2; ++i) {
+        if (CAPACITY[info->field[info->turn]->capacities[capa - 3]].focus[i]
+            == 1 && info->field[i] != NULL)
+            return sfTrue;
+    }
+    return sfFalse;
+}
+
 void monster_capacity_event(display_t *display, combat_t *info)
 {
-    int random_focus = 0;
+    int random_focus = arc4random() % (3 - (0) + 1) + (0);
 
-    while (info->field[random_focus] == NULL)
+    info->capa_pressed = arc4random() % 4 + 3;
+    while (can_hit_someone(info, info->capa_pressed) != sfTrue)
+        info->capa_pressed = arc4random() % 4 + 3;
+    while (can_focus(info, random_focus) != sfTrue)
         random_focus = arc4random() % (3 - (0) + 1) + (0);
-    capacity_event(display, info, arc4random() % 4 + 3, random_focus);
+    capacity_event(display, info, info->capa_pressed, random_focus);
 }
 
 void capacity_event(display_t *display, combat_t *info, int key,

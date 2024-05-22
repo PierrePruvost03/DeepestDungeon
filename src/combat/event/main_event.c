@@ -16,29 +16,11 @@ static void keyboard_focus_event(display_t *display, combat_t *info)
 {
     if (info->capa_pressed == 0)
         return;
-    if (sfKeyboard_isKeyPressed(sfKeyNum1))
-        capacity_event(display, info, info->capa_pressed, 0);
-    if (sfKeyboard_isKeyPressed(sfKeyNum2))
-        capacity_event(display, info, info->capa_pressed, 1);
-    if (sfKeyboard_isKeyPressed(sfKeyNum3))
-        capacity_event(display, info, info->capa_pressed, 2);
-    if (sfKeyboard_isKeyPressed(sfKeyNum4))
-        capacity_event(display, info, info->capa_pressed, 3);
-    if (sfKeyboard_isKeyPressed(sfKeyNum5))
-        capacity_event(display, info, info->capa_pressed, 4);
-    if (sfKeyboard_isKeyPressed(sfKeyNum6))
-        capacity_event(display, info, info->capa_pressed, 5);
-    if (sfKeyboard_isKeyPressed(sfKeyNum7))
-        capacity_event(display, info, info->capa_pressed, 6);
-    if (sfKeyboard_isKeyPressed(sfKeyNum8))
-        capacity_event(display, info, info->capa_pressed, 7);
-}
-
-static sfBool position_capa(combat_t *info, entity_t *entity, int key)
-{
-    if (CAPACITY[entity->capacities[key - 3]].range[info->turn] == 1)
-        return sfTrue;
-    return sfFalse;
+    for (int num_key = sfKeyNum1; num_key <= sfKeyNum8; ++num_key) {
+        if (sfKeyboard_isKeyPressed(num_key) &&
+            can_focus(info, num_key - 27) == sfTrue)
+            capacity_event(display, info, info->capa_pressed, num_key - 27);
+    }
 }
 
 static void combat_keyboard_click(display_t *display, combat_t *info)
