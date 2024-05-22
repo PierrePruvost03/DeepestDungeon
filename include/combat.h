@@ -88,6 +88,8 @@ void draw_combat(display_t *display, combat_t *info);
 void draw_turn_entity(display_t *display, combat_t *info);
 void display_damage_hit(display_t *display, combat_t *info,
     cap_info_t *cap);
+void display_health_bar(sfRenderWindow *window, sprite_t *sprites,
+    combat_t *info);
 
 /* Animation */
 void anim_idle_field(combat_t *info);

@@ -45,6 +45,7 @@ enum sprites {
     REM_BUTTON = 21,
     RED_BAR = 22,
     GREEN_BAR = 23,
+    HP_BAR_1 = 24,
 };
 
 //Images paths
@@ -72,7 +73,8 @@ static const char *IMG_PATH[] = {
     "assets/inventory/remove_button.png",
     "assets/inventory/use_button.png",
     "assets/inventory/red_hp.png",
-    "assets/inventory/green_hp.png"
+    "assets/inventory/green_hp.png",
+    "assets/combat/HP_bar1.png",
 };
 
 static const int SIZE_TAB = sizeof(IMG_PATH) / sizeof(char *);
@@ -103,7 +105,8 @@ static const sfVector2f IMG_SIZE[] = {
     {600, 80},
     {600, 80},
     {300, 12},
-    {300, 12}
+    {300, 12},
+    {9, 64},
 };
 
 //Image desired size
@@ -132,7 +135,8 @@ static const sfVector2f RESIZE[] = {
     {600, 80},
     {600, 80},
     {300, 12},
-    {300, 12}
+    {300, 12},
+    {9, 64},
 };
 
 //sprite position
@@ -159,7 +163,8 @@ static const sfVector2f POSITION[] = {
     {0, 0},
     {0, 0},
     {0, 0},
-    {0, 0}
+    {0, 0},
+    {0, 0},
 };
 
 #endif
