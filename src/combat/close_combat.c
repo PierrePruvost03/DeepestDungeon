@@ -6,6 +6,7 @@
 */
 
 #include "combat.h"
+#include "my.h"
 
 static void set_rect_back_to_explo(combat_t *info)
 {
@@ -48,8 +49,10 @@ static void clear_monster_squad(combat_t *info)
 
 void clear_combat(combat_t *info)
 {
+    logs(INFO, "Clearing combat...");
     set_rect_back_to_explo(info);
     set_stats_mod_back(info);
     clear_monster_squad(info);
     free_combat(info);
+    logs(SUCCESS, "Combat cleared OK");
 }

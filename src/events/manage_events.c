@@ -48,7 +48,6 @@ static void run_rect_sprite(entity_t *entity, display_t *display,
             entity->rect);
         usleep(100000);
         actu_rect_dungeon(dungeon, entity, i);
-        sfRenderWindow_drawSprite(display->window, display->tab[TEST_BACKGROUND].sprite, NULL);
         sfRenderWindow_drawSprite(display->window, dungeon->display->sprite, NULL);
         sfRenderWindow_drawSprite(display->window, entity->display[EXPLO_STATE]->sprite, NULL);
         sfRenderWindow_display(display->window);
@@ -118,7 +117,7 @@ static void manage_keyboard_click(display_t *display,
 
     if (sfKeyboard_isKeyPressed(sfKeyEscape))
         parameters(display);
-    if (sfKeyboard_isKeyPressed(sfKeyB))
+    if (sfKeyboard_isKeyPressed(sfKeyTab))
         inventory(display, player);
     move_key(player, display, dungeon);
     dungeon->rect.left = player->pos[0] * MAP_SQUARE;

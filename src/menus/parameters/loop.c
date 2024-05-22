@@ -13,7 +13,6 @@
 static void display_menu(sfRenderWindow *window, sprite_t *sprites)
 {
     sfRenderWindow_clear(window, sfBlack);
-    sfRenderWindow_drawSprite(window, sprites[TEST_BACKGROUND].sprite, NULL);
     sfRenderWindow_drawSprite(window, sprites[COVER].sprite, NULL);
     sfRenderWindow_drawSprite(window, sprites[TEST_MENU].sprite, NULL);
     sfRenderWindow_drawSprite(window, sprites[CROSS].sprite, NULL);

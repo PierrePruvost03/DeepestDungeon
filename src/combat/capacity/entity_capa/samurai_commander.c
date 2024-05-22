@@ -19,9 +19,8 @@ void sc_motivation(combat_t *info, int self, int focus, cap_info_t *cap)
 {
     for (int i = 0; i < NB_ENTITY_SQUAD; ++i) {
         if (info->field[i] != NULL && info->field[i]->status != DEAD) {
-            info->field[i]->mod->SPD += 1;
             info->field[i]->mod->CRT += 2;
-            cap->entity_hit[i] = 1;
+            cap->entity_hit[i] = 2;
             cap->type[i] = STAT_UP;
         }
     }

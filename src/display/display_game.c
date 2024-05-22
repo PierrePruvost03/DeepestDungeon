@@ -200,8 +200,6 @@ void display_player(sfRenderWindow *window, entity_t *player)
 
 void main_display(dungeon_t *dungeon, entity_t *player, display_t *display)
 {
-    sfRenderWindow_drawSprite(display->window,
-        display->tab[TEST_BACKGROUND].sprite, NULL);
     sfRenderWindow_drawSprite(display->window, dungeon->display->sprite, NULL);
     change_map(dungeon, player);
     display_player(display->window, player);
