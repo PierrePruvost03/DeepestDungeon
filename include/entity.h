@@ -81,7 +81,6 @@ static char *PNJS_FILE[] = {
     "files/pnjs/pnj2.txt",
     "files/pnjs/pnj3.txt",
     "files/pnjs/pnj4.txt",
-    "files/pnjs/pnj4.txt",
     "files/pnjs/pnj5.txt",
     "files/pnjs/pnj6.txt",
     "files/pnjs/pnj7.txt",
@@ -166,8 +165,8 @@ void set_entity_sprite_combat(entity_t *entity, int entity_enum);
 void set_entity_sprite_explo(entity_t *entity, int entity_enum);
 
 /* PNJS */
-void add_pnj(pnj_t *pnj, int i);
-pnj_t **setup_pnjs(void);
+void add_pnj(pnj_t **pnj, int i, int player_id);
+pnj_t **setup_pnjs(entity_t *player);
 int squad_size(entity_t *player);
 entity_t *transform_pnj_to_entity(pnj_t *pnj);
 void add_pnj_to_squad(entity_t *player, pnj_t *pnj);
