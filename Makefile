@@ -39,6 +39,7 @@ SRC	=	$(SRC_PATH)/game/launcher.c								\
 		$(SRC_PATH)/combat/capacity/squeletton_warrior.c 		\
 		$(SRC_PATH)/menus/parameters_menu.c						\
 		$(SRC_PATH)/sprites/get_rect.c							\
+		$(SRC_PATH)/utils.c										\
 
 ## NORMAL COMPILATION OBJECTS
 OBJ	=	$(SRC:.c=.o) $(MAIN:.c=.o)

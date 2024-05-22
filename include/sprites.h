@@ -25,7 +25,19 @@ enum sprites {
     COVER = 3,
     TURN_CHOOSE = 4,
     SELECT_BUFF = 5,
-    SELECT_DMG = 6
+    SELECT_DMG = 6,
+    BLACK_BOOK = 7,
+    BLUE_RELIC = 8,
+    BROWN_BOOK = 9,
+    GOLD_RELIC = 10,
+    GREEN_POTION = 11,
+    LETTER = 12,
+    MEDAL = 13,
+    RED_BOOK = 14,
+    RED_POTION = 15,
+    SHIELD = 16,
+    STONE = 17,
+    TROPHY = 18,
 };
 
 //Images paths
@@ -37,6 +49,21 @@ static const char *IMG_PATH[] = {
     "assets/combat/turn_selector.png",
     "assets/combat/select_buff.png",
     "assets/combat/select_dmg.png",
+    "assets/inventory/items/black_book.png",
+    "assets/inventory/items/blue_relic.png", 
+    "assets/inventory/items/brown_book.png",
+    "assets/inventory/items/gold_relic.png",
+    "assets/inventory/items/green_potion.png",
+    "assets/inventory/items/letter.png",
+    "assets/inventory/items/medal.png",
+    "assets/inventory/items/red_book.png",
+    "assets/inventory/items/red_potion.png",
+    "assets/inventory/items/shield.png",
+    "assets/inventory/items/stone.png",
+    "assets/inventory/items/trophy.png",
+    "assets/inventory/inventory_background.png",
+    "assets/inventory/remove_button.png",
+    "assets/inventory/use_button.png"
 };
 
 static const int SIZE_TAB = sizeof(IMG_PATH) / sizeof(char *);
@@ -50,7 +77,22 @@ static const int IMG_SIZE[][2] = {
     {1920, 1080},
     {78, 12},
     {26, 6},
-    {26, 6}
+    {26, 6},
+    {50, 50},
+    {50, 50},
+    {50, 50},
+    {50, 50},
+    {50, 50},
+    {50, 50},
+    {50, 50},
+    {50, 50},
+    {50, 50},
+    {50, 50},
+    {50, 50},
+    {50, 50},
+    {1920, 1080},
+    {600, 80},
+    {600, 80}
 };
 
 //Image desired size
@@ -62,7 +104,21 @@ static const sfVector2f RESIZE[] = {
     {1920, 1080},
     {110, 28},
     {130, 20},
-    {130, 20}
+    {130, 20},
+    {100, 100},
+    {100, 100},
+    {100, 100},
+    {100, 100},
+    {100, 100},
+    {100, 100},
+    {100, 100},
+    {100, 100},
+    {100, 100},
+    {100, 100},
+    {100, 100},
+    {100, 100},
+    {600, 80},
+    {600, 80}
 };
 
 //sprite position
@@ -70,6 +126,20 @@ static const sfVector2f POSITION[] = {
     {0, 0},
     {0, 0},
     {1820, 50},
+    {0, 0},
+    {0, 0},
+    {0, 0},
+    {0, 0},
+    {0, 0},
+    {0, 0},
+    {0, 0},
+    {0, 0},
+    {0, 0},
+    {0, 0},
+    {0, 0},
+    {0, 0},
+    {0, 0},
+    {0, 0},
     {0, 0},
     {0, 0},
     {0, 0},
