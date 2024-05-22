@@ -11,7 +11,6 @@
 
 #ifndef GAME_H_
     #define GAME_H_
-
 ////////// STRUCTURE //////////
 
 typedef struct display_s {
@@ -32,6 +31,12 @@ void destroy_sprites(sprite_t *sprites);
 display_t *setup_display(sfRenderWindow *window);
 
 //display
+sfImage *draw_wall(int x, int y, char **map);
+sfImage *draw_ground(sfTexture *texture, int map_x, int map_y);
+void draw_bg_square(dungeon_t *dungeon, int bg_asset, int x, int y);
+void draw_square(dungeon_t *dungeon, char **map, int x, int y);
+void get_sprite_map(dungeon_t *dungeon, entity_t *player);
+void change_map(dungeon_t *dungeon, entity_t *player);
 void main_display(dungeon_t *dungeon, entity_t *player, display_t *display);
 
 //events

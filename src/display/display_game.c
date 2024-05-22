@@ -10,7 +10,7 @@
 
 #include <stdio.h>
 
-static sfImage *draw_wall(int x, int y, char **map)
+sfImage *draw_wall(int x, int y, char **map)
 {
     if (x == 1 && y == 1)
         return sfImage_createFromFile(BG_FILEPATH_ASSETS[WALL_TOP_LEFT]);
@@ -32,7 +32,7 @@ static sfImage *draw_wall(int x, int y, char **map)
     return sfImage_createFromFile(BG_FILEPATH_ASSETS[WALL]);
 }
 
-static sfImage *draw_ground(sfTexture *texture, int map_x, int map_y)
+sfImage *draw_ground(sfTexture *texture, int map_x, int map_y)
 {
     sfImage *image = NULL;
     int rand = 0;
@@ -47,7 +47,7 @@ static sfImage *draw_ground(sfTexture *texture, int map_x, int map_y)
     return image;
 }
 
-static void draw_bg_square(dungeon_t *dungeon, int bg_asset, int x, int y)
+void draw_bg_square(dungeon_t *dungeon, int bg_asset, int x, int y)
 {
     sfImage *img = NULL;
     int size_x = x * MAP_SQUARE + MAP_VISIBLE_X / 2;
@@ -73,7 +73,7 @@ static void draw_bg_square(dungeon_t *dungeon, int bg_asset, int x, int y)
     sfImage_destroy(img);
 }
 
-static void draw_square(dungeon_t *dungeon, char **map, int x, int y)
+void draw_square(dungeon_t *dungeon, char **map, int x, int y)
 {
     if (map[y][x] == MAP_WALL && y != 0 && x != 0 && y != 19 && x != 19)
         return draw_bg_square(dungeon, WALL, x, y);
@@ -116,7 +116,7 @@ void get_sprite_map(dungeon_t *dungeon, entity_t *player)
     sfSprite_setTextureRect(dungeon->display->sprite, dungeon->rect);
 }
 
-static void change_map(dungeon_t *dungeon, entity_t *player)
+void change_map(dungeon_t *dungeon, entity_t *player)
 {
     if (dungeon->maps[dungeon->id_actuall_map]->map[player->pos[1]]
         [player->pos[0]] == MAP_DOOR) {
@@ -134,7 +134,7 @@ static void change_map(dungeon_t *dungeon, entity_t *player)
     }
 }
 
-static void display_player(sfRenderWindow *window, entity_t *player)
+void display_player(sfRenderWindow *window, entity_t *player)
 {
     sfTime time;
 

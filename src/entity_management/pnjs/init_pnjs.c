@@ -71,7 +71,7 @@ static text_t *set_text(void)
     return text;
 }
 
-static void add_pnj(pnj_t *pnj, int i)
+void add_pnj(pnj_t *pnj, int i)
 {
     pnj->id = i;
     pnj->id_room = -1;

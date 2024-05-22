@@ -164,12 +164,17 @@ entity_t *setting_entity_from_file(int entity_enum);
 void set_entity_sprite_combat(entity_t *entity, int entity_enum);
 void set_entity_sprite_explo(entity_t *entity, int entity_enum);
 
-/* Other */
+/* PNJS */
+void add_pnj(pnj_t *pnj, int i);
 pnj_t **setup_pnjs(void);
 int squad_size(entity_t *player);
 entity_t *transform_pnj_to_entity(pnj_t *pnj);
 void add_pnj_to_squad(entity_t *player, pnj_t *pnj);
 void add_entity_to_squad(entity_t *entity_squad, entity_t *new_entity,
     int pose);
+
+/* Display */
+void display_player(sfRenderWindow *window, entity_t *player);
+
 
 #endif
