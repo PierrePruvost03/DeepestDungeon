@@ -41,9 +41,9 @@ static bool manage_click_items(display_t *display, entity_t *player,
     sfIntRect rect2 = get_rect(ITEM_SPRITE[0], 2);
     int id = 0;
 
-    for (int k = 0; k < INVENTORY_SIZE && player->inventory[k] != -1; k++) {
+    for (int k = 0; k < INVENTORY_SIZE; k++) {
         id = ITEM_SPRITE[player->inventory[k]];
-        if (is_on_item(k, pos)) {
+        if (player->inventory[k] != -1 && is_on_item(k, pos)) {
             sfSprite_setTextureRect(display->tab[id].sprite, rect2);
             selection[1] = k;
             return true;
@@ -66,11 +66,14 @@ static bool manage_item(display_t *display, entity_t *player,
     int *selection, sfVector2i pos)
 {
     if (ITEM_USE[player->inventory[selection[1]]] == ACTIVE)
-        if (is_in_hitbox(pos, USE_BUTTON) == true)
+        if (is_in_hitbox(pos, USE_BUTTON) == true) {
             player->inventory[selection[1]] = -1;
-    if (is_in_hitbox(pos, REM_BUTTON) == true)
-            player->inventory[selection[1]] = -1;
-
+            selection[1] = -1;
+        }
+    if (is_in_hitbox(pos, REM_BUTTON) == true) {
+        player->inventory[selection[1]] = -1;
+        selection[1] = -1;
+    }
     return true;
 }
 
