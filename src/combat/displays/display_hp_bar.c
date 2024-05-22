@@ -42,6 +42,8 @@ void display_health_bar(sfRenderWindow *window, sprite_t *sprites,
             sfSprite_setScale(sprites[HP_BAR_1].sprite, (sfVector2f){2, 2});
             change_hp_pos(info, sprites, i);
             act_hp = info->field[i]->stats->HP + info->field[i]->mod->HP;
+            if (act_hp < 0)
+                act_hp = 0;
             ratio = (sfVector2f){(act_hp / info->field[i]->stats->HP)
                 * 0.4, 1 * 0.6};
             sfSprite_setRotation(sprites[RED_BAR].sprite, -90);
