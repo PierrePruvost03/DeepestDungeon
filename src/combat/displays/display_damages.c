@@ -10,23 +10,29 @@
 #include <string.h>
 #include <stdio.h>
 
-static void set_position(sfText *hit, sfVector2f pos, int i)
+static void set_position(sfText *hit, sfVector2f pos, int i, combat_t *info)
 {
     if (i < NB_ENTITY_SQUAD)
-        sfText_setPosition(hit, (sfVector2f){pos.x + 100, pos.y + 160});
+        sfText_setPosition(hit, (sfVector2f){pos.x + 100 - (128 -
+            COMBAT_ANIMATION[info->field[i]->id][IDLE].frame_x), pos.y +
+            160 - (128 - COMBAT_ANIMATION[info->field[i]->id][IDLE].frame_x)
+            * 3});
     else
-        sfText_setPosition(hit, (sfVector2f){pos.x - 150, pos.y + 160});
+        sfText_setPosition(hit, (sfVector2f){pos.x - 150 - (128 -
+            COMBAT_ANIMATION[info->field[i]->id][IDLE].frame_x), pos.y +
+            160 - (128 - COMBAT_ANIMATION[info->field[i]->id][IDLE].frame_x)
+            * 3});
 }
 
 static void set_color_type(sfText *hit, cap_info_t *cap, int i)
 {
     if (cap->type[i] == HEAL || cap->type[i] == HEAL_CRIT)
         sfText_setColor(hit, sfGreen);
-    else if (cap->type[i] == STAT_DOWN)
+    if (cap->type[i] == STAT_DOWN)
         sfText_setColor(hit, sfMagenta);
-    else if (cap->type[i] == STAT_UP)
+    if (cap->type[i] == STAT_UP)
         sfText_setColor(hit, sfYellow);
-    else
+    if (cap->type[i] == BASIC || cap->type[i] == CRIT)
         sfText_setColor(hit, sfRed);
 }
 
@@ -68,7 +74,7 @@ void display_damage_hit(display_t *display, combat_t *info,
             pos = sfSprite_getPosition(info->field[i]->
                 display[COMBAT_STATE]->sprite);
             hit = sfText_create();
-            set_position(hit, pos, i);
+            set_position(hit, pos, i, info);
             set_color_type(hit, cap, i);
             set_string(hit, cap, i);
             set_style(hit, font);

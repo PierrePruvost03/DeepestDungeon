@@ -1,6 +1,6 @@
 ##name
-assassin
+Ninja Peasant
 ##stats
 10;20;4;5;90;0
 ##capacity
-1;9;10;11
+1;3;4;5

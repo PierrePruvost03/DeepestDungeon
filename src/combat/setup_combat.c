@@ -17,7 +17,7 @@ static void set_rect_to_combat(combat_t *info)
     }
 }
 
-sprite_t *set_background()
+sprite_t *set_background(void)
 {
     sprite_t *background = NULL;
 
@@ -32,39 +32,43 @@ sprite_t *set_background()
     return background;
 }
 
-static void set_field_player(combat_t *combat, entity_t *player)
+static void set_field_player(combat_t *info, entity_t *player)
 {
     for (int i = 0; i < NB_ENTITY_SQUAD; ++i) {
         if (player->squad[i] != NULL) {
-            combat->field[i] = player->squad[i];
-            player->squad[i]->rect.left =
-                arc4random() % COMBAT_ANIMATION[player->id]->nb_anim *
-                COMBAT_ANIMATION[player->id]->y_max;
-            sfSprite_setPosition(combat->field[i]->
-                display[COMBAT_STATE]->sprite,
-                (sfVector2f){((i * 60) + 130) * 3 - 320, 150 * 3 - 100});
+            info->field[i] = player->squad[i];
+            player->squad[i]->rect.left = arc4random() % COMBAT_ANIMATION
+                [info->field[i]->id][IDLE].nb_anim *
+                COMBAT_ANIMATION[i][IDLE].y_max;
+            sfSprite_setPosition(info->field[i]->display[COMBAT_STATE]->sprite,
+                (sfVector2f){((i * 180) + 390) - 320 + (128 -
+                COMBAT_ANIMATION[info->field[i]->id][IDLE].frame_x),
+                350 + (128 - COMBAT_ANIMATION[info->field[i]->id]
+                [IDLE].frame_x) * 3});
         } else
-            combat->field[i] = NULL;
+            info->field[i] = NULL;
     }
 }
 
-static void set_field_monster(combat_t *combat, entity_t *monster)
+static void set_field_monster(combat_t *info, entity_t *monster)
 {
     int ind = NB_ENTITY_SQUAD;
 
     for (int i = 7; i > NB_ENTITY_SQUAD - 1; --i) {
         if (monster->squad[i - NB_ENTITY_SQUAD] != NULL) {
-            sfSprite_setScale(monster->squad[i - NB_ENTITY_SQUAD]->
-                display[COMBAT_STATE]->sprite, (sfVector2f){-3, 3});
-            monster->squad[i - NB_ENTITY_SQUAD]->rect.left =
-                arc4random() % COMBAT_ANIMATION[monster->id]->nb_anim *
-                COMBAT_ANIMATION[monster->id]->y_max;
-            combat->field[ind] = monster->squad[i - NB_ENTITY_SQUAD];
-            sfSprite_setPosition(combat->field[ind]->
-                display[COMBAT_STATE]->sprite,
-                (sfVector2f){(50 + (ind * 60) + 80) * 3 + 180, 150 * 3 - 100});
+            info->field[ind] = monster->squad[i - NB_ENTITY_SQUAD];
+            sfSprite_setScale(monster->squad[i - NB_ENTITY_SQUAD]->display
+                [COMBAT_STATE]->sprite, (sfVector2f){-3, 3});
+            monster->squad[i - NB_ENTITY_SQUAD]->rect.left = arc4random() %
+                COMBAT_ANIMATION[info->field[ind]->id]->nb_anim *
+                COMBAT_ANIMATION[info->field[ind]->id]->y_max;
+            sfSprite_setPosition(info->field[ind]->display[COMBAT_STATE]->
+                sprite, (sfVector2f){((ind * 180) + 390) + 180 + (128 -
+                COMBAT_ANIMATION[info->field[ind]->id][IDLE].frame_x),
+                350 + (128 - COMBAT_ANIMATION[info->field[ind]->id][IDLE]
+                .frame_x) * 3});
         } else
-            combat->field[ind] = NULL;
+            info->field[ind] = NULL;
         ind += 1;
     }
 }
