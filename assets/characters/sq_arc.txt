@@ -1,6 +1,6 @@
 ##name
 Squeleton Archer
 ##stats
-4;8;3;1;80;0
+4;10;2;1;80;0
 ##capacity
 2;6;7;8

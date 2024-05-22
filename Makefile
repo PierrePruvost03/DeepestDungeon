@@ -10,38 +10,43 @@ MAIN	=	main.c	\
 
 
 SRC_PATH 	=	./src
-SRC	=	$(SRC_PATH)/game/launcher.c								\
-		$(SRC_PATH)/game/init_game.c 							\
-		$(SRC_PATH)/game/game_loop.c							\
-		$(SRC_PATH)/sprites/init.c								\
-		$(SRC_PATH)/sprites/destroy.c							\
-		$(SRC_PATH)/display/display_game.c						\
-		$(SRC_PATH)/events/manage_events.c						\
-		$(SRC_PATH)/map_generation/get_map_from_file.c 			\
-		$(SRC_PATH)/map_generation/setup_dungeon.c 				\
-		$(SRC_PATH)/map_generation/links_maps.c 				\
-		$(SRC_PATH)/entity_management/setting_entity.c 			\
-		$(SRC_PATH)/entity_management/set_display_entity.c 		\
-		$(SRC_PATH)/entity_management/add_entity_to_squad.c 	\
-		$(SRC_PATH)/entity_management/pnjs/pnj.c				\
-		$(SRC_PATH)/entity_management/pnjs/init_pnjs.c 			\
-		$(SRC_PATH)/entity_management/pnjs/add_pnj_to_squad.c   \
-		$(SRC_PATH)/combat/main_loop.c 							\
-		$(SRC_PATH)/combat/combat_info.c 						\
-		$(SRC_PATH)/combat/setup_combat.c 						\
-		$(SRC_PATH)/combat/event/main_event.c 					\
-		$(SRC_PATH)/combat/event/capacity_event.c 				\
-		$(SRC_PATH)/combat/event/turn_management.c				\
-		$(SRC_PATH)/combat/displays/display_combat.c 			\
-		$(SRC_PATH)/combat/displays/display_damages.c 			\
-		$(SRC_PATH)/combat/animation/combat_animation.c 		\
-		$(SRC_PATH)/combat/capacity/capa_interaction.c 			\
-		$(SRC_PATH)/combat/capacity/basics.c 					\
-		$(SRC_PATH)/combat/capacity/wizard_wanderer.c 			\
-		$(SRC_PATH)/combat/capacity/squeletton_warrior.c 		\
-		$(SRC_PATH)/menus/parameters.c							\
-		$(SRC_PATH)/sprites/get_rect.c							\
-		$(SRC_PATH)/utils.c										\
+SRC	=	$(SRC_PATH)/game/launcher.c											\
+		$(SRC_PATH)/game/init_game.c 										\
+		$(SRC_PATH)/game/game_loop.c										\
+		$(SRC_PATH)/sprites/init.c											\
+		$(SRC_PATH)/sprites/destroy.c										\
+		$(SRC_PATH)/display/display_game.c									\
+		$(SRC_PATH)/events/manage_events.c									\
+		$(SRC_PATH)/map_generation/get_map_from_file.c 						\
+		$(SRC_PATH)/map_generation/setup_dungeon.c 							\
+		$(SRC_PATH)/map_generation/links_maps.c 							\
+		$(SRC_PATH)/entity_management/setting_entity.c 						\
+		$(SRC_PATH)/entity_management/set_display_entity.c 					\
+		$(SRC_PATH)/entity_management/add_entity_to_squad.c 				\
+		$(SRC_PATH)/entity_management/pnjs/pnj.c							\
+		$(SRC_PATH)/entity_management/pnjs/init_pnjs.c 						\
+		$(SRC_PATH)/entity_management/pnjs/add_pnj_to_squad.c   			\
+		$(SRC_PATH)/combat/main_loop.c 										\
+		$(SRC_PATH)/combat/combat_info.c 									\
+		$(SRC_PATH)/combat/setup_combat.c 									\
+		$(SRC_PATH)/combat/event/main_event.c 								\
+		$(SRC_PATH)/combat/event/capacity_event.c 							\
+		$(SRC_PATH)/combat/event/turn_management.c							\
+		$(SRC_PATH)/combat/displays/display_combat.c 						\
+		$(SRC_PATH)/combat/displays/display_damages.c 						\
+		$(SRC_PATH)/combat/animation/combat_animation.c 					\
+		$(SRC_PATH)/combat/capacity/capa_interaction.c 						\
+		$(SRC_PATH)/combat/capacity/basics.c 								\
+		$(SRC_PATH)/combat/capacity/entity_capa/fire_knight.c 				\
+		$(SRC_PATH)/combat/capacity/entity_capa/fire_wizard.c 				\
+		$(SRC_PATH)/combat/capacity/entity_capa/kunoichi.c 					\
+		$(SRC_PATH)/combat/capacity/entity_capa/lightning_mage.c 			\
+		$(SRC_PATH)/combat/capacity/entity_capa/ninja_monk.c 				\
+		$(SRC_PATH)/combat/capacity/entity_capa/wizard_wanderer.c 			\
+		$(SRC_PATH)/combat/capacity/entity_capa/squeletton_warrior.c 		\
+		$(SRC_PATH)/menus/parameters.c										\
+		$(SRC_PATH)/sprites/get_rect.c										\
+		$(SRC_PATH)/utils.c													\
 
 ## NORMAL COMPILATION OBJECTS
 OBJ	=	$(SRC:.c=.o) $(MAIN:.c=.o)

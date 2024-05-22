@@ -27,24 +27,27 @@ sfBool crit_chance(entity_t *entity)
     return sfFalse;
 }
 
-void attack_entity(combat_t *info, int self, int focus, cap_info_t *cap)
+void attack_entity(combat_t *info, int focus, cap_info_t *cap, int mod)
 {
-    int hit = info->field[self]->stats->ATK +
-        info->field[self]->mod->ATK + (arc4random() % (1 - (-1) + 1) + (-1));
+    int hit = info->field[info->turn]->stats->ATK + info->field
+        [info->turn]->mod->ATK + (arc4random() % (1 - (-1) + 1) + (-1)) + mod;
 
-    if (is_hitting(info->field[self]) == sfFalse) {
+    if (hit < 0)
+        hit = 0;
+    if (is_hitting(info->field[info->turn]) == sfFalse) {
         cap->entity_hit[focus] = 0;
         cap->type[focus] = MISS;
         return;
     }
-    if (crit_chance(info->field[self]) == sfTrue) {
+    if (crit_chance(info->field[info->turn]) == sfTrue) {
         info->field[focus]->mod->HP -= hit * CRIT_DMG;
         cap->entity_hit[focus] = hit * CRIT_DMG;
         cap->type[focus] = CRIT;
-        return;
+    } else {
+        info->field[focus]->mod->HP -= hit;
+        cap->entity_hit[focus] = hit;
+        cap->type[focus] = BASIC;
     }
-    info->field[focus]->mod->HP -= hit;
-    cap->entity_hit[focus] = hit;
-    cap->type[focus] = BASIC;
+    hit_animation(info, focus);
     return;
 }
