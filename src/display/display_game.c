@@ -116,6 +116,24 @@ void get_sprite_map(dungeon_t *dungeon, entity_t *player)
     sfSprite_setTextureRect(dungeon->display->sprite, dungeon->rect);
 }
 
+void change_coordinates(dungeon_t *dungeon, entity_t *player)
+{
+    switch (player->movement) {
+        case LEFT:
+            dungeon->co_map.x -= 1;
+            break;
+        case RIGHT:
+            dungeon->co_map.x += 1;
+            break;
+        case UP:
+            dungeon->co_map.y -= 1;
+            break;
+        case DOWN:
+            dungeon->co_map.y -= 1;
+            break;
+    }
+}
+
 void change_map(dungeon_t *dungeon, entity_t *player)
 {
     if (ACTUAL_MAP.map[player->pos[1]]
@@ -125,10 +143,7 @@ void change_map(dungeon_t *dungeon, entity_t *player)
             sfTexture_destroy(dungeon->display->texture);
             free(dungeon->display);
         }
-/*        if (dungeon->id_actuall_map == NB_MAPS_LEVEL - 1)
-            dungeon->id_actuall_map = 0;
-        else
-            dungeon->id_actuall_map += 1;*/
+        change_coordinates(dungeon, player);
         get_sprite_map(dungeon, player);
         find_p_in_map(&ACTUAL_MAP, dungeon->pnjs[0]);
     }
