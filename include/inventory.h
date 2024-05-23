@@ -23,8 +23,8 @@ static const sfVector2f HP_BAR_OFST = {20, 80};
 static const sfVector2f USE_POS = {1350, 920};
 static const sfVector2f REM_POS = {1600, 920};
 
-static const sfVector2f NAME_POS = {643, 560};
-static const sfVector2f DESCRIPTION_POS = {643, 630};
+static const sfVector2f NAME_POS = {643, 410};
+static const sfVector2f DESCRIPTION_POS = {643, 480};
 
 static const sfVector2f HP_POS = {50, 830};
 static const sfVector2f ATK_POS = {250, 830};

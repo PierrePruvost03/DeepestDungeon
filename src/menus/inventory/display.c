@@ -44,9 +44,10 @@ static void display_health_bar(sfRenderWindow *window, sprite_t *sprites,
     sfSprite_setRotation(sprites[RED_BAR].sprite, 0);
     sfSprite_setRotation(sprites[GREEN_BAR].sprite, 0);
     sfSprite_setPosition(sprites[RED_BAR].sprite, pos);
-    sfRenderWindow_drawSprite(window, sprites[RED_BAR].sprite, NULL);
-    sfSprite_setScale(sprites[GREEN_BAR].sprite, ratio);
     sfSprite_setPosition(sprites[GREEN_BAR].sprite, pos);
+    sfSprite_setScale(sprites[GREEN_BAR].sprite, ratio);
+    sfSprite_setScale(sprites[RED_BAR].sprite, (sfVector2f){1, 1});
+    sfRenderWindow_drawSprite(window, sprites[RED_BAR].sprite, NULL);
     sfRenderWindow_drawSprite(window, sprites[GREEN_BAR].sprite, NULL);
 }
 
