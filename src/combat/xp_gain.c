@@ -21,7 +21,7 @@ static int get_total_enemy_xp(combat_t *info)
     for (int i = NB_ENTITY_SQUAD; i < NB_ENTITY_SQUAD * 2; ++i) {
         if (info->field[i] != NULL && info->field[i]->status == DEAD) {
             xp += info->field[i]->xp +
-                (info->field[i]->level * RATIO_XP_LVL_UP) * (XP_TO_LVL_UP);
+                ((info->field[i]->level - 1) * RATIO_XP_LVL_UP) * (XP_TO_LVL_UP);
         }
     }
     return xp * RATIO_XP_MONSTER_KILL;
