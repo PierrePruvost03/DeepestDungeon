@@ -80,6 +80,6 @@ int drag_n_drop_eq_item(display_t *display, entity_t *player, int *selection,
         display_sugg(display, pos);
         sfRenderWindow_display(display->window);
     }
-    unset_params(display, text,font);
+    unset_params(display, text, font);
     return check_pos_action(player, id, pos);
 }

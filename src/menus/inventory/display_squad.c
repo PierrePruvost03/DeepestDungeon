@@ -124,6 +124,23 @@ static void display_item(sfRenderWindow *window, sprite_t *sprites,
     }
 }
 
+static void display_case(sfRenderWindow *window, sprite_t *sprites, int nb)
+{
+    sfVector2i pos = sfMouse_getPosition((sfWindow *)window);
+    sfIntRect rect;
+
+    if (pos.x - MEMBER_POS[nb].x >= 0 && pos.x - MEMBER_POS[nb].x <= 460 &&
+        pos.y - MEMBER_POS[nb].y >= 0 && pos.y - MEMBER_POS[nb].y <= 111) {
+        rect = get_rect(MEMBER_ICON, 1);
+        sfSprite_setTextureRect(sprites[MEMBER_ICON].sprite, rect);
+    } else {
+        rect = get_rect(MEMBER_ICON, 0);
+        sfSprite_setTextureRect(sprites[MEMBER_ICON].sprite, rect);
+    }
+    sfSprite_setPosition(sprites[MEMBER_ICON].sprite, MEMBER_POS[nb]);
+    sfRenderWindow_drawSprite(window, sprites[MEMBER_ICON].sprite, NULL);
+}
+
 void display_squad(sfRenderWindow *window, sprite_t *sprites,
     entity_t *player, sfText *text)
 {
@@ -131,6 +148,7 @@ void display_squad(sfRenderWindow *window, sprite_t *sprites,
 
     for (int k = 0; k < NB_ENTITY_SQUAD; k++) {
         if (player->squad[k] != NULL) {
+            display_case(window, sprites, k);
             sfText_setString(text, player->squad[k]->name);
             sfText_setCharacterSize(text, NAME_SIZE);
             pos = MEMBER_POS[k];

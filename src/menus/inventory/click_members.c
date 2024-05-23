@@ -68,3 +68,18 @@ bool manage_click_members(display_t *display, entity_t *player,
             manage_member(display, player, selection, k);
     return true;
 }
+
+void manage_eq_item_hover(display_t *display, entity_t *player,
+    int nb, sfVector2i pos)
+{
+    int id = ITEM_SPRITE[player->squad[nb]->item];
+    sfIntRect rect;
+
+    if (is_on_eq_item(pos, nb) == true) {
+        rect = get_rect(id, 1);
+        sfSprite_setTextureRect(display->tab[id].sprite, rect);
+    } else {
+        rect = get_rect(id, 0);
+        sfSprite_setTextureRect(display->tab[id].sprite, rect);
+    }
+}

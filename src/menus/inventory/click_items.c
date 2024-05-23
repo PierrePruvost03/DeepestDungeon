@@ -27,7 +27,8 @@ bool is_on_item(int nb, sfVector2i pos)
 static int manage_selection(display_t *display, entity_t *player,
     int *selection, int k)
 {
-    if (drag_n_drop_item(display, player, selection, player->inventory[k]) == 0)
+    if (drag_n_drop_item(display, player, selection,
+        player->inventory[k]) == 0)
         selection[1] = k;
     else
         selection[1] = -1;
@@ -56,7 +57,8 @@ bool manage_click_items(display_t *display, entity_t *player,
 static void check_if_equipped(entity_t *player, int selection)
 {
     for (int k = 0; k < NB_ENTITY_SQUAD; k++) {
-        if (player->squad[k] != NULL && player->squad[k]->item == player->inventory[selection]) {
+        if (player->squad[k] != NULL &&
+            player->squad[k]->item == player->inventory[selection]) {
             player->squad[k]->item = -1;
         }
     }

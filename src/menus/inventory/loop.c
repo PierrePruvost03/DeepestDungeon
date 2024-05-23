@@ -64,9 +64,12 @@ static void manage_options_hover(display_t *display, entity_t *player,
     sfVector2i pos = sfMouse_getPosition((sfWindow *)display->window);
 
     manage_button_hover(display, CROSS, pos);
-    manage_button_hover(display, USE_BUTTON, pos);
     manage_button_hover(display, REM_BUTTON, pos);
     manage_button_hover(display, REMOVE_MEMBER, pos);
+    for (int k = 0; k < NB_ENTITY_SQUAD; k++) {
+        if (player->squad[k] != NULL && player->squad[k]->item != -1)
+            manage_eq_item_hover(display, player, k, pos);
+    }
     for (int k = 0; k < INVENTORY_SIZE; k++)
         if (player->inventory[k] != -1 && selection[1] != k)
             manage_item_hover(display, player, k, pos);

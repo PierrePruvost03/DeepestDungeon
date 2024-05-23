@@ -80,7 +80,7 @@ static int check_pos_action(entity_t *player, int id,
         if (pos.x - MEMBER_POS[k].x >= 0 && pos.x - MEMBER_POS[k].x <= 460 &&
             pos.y - MEMBER_POS[k].y >= 0 && pos.y - MEMBER_POS[k].y <= 111) {
             dest = k;
-        }
+            }
     }
     if (dest == -1)
         return 0;
