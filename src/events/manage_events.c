@@ -130,8 +130,10 @@ static void manage_keyboard_click(display_t *display,
 
     if (sfKeyboard_isKeyPressed(sfKeyEscape))
         parameters(display);
-    if (sfKeyboard_isKeyPressed(sfKeyTab))
+    if (sfKeyboard_isKeyPressed(sfKeyTab)) {
+        usleep(100000);
         inventory(display, player);
+    }
     move_key(player, display, dungeon);
     dungeon->rect.left = player->pos[0] * MAP_SQUARE;
     dungeon->rect.top = player->pos[1] * MAP_SQUARE;
