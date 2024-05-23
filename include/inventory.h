@@ -23,12 +23,22 @@ static const sfVector2f HP_BAR_OFST = {20, 80};
 static const sfVector2f USE_POS = {1350, 920};
 static const sfVector2f REM_POS = {1600, 920};
 
+static const sfVector2f NAME_POS = {643, 560};
+static const sfVector2f DESCRIPTION_POS = {643, 630};
+
 static const sfVector2f HP_POS = {50, 830};
 static const sfVector2f ATK_POS = {250, 830};
 static const sfVector2f SPD_POS = {50, 870};
 static const sfVector2f PREC_POS = {250, 870};
 static const sfVector2f CRIT_POS = {50, 910};
 static const sfVector2f PROT_POS = {250, 910};
+
+static const sfVector2f ITEM_HP_POS = {693, 830};
+static const sfVector2f ITEM_ATK_POS = {900, 830};
+static const sfVector2f ITEM_SPD_POS = {693, 870};
+static const sfVector2f ITEM_PREC_POS = {900, 870};
+static const sfVector2f ITEM_CRIT_POS = {693, 910};
+static const sfVector2f ITEM_PROT_POS = {900, 910};
 
 
 int confirmation(display_t *display, entity_t *player, int *selection);
