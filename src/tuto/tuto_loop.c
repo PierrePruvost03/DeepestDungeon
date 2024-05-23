@@ -17,7 +17,7 @@ void tuto_loop(display_t *display)
     dungeon_t *dungeon = init_tuto(player);
     pnj_t *pnj = dungeon->pnjs[0];
 
-    while (sfRenderWindow_isOpen(display->window)) {
+    while (sfRenderWindow_isOpen(display->window) && pnj->status_quest == NOT_DONE) {
         event_listener_tuto(display, player, dungeon, pnj);
         display_tuto(dungeon, display, player);
     }
