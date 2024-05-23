@@ -23,36 +23,49 @@ static void set_rect_entity(entity_t *p)
 static void actu_rect_dungeon(dungeon_t *dungeon, entity_t *entity, int i)
 {
     if (entity->movement == RIGHT)
-        dungeon->rect.left = (entity->pos[0] * MAP_SQUARE) - (35 - (7 * i));
+        dungeon->rect.left += 10;
     if (entity->movement == LEFT)
-        dungeon->rect.left = (entity->pos[0] * MAP_SQUARE) + (35 - (7 * i));
+        dungeon->rect.left -= 10;
     if (entity->movement == UP)
-        dungeon->rect.top = (entity->pos[1] * MAP_SQUARE) + (35 - (7 * i));
+        dungeon->rect.top -= 10;
     if (entity->movement == DOWN)
-        dungeon->rect.top = (entity->pos[1] * MAP_SQUARE) - (35 - (7 * i));
+        dungeon->rect.top += 10;
     sfSprite_setTextureRect(dungeon->display->sprite, dungeon->rect);
+}
+
+static void move_rect(dungeon_t *dungeon, entity_t *entity, sfTime time,
+    int i)
+{
+    if (time.microseconds > 99999) {
+        if (entity->rect.left + 64 > 336)
+            entity->rect.left = 16;
+        else
+            entity->rect.left += 64;
+        sfClock_restart(entity->clock);
+        actu_rect_dungeon(dungeon, entity, i);
+    }
 }
 
 static void run_rect_sprite(entity_t *entity, display_t *display,
     dungeon_t *dungeon)
 {
-    maps_t map = ACTUAL_MAP;
+    sfClock *clock = sfClock_create();
+    sfTime anim_time = sfClock_getElapsedTime(clock);
+    sfTime time_player;
 
     set_rect_entity(entity);
-    for (size_t i = 0; i < 6; i++) {
-        if (entity->rect.left + 64 > 336)
-            entity->rect.left = 16;
-        else
-            entity->rect.left += 64;
+    for (size_t i = 0; anim_time.microseconds < 500000 ;i++) {
+        anim_time = sfClock_getElapsedTime(clock);
+        time_player = sfClock_getElapsedTime(entity->clock);
+        move_rect(dungeon, entity, time_player, i);
         sfSprite_setTextureRect(entity->display[EXPLO_STATE]->sprite,
             entity->rect);
-        usleep(100000);
-        actu_rect_dungeon(dungeon, entity, i);
         sfRenderWindow_drawSprite(display->window, dungeon->display->sprite, NULL);
         sfRenderWindow_drawSprite(display->window, entity->display[EXPLO_STATE]->sprite, NULL);
         sfRenderWindow_display(display->window);
         sfRenderWindow_clear(display->window, sfBlack);
     }
+    sfClock_destroy(clock);
 }
 
 static void up_down(entity_t *p, display_t *display, dungeon_t *dungeon)
