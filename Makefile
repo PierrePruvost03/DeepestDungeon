@@ -72,6 +72,7 @@ SRC	=	$(SRC_PATH)/game/launcher.c											\
 		$(SRC_PATH)/menus/inventory/display.c								\
 		$(SRC_PATH)/menus/inventory/display_squad.c							\
 		$(SRC_PATH)/sprites/get_rect.c										\
+		$(SRC_PATH)/sound/manage_struct.c 									\
 		$(SRC_PATH)/utils.c													\
 		$(SRC_PATH)/tuto/init_tuto.c 										\
 		$(SRC_PATH)/tuto/tuto_loop.c 										\

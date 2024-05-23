@@ -18,8 +18,11 @@ static void keyboard_focus_event(display_t *display, combat_t *info)
         return;
     for (int num_key = sfKeyNum1; num_key <= sfKeyNum8; ++num_key) {
         if (sfKeyboard_isKeyPressed(num_key) &&
-            can_focus(info, num_key - 27, ALLY_ENTITY) == sfTrue)
+            can_focus(info, num_key - 27) == sfTrue)
             capacity_event(display, info, info->capa_pressed, num_key - 27);
+        if (sfKeyboard_isKeyPressed(num_key) &&
+            can_focus(info, num_key - 27) == sfFalse)
+            sfMusic_play(display->sounds[WRONG_WAV]);
     }
 }
 
