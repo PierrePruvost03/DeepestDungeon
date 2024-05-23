@@ -28,6 +28,7 @@ static const sfVector2f XP_BAR_OFST = {20, 87};
 static const sfVector2f HP_OFST = {280, 65};
 static const sfVector2f LVL_OFST = {340, 20};
 static const sfVector2f XP_OFST = {280, 85};
+static const sfVector2f ITEM_OFST = {425, 80};
 
 static const sfVector2f USE_POS = {1350, 920};
 static const sfVector2f REM_POS = {1600, 920};
@@ -50,7 +51,22 @@ static const sfVector2f ITEM_CRIT_POS = {693, 910};
 static const sfVector2f ITEM_PROT_POS = {900, 910};
 
 int confirmation(display_t *display, entity_t *player, int *selection);
+
 int drag_n_drop_member(display_t *display, entity_t *player, int *selection,
     int index_click);
+int drag_n_drop_item(display_t *display, entity_t *player, int *selection,
+    int id);
+
+void display_squad(sfRenderWindow *window, sprite_t *sprites,
+    entity_t *player, sfText *text);
+
+bool manage_item(display_t *display, entity_t *player,
+    int *selection, sfVector2i pos);
+bool is_on_item(int nb, sfVector2i pos);
+bool manage_click_items(display_t *display, entity_t *player,
+    int *selection, sfVector2i pos);
+
+bool manage_click_members(display_t *display, entity_t *player,
+    int *selection, sfVector2i pos);
 
 #endif

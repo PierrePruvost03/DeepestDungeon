@@ -188,6 +188,7 @@ typedef struct entity_s {
     stats_t *mod;                   /* Modification stats (Combat) */
     int *capacities;                /* Index of every capacities */
     int inventory[INVENTORY_SIZE];  /* Inventory of the entity */
+    int item;                       /* Active Item of the entity */
     struct entity_s **squad;        /* Squad of the entity */
     int orientation;                /* Orientation of the entity (Explo) */
     int movement;                   /* Movement of the entity (Explo) */

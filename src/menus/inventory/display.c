@@ -33,103 +33,12 @@ static void display_items(sfRenderWindow *window, sprite_t *sprites,
     }
 }
 
-static void display_health_bar(sfRenderWindow *window, sprite_t *sprites,
-    entity_t *member, int nb)
-{
-    double act_hp = member->stats->HP + member->mod->HP;
-    sfVector2f ratio = {(act_hp / member->stats->HP) / 1.2, 1 / 1.2};
-    sfVector2f pos = MEMBER_POS[nb];
-
-    pos.y += HP_BAR_OFST.y;
-    pos.x += HP_BAR_OFST.x;
-    sfSprite_setRotation(sprites[RED_BAR].sprite, 0);
-    sfSprite_setRotation(sprites[GREEN_BAR].sprite, 0);
-    sfSprite_setPosition(sprites[RED_BAR].sprite, pos);
-    sfSprite_setPosition(sprites[GREEN_BAR].sprite, pos);
-    sfSprite_setScale(sprites[GREEN_BAR].sprite, ratio);
-    sfSprite_setScale(sprites[RED_BAR].sprite,
-        (sfVector2f){1.0 / 1.2, 1.0 / 1.2});
-    sfRenderWindow_drawSprite(window, sprites[RED_BAR].sprite, NULL);
-    sfRenderWindow_drawSprite(window, sprites[GREEN_BAR].sprite, NULL);
-}
-
-
-static void display_xp_bar(sfRenderWindow *window, sprite_t *sprites,
-    entity_t *member, int nb)
-{
-    double next_xp = (XP_TO_LVL_UP * pow(RATIO_XP_LVL_UP, member->level));
-    sfVector2f ratio = {((double)member->xp / next_xp) / 1.2, 1 / 1.2};
-    sfVector2f pos = MEMBER_POS[nb];
-
-    pos.y += XP_BAR_OFST.y;
-    pos.x += XP_BAR_OFST.x;
-    sfSprite_setRotation(sprites[GREY_BAR].sprite, 0);
-    sfSprite_setRotation(sprites[BLUE_BAR].sprite, 0);
-    sfSprite_setPosition(sprites[GREY_BAR].sprite, pos);
-    sfSprite_setPosition(sprites[BLUE_BAR].sprite, pos);
-    sfSprite_setScale(sprites[BLUE_BAR].sprite, ratio);
-    sfSprite_setScale(sprites[GREY_BAR].sprite,
-        (sfVector2f){1.0 / 1.2, 1.0 / 1.2});
-    sfRenderWindow_drawSprite(window, sprites[GREY_BAR].sprite, NULL);
-    sfRenderWindow_drawSprite(window, sprites[BLUE_BAR].sprite, NULL);
-}
-
-static void display_hp_xp(sfRenderWindow *window, sfText *text,
-    entity_t *member, int nb)
-{
-    int max_hp = member->stats->HP;
-    int act_hp = max_hp + member->mod->HP;
-    sfVector2f pos = (sfVector2f){MEMBER_POS[nb].x + LVL_OFST.x,
-        MEMBER_POS[nb].y + LVL_OFST.y};
-    char str[256];
-
-    sfText_setCharacterSize(text, STATS_SIZE);
-    sprintf(str, "LVL : %i", member->level);
-    sfText_setString(text, str);
-    sfText_setPosition(text, pos);
-    sfRenderWindow_drawText(window, text, NULL);
-    sfText_setCharacterSize(text, STATS_LITTLE_SIZE);
-    pos = (sfVector2f){MEMBER_POS[nb].x + HP_OFST.x,
-        MEMBER_POS[nb].y + HP_OFST.y};
-    sprintf(str, "HP : %i / %i", act_hp, max_hp);
-    sfText_setString(text, str);
-    sfText_setPosition(text, pos);
-    sfRenderWindow_drawText(window, text, NULL);
-    pos = (sfVector2f){MEMBER_POS[nb].x + XP_OFST.x,
-        MEMBER_POS[nb].y + XP_OFST.y};
-    sprintf(str, "XP : %i / %i", member->xp,
-        (XP_TO_LVL_UP * (int)pow(RATIO_XP_LVL_UP, member->level + 1)));
-    sfText_setString(text, str);
-    sfText_setPosition(text, pos);
-    sfRenderWindow_drawText(window, text, NULL);
-}
-
 static void display_stat(display_t *display, char *str, sfText *text,
     sfVector2f pos)
 {
     sfText_setString(text, str);
     sfText_setPosition(text, pos);
     sfRenderWindow_drawText(display->window, text, NULL);
-}
-
-static void display_squad(sfRenderWindow *window, sprite_t *sprites,
-    entity_t *player, sfText *text)
-{
-    sfVector2f pos = {10, 0};
-
-    for (int k = 0; k < NB_ENTITY_SQUAD; k++) {
-        if (player->squad[k] != NULL) {
-            sfText_setString(text, player->squad[k]->name);
-            sfText_setCharacterSize(text, NAME_SIZE);
-            pos = MEMBER_POS[k];
-            pos = (sfVector2f){pos.x + NAME_OFST.x, pos.y + NAME_OFST.y};
-            sfText_setPosition(text, pos);
-            sfRenderWindow_drawText(window, text, NULL);
-            display_health_bar(window, sprites, player->squad[k], k);
-            display_xp_bar(window, sprites, player->squad[k], k);
-            display_hp_xp(window, text, player->squad[k], k);
-        }
-    }
 }
 
 static void display_member_details(display_t *display, entity_t *member,

@@ -60,6 +60,7 @@ enum sprites {
     MEMBER_DRAG = 36,
     BLUE_BAR = 37,
     GREY_BAR = 38,
+    ITEM_HINT = 39,
 };
 
 //Images paths
@@ -102,7 +103,8 @@ static const char *IMG_PATH[] = {
     "assets/inventory/member_place.png",
     "assets/inventory/drag_n_drop.png",
     "assets/inventory/blue_bar.png",
-    "assets/inventory/grey_bar.png"
+    "assets/inventory/grey_bar.png",
+    "assets/inventory/item_hint.png"
 };
 
 static const int SIZE_TAB = sizeof(IMG_PATH) / sizeof(char *);
@@ -148,7 +150,8 @@ static const sfVector2f IMG_SIZE[] = {
     {460, 111},
     {460, 111},
     {300, 12},
-    {300, 12}
+    {300, 12},
+    {50, 50}
 };
 
 //Image desired size
@@ -192,7 +195,8 @@ static const sfVector2f RESIZE[] = {
     {460, 111},
     {460, 111},
     {300, 12},
-    {300, 12}
+    {300, 12},
+    {50, 50}
 };
 
 //sprite position
@@ -232,6 +236,7 @@ static const sfVector2f POSITION[] = {
     {734, 606},
     {976, 606},
     {510, 287},
+    {-1000, -1000},
     {-1000, -1000},
     {-1000, -1000},
     {-1000, -1000},

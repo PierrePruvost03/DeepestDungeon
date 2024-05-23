@@ -19,7 +19,7 @@ static void display_drag(display_t *display, entity_t *player, int *selection,
     sfRenderWindow_clear(window, sfBlack);
     display_inventory(display, player, text, selection);
     sfRenderWindow_drawSprite(window, sprites[HOVER_MEMBER].sprite, NULL);
-    sfRenderWindow_drawSprite(window, sprites[MEMBER_DRAG].sprite, NULL);   
+    sfRenderWindow_drawSprite(window, sprites[MEMBER_DRAG].sprite, NULL);
 }
 
 static void manage_button_hover(sfRenderWindow *window, sprite_t *sprites,

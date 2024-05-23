@@ -14,83 +14,6 @@
 #include "items.h"
 #include "inventory.h"
 
-static bool is_on_item(int nb, sfVector2i pos)
-{
-    int delim_x = pos.x - (643 + (119 * nb));
-
-    if (delim_x <= 100 && delim_x >= 0)
-        if (pos.y - 260 >= 0 && pos.y - 260 <= 100)
-            return true;
-    return false;
-}
-
-static bool is_on_member(int nb, sfVector2i pos)
-{
-    sfVector2f delim = {pos.x - MEMBER_POS[nb].x, pos.y - MEMBER_POS[nb].y};
-
-    if (delim.y <= 140 && delim.y >= 0)
-        if (delim.x >= 0 && delim.x <= 540)
-            return true;
-    return false;
-}
-
-static bool manage_click_items(display_t *display, entity_t *player,
-    int *selection, sfVector2i pos)
-{
-    sfIntRect rect0 = get_rect(ITEM_SPRITE[0], 0);
-    sfIntRect rect2 = get_rect(ITEM_SPRITE[0], 2);
-    int id = 0;
-    int prev = ITEM_SPRITE[selection[1]];
-
-    for (int k = 0; k < INVENTORY_SIZE; k++) {
-        id = ITEM_SPRITE[player->inventory[k]];
-        if (player->inventory[k] != -1 && is_on_item(k, pos)) {
-            sfSprite_setTextureRect(display->tab[prev].sprite, rect0);
-            sfSprite_setTextureRect(display->tab[id].sprite, rect2);
-            selection[1] = k;
-            return true;
-        }
-    }
-    return false;
-}
-
-static bool manage_click_members(display_t *display, entity_t *player,
-    int *selection, sfVector2i pos)
-{
-    if (selection[0] != -1 && player->squad[selection[0]] != NULL &&
-        player->squad[selection[0]]->id != player->id) {
-        if (is_in_hitbox(pos, REMOVE_MEMBER) == true &&
-            confirmation(display, player, selection)) {
-            destroy_entities(player->squad[selection[0]]);
-            player->squad[selection[0]] = NULL;
-            selection[0] = -1;
-        }
-    }
-    for (int k = 0; k < NB_ENTITY_SQUAD; k++)
-        if (player->squad[k] != NULL && is_on_member(k, pos))
-            if (drag_n_drop_member(display, player, selection, k) == -1)
-                selection[0] = k;
-    return true;
-}
-
-static bool manage_item(display_t *display, entity_t *player,
-    int *selection, sfVector2i pos)
-{
-    if (ITEM_USE[player->inventory[selection[1]]] == ACTIVE)
-        if (is_in_hitbox(pos, USE_BUTTON) == true &&
-            confirmation(display, player, selection) == true) {
-            player->inventory[selection[1]] = -1;
-            selection[1] = -1;
-        }
-    if (is_in_hitbox(pos, REM_BUTTON) == true) {
-        if (confirmation(display, player, selection) == true) {
-            player->inventory[selection[1]] = -1;
-            selection[1] = -1;
-        }
-    }
-    return true;
-}
-
 static bool manage_menu_click(display_t *display, entity_t *player,
     int *selection)
 {
@@ -143,7 +66,7 @@ static void manage_options_hover(display_t *display, entity_t *player,
     manage_button_hover(display, CROSS, pos);
     manage_button_hover(display, USE_BUTTON, pos);
     manage_button_hover(display, REM_BUTTON, pos);
-    manage_button_hover(display, REMOVE_MEMBER ,pos);
+    manage_button_hover(display, REMOVE_MEMBER, pos);
     for (int k = 0; k < INVENTORY_SIZE; k++)
         if (player->inventory[k] != -1 && selection[1] != k)
             manage_item_hover(display, player, k, pos);
