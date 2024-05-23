@@ -5,6 +5,7 @@
 ** display_xp_combat.c
 */
 
+#include <stdio.h>
 #include "combat.h"
 
 static void set_position(sfText *hit, sfVector2f pos, int i, combat_t *info)

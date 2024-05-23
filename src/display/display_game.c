@@ -120,7 +120,7 @@ static void set_pos_up_down(char **map, entity_t *player, int pos)
     
     if (pos == DOWN)
         y = 18;
-    for (size_t x = 0; x < 19; x++) {
+    for (size_t x = 1; x < 18; x++) {
         if (map[y + 1][x] == MAP_DOOR || map[y - 1][x] == MAP_DOOR) {
             player->pos[0] = x;
             player->pos[1] = y;
@@ -135,7 +135,7 @@ static void set_pos_side(char **map, entity_t *player, int pos)
     
     if (pos == RIGHT)
         x = 18;
-    for (size_t y = 0; y < 19; y++) {
+    for (size_t y = 1; y < 18; y++) {
         if (map[y][x + 1] == MAP_DOOR || map[y][x - 1] == MAP_DOOR) {
             player->pos[0] = x;
             player->pos[1] = y;
