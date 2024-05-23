@@ -46,6 +46,12 @@ enum capa_type {
     STAT_DOWN
 };
 
+// Boss
+enum boss_list {
+    NO_BOSS = -1,
+    BOSS_1 = 1,
+};
+
 //////////////// STRUCTURE ////////////////
 
 typedef struct combat_s {
@@ -67,7 +73,7 @@ typedef struct cap_info_s {
 
 /* Main loop */
 void combat_arrival(combat_t *info, display_t *display);
-void combat_loop(display_t *display, entity_t *player);
+void combat_loop(display_t *display, entity_t *player, int boss);
 void clock_restart(combat_t *info);
 void clear_combat(combat_t *info);
 
@@ -82,7 +88,7 @@ void next_turn(combat_t *info);
 
 /* Set up */
 combat_t *set_combat(entity_t *player, entity_t *monster);
-entity_t *set_monster_squad(entity_t *player);
+entity_t *set_monster_squad(entity_t *player, int boss);
 sprite_t *set_background(void);
 
 /* Display */

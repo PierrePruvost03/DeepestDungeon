@@ -20,9 +20,9 @@ void clock_restart(combat_t *info)
     }
 }
 
-void combat_loop(display_t *display, entity_t *player)
+void combat_loop(display_t *display, entity_t *player, int boss)
 {
-    entity_t *monster = set_monster_squad(player);
+    entity_t *monster = set_monster_squad(player, boss);
     combat_t *info = set_combat(player, monster);
 
     logs(INFO, "Combat loop start");

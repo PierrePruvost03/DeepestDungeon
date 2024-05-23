@@ -138,7 +138,7 @@ static void manage_keyboard_click(display_t *display,
     dungeon->rect.left = player->pos[0] * MAP_SQUARE;
     dungeon->rect.top = player->pos[1] * MAP_SQUARE;
     if (is_combat_start(dungeon, player) == sfTrue)
-        combat_loop(display, player);
+        combat_loop(display, player, NO_BOSS);
     sfSprite_setTextureRect(dungeon->display->sprite, dungeon->rect);
 }
 

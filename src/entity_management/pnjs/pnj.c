@@ -117,7 +117,7 @@ static void dialogue_if_squad_not_full(pnj_t *pnj, display_t *display,
     if (e.type == sfEvtKeyPressed && sfKeyboard_isKeyPressed(sfKeyY) &&
         pnj->dialogue[pnj->dialogue_line + 1] == NULL) {
         add_pnj_to_squad(player, pnj);
-        combat_loop(display, player);
+        combat_loop(display, player, NO_BOSS);
         pnj->is_talking = false;
     }
     if (e.type == sfEvtKeyPressed && sfKeyboard_isKeyPressed(sfKeyN) &&
