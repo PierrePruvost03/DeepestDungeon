@@ -26,6 +26,7 @@
     #define MAP_DOOR 'D'
     #define MAP_WALL 'X'
     #define MAP_FLOOR ' '
+    #define MAP_HEAL 'H'
 
 //Mapping inside the dungeon
     #define ACTUAL_MAP dungeon->maps[dungeon->co_map.y][dungeon->co_map.x]
@@ -79,7 +80,8 @@ enum bg_assets {
     WALL,
     CHEST,
     MONSTER,
-    PNJ
+    PNJ,
+    FOUNTAIN
 };
 
 static char *BG_FILEPATH_ASSETS[] = {
