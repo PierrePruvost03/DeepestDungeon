@@ -83,18 +83,18 @@ static void display_member_details(display_t *display, entity_t *member,
     int act_hp = max_hp + member->mod->HP;
     char str[256];
 
-    sfText_setCharacterSize(text, 20);
-    sprintf(str, "HP : %i / %i", act_hp, max_hp);
+    sfText_setCharacterSize(text, 25);
+    sprintf(str, "Health : %i / %i", act_hp, max_hp);
     display_stat(display, str, text, HP_POS);
-    sprintf(str, "ATTACK : %i", member->stats->ATK);
+    sprintf(str, "Attack : %i", member->stats->ATK);
     display_stat(display, str, text, ATK_POS);
-    sprintf(str, "SPEED : %i", member->stats->SPD);
+    sprintf(str, "Speed : %i", member->stats->SPD);
     display_stat(display, str, text, SPD_POS);
-    sprintf(str, "PRECISION : %i", member->stats->PRE);
+    sprintf(str, "Precision : %i", member->stats->PRE);
     display_stat(display, str, text, PREC_POS);
-    sprintf(str, "CRIT CHANCE : %i", member->stats->CRT);
+    sprintf(str, "Crit chance : %i", member->stats->CRT);
     display_stat(display, str, text, CRIT_POS);
-    sprintf(str, "PROTECTION : %i", member->stats->PRO);
+    sprintf(str, "Protection : %i", member->stats->PRO);
     display_stat(display, str, text, PROT_POS);
     if (member->id != player_id)
         sfRenderWindow_drawSprite(display->window,
@@ -124,7 +124,7 @@ static void display_selection(display_t *display, entity_t *player,
     if (selection[0] != -1 && player->squad[selection[0]] != NULL)
         display_member_details(display, player->squad[selection[0]], text,
             player->id);
-    if (selection[1] != -1 && player->squad[selection[1]] != NULL)
+    if (selection[1] != -1)
         display_item_details(display, player->inventory[selection[1]], text);
 }
 
