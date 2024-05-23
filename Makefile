@@ -74,6 +74,7 @@ SRC	=	$(SRC_PATH)/game/launcher.c											\
 		$(SRC_PATH)/tuto/events_tuto.c 										\
 		$(SRC_PATH)/tuto/display_tuto.c 									\
 		$(SRC_PATH)/tuto/manage_dialogue.c 									\
+		$(SRC_PATH)/tuto/combat_tuto.c 									\
 
 ## NORMAL COMPILATION OBJECTS
 OBJ	=	$(SRC:.c=.o) $(MAIN:.c=.o)

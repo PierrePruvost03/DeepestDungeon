@@ -135,7 +135,7 @@ static void manage_keyboard_click(display_t *display,
     sfSprite_setTextureRect(dungeon->display->sprite, dungeon->rect);
     if (is_combat_start(dungeon, player) == sfTrue) {
         add_pnj_to_squad(player, pnj);
-        combat_loop(display, player, NO_BOSS);
+        combat_loop_tuto(display, player, NO_BOSS, pnj);
         pnj->status_quest = DONE;
     }
 }
