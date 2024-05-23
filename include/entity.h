@@ -32,6 +32,9 @@
     #define RATIO_XP_LVL_UP 1.2
     #define RATIO_XP_MONSTER_KILL 0.5
 
+    #define MONSTER_ENTITY 666
+    #define ALLY_ENTITY 0
+
 enum entity {
     FIRE_KNIGHT = 0,
     WIZARD_WANDERER = 1,
@@ -106,6 +109,23 @@ enum item_type {
 
 ///////// STATS /////////
 
+    #define NB_STATS 6
+
+    #define UP_ATK 1
+    #define UP_HP 5
+    #define UP_SPD 1
+    #define UP_CRT 2
+    #define UP_PRE 2
+
+enum stats_enum {
+    ATK,
+    HP,
+    SPD,
+    CRT,
+    PRE,
+    PRO
+};
+
 typedef struct stats_s {
     int ATK;    /*Attack*/
     int HP;     /*Health*/
@@ -170,8 +190,9 @@ entity_t *setting_entity_from_file(int entity_enum);
 void set_entity_sprite_combat(entity_t *entity, int entity_enum);
 void set_entity_sprite_explo(entity_t *entity, int entity_enum);
 
-/* Swap */
+/* Manage */
 void swap_entity(entity_t *player, int index_1, int index_2);
+void level_up_entity(entity_t *entity, int identity, int lvl_gain);
 
 /* Clear */
 void destroy_entities(entity_t *entity);
