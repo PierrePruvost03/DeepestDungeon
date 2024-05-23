@@ -60,18 +60,18 @@ static const char *ITEM_DESCRIPTION[NB_ITEMS] = {
 };
 
 static const stats_t ITEM_STATS[NB_ITEMS] = {
-    {0, 0, 0, 0, 0, 0}, //Black Book
-    {0, 0, 0, 0, 0, 0}, //Blue Relic
+    {2, -10, 0, 0, 5, 0}, //Black Book
+    {0, 5, 0, 0, 0, 5}, //Blue Relic
     {0, 0, 0, 0, 0, 0}, //Brown Book
-    {0, 0, 0, 0, 0, 0}, //Gold Relic
-    {0, 0, 0, 0, 0, 0}, //Green Potion
+    {0, 0, 0, 0, 7, 0}, //Gold Relic
+    {0, 0, 2, 0, 0, 0}, //Green Potion
     {0, 0, 0, 0, 0, 0}, //Letter
-    {0, 0, 0, 0, 0, 0}, //Medal
-    {0, 0, 0, 0, 0, 0}, //Red Book
-    {0, 0, 0, 0, 0, 0}, //Red Potion
-    {0, 0, 0, 0, 0, 0}, //Shield
-    {0, 0, 0, 0, 0, 0}, //Stone
-    {0, 0, 0, 0, 0, 0} //Trophy
+    {0, 0, 0, 0, 10, 0}, //Medal
+    {0, 10, 0, 0, -5, 0}, //Red Book
+    {0, 6, 0, 0, 0, 0}, //Red Potion
+    {0, 0, -1, 0, 0, 20}, //Shield
+    {-2, 30, -1, -20, 0, 30}, //Stone
+    {0, 0, 0, 5, 5, -10} //Trophy
 };
 
 static const int ITEM_USE[NB_ITEMS] = {
