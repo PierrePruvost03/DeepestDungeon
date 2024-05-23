@@ -19,11 +19,15 @@ static const sfVector2f MEMBER_POS[NB_ENTITY_SQUAD] = {
 
     #define NAME_SIZE 40
     #define STATS_SIZE 25
+    #define STATS_LITTLE_SIZE 20
     #define DESC_SIZE 30
 
 static const sfVector2f NAME_OFST = {20, 20};
 static const sfVector2f HP_BAR_OFST = {20, 70};
 static const sfVector2f XP_BAR_OFST = {20, 87};
+static const sfVector2f HP_OFST = {280, 65};
+static const sfVector2f LVL_OFST = {340, 20};
+static const sfVector2f XP_OFST = {280, 85};
 
 static const sfVector2f USE_POS = {1350, 920};
 static const sfVector2f REM_POS = {1600, 920};

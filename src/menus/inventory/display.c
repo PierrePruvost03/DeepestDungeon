@@ -74,6 +74,44 @@ static void display_xp_bar(sfRenderWindow *window, sprite_t *sprites,
     sfRenderWindow_drawSprite(window, sprites[BLUE_BAR].sprite, NULL);
 }
 
+static void display_hp_xp(sfRenderWindow *window, sfText *text,
+    entity_t *member, int nb)
+{
+    int max_hp = member->stats->HP;
+    int act_hp = max_hp + member->mod->HP;
+    sfVector2f pos = (sfVector2f){MEMBER_POS[nb].x + LVL_OFST.x,
+        MEMBER_POS[nb].y + LVL_OFST.y};
+    char str[256];
+
+    sfText_setCharacterSize(text, STATS_SIZE);
+    sprintf(str, "LVL : %i", member->level);
+    sfText_setString(text, str);
+    sfText_setPosition(text, pos);
+    sfRenderWindow_drawText(window, text, NULL);
+    sfText_setCharacterSize(text, STATS_LITTLE_SIZE);
+    pos = (sfVector2f){MEMBER_POS[nb].x + HP_OFST.x,
+        MEMBER_POS[nb].y + HP_OFST.y};
+    sprintf(str, "HP : %i / %i", act_hp, max_hp);
+    sfText_setString(text, str);
+    sfText_setPosition(text, pos);
+    sfRenderWindow_drawText(window, text, NULL);
+    pos = (sfVector2f){MEMBER_POS[nb].x + XP_OFST.x,
+        MEMBER_POS[nb].y + XP_OFST.y};
+    sprintf(str, "XP : %i / %i", member->xp,
+        (XP_TO_LVL_UP * (int)pow(RATIO_XP_LVL_UP, member->level + 1)));
+    sfText_setString(text, str);
+    sfText_setPosition(text, pos);
+    sfRenderWindow_drawText(window, text, NULL);
+}
+
+static void display_stat(display_t *display, char *str, sfText *text,
+    sfVector2f pos)
+{
+    sfText_setString(text, str);
+    sfText_setPosition(text, pos);
+    sfRenderWindow_drawText(display->window, text, NULL);
+}
+
 static void display_squad(sfRenderWindow *window, sprite_t *sprites,
     entity_t *player, sfText *text)
 {
@@ -89,16 +127,9 @@ static void display_squad(sfRenderWindow *window, sprite_t *sprites,
             sfRenderWindow_drawText(window, text, NULL);
             display_health_bar(window, sprites, player->squad[k], k);
             display_xp_bar(window, sprites, player->squad[k], k);
+            display_hp_xp(window, text, player->squad[k], k);
         }
     }
-}
-
-static void display_stat(display_t *display, char *str, sfText *text,
-    sfVector2f pos)
-{
-    sfText_setString(text, str);
-    sfText_setPosition(text, pos);
-    sfRenderWindow_drawText(display->window, text, NULL);
 }
 
 static void display_member_details(display_t *display, entity_t *member,

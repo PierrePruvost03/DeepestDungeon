@@ -208,12 +208,14 @@ void destroy_entities(entity_t *entity);
 
 /* PNJS */
 void add_pnj(pnj_t **pnj, int i, int player_id);
+void pars_pnj_file(pnj_t *pnj, int type);
 pnj_t **setup_pnjs(entity_t *player);
 int squad_size(entity_t *player);
 entity_t *transform_pnj_to_entity(pnj_t *pnj);
 void add_pnj_to_squad(entity_t *player, pnj_t *pnj);
 void add_entity_to_squad(entity_t *entity_squad, entity_t *new_entity,
     int pose);
+bool is_close_to_pnj(pnj_t *pnj, entity_t *play);
 
 /* Display */
 void display_player(sfRenderWindow *window, entity_t *player);
