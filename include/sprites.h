@@ -50,11 +50,17 @@ enum sprites {
     PROCEED = 26,
     CANCEL = 27,
     REMOVE_MEMBER = 28,
+    BUT_ATTACK = 29,
+    BUT_HEALTH = 30,
+    BUT_SPEED = 31,
+    BUT_PRECISION = 32,
+    BUT_CRITIC = 33,
+    UP_POPUP = 34,
 };
 
 //Images paths
 static const char *IMG_PATH[] = {
-    "assets/test_background.jpg",
+    "assets/combat_bg.jpg",
     "assets/menu_param.png",
     "assets/Cross.png",
     "assets/cover.png",
@@ -82,7 +88,13 @@ static const char *IMG_PATH[] = {
     "assets/inventory/popup_confirmation.png",
     "assets/inventory/proceed.png",
     "assets/inventory/cancel.png",
-    "assets/inventory/remove_member.png"
+    "assets/inventory/remove_member.png",
+    "assets/popups/up_attack.png",
+    "assets/popups/up_health.png",
+    "assets/popups/up_speed.png",
+    "assets/popups/up_precision.png",
+    "assets/popups/up_critic.png",
+    "assets/popups/upgrade_popup.png"
 };
 
 static const int SIZE_TAB = sizeof(IMG_PATH) / sizeof(char *);
@@ -90,7 +102,7 @@ static const int SIZE_TAB = sizeof(IMG_PATH) / sizeof(char *);
 //Image real size
 //fill with real .png/.jpg image size {x, y}
 static const sfVector2f IMG_SIZE[] = {
-    {1920, 1080},
+    {736, 276},
     {1920, 1080},
     {50, 50},
     {1920, 1080},
@@ -118,7 +130,13 @@ static const sfVector2f IMG_SIZE[] = {
     {900, 507},
     {200, 80},
     {200, 80},
-    {80, 80},
+    {80, 80}, // remove member
+    {210, 80},
+    {210, 80},
+    {210, 80},
+    {210, 80},
+    {210, 80},
+    {900, 506}
 };
 
 //Image desired size
@@ -152,7 +170,13 @@ static const sfVector2f RESIZE[] = {
     {900, 507},
     {200, 80},
     {200, 80},
-    {80, 80},
+    {80, 80}, //remove member
+    {210, 80},
+    {210, 80},
+    {210, 80},
+    {210, 80},
+    {210, 80},
+    {900, 506}
 };
 
 //sprite position
@@ -185,7 +209,13 @@ static const sfVector2f POSITION[] = {
     {510, 280},
     {660, 650},
     {1000, 650},
-    {400, 900}
+    {400, 900}, //remove member
+    {610, 491},
+    {855, 491},
+    {1100, 491},
+    {734, 606},
+    {976, 606},
+    {510, 287}
 };
 
 #endif
