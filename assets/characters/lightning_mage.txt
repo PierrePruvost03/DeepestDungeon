@@ -4,3 +4,5 @@ Lightning Mage
 4;20;2;1;90;0
 ##capacity
 1;18;19;20
+##experience
+1;0

@@ -36,9 +36,10 @@ void combat_loop(display_t *display, entity_t *player)
     combat_t *info = set_combat(player, monster);
 
     logs(INFO, "Combat loop start");
+    combat_arrival(info, display);
     next_turn(info);
     while (sfRenderWindow_isOpen(display->window) &&
-        is_combat_finished(info, player) != sfTrue) {
+        is_combat_finished(info, player, display) != sfTrue) {
         combat_event_manager(display, info);
         if (info->turn >= NB_ENTITY_SQUAD)
             monster_capacity_event(display, info);

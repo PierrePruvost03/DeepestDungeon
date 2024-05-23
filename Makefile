@@ -25,10 +25,14 @@ SRC	=	$(SRC_PATH)/game/launcher.c											\
 		$(SRC_PATH)/entity_management/clear_entity.c 						\
 		$(SRC_PATH)/entity_management/set_display_entity.c 					\
 		$(SRC_PATH)/entity_management/add_entity_to_squad.c 				\
+		$(SRC_PATH)/entity_management/move_entity_in_squad.c 				\
+		$(SRC_PATH)/entity_management/lvl_up.c 								\
 		$(SRC_PATH)/entity_management/pnjs/pnj.c							\
 		$(SRC_PATH)/entity_management/pnjs/init_pnjs.c 						\
 		$(SRC_PATH)/entity_management/pnjs/add_pnj_to_squad.c   			\
 		$(SRC_PATH)/combat/main_loop.c 										\
+		$(SRC_PATH)/combat/combat_arrival.c 								\
+		$(SRC_PATH)/combat/xp_gain.c 										\
 		$(SRC_PATH)/combat/close_combat.c 									\
 		$(SRC_PATH)/combat/combat_info.c 									\
 		$(SRC_PATH)/combat/setup_combat.c 									\
@@ -38,6 +42,7 @@ SRC	=	$(SRC_PATH)/game/launcher.c											\
 		$(SRC_PATH)/combat/displays/display_combat.c 						\
 		$(SRC_PATH)/combat/displays/display_damages.c 						\
 		$(SRC_PATH)/combat/displays/display_hp_bar.c 						\
+		$(SRC_PATH)/combat/displays/display_xp_combat.c 					\
 		$(SRC_PATH)/combat/animation/combat_animation.c 					\
 		$(SRC_PATH)/combat/capacity/capa_interaction.c 						\
 		$(SRC_PATH)/combat/capacity/basics.c 								\

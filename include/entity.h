@@ -28,6 +28,13 @@
     #define PNJ_INDEX 7
     #define DIALOGUE_SQUAD_FULL "Oh ! Your team is full... Come back later !"
 
+    #define XP_TO_LVL_UP 30
+    #define RATIO_XP_LVL_UP 1.2
+    #define RATIO_XP_MONSTER_KILL 0.5
+
+    #define MONSTER_ENTITY 666
+    #define ALLY_ENTITY 0
+
 enum entity {
     FIRE_KNIGHT = 0,
     WIZARD_WANDERER = 1,
@@ -93,6 +100,7 @@ static char *PNJS_FILE[] = {
     #define NAME_ENT "##name"
     #define STATS_ENT "##stats"
     #define CAPA_ENT "##capacity"
+    #define XP_ENT "##experience"
 
 enum item_type {
     RING,
@@ -100,6 +108,23 @@ enum item_type {
 };
 
 ///////// STATS /////////
+
+    #define NB_STATS 6
+
+    #define UP_ATK 1
+    #define UP_HP 5
+    #define UP_SPD 1
+    #define UP_CRT 2
+    #define UP_PRE 2
+
+enum stats_enum {
+    ATK,
+    HP,
+    SPD,
+    CRT,
+    PRE,
+    PRO
+};
 
 typedef struct stats_s {
     int ATK;    /*Attack*/
@@ -140,20 +165,22 @@ typedef struct pnj_s {
 
 /* Structure for the entity */
 typedef struct entity_s {
-    int id;
-    sprite_t *display[2];
-    sfIntRect rect;
-    int status;
-    int *pos;
-    char *name;
-    stats_t *stats;
-    stats_t *mod;
-    int *capacities;
-    int inventory[INVENTORY_SIZE];
-    struct entity_s **squad;
-    int orientation;
-    int movement;
-    sfClock *clock;
+    int id;                         /* Index and ID of the entity */
+    sprite_t *display[2];           /* Displays [0]-Explo [1]-Combat */
+    sfIntRect rect;                 /* Display rect for sprite */
+    int status;                     /* Status of the entity (Combat) */
+    int *pos;                       /* Position in the dungeon */
+    char *name;                     /* Name of the entity */
+    int level;                      /* Level of the entity */
+    int xp;                         /* Experience to level up */
+    stats_t *stats;                 /* Base stats (Combat) */
+    stats_t *mod;                   /* Modification stats (Combat) */
+    int *capacities;                /* Index of every capacities */
+    int inventory[INVENTORY_SIZE];  /* Inventory of the entity */
+    struct entity_s **squad;        /* Squad of the entity */
+    int orientation;                /* Orientation of the entity (Explo) */
+    int movement;                   /* Movement of the entity (Explo) */
+    sfClock *clock;                 /* Clock for the animation */
 } entity_t;
 
 ///////// FUNCTIONS /////////
@@ -162,6 +189,10 @@ typedef struct entity_s {
 entity_t *setting_entity_from_file(int entity_enum);
 void set_entity_sprite_combat(entity_t *entity, int entity_enum);
 void set_entity_sprite_explo(entity_t *entity, int entity_enum);
+
+/* Manage */
+void swap_entity(entity_t *player, int index_1, int index_2);
+void level_up_entity(entity_t *entity, int identity, int lvl_gain);
 
 /* Clear */
 void destroy_entities(entity_t *entity);

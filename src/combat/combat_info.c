@@ -9,14 +9,17 @@
 #include "my.h"
 #include <stdbool.h>
 
-sfBool is_combat_finished(combat_t *info, entity_t *player)
+sfBool is_combat_finished(combat_t *info, entity_t *player, display_t *display)
 {
-    if (player->status == DEAD)
+    if (player->status == DEAD) {
+        display_xp_gain(info, display);
         return sfTrue;
+    }
     for (int i = NB_ENTITY_SQUAD; i < NB_ENTITY_SQUAD * 2; ++i) {
         if (info->field[i] != NULL && info->field[i]->status != DEAD)
             return sfFalse;
     }
+    display_xp_gain(info, display);
     return sfTrue;
 }
 

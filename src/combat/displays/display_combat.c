@@ -62,7 +62,7 @@ static void draw_focus(display_t *display, combat_t *info)
     }
 }
 
-static void draw_filed_entity(sfRenderWindow *window, combat_t *info)
+void draw_filed_entity(sfRenderWindow *window, combat_t *info)
 {
     for (int i = 0; i < NB_ENTITY_SQUAD; ++i)
         if (info->field[i] != NULL) {

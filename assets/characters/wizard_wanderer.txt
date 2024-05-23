@@ -1,6 +1,8 @@
 ##name
 Wizard Wanderer
 ##stats
-4;20;3;1;90;0
+100;100;3;1;90;0
 ##capacity
 1;3;4;5
+##experience
+1;0

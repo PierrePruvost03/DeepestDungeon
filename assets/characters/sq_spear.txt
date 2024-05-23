@@ -4,3 +4,5 @@ Squeleton Spearman
 4;15;3;5;80;0
 ##capacity
 2;39;40;41
+##experience
+1;12
