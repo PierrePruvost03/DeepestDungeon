@@ -92,6 +92,8 @@ void display_damage_hit(display_t *display, combat_t *info,
     cap_info_t *cap);
 void display_health_bar(sfRenderWindow *window, sprite_t *sprites,
     combat_t *info);
+void display_xp_combat(display_t *display, combat_t *info, int xp_gain,
+    int i);
 
 /* Animation */
 void anim_idle_field(combat_t *info);

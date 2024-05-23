@@ -52,17 +52,16 @@ static void xp_and_lvl_up(entity_t *entity, int xp_gain)
     }
 }
 
-static void xp_gain(combat_t *info, display_t *display)
+static int xp_gain(combat_t *info, display_t *display)
 {
     int total_xp = get_total_enemy_xp(info);
     int nb_ally = get_nb_ally(info);
     int xp_by_player = total_xp / nb_ally;
-    int random_xp = 0;
 
     for (int i = 0; i < NB_ENTITY_SQUAD; ++i) {
         if (info->field[i] != NULL && info->field[i]->status != DEAD) {
-            random_xp = arc4random() % 3;
-            xp_and_lvl_up(info->field[i], xp_by_player + random_xp);
+            xp_and_lvl_up(info->field[i], xp_by_player);
+            display_xp_combat(display, info, xp_by_player, i);
         }
     }
 }
