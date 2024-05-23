@@ -51,6 +51,12 @@ enum entity {
     SQ_ARC = 12,
 };
 
+static const int MONSTER_POS[][4] = {
+    {0, 0, 1, 1},
+    {0, 1, 1, 1},
+    {1, 1, 0, 0}
+};
+
 static char *ENTITY_INFO_FILEPATH[] = {
     "assets/characters/fire_knight.txt",
     "assets/characters/wizard_wanderer.txt",

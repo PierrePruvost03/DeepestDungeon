@@ -55,8 +55,9 @@ static void draw_focus(display_t *display, combat_t *info)
         return;
     }
     for (int i = 0; i < NB_ENTITY_SQUAD * 2; ++i) {
-        if (CAPACITY[info->field[info->turn]->
-            capacities[info->capa_pressed - 3]].focus[i] == 1) {
+        if (info->field[i] != NULL && CAPACITY[info->field[info->turn]->
+            capacities[info->capa_pressed - 3]].focus[i] == 1 &&
+            info->field[i]->status != DEAD) {
             display_focus_pos(display, i);
         }
     }
