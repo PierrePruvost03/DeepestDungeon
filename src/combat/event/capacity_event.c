@@ -20,7 +20,7 @@ static void set_sound_type(sfMusic **sounds, cap_info_t *cap)
 {
     for (int i = 0; i < NB_ENTITY_SQUAD * 2; ++i) {
         if (cap->type[i] == CRIT)
-            play_sound(sounds[ATK_2_WAV]);
+            play_sound(sounds[ATK_1_WAV]);
         if (cap->type[i] == HEAL || cap->type[i] == HEAL_CRIT)
             play_sound(sounds[HEAL]);
         if (cap->type[i] == STAT_DOWN)
@@ -28,7 +28,7 @@ static void set_sound_type(sfMusic **sounds, cap_info_t *cap)
         if (cap->type[i] == STAT_UP)
             play_sound(sounds[BUFF_WAV]);
         if (cap->type[i] == BASIC)
-            play_sound(sounds[ATK_1_WAV]);
+            play_sound(sounds[ATK_2_WAV]);
         if (cap->type[i] == MISS)
             play_sound(sounds[MISS_WAV]);
     }
