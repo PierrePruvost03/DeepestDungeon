@@ -62,7 +62,7 @@ static const char *ITEM_DESCRIPTION[NB_ITEMS] = {
 static const stats_t ITEM_STATS[NB_ITEMS] = {
     {2, -10, 0, 0, 5, 0}, //Black Book
     {0, 5, 0, 0, 0, 5}, //Blue Relic
-    {0, 0, 0, 0, 0, 0}, //Brown Book
+    {4, 0, 0, 0, 0, 0}, //Brown Book
     {0, 0, 0, 0, 7, 0}, //Gold Relic
     {0, 0, 2, 0, 0, 0}, //Green Potion
     {0, 0, 0, 0, 0, 0}, //Letter
