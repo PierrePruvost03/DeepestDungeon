@@ -75,7 +75,7 @@ static entity_t *set_random_monster(entity_t *player)
     index = get_place_monster(monster, monster->id);
     swap_entity(monster, NB_ENTITY_SQUAD - 1, index);
     while (difficulty > 0) {
-        add_entity = arc4random() % 2;
+        add_entity = arc4random() % 3;
         if (add_entity == 1 && is_squad_full(monster->squad) == sfFalse) {
             add_random_monster(monster);
         } else {
