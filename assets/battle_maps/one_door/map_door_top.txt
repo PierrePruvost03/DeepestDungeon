@@ -1,20 +1,20 @@
-XXXDXXXXXXXXXXXXXXXX
-XXX XXXXXXXXXXXXXXXX
-XX                XX
-XX             M  XX
-XX                XX
-XX            XXXXXX
-XX            XXXXXX
-XX                XX
-XX                XX
-XX                XX
-XX                XX
-XXXXXXX           XX
-X    XX           XX
-XX   XX    XX     XX
-XX         XX     XX
+XXXXXDXXXXXXXXXXXXXX
+XXXXX XXXXXXXXXXXXXX
+XXH               XX
+XX M  M         M XX
+XX           H    XX
+XXXXXXX     XXX   XX
+XX       XXXXXX   XX
+XX  M XXXX      M XX
+XX    XX          XX
+XX     X    X     XX
+XX        O X     XX
+XXXXXXX  XXX   X  XX
+XX   XX        X  XX
+XX   XX M  XX  X  XX
+XX M       XX   X XX
 XX   XXXXXXXX     XX
 XX   XXXXXXXX M   XX
-XX P XXC          XX
+XX C XXC          XX
 XXXXXXXXXXXXXXXXXXXX
 XXXXXXXXXXXXXXXXXXXX
