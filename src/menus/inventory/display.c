@@ -101,16 +101,36 @@ static void display_member_details(display_t *display, entity_t *member,
             display->tab[REMOVE_MEMBER].sprite, NULL);
 }
 
+static void display_item_stats(display_t *display, int id, sfText *text)
+{
+    char str[256];
+
+    sfText_setCharacterSize(text, 25);
+    sprintf(str, "Health : %i", ITEM_STATS[id].HP);
+    display_stat(display, str, text, ITEM_HP_POS);
+    sprintf(str, "Attack : %i", ITEM_STATS[id].ATK);
+    display_stat(display, str, text, ITEM_ATK_POS);
+    sprintf(str, "Speed : %i", ITEM_STATS[id].SPD);
+    display_stat(display, str, text, ITEM_SPD_POS);
+    sprintf(str, "Precision : %i", ITEM_STATS[id].PRE);
+    display_stat(display, str, text, ITEM_PREC_POS);
+    sprintf(str, "Crit chance : %i", ITEM_STATS[id].CRT);
+    display_stat(display, str, text, ITEM_CRIT_POS);
+    sprintf(str, "Protection : %i", ITEM_STATS[id].PRO);
+    display_stat(display, str, text, ITEM_PROT_POS);
+}
+
 static void display_item_details(display_t *display, int id, sfText *text)
 {
     sfText_setString(text, ITEM_NAME[id]);
     sfText_setCharacterSize(text, 40);
-    sfText_setPosition(text, (sfVector2f){643, 560});
+    sfText_setPosition(text, NAME_POS);
     sfRenderWindow_drawText(display->window, text, NULL);
     sfText_setString(text, ITEM_DESCRIPTION[id]);
     sfText_setCharacterSize(text, 25);
-    sfText_setPosition(text, (sfVector2f){643, 630});
+    sfText_setPosition(text, DESCRIPTION_POS);
     sfRenderWindow_drawText(display->window, text, NULL);
+    display_item_stats(display, id, text);
     if (ITEM_USE[id] == ACTIVE)
         sfRenderWindow_drawSprite(display->window,
             display->tab[USE_BUTTON].sprite, NULL);
