@@ -93,6 +93,11 @@ void ww_smoke_screen(combat_t *info, int self, int focus, cap_info_t *cap);
 void ww_air_speed(combat_t *info, int self, int focus, cap_info_t *cap);
 void ww_wind_slash(combat_t *info, int self, int focus, cap_info_t *cap);
 
+/* Karasu Tengu */
+void kt_bleeder(combat_t *info, int self, int focus, cap_info_t *cap);
+void kt_slash(combat_t *info, int self, int focus, cap_info_t *cap);
+void kt_crow_eye(combat_t *info, int self, int focus, cap_info_t *cap);
+
 //////////////// STRUCTURE ////////////////
 
 enum type_target {
@@ -320,6 +325,21 @@ static capa_t CAPACITY[] = {
         SELF,
         {0, 0, 0, 0, 1, 1, 1, 0}, {0, 0, 0, 0, 0, 0, 0, 0},
         &sqs_protect
+    },
+    {
+        SELECT,
+        {0, 0, 0, 0, 1, 1, 0, 0}, {0, 0, 1, 1, 0, 0, 0, 0},
+        &kt_bleeder
+    },
+    {
+        DEFINED,
+        {0, 0, 0, 0, 1, 1, 0, 0}, {1, 1, 1, 1, 0, 0, 0, 0},
+        &kt_slash
+    },
+    {
+        SELF,
+        {0, 0, 0, 0, 1, 1, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0},
+        &kt_crow_eye
     },
 };
 

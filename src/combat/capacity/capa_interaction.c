@@ -10,7 +10,7 @@
 
 void monster_basic_attack(combat_t *info, int self, int focus, cap_info_t *cap)
 {
-    for (int i = 3; i > 0; --i) {
+    for (int i = NB_ENTITY_SQUAD - 1; i >= 0; --i) {
         if (info->field[i] != NULL && info->field[i]->status != DEAD) {
             attack_entity(info, i, cap, 0);
             return;

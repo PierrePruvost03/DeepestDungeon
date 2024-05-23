@@ -7,6 +7,7 @@
 
 #include <stdbool.h>
 #include <stdio.h>
+#include <math.h>
 
 #include "my.h"
 #include "game.h"
@@ -52,6 +53,27 @@ static void display_health_bar(sfRenderWindow *window, sprite_t *sprites,
     sfRenderWindow_drawSprite(window, sprites[GREEN_BAR].sprite, NULL);
 }
 
+
+static void display_xp_bar(sfRenderWindow *window, sprite_t *sprites,
+    entity_t *member, int nb)
+{
+    double next_xp = (XP_TO_LVL_UP * pow(RATIO_XP_LVL_UP, member->level));
+    sfVector2f ratio = {((double)member->xp / next_xp) / 1.2, 1 / 1.2};
+    sfVector2f pos = MEMBER_POS[nb];
+
+    pos.y += XP_BAR_OFST.y;
+    pos.x += XP_BAR_OFST.x;
+    sfSprite_setRotation(sprites[GREY_BAR].sprite, 0);
+    sfSprite_setRotation(sprites[BLUE_BAR].sprite, 0);
+    sfSprite_setPosition(sprites[GREY_BAR].sprite, pos);
+    sfSprite_setPosition(sprites[BLUE_BAR].sprite, pos);
+    sfSprite_setScale(sprites[BLUE_BAR].sprite, ratio);
+    sfSprite_setScale(sprites[GREY_BAR].sprite,
+        (sfVector2f){1.0 / 1.2, 1.0 / 1.2});
+    sfRenderWindow_drawSprite(window, sprites[GREY_BAR].sprite, NULL);
+    sfRenderWindow_drawSprite(window, sprites[BLUE_BAR].sprite, NULL);
+}
+
 static void display_squad(sfRenderWindow *window, sprite_t *sprites,
     entity_t *player, sfText *text)
 {
@@ -66,6 +88,7 @@ static void display_squad(sfRenderWindow *window, sprite_t *sprites,
             sfText_setPosition(text, pos);
             sfRenderWindow_drawText(window, text, NULL);
             display_health_bar(window, sprites, player->squad[k], k);
+            display_xp_bar(window, sprites, player->squad[k], k);
         }
     }
 }
