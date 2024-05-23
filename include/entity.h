@@ -49,8 +49,10 @@ enum entity {
     SQ_WARRIOR = 10,
     SQ_SPEAR = 11,
     SQ_ARC = 12,
+    KARASU = 13,
 };
 
+// Possible position for monster
 static const int MONSTER_POS[][4] = {
     {0, 0, 1, 1},
     {0, 1, 1, 1},
@@ -71,12 +73,14 @@ static char *ENTITY_INFO_FILEPATH[] = {
     "assets/characters/sq_warrior.txt",
     "assets/characters/sq_spear.txt",
     "assets/characters/sq_arc.txt",
+    "assets/characters/karasu_tengu.txt",
 };
 
 static char *ENTITY_EXPLO_SPRITE_FILEPATH[] = {
     "assets/Heroes/Knight/knight-run-left.png",
     "assets/Heroes/Knight/knight-run-right.png",
     "assets/Heroes/Knight/knight-idle-left.png",
+    "assets/Heroes/Knight/knight-idle-right.png",
     "assets/Heroes/Knight/knight-idle-right.png",
     "assets/Heroes/Knight/knight-idle-right.png",
     "assets/Heroes/Knight/knight-idle-right.png",
