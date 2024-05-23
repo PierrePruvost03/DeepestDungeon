@@ -86,6 +86,20 @@ static entity_t *set_random_monster(entity_t *player)
     return monster;
 }
 
+static entity_t *set_boss_squad(int boss)
+{
+    entity_t *monster = NULL;
+
+    if (boss == BOSS_KARASU) {
+        monster = setting_entity_from_file(KARASU);
+        monster->squad[0] = setting_entity_from_file(SQ_ARC);
+        monster->squad[1] = setting_entity_from_file(SQ_ARC);
+    }
+    if (monster == NULL)
+        monster = setting_entity_from_file(SQ_WARRIOR);
+    return monster;
+}
+
 entity_t *set_monster_squad(entity_t *player, int boss)
 {
     entity_t *monster = NULL;
@@ -93,7 +107,7 @@ entity_t *set_monster_squad(entity_t *player, int boss)
     if (boss < 0) {
         monster = set_random_monster(player);
     } else {
-        monster = setting_entity_from_file(SQ_WARRIOR);
+        monster = set_boss_squad(boss);
     }
     return monster;
 }

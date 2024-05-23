@@ -49,7 +49,7 @@ enum capa_type {
 // Boss
 enum boss_list {
     NO_BOSS = -1,
-    BOSS_1 = 1,
+    BOSS_KARASU = 1,
 };
 
 //////////////// STRUCTURE ////////////////
