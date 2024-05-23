@@ -14,5 +14,6 @@ display_t *setup_display(sfRenderWindow *window)
     display->resolution = (sfVector2f){WIN_SIZE[0], WIN_SIZE[1]};
     display->window = window;
     display->tab = init_spritesarray();
+    display->sounds = init_sounds_array();
     return display;
 }

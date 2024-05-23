@@ -33,6 +33,7 @@ static void destroy_game(display_t *display, entity_t *player)
     logs(INFO, "Destroying game entities...");
     logs(INFO, "Starting sprites destruction...");
     destroy_sprites(display->tab);
+    free_sounds(display->sounds);
     logs(SUCCESS, "All sprites destructed");
     logs(INFO, "Destroying game window...");
     sfRenderWindow_destroy(display->window);
