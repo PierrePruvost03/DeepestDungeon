@@ -57,7 +57,7 @@ int game_launcher(void)
     sfRenderWindow_setFramerateLimit(window, FPS);
     display_loading(window);
     display = setup_display(window);
-    player = setting_entity_from_file(WIZARD_WANDERER);
+    player = setting_entity_from_file(FIRE_KNIGHT);
     logs(SUCCESS, "Game entities launched");
     status = game(display, player);
     destroy_game(display, player);

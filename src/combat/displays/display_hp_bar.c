@@ -13,11 +13,11 @@ static void change_hp_pos(combat_t *info, sprite_t *sprites, int i)
     sfVector2f pos = sfSprite_getPosition(info->field[i]->
         display[COMBAT_STATE]->sprite);
     sfVector2f monster = (sfVector2f){pos.x - 119 + (128 - COMBAT_ANIMATION
-        [info->field[info->turn]->id][IDLE].frame_x), pos.y + 380 - (128
-        - COMBAT_ANIMATION[info->field[info->turn]->id][IDLE].frame_x) * 3};
+        [info->field[i]->id][IDLE].frame_x), pos.y + 380 - (128
+        - COMBAT_ANIMATION[info->field[i]->id][IDLE].frame_x) * 3};
     sfVector2f ally = (sfVector2f){pos.x + 99 - (128 - COMBAT_ANIMATION
-        [info->field[info->turn]->id][IDLE].frame_x), pos.y + 380 - (128
-        - COMBAT_ANIMATION[info->field[info->turn]->id][IDLE].frame_x) * 3};
+        [info->field[i]->id][IDLE].frame_x), pos.y + 380 - (128
+        - COMBAT_ANIMATION[info->field[i]->id][IDLE].frame_x) * 3};
 
     if (i < NB_ENTITY_SQUAD) {
         sfSprite_setPosition(sprites[HP_BAR_1].sprite, (sfVector2f)
@@ -37,11 +37,11 @@ static void change_lvl_pos(combat_t *info, sfText *lvl, int i)
     sfVector2f pos = sfSprite_getPosition(info->field[i]->
         display[COMBAT_STATE]->sprite);
     sfVector2f monster = (sfVector2f){pos.x - 119 + (128 - COMBAT_ANIMATION
-        [info->field[info->turn]->id][IDLE].frame_x), pos.y + 380 - (128
-        - COMBAT_ANIMATION[info->field[info->turn]->id][IDLE].frame_x) * 3};
+        [info->field[i]->id][IDLE].frame_x), pos.y + 380 - (128
+        - COMBAT_ANIMATION[info->field[i]->id][IDLE].frame_x) * 3};
     sfVector2f ally = (sfVector2f){pos.x + 99 - (128 - COMBAT_ANIMATION
-        [info->field[info->turn]->id][IDLE].frame_x), pos.y + 380 - (128
-        - COMBAT_ANIMATION[info->field[info->turn]->id][IDLE].frame_x) * 3};
+        [info->field[i]->id][IDLE].frame_x), pos.y + 380 - (128
+        - COMBAT_ANIMATION[info->field[i]->id][IDLE].frame_x) * 3};
 
     if (i < NB_ENTITY_SQUAD) {
         sfText_setPosition(lvl, (sfVector2f){ally.x - 2, ally.y - 150});
