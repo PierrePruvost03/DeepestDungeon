@@ -36,7 +36,7 @@ static void display_health_bar(sfRenderWindow *window, sprite_t *sprites,
     entity_t *member, int nb)
 {
     double act_hp = member->stats->HP + member->mod->HP;
-    sfVector2f ratio = {(act_hp / member->stats->HP), 1};
+    sfVector2f ratio = {(act_hp / member->stats->HP) / 1.2, 1 / 1.2};
     sfVector2f pos = MEMBER_POS[nb];
 
     pos.y += HP_BAR_OFST.y;
@@ -46,7 +46,8 @@ static void display_health_bar(sfRenderWindow *window, sprite_t *sprites,
     sfSprite_setPosition(sprites[RED_BAR].sprite, pos);
     sfSprite_setPosition(sprites[GREEN_BAR].sprite, pos);
     sfSprite_setScale(sprites[GREEN_BAR].sprite, ratio);
-    sfSprite_setScale(sprites[RED_BAR].sprite, (sfVector2f){1, 1});
+    sfSprite_setScale(sprites[RED_BAR].sprite,
+        (sfVector2f){1.0 / 1.2, 1.0 / 1.2});
     sfRenderWindow_drawSprite(window, sprites[RED_BAR].sprite, NULL);
     sfRenderWindow_drawSprite(window, sprites[GREEN_BAR].sprite, NULL);
 }
@@ -59,7 +60,7 @@ static void display_squad(sfRenderWindow *window, sprite_t *sprites,
     for (int k = 0; k < NB_ENTITY_SQUAD; k++) {
         if (player->squad[k] != NULL) {
             sfText_setString(text, player->squad[k]->name);
-            sfText_setCharacterSize(text, 50);
+            sfText_setCharacterSize(text, NAME_SIZE);
             pos = MEMBER_POS[k];
             pos = (sfVector2f){pos.x + NAME_OFST.x, pos.y + NAME_OFST.y};
             sfText_setPosition(text, pos);
@@ -84,7 +85,7 @@ static void display_member_details(display_t *display, entity_t *member,
     int act_hp = max_hp + member->mod->HP;
     char str[256];
 
-    sfText_setCharacterSize(text, 25);
+    sfText_setCharacterSize(text, STATS_SIZE);
     sprintf(str, "Health : %i / %i", act_hp, max_hp);
     display_stat(display, str, text, HP_POS);
     sprintf(str, "Attack : %i", member->stats->ATK);
@@ -106,7 +107,7 @@ static void display_item_stats(display_t *display, int id, sfText *text)
 {
     char str[256];
 
-    sfText_setCharacterSize(text, 25);
+    sfText_setCharacterSize(text, STATS_SIZE);
     sprintf(str, "Health : %i", ITEM_STATS[id].HP);
     display_stat(display, str, text, ITEM_HP_POS);
     sprintf(str, "Attack : %i", ITEM_STATS[id].ATK);
@@ -124,11 +125,11 @@ static void display_item_stats(display_t *display, int id, sfText *text)
 static void display_item_details(display_t *display, int id, sfText *text)
 {
     sfText_setString(text, ITEM_NAME[id]);
-    sfText_setCharacterSize(text, 40);
+    sfText_setCharacterSize(text, NAME_SIZE);
     sfText_setPosition(text, NAME_POS);
     sfRenderWindow_drawText(display->window, text, NULL);
     sfText_setString(text, ITEM_DESCRIPTION[id]);
-    sfText_setCharacterSize(text, 25);
+    sfText_setCharacterSize(text, DESC_SIZE);
     sfText_setPosition(text, DESCRIPTION_POS);
     sfRenderWindow_drawText(display->window, text, NULL);
     display_item_stats(display, id, text);

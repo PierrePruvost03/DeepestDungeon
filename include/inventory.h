@@ -17,8 +17,13 @@ static const sfVector2f MEMBER_POS[NB_ENTITY_SQUAD] = {
     {40, 261}
 };
 
+    #define NAME_SIZE 40
+    #define STATS_SIZE 25
+    #define DESC_SIZE 30
+
 static const sfVector2f NAME_OFST = {20, 20};
-static const sfVector2f HP_BAR_OFST = {20, 80};
+static const sfVector2f HP_BAR_OFST = {20, 70};
+static const sfVector2f XP_BAR_OFST = {20, 25};
 
 static const sfVector2f USE_POS = {1350, 920};
 static const sfVector2f REM_POS = {1600, 920};
@@ -39,7 +44,6 @@ static const sfVector2f ITEM_SPD_POS = {693, 870};
 static const sfVector2f ITEM_PREC_POS = {900, 870};
 static const sfVector2f ITEM_CRIT_POS = {693, 910};
 static const sfVector2f ITEM_PROT_POS = {900, 910};
-
 
 int confirmation(display_t *display, entity_t *player, int *selection);
 int drag_n_drop_member(display_t *display, entity_t *player, int *selection,
