@@ -82,6 +82,7 @@ void next_turn(combat_t *info);
 
 /* Set up */
 combat_t *set_combat(entity_t *player, entity_t *monster);
+entity_t *set_monster_squad(entity_t *player);
 sprite_t *set_background(void);
 
 /* Display */

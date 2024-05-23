@@ -5,7 +5,7 @@
 ** lvl_up.c
 */
 
-#include "entity.h"
+#include "game.h"
 
 static void update_stat(entity_t *entity, int stat_to_upd)
 {
@@ -22,7 +22,8 @@ static void update_stat(entity_t *entity, int stat_to_upd)
     return;
 }
 
-void level_up_entity(entity_t *entity, int identity, int lvl_gain)
+void level_up_entity(entity_t *entity, display_t *display,
+    int identity, int lvl_gain)
 {
     int stat_to_upd = -1;
 
@@ -32,7 +33,7 @@ void level_up_entity(entity_t *entity, int identity, int lvl_gain)
             update_stat(entity, stat_to_upd);
         } else {
             stat_to_upd = arc4random() % (NB_STATS - 2);
-            //stat_to_upd = chose_stat(entity, lvl_gain);
+            //stat_to_upd = chose_stat(entity, lvl_gain, display);
             update_stat(entity, stat_to_upd);
         }
         lvl_gain -= 1;

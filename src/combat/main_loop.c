@@ -20,19 +20,9 @@ void clock_restart(combat_t *info)
     }
 }
 
-static entity_t *set_random_monster_squad(void)
-{
-    entity_t *monster = setting_entity_from_file(SQ_WARRIOR);
-
-    add_entity_to_squad(monster, setting_entity_from_file(SQ_ARC), 0);
-    add_entity_to_squad(monster, setting_entity_from_file(SQ_ARC), 1);
-    add_entity_to_squad(monster, setting_entity_from_file(SQ_SPEAR), 2);
-    return monster;
-}
-
 void combat_loop(display_t *display, entity_t *player)
 {
-    entity_t *monster = set_random_monster_squad();
+    entity_t *monster = set_monster_squad(player);
     combat_t *info = set_combat(player, monster);
 
     logs(INFO, "Combat loop start");
