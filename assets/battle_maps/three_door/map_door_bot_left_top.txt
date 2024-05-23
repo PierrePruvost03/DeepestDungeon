@@ -1,8 +1,5 @@
-XXXXXXXDXXXXXXXXXXXX
-XXXXXXX XXXXXXXXXXXX
-XX                XX
-XX                XX
-XX  C     M    P  XX
+XXXXXXXXXXDXXXXXXXXX
+XXXXXXXXXX XXXXXXXXX
 XX                XX
 XX                XX
 XX                XX
@@ -11,6 +8,9 @@ XX                XX
 XX                XX
 XX                XX
 D                 XX
+XX                XX
+XX                XX
+XX                XX
 XX                XX
 XX                XX
 XX                XX
