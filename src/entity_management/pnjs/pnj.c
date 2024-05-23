@@ -69,7 +69,7 @@ static pnj_t *find_pnj(dungeon_t *dungeon)
     return NULL;
 }
 
-static bool is_close_to_pnj(pnj_t *pnj, entity_t *play)
+bool is_close_to_pnj(pnj_t *pnj, entity_t *play)
 {
     if (pnj->pos[0] == play->pos[0] && (pnj->pos[1] + 1 == play->pos[1] ||
         pnj->pos[1] - 1 == play->pos[1]))

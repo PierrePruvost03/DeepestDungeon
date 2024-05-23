@@ -1,0 +1,33 @@
+/*
+** EPITECH PROJECT, 2024
+** tuto
+** File description:
+** tuto
+*/
+
+#ifndef TUTO_H
+    #define TUTO_H
+
+#include "entity.h"
+#include "maps.h"
+#include "sprites.h"
+#include "game.h"
+
+    #define MAP_TUTO_ID 15
+    #define ID_TUTO_PNJ_FILE 10
+    #define ID_DIALOGUE_TUTO_START 4
+    #define ID_DIALOGUE_TUTO_END 13
+    #define ID_DIALOGUE_NO_TUTO 19
+
+void tuto_loop(display_t *display);
+dungeon_t *init_tuto(entity_t *player);
+void event_listener_tuto(display_t *display, entity_t *player,
+    dungeon_t *dungeon, pnj_t *pnj);
+void manage_pnj_tuto(dungeon_t *d, entity_t *p, display_t *display,
+    pnj_t *pnj);
+void manage_dialogue(pnj_t *pnj, display_t *display, entity_t *player);
+void display_tuto(dungeon_t *dungeon, display_t *display, entity_t *player);
+void display_dialogue(dungeon_t *dungeon, entity_t *player,
+    display_t *display, pnj_t *pnj);
+
+#endif
