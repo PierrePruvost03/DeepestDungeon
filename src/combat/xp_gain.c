@@ -7,6 +7,7 @@
 
 #include "combat.h"
 #include <stdio.h>
+#include "math.h"
 
 static void close_event(sfRenderWindow *window, sfEvent event)
 {
@@ -46,10 +47,9 @@ static void xp_and_lvl_up(entity_t *entity, int xp_gain, display_t *display)
     int overflow = 0;
 
     entity->xp += xp_gain;
-    if (entity->xp > (entity->level * RATIO_XP_LVL_UP) * XP_TO_LVL_UP) {
-        overflow = entity->xp - (entity->level * RATIO_XP_LVL_UP)
-            * XP_TO_LVL_UP;
-        printf("%d\n", overflow);
+    if (entity->xp > XP_TO_LVL_UP * pow(RATIO_XP_LVL_UP, entity->level)) {
+        overflow = entity->xp -
+            XP_TO_LVL_UP * pow(RATIO_XP_LVL_UP, entity->level);
         entity->level += 1;
         entity->xp = overflow;
         level_up_entity(entity, display, ALLY_ENTITY, 1);
