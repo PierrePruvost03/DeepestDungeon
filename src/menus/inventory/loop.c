@@ -40,15 +40,16 @@ static bool manage_click_items(display_t *display, entity_t *player,
     sfIntRect rect0 = get_rect(ITEM_SPRITE[0], 0);
     sfIntRect rect2 = get_rect(ITEM_SPRITE[0], 2);
     int id = 0;
+    int prev = ITEM_SPRITE[selection[1]];
 
     for (int k = 0; k < INVENTORY_SIZE; k++) {
         id = ITEM_SPRITE[player->inventory[k]];
         if (player->inventory[k] != -1 && is_on_item(k, pos)) {
+            sfSprite_setTextureRect(display->tab[prev].sprite, rect0);
             sfSprite_setTextureRect(display->tab[id].sprite, rect2);
             selection[1] = k;
             return true;
-        } else
-            sfSprite_setTextureRect(display->tab[id].sprite, rect0);
+        }
     }
     return false;
 }
@@ -71,8 +72,10 @@ static bool manage_item(display_t *display, entity_t *player,
             selection[1] = -1;
         }
     if (is_in_hitbox(pos, REM_BUTTON) == true) {
-        player->inventory[selection[1]] = -1;
-        selection[1] = -1;
+        if (confirmation(display, player, selection) == true) {
+            player->inventory[selection[1]] = -1;
+            selection[1] = -1;
+        }
     }
     return true;
 }
@@ -177,6 +180,7 @@ void inventory(display_t *display, entity_t *player)
     player->inventory[1] = 11;
     while (sfRenderWindow_isOpen(display->window) && menu == true) {
         display_inventory(display, player, text, selection);
+        sfRenderWindow_display(display->window);
         menu = manage_menu_events(display, player, selection);
     }
     player->inventory[0] = -1;

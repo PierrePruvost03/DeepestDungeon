@@ -117,5 +117,4 @@ void display_inventory(display_t *display, entity_t *player, sfText *text,
     display_selection(display, player, text, selection);
     sfRenderWindow_drawSprite(display->window,
         display->tab[CROSS].sprite, NULL);
-    sfRenderWindow_display(display->window);
 }

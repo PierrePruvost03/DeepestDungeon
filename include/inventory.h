@@ -11,16 +11,18 @@
     #include "entity.h"
 
 static const sfVector2f MEMBER_POS[NB_ENTITY_SQUAD] = {
-    {0, 580},
-    {0, 440},
-    {0, 300},
-    {0, 160}
+    {40, 675},
+    {40, 537},
+    {40, 399},
+    {40, 261}
 };
 
-static const sfVector2f NAME_OFST = {20, 30};
-static const sfVector2f HP_BAR_OFST = {20, 90};
+static const sfVector2f NAME_OFST = {20, 20};
+static const sfVector2f HP_BAR_OFST = {20, 80};
 
 static const sfVector2f USE_POS = {1350, 920};
 static const sfVector2f REM_POS = {1600, 920};
+
+int confirmation(display_t *display, entity_t *player, int *selection);
 
 #endif

@@ -21,7 +21,7 @@ typedef struct display_s {
 
 //game
 int game(display_t *display, entity_t *entity);
-void find_p_in_map(maps_t *map, pnj_t *pnj);
+void set_pnj_in_map(maps_t *map, pnj_t **pnj);
 void manage_pnj(dungeon_t *d, entity_t *p, display_t *display);
 display_t *setup_display(sfRenderWindow *window);
 int game_launcher(void);
