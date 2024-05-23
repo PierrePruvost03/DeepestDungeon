@@ -55,6 +55,7 @@ SRC	=	$(SRC_PATH)/game/launcher.c											\
 		$(SRC_PATH)/combat/capacity/entity_capa/squeleton_spear.c	 		\
 		$(SRC_PATH)/combat/capacity/entity_capa/wizard_wanderer.c 			\
 		$(SRC_PATH)/menus/parameters/loop.c									\
+		$(SRC_PATH)/menus/popups/confirm_popup.c							\
 		$(SRC_PATH)/menus/inventory/loop.c									\
 		$(SRC_PATH)/menus/inventory/display.c								\
 		$(SRC_PATH)/sprites/get_rect.c										\
