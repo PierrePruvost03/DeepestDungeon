@@ -46,7 +46,7 @@ static void xp_and_lvl_up(entity_t *entity, int xp_gain, display_t *display)
     int overflow = 0;
 
     entity->xp += xp_gain;
-    if (entity->xp > (entity->level * RATIO_XP_LVL_UP) * XP_TO_LVL_UP) {
+    if (entity->xp >= (entity->level * RATIO_XP_LVL_UP) * XP_TO_LVL_UP) {
         overflow = entity->xp - (entity->level * RATIO_XP_LVL_UP)
             * XP_TO_LVL_UP;
         printf("%d\n", overflow);
