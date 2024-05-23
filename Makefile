@@ -30,6 +30,7 @@ SRC	=	$(SRC_PATH)/game/launcher.c											\
 		$(SRC_PATH)/entity_management/pnjs/pnj.c							\
 		$(SRC_PATH)/entity_management/pnjs/init_pnjs.c 						\
 		$(SRC_PATH)/entity_management/pnjs/add_pnj_to_squad.c   			\
+		$(SRC_PATH)/entity_management/pnjs/pnj_utils.c   					\
 		$(SRC_PATH)/combat/main_loop.c 										\
 		$(SRC_PATH)/combat/create_monster_squad.c 							\
 		$(SRC_PATH)/combat/combat_arrival.c 								\
