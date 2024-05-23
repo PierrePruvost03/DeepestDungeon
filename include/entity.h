@@ -28,7 +28,7 @@
     #define PNJ_INDEX 7
     #define DIALOGUE_SQUAD_FULL "Oh ! Your team is full... Come back later !"
 
-    #define XP_TO_LVL_UP 30
+    #define XP_TO_LVL_UP 40
     #define RATIO_XP_LVL_UP 1.2
     #define RATIO_XP_MONSTER_KILL 0.5
 

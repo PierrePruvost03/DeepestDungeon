@@ -6,6 +6,7 @@
 */
 
 #include "combat.h"
+#include <stdio.h>
 
 static void close_event(sfRenderWindow *window, sfEvent event)
 {
@@ -20,8 +21,8 @@ static int get_total_enemy_xp(combat_t *info)
 
     for (int i = NB_ENTITY_SQUAD; i < NB_ENTITY_SQUAD * 2; ++i) {
         if (info->field[i] != NULL && info->field[i]->status == DEAD) {
-            xp += info->field[i]->xp +
-                ((info->field[i]->level - 1) * RATIO_XP_LVL_UP) * (XP_TO_LVL_UP);
+            xp += info->field[i]->xp + ((info->field[i]->level - 1) *
+                RATIO_XP_LVL_UP) * (XP_TO_LVL_UP);
         }
     }
     return xp * RATIO_XP_MONSTER_KILL;
@@ -46,13 +47,25 @@ static void xp_and_lvl_up(entity_t *entity, int xp_gain)
 
     entity->xp += xp_gain;
     if (entity->xp > (entity->level * RATIO_XP_LVL_UP) * XP_TO_LVL_UP) {
-        overflow = (entity->level * RATIO_XP_LVL_UP) * XP_TO_LVL_UP;
+        overflow = entity->xp - (entity->level * RATIO_XP_LVL_UP)
+            * XP_TO_LVL_UP;
+        printf("%d\n", overflow);
         entity->level += 1;
         entity->xp = overflow;
+        level_up_entity(entity, ALLY_ENTITY, 1);
     }
 }
 
-static int xp_gain(combat_t *info, display_t *display)
+static int xp_gain(combat_t *info, display_t *display, int xp)
+{
+    for (int i = 0; i < NB_ENTITY_SQUAD; ++i) {
+        if (info->field[i] != NULL && info->field[i]->status != DEAD) {
+            display_xp_combat(display, info, xp, i);
+        }
+    }
+}
+
+static int get_xp_by_player(combat_t *info)
 {
     int total_xp = get_total_enemy_xp(info);
     int nb_ally = get_nb_ally(info);
@@ -61,9 +74,9 @@ static int xp_gain(combat_t *info, display_t *display)
     for (int i = 0; i < NB_ENTITY_SQUAD; ++i) {
         if (info->field[i] != NULL && info->field[i]->status != DEAD) {
             xp_and_lvl_up(info->field[i], xp_by_player);
-            display_xp_combat(display, info, xp_by_player, i);
         }
     }
+    return xp_by_player;
 }
 
 void display_xp_gain(combat_t *info, display_t *display)
@@ -72,6 +85,7 @@ void display_xp_gain(combat_t *info, display_t *display)
     sfTime time;
     float seconds = 0;
     sfEvent event;
+    int xp = get_xp_by_player(info);
 
     while (sfRenderWindow_isOpen(display->window) && seconds < 1.5) {
         time = sfClock_getElapsedTime(clock);
@@ -81,7 +95,7 @@ void display_xp_gain(combat_t *info, display_t *display)
         clock_restart(info);
         anim_idle_field(info);
         draw_combat(display, info);
-        xp_gain(info, display);
+        xp_gain(info, display, xp);
         sfRenderWindow_display(display->window);
     }
     sfClock_destroy(clock);

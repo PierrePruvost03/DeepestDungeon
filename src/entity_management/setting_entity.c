@@ -80,7 +80,7 @@ static stats_t *set_mod_empty(void)
 }
 
 static void set_inventory_empty(entity_t *actuall_entity)
-{    
+{
     for (int k = 0; k < INVENTORY_SIZE; k++) {
         actuall_entity->inventory[k] = -1;
     }

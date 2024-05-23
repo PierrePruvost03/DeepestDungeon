@@ -81,6 +81,7 @@ void draw_combat(display_t *display, combat_t *info)
     sfRenderWindow_drawSprite(display->window,
         info->background->sprite, NULL);
     display_health_bar(display->window, display->tab, info);
+    display_lvl_combat(display, info);
     draw_filed_entity(display->window, info);
     draw_turn_entity(display, info);
     draw_focus(display, info);
