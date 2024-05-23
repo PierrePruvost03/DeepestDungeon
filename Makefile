@@ -64,6 +64,7 @@ SRC	=	$(SRC_PATH)/game/launcher.c											\
 		$(SRC_PATH)/menus/popups/confirm_popup.c							\
 		$(SRC_PATH)/menus/popups/upgrade_popup.c							\
 		$(SRC_PATH)/menus/inventory/loop.c									\
+		$(SRC_PATH)/menus/inventory/drag_n_drop.c							\
 		$(SRC_PATH)/menus/inventory/display.c								\
 		$(SRC_PATH)/sprites/get_rect.c										\
 		$(SRC_PATH)/utils.c													\

@@ -69,10 +69,14 @@ static void display_squad(sfRenderWindow *window, sprite_t *sprites,
 static void display_member_details(display_t *display, entity_t *member,
     sfText *text, int player_id)
 {
-    int max_hp = member->stats->HP;
-    int act_hp = max_hp + member->mod->HP;
+    int max_hp = 0;
+    int act_hp = 0;
     char str[256];
 
+    if (member == NULL)
+        return;
+    max_hp = member->stats->HP;
+    act_hp = max_hp + member->mod->HP;
     sprintf(str, "HP : %i / %i", act_hp, max_hp);
     sfText_setString(text, str);
     sfText_setCharacterSize(text, 30);

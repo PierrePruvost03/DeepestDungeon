@@ -57,7 +57,8 @@ static bool manage_click_items(display_t *display, entity_t *player,
 static bool manage_click_members(display_t *display, entity_t *player,
     int *selection, sfVector2i pos)
 {
-    if (selection[0] != -1 && player->squad[selection[0]]->id != player->id) {
+    if (selection[0] != -1 && player->squad[selection[0]] != NULL &&
+        player->squad[selection[0]]->id != player->id) {
         if (is_in_hitbox(pos, REMOVE_MEMBER) == true &&
             confirmation(display, player, selection)) {
             destroy_entities(player->squad[selection[0]]);
@@ -67,7 +68,8 @@ static bool manage_click_members(display_t *display, entity_t *player,
     }
     for (int k = 0; k < NB_ENTITY_SQUAD; k++)
         if (player->squad[k] != NULL && is_on_member(k, pos))
-            selection[0] = k;
+            if (drag_n_drop_member(display, player, selection, k) == -1)
+                selection[0] = k;
     return true;
 }
 
