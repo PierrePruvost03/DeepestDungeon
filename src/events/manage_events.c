@@ -54,14 +54,16 @@ static void run_rect_sprite(entity_t *entity, display_t *display,
     sfTime time_player;
 
     set_rect_entity(entity);
-    for (size_t i = 0; anim_time.microseconds < 500000 ;i++) {
+    for (size_t i = 0; anim_time.microseconds < 500000; i++) {
         anim_time = sfClock_getElapsedTime(clock);
         time_player = sfClock_getElapsedTime(entity->clock);
         move_rect(dungeon, entity, time_player, i);
         sfSprite_setTextureRect(entity->display[EXPLO_STATE]->sprite,
             entity->rect);
-        sfRenderWindow_drawSprite(display->window, dungeon->display->sprite, NULL);
-        sfRenderWindow_drawSprite(display->window, entity->display[EXPLO_STATE]->sprite, NULL);
+        sfRenderWindow_drawSprite(display->window, dungeon->display->sprite,
+            NULL);
+        sfRenderWindow_drawSprite(display->window,
+            entity->display[EXPLO_STATE]->sprite, NULL);
         sfRenderWindow_display(display->window);
         sfRenderWindow_clear(display->window, sfBlack);
     }
@@ -137,8 +139,11 @@ static void manage_keyboard_click(display_t *display,
     move_key(player, display, dungeon);
     dungeon->rect.left = player->pos[0] * MAP_SQUARE;
     dungeon->rect.top = player->pos[1] * MAP_SQUARE;
-    if (is_combat_start(dungeon, player) == sfTrue)
+    if (is_combat_start(dungeon, player) == sfTrue) {
+        sfMusic_pause(display->sounds[BG_MUSIC_WAV]);
         combat_loop(display, player, NO_BOSS);
+        sfMusic_play(display->sounds[BG_MUSIC_WAV]);
+    }
     sfSprite_setTextureRect(dungeon->display->sprite, dungeon->rect);
 }
 

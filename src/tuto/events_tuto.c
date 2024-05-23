@@ -55,14 +55,16 @@ static void run_rect_sprite(entity_t *entity, display_t *display,
     sfTime time_player;
 
     set_rect_entity(entity);
-    for (size_t i = 0; anim_time.microseconds < 500000 ;i++) {
+    for (size_t i = 0; anim_time.microseconds < 500000; i++) {
         anim_time = sfClock_getElapsedTime(clock);
         time_player = sfClock_getElapsedTime(entity->clock);
         move_rect(dungeon, entity, time_player, i);
         sfSprite_setTextureRect(entity->display[EXPLO_STATE]->sprite,
             entity->rect);
-        sfRenderWindow_drawSprite(display->window, dungeon->display->sprite, NULL);
-        sfRenderWindow_drawSprite(display->window, entity->display[EXPLO_STATE]->sprite, NULL);
+        sfRenderWindow_drawSprite(display->window, dungeon->display->sprite,
+            NULL);
+        sfRenderWindow_drawSprite(display->window,
+            entity->display[EXPLO_STATE]->sprite, NULL);
         sfRenderWindow_display(display->window);
         sfRenderWindow_clear(display->window, sfBlack);
     }
@@ -140,7 +142,7 @@ static void manage_keyboard_click(display_t *display,
     }
 }
 
-void event_listener_tuto(display_t *display, entity_t *player, 
+void event_listener_tuto(display_t *display, entity_t *player,
     dungeon_t *dungeon, pnj_t *pnj)
 {
     sfEvent event;

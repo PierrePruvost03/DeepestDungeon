@@ -16,6 +16,24 @@ static void close_event(sfRenderWindow *window, sfEvent event)
             sfRenderWindow_close(window);
 }
 
+static void set_sound_type(sfMusic **sounds, cap_info_t *cap)
+{
+    for (int i = 0; i < NB_ENTITY_SQUAD * 2; ++i) {
+        if (cap->type[i] == CRIT)
+            play_sound(sounds[ATK_2_WAV]);
+        if (cap->type[i] == HEAL || cap->type[i] == HEAL_CRIT)
+            play_sound(sounds[HEAL]);
+        if (cap->type[i] == STAT_DOWN)
+            play_sound(sounds[DEBUFF_WAV]);
+        if (cap->type[i] == STAT_UP)
+            play_sound(sounds[BUFF_WAV]);
+        if (cap->type[i] == BASIC)
+            play_sound(sounds[ATK_1_WAV]);
+        if (cap->type[i] == MISS)
+            play_sound(sounds[MISS_WAV]);
+    }
+}
+
 static void interaction_display_loop(display_t *display,
     combat_t *info, cap_info_t *cap)
 {
@@ -24,6 +42,7 @@ static void interaction_display_loop(display_t *display,
     float seconds = 0;
     sfEvent event;
 
+    set_sound_type(display->sounds, cap);
     while (sfRenderWindow_isOpen(display->window) && seconds < 2.2) {
         time = sfClock_getElapsedTime(clock_combat);
         seconds = time.microseconds / 1000000.0;

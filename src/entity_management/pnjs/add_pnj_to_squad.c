@@ -16,7 +16,7 @@ int squad_size(entity_t *player)
     for (int i = 0; i < NB_ENTITY_SQUAD; i++)
         if (player->squad[i] != NULL)
             nb++;
-    return nb;       
+    return nb;
 }
 
 int find_id_empty(entity_t *player)

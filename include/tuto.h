@@ -8,11 +8,11 @@
 #ifndef TUTO_H
     #define TUTO_H
 
-#include "entity.h"
-#include "maps.h"
-#include "sprites.h"
-#include "game.h"
-#include "combat.h"
+    #include "entity.h"
+    #include "maps.h"
+    #include "sprites.h"
+    #include "game.h"
+    #include "combat.h"
 
     #define MAP_TUTO_ID 15
     #define ID_TUTO_PNJ_FILE 10
@@ -32,7 +32,8 @@ void manage_dialogue(pnj_t *pnj, display_t *display, entity_t *player);
 void display_tuto(dungeon_t *dungeon, display_t *display, entity_t *player);
 void display_dialogue(dungeon_t *dungeon, entity_t *player,
     display_t *display, pnj_t *pnj);
-void combat_loop_tuto(display_t *display, entity_t *player, int boss, pnj_t *pnj);
+void combat_loop_tuto(display_t *display, entity_t *player, int boss,
+    pnj_t *pnj);
 void dialogue_combat_tuto(display_t *display, entity_t *player, pnj_t *pnj,
     combat_t *info);
 
