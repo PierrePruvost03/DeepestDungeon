@@ -32,7 +32,7 @@ static void lvl_up_random_monster(entity_t *monster)
 static sfBool is_squad_full(entity_t **squad)
 {
     for (int i = 0; i < NB_ENTITY_SQUAD; ++i) {
-        if (squad[i] != NULL)
+        if (squad[i] == NULL)
             return sfFalse;
     }
     return sfTrue;
