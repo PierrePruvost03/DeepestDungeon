@@ -69,6 +69,7 @@ SRC	=	$(SRC_PATH)/game/launcher.c											\
 		$(SRC_PATH)/menus/inventory/click_members.c							\
 		$(SRC_PATH)/menus/inventory/drag_n_drop_member.c					\
 		$(SRC_PATH)/menus/inventory/drag_n_drop_item.c						\
+		$(SRC_PATH)/menus/inventory/drag_n_drop_eq_item.c					\
 		$(SRC_PATH)/menus/inventory/display.c								\
 		$(SRC_PATH)/menus/inventory/display_squad.c							\
 		$(SRC_PATH)/sprites/get_rect.c										\

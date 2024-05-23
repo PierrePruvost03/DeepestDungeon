@@ -27,7 +27,7 @@ bool is_on_item(int nb, sfVector2i pos)
 static int manage_selection(display_t *display, entity_t *player,
     int *selection, int k)
 {
-    if (drag_n_drop_item(display, player, selection, player->inventory[k]) == -1)
+    if (drag_n_drop_item(display, player, selection, player->inventory[k]) == 0)
         selection[1] = k;
     else
         selection[1] = -1;
@@ -53,17 +53,21 @@ bool manage_click_items(display_t *display, entity_t *player,
     return false;
 }
 
+static void check_if_equipped(entity_t *player, int selection)
+{
+    for (int k = 0; k < NB_ENTITY_SQUAD; k++) {
+        if (player->squad[k] != NULL && player->squad[k]->item == player->inventory[selection]) {
+            player->squad[k]->item = -1;
+        }
+    }
+}
+
 bool manage_item(display_t *display, entity_t *player,
     int *selection, sfVector2i pos)
 {
-    if (ITEM_USE[player->inventory[selection[1]]] == ACTIVE)
-        if (is_in_hitbox(pos, USE_BUTTON) == true &&
-            confirmation(display, player, selection) == true) {
-            player->inventory[selection[1]] = -1;
-            selection[1] = -1;
-        }
     if (is_in_hitbox(pos, REM_BUTTON) == true) {
         if (confirmation(display, player, selection) == true) {
+            check_if_equipped(player, selection[1]);
             player->inventory[selection[1]] = -1;
             selection[1] = -1;
         }

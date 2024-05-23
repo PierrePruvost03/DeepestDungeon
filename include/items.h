@@ -74,19 +74,4 @@ static const stats_t ITEM_STATS[NB_ITEMS] = {
     {0, 0, 0, 5, 5, -10} //Trophy
 };
 
-static const int ITEM_USE[NB_ITEMS] = {
-    PASSIVE, //Black Book
-    ACTIVE, //Blue Relic
-    PASSIVE, //Brown Book
-    ACTIVE, //Gold Relic
-    ACTIVE, //Green Potion
-    PASSIVE, //Letter
-    PASSIVE, //Medal
-    PASSIVE, //Red Book
-    ACTIVE, //Red Potion
-    PASSIVE, //Shield
-    ACTIVE, //Stone
-    PASSIVE //Trophy
-};
-
 #endif

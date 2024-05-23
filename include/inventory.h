@@ -22,6 +22,8 @@ static const sfVector2f MEMBER_POS[NB_ENTITY_SQUAD] = {
     #define STATS_LITTLE_SIZE 20
     #define DESC_SIZE 30
 
+static const sfVector2f MEMBER_SIZE = {460, 111};
+
 static const sfVector2f NAME_OFST = {20, 20};
 static const sfVector2f HP_BAR_OFST = {20, 70};
 static const sfVector2f XP_BAR_OFST = {20, 87};
@@ -55,6 +57,8 @@ int confirmation(display_t *display, entity_t *player, int *selection);
 int drag_n_drop_member(display_t *display, entity_t *player, int *selection,
     int index_click);
 int drag_n_drop_item(display_t *display, entity_t *player, int *selection,
+    int id);
+int drag_n_drop_eq_item(display_t *display, entity_t *player, int *selection,
     int id);
 
 void display_squad(sfRenderWindow *window, sprite_t *sprites,

@@ -83,8 +83,11 @@ static int check_pos_action(entity_t *player, int id,
         }
     }
     if (dest == -1)
-        return -1;
-    player->item = id;
+        return 0;
+    if (player->squad[dest] != NULL)
+        player->squad[dest]->item = id;
+    else
+        return 0;
     return 0;
 }
 
@@ -115,6 +118,6 @@ int drag_n_drop_item(display_t *display, entity_t *player, int *selection,
         display_sugg(display, pos);
         sfRenderWindow_display(display->window);
     }
-    unset_params(display, text,font);
+    unset_params(display, text, font);
     return check_pos_action(player, id, pos);
 }

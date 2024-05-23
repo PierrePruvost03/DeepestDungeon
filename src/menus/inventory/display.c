@@ -96,9 +96,6 @@ static void display_item_details(display_t *display, int id, sfText *text)
     sfText_setPosition(text, DESCRIPTION_POS);
     sfRenderWindow_drawText(display->window, text, NULL);
     display_item_stats(display, id, text);
-    if (ITEM_USE[id] == ACTIVE)
-        sfRenderWindow_drawSprite(display->window,
-            display->tab[USE_BUTTON].sprite, NULL);
     sfRenderWindow_drawSprite(display->window,
         display->tab[REM_BUTTON].sprite, NULL);
 }

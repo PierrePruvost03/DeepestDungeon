@@ -18,17 +18,37 @@ static bool is_on_member(int nb, sfVector2i pos)
 {
     sfVector2f delim = {pos.x - MEMBER_POS[nb].x, pos.y - MEMBER_POS[nb].y};
 
-    if (delim.y <= 140 && delim.y >= 0)
-        if (delim.x >= 0 && delim.x <= 540)
+    if (delim.y <= MEMBER_SIZE.y && delim.y >= 0)
+        if (delim.x >= 0 && delim.x <= MEMBER_SIZE.x)
             return true;
+    return false;
+}
+
+static bool is_on_eq_item(sfVector2i pos, int nb)
+{
+    int resx = pos.x - (int)(MEMBER_POS[nb].x + ITEM_OFST.x);
+    int resy = pos.y - (int)(MEMBER_POS[nb].y + ITEM_OFST.y);
+
+    if (resx <= 50 && resx >= 0)
+        if (resy <= 50 && resy >= 0)
+        return true;
     return false;
 }
 
 static void manage_member(display_t *display, entity_t *player,
     int *selection, int k)
 {
-    if (drag_n_drop_member(display, player, selection, k) == -1)
+    sfVector2i pos = sfMouse_getPosition((sfWindow *)display->window);
+
+    if (player->squad[k]->item != -1 && is_on_eq_item(pos, k) == true) {
+        drag_n_drop_eq_item(display, player, selection, k);
+        return;
+    }
+    if (is_on_member(k, pos) == true) {
         selection[0] = k;
+        if (drag_n_drop_member(display, player, selection, k) != 0)
+            selection[0] = -1;
+    }
 }
 
 bool manage_click_members(display_t *display, entity_t *player,
@@ -44,7 +64,7 @@ bool manage_click_members(display_t *display, entity_t *player,
         }
     }
     for (int k = 0; k < NB_ENTITY_SQUAD; k++)
-        if (player->squad[k] != NULL && is_on_member(k, pos))
+        if (player->squad[k] != NULL)
             manage_member(display, player, selection, k);
     return true;
 }

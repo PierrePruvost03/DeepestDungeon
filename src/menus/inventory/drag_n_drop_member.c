@@ -72,7 +72,7 @@ static void display_sugg(display_t *display, sfVector2i pos)
 }
 
 static int check_pos_action(entity_t *player, int index_click,
-    sfVector2i pos)
+    sfVector2i pos, int *selection)
 {
     int to_swap = -1;
 
@@ -83,8 +83,12 @@ static int check_pos_action(entity_t *player, int index_click,
         }
     }
     if (to_swap == -1 || to_swap == index_click)
-        return -1;
+        return 0;
     swap_entity(player, index_click, to_swap);
+    if (selection[0] == index_click)
+        selection[0] = to_swap;
+    else if (selection[0] == to_swap)
+        selection[0] = index_click;
     return 0;
 }
 
@@ -109,5 +113,5 @@ int drag_n_drop_member(display_t *display, entity_t *player, int *selection,
         (sfVector2f){-1000, -1000});
     sfText_destroy(text);
     sfFont_destroy(font);
-    return check_pos_action(player, index_click, pos);
+    return check_pos_action(player, index_click, pos, selection);
 }
