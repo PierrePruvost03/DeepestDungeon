@@ -24,4 +24,11 @@ static const char *SOUND_PATH[] = {
     "assets/sound/combat/buff.wav",
 };
 
+static const int NB_SOUNDS = sizeof(SOUND_PATH) / sizeof(char *);
+
+////////// FUNCTIONS ///////////
+
+sfMusic **init_sounds_array(void);
+void free_sounds(sfMusic **arr);
+
 #endif

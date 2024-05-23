@@ -18,7 +18,7 @@
 typedef struct display_s {
     sfRenderWindow *window;
     sprite_t *tab;
-    sfMusic **sound;
+    sfMusic **sounds;
     sfVector2f resolution;
 } display_t;
 
