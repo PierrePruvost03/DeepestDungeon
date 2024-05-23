@@ -25,6 +25,7 @@ SRC	=	$(SRC_PATH)/game/launcher.c											\
 		$(SRC_PATH)/entity_management/clear_entity.c 						\
 		$(SRC_PATH)/entity_management/set_display_entity.c 					\
 		$(SRC_PATH)/entity_management/add_entity_to_squad.c 				\
+		$(SRC_PATH)/entity_management/move_entity_in_squad.c 				\
 		$(SRC_PATH)/entity_management/pnjs/pnj.c							\
 		$(SRC_PATH)/entity_management/pnjs/init_pnjs.c 						\
 		$(SRC_PATH)/entity_management/pnjs/add_pnj_to_squad.c   			\

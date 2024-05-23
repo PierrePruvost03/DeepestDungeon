@@ -170,6 +170,9 @@ entity_t *setting_entity_from_file(int entity_enum);
 void set_entity_sprite_combat(entity_t *entity, int entity_enum);
 void set_entity_sprite_explo(entity_t *entity, int entity_enum);
 
+/* Swap */
+void swap_entity(entity_t *player, int index_1, int index_2);
+
 /* Clear */
 void destroy_entities(entity_t *entity);
 
