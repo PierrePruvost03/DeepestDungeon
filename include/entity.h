@@ -4,16 +4,16 @@
 ** File description:
 ** player.h
 */
-#include "sprites.h"
-
-#include <unistd.h>
-#include <stdlib.h>
-#include <stdbool.h>
-#include <SFML/Graphics.h>
 
 #ifndef PLAYER_H_
     #define PLAYER_H_
 
+    #include "sprites.h"
+
+    #include <unistd.h>
+    #include <stdlib.h>
+    #include <stdbool.h>
+    #include <SFML/Graphics.h>
 //Sprite for entitys
     #define EXPLO_STATE 0
     #define COMBAT_STATE 1
@@ -194,6 +194,8 @@ typedef struct entity_s {
     sfClock *clock;                 /* Clock for the animation */
 } entity_t;
 
+
+    #include "maps.h"
 ///////// FUNCTIONS /////////
 
 /* Setting up */
@@ -216,7 +218,12 @@ entity_t *transform_pnj_to_entity(pnj_t *pnj);
 void add_pnj_to_squad(entity_t *player, pnj_t *pnj);
 void add_entity_to_squad(entity_t *entity_squad, entity_t *new_entity,
     int pose);
+
+/* Utils Pnjs */
 bool is_close_to_pnj(pnj_t *pnj, entity_t *play);
+void set_pnj_in_map(maps_t *map, pnj_t **pnjs);
+void set_pnj(pnj_t **pnjs, maps_t *map, int x, int y);
+pnj_t *find_p_not_used(pnj_t **pnjs);
 
 /* Display */
 void display_player(sfRenderWindow *window, entity_t *player);
