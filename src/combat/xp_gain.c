@@ -41,7 +41,7 @@ static int get_nb_ally(combat_t *info)
     return nb;
 }
 
-static void xp_and_lvl_up(entity_t *entity, int xp_gain)
+static void xp_and_lvl_up(entity_t *entity, int xp_gain, display_t *display)
 {
     int overflow = 0;
 
@@ -52,7 +52,7 @@ static void xp_and_lvl_up(entity_t *entity, int xp_gain)
         printf("%d\n", overflow);
         entity->level += 1;
         entity->xp = overflow;
-        level_up_entity(entity, ALLY_ENTITY, 1);
+        level_up_entity(entity, display, ALLY_ENTITY, 1);
     }
 }
 
@@ -65,7 +65,7 @@ static int xp_gain(combat_t *info, display_t *display, int xp)
     }
 }
 
-static int get_xp_by_player(combat_t *info)
+static int get_xp_by_player(combat_t *info, display_t *display)
 {
     int total_xp = get_total_enemy_xp(info);
     int nb_ally = get_nb_ally(info);
@@ -73,7 +73,7 @@ static int get_xp_by_player(combat_t *info)
 
     for (int i = 0; i < NB_ENTITY_SQUAD; ++i) {
         if (info->field[i] != NULL && info->field[i]->status != DEAD) {
-            xp_and_lvl_up(info->field[i], xp_by_player);
+            xp_and_lvl_up(info->field[i], xp_by_player, display);
         }
     }
     return xp_by_player;
@@ -85,7 +85,7 @@ void display_xp_gain(combat_t *info, display_t *display)
     sfTime time;
     float seconds = 0;
     sfEvent event;
-    int xp = get_xp_by_player(info);
+    int xp = get_xp_by_player(info, display);
 
     while (sfRenderWindow_isOpen(display->window) && seconds < 1.5) {
         time = sfClock_getElapsedTime(clock);

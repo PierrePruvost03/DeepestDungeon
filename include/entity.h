@@ -114,7 +114,7 @@ enum item_type {
     #define UP_ATK 1
     #define UP_HP 5
     #define UP_SPD 1
-    #define UP_CRT 2
+    #define UP_CRT 1
     #define UP_PRE 2
 
 enum stats_enum {
@@ -192,7 +192,6 @@ void set_entity_sprite_explo(entity_t *entity, int entity_enum);
 
 /* Manage */
 void swap_entity(entity_t *player, int index_1, int index_2);
-void level_up_entity(entity_t *entity, int identity, int lvl_gain);
 
 /* Clear */
 void destroy_entities(entity_t *entity);
