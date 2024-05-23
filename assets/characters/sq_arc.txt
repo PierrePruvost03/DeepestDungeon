@@ -4,3 +4,5 @@ Squeleton Archer
 4;10;2;1;85;0
 ##capacity
 2;36;37;38
+##experience
+1;14

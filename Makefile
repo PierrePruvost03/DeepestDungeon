@@ -29,6 +29,8 @@ SRC	=	$(SRC_PATH)/game/launcher.c											\
 		$(SRC_PATH)/entity_management/pnjs/init_pnjs.c 						\
 		$(SRC_PATH)/entity_management/pnjs/add_pnj_to_squad.c   			\
 		$(SRC_PATH)/combat/main_loop.c 										\
+		$(SRC_PATH)/combat/combat_arrival.c 								\
+		$(SRC_PATH)/combat/xp_gain.c 										\
 		$(SRC_PATH)/combat/close_combat.c 									\
 		$(SRC_PATH)/combat/combat_info.c 									\
 		$(SRC_PATH)/combat/setup_combat.c 									\

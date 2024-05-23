@@ -39,7 +39,17 @@ static int *set_spells(char *line)
     for (int i = 0; line_arr[i] != NULL && i < 4; ++i) {
         capa[i] = atoi(line_arr[i]);
     }
+    free_arr(line_arr);
     return capa;
+}
+
+static void set_xp(char *line, entity_t **entity)
+{
+    char **line_arr = my_str_to_word_arr(line, ';');
+
+    (*entity)->level = atoi(line_arr[0]);
+    (*entity)->xp = atoi(line_arr[1]);
+    free_arr(line_arr);
 }
 
 static void set_info_file(entity_t *entity, char **file)
@@ -51,6 +61,8 @@ static void set_info_file(entity_t *entity, char **file)
             entity->stats = set_stats(file[i + 1]);
         if (strcmp(file[i], CAPA_ENT) == 0 && file[i + 1] != NULL)
             entity->capacities = set_spells(file[i + 1]);
+        if (strcmp(file[i], XP_ENT) == 0 && file[i + 1] != NULL)
+            set_xp(file[i + 1], &entity);
     }
 }
 

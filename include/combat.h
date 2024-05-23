@@ -66,6 +66,7 @@ typedef struct cap_info_s {
 //////////////// FUNCTION ////////////////
 
 /* Main loop */
+void combat_arrival(combat_t *info, display_t *display);
 void combat_loop(display_t *display, entity_t *player);
 void clock_restart(combat_t *info);
 void clear_combat(combat_t *info);
@@ -84,6 +85,7 @@ combat_t *set_combat(entity_t *player, entity_t *monster);
 sprite_t *set_background(void);
 
 /* Display */
+void draw_filed_entity(sfRenderWindow *window, combat_t *info);
 void draw_combat(display_t *display, combat_t *info);
 void draw_turn_entity(display_t *display, combat_t *info);
 void display_damage_hit(display_t *display, combat_t *info,
@@ -99,7 +101,11 @@ void hit_animation(combat_t *info, int focus);
 sfBool is_alive(entity_t *entity);
 void change_sprite_action(entity_t *entity, int action);
 sfBool is_combat_start(dungeon_t *dungeon, entity_t *player);
-sfBool is_combat_finished(combat_t *info, entity_t *player);
+sfBool is_combat_finished(combat_t *info, entity_t *player,
+    display_t *display);
+
+/* Xp */
+void display_xp_gain(combat_t *info, display_t *display);
 
 //////////////// ANIMATION ////////////////
 
