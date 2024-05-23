@@ -41,6 +41,8 @@ static void display_health_bar(sfRenderWindow *window, sprite_t *sprites,
 
     pos.y += HP_BAR_OFST.y;
     pos.x += HP_BAR_OFST.x;
+    sfSprite_setRotation(sprites[RED_BAR].sprite, 0);
+    sfSprite_setRotation(sprites[GREEN_BAR].sprite, 0);
     sfSprite_setPosition(sprites[RED_BAR].sprite, pos);
     sfRenderWindow_drawSprite(window, sprites[RED_BAR].sprite, NULL);
     sfSprite_setScale(sprites[GREEN_BAR].sprite, ratio);
@@ -66,22 +68,34 @@ static void display_squad(sfRenderWindow *window, sprite_t *sprites,
     }
 }
 
+static void display_stat(display_t *display, char *str, sfText *text,
+    sfVector2f pos)
+{
+    sfText_setString(text, str);
+    sfText_setPosition(text, pos);
+    sfRenderWindow_drawText(display->window, text, NULL);
+}
+
 static void display_member_details(display_t *display, entity_t *member,
     sfText *text, int player_id)
 {
-    int max_hp = 0;
-    int act_hp = 0;
+    int max_hp = member->stats->HP;
+    int act_hp = max_hp + member->mod->HP;
     char str[256];
 
-    if (member == NULL)
-        return;
-    max_hp = member->stats->HP;
-    act_hp = max_hp + member->mod->HP;
+    sfText_setCharacterSize(text, 20);
     sprintf(str, "HP : %i / %i", act_hp, max_hp);
-    sfText_setString(text, str);
-    sfText_setCharacterSize(text, 30);
-    sfText_setPosition(text, STATS_POS);
-    sfRenderWindow_drawText(display->window, text, NULL);
+    display_stat(display, str, text, HP_POS);
+    sprintf(str, "ATTACK : %i", member->stats->ATK);
+    display_stat(display, str, text, ATK_POS);
+    sprintf(str, "SPEED : %i", member->stats->SPD);
+    display_stat(display, str, text, SPD_POS);
+    sprintf(str, "PRECISION : %i", member->stats->PRE);
+    display_stat(display, str, text, PREC_POS);
+    sprintf(str, "CRIT CHANCE : %i", member->stats->CRT);
+    display_stat(display, str, text, CRIT_POS);
+    sprintf(str, "PROTECTION : %i", member->stats->PRO);
+    display_stat(display, str, text, PROT_POS);
     if (member->id != player_id)
         sfRenderWindow_drawSprite(display->window,
             display->tab[REMOVE_MEMBER].sprite, NULL);
@@ -107,10 +121,10 @@ static void display_item_details(display_t *display, int id, sfText *text)
 static void display_selection(display_t *display, entity_t *player,
     sfText *text, int *selection)
 {
-    if (selection[0] != -1)
+    if (selection[0] != -1 && player->squad[selection[0]] != NULL)
         display_member_details(display, player->squad[selection[0]], text,
             player->id);
-    if (selection[1] != -1)
+    if (selection[1] != -1 && player->squad[selection[1]] != NULL)
         display_item_details(display, player->inventory[selection[1]], text);
 }
 
