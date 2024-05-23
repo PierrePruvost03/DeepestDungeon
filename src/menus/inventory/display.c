@@ -67,7 +67,7 @@ static void display_squad(sfRenderWindow *window, sprite_t *sprites,
 }
 
 static void display_member_details(display_t *display, entity_t *member,
-    sfText *text)
+    sfText *text, int player_id)
 {
     int max_hp = member->stats->HP;
     int act_hp = max_hp + member->mod->HP;
@@ -76,8 +76,11 @@ static void display_member_details(display_t *display, entity_t *member,
     sprintf(str, "HP : %i / %i", act_hp, max_hp);
     sfText_setString(text, str);
     sfText_setCharacterSize(text, 30);
-    sfText_setPosition(text, (sfVector2f){10, 740});
+    sfText_setPosition(text, STATS_POS);
     sfRenderWindow_drawText(display->window, text, NULL);
+    if (member->id != player_id)
+        sfRenderWindow_drawSprite(display->window,
+            display->tab[REMOVE_MEMBER].sprite, NULL);
 }
 
 static void display_item_details(display_t *display, int id, sfText *text)
@@ -101,7 +104,8 @@ static void display_selection(display_t *display, entity_t *player,
     sfText *text, int *selection)
 {
     if (selection[0] != -1)
-        display_member_details(display, player->squad[selection[0]], text);
+        display_member_details(display, player->squad[selection[0]], text,
+            player->id);
     if (selection[1] != -1)
         display_item_details(display, player->inventory[selection[1]], text);
 }

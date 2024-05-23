@@ -118,7 +118,7 @@ static const sfVector2f IMG_SIZE[] = {
     {900, 507},
     {200, 80},
     {200, 80},
-    {240, 80},
+    {80, 80},
 };
 
 //Image desired size
@@ -152,7 +152,7 @@ static const sfVector2f RESIZE[] = {
     {900, 507},
     {200, 80},
     {200, 80},
-    {240, 80},
+    {80, 80},
 };
 
 //sprite position
@@ -185,7 +185,7 @@ static const sfVector2f POSITION[] = {
     {510, 280},
     {660, 650},
     {1000, 650},
-    {400, 950}
+    {400, 900}
 };
 
 #endif

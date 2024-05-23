@@ -57,6 +57,14 @@ static bool manage_click_items(display_t *display, entity_t *player,
 static bool manage_click_members(display_t *display, entity_t *player,
     int *selection, sfVector2i pos)
 {
+    if (selection[0] != -1 && player->squad[selection[0]]->id != player->id) {
+        if (is_in_hitbox(pos, REMOVE_MEMBER) == true &&
+            confirmation(display, player, selection)) {
+            destroy_entities(player->squad[selection[0]]);
+            player->squad[selection[0]] = NULL;
+            selection[0] = -1;
+        }
+    }
     for (int k = 0; k < NB_ENTITY_SQUAD; k++)
         if (player->squad[k] != NULL && is_on_member(k, pos))
             selection[0] = k;
@@ -133,6 +141,7 @@ static void manage_options_hover(display_t *display, entity_t *player,
     manage_button_hover(display, CROSS, pos);
     manage_button_hover(display, USE_BUTTON, pos);
     manage_button_hover(display, REM_BUTTON, pos);
+    manage_button_hover(display, REMOVE_MEMBER ,pos);
     for (int k = 0; k < INVENTORY_SIZE; k++)
         if (player->inventory[k] != -1 && selection[1] != k)
             manage_item_hover(display, player, k, pos);

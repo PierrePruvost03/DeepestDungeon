@@ -21,6 +21,8 @@ static void init_sprites_params(sprite_t *sprites)
         sfSprite_setTextureRect(sprites[k].sprite, get_rect(k, 0));
     for (int k = PROCEED; k <= CANCEL; k++)
         sfSprite_setTextureRect(sprites[k].sprite, get_rect(k, 0));
+    sfSprite_setTextureRect(sprites[REMOVE_MEMBER].sprite,
+        get_rect(REMOVE_MEMBER, 0));
     sfSprite_setTextureRect(sprites[CROSS].sprite, get_rect(CROSS, 0));
     logs(SUCCESS, "Sprites specific parameters initialized");
 }

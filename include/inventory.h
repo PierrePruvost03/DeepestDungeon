@@ -23,6 +23,8 @@ static const sfVector2f HP_BAR_OFST = {20, 80};
 static const sfVector2f USE_POS = {1350, 920};
 static const sfVector2f REM_POS = {1600, 920};
 
+static const sfVector2f STATS_POS = {30, 830};
+
 int confirmation(display_t *display, entity_t *player, int *selection);
 
 #endif
