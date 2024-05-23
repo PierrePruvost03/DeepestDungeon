@@ -56,7 +56,8 @@ static char *MAPS_FILEPATH[] = {
     "assets/battle_maps/three_door/map_door_top_right_bot.txt",
     "assets/battle_maps/three_door/map_door_right_bot_left.txt",
     "assets/battle_maps/three_door/map_door_bot_left_top.txt",
-    "assets/battle_maps/four_door/map_door_all.txt"
+    "assets/battle_maps/four_door/map_door_all.txt",
+    "files/tutos/map.txt"
 };
 
 //Number of maps

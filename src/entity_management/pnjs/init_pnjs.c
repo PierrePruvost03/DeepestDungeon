@@ -24,13 +24,13 @@ static void pars_info(pnj_t *pnj, char *buff)
     pnj->dialogue = content;
 }
 
-static void pars_pnj_file(pnj_t *pnj)
+void pars_pnj_file(pnj_t *pnj, int type)
 {
     char *buff;
     struct stat s;
-    int fd = open(PNJS_FILE[pnj->type], O_RDONLY);
+    int fd = open(PNJS_FILE[type], O_RDONLY);
 
-    if (fd == -1 || stat(PNJS_FILE[pnj->type], &s) == -1 || s.st_size == 0)
+    if (fd == -1 || stat(PNJS_FILE[type], &s) == -1 || s.st_size == 0)
         return;
     buff = malloc(sizeof(char) * (s.st_size + 1));
     if (buff == NULL)
@@ -91,7 +91,7 @@ void add_pnj(pnj_t **pnjs, int i, int player_id)
     pnjs[i]->rect = (sfIntRect){0, 0, 32, 32};
     pnjs[i]->text = set_text();
     pnjs[i]->type = get_pnj_type(pnjs, i, player_id);
-    pars_pnj_file(pnjs[i]);
+    pars_pnj_file(pnjs[i], pnjs[i]->type);
 }
 
 pnj_t **setup_pnjs(entity_t *player)

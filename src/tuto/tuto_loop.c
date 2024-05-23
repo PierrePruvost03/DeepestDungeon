@@ -5,6 +5,7 @@
 ** functions to manage tuto's loop
 */
 
+#include "tuto.h"
 #include "game.h"
 #include "maps.h"
 #include "entity.h"
@@ -12,11 +13,12 @@
 
 void tuto_loop(display_t *display)
 {
-    entity_t *player = malloc(sizeof(entity_t));
+    entity_t *player = setting_entity_from_file(FIRE_KNIGHT);
     dungeon_t *dungeon = init_tuto(player);
+    pnj_t *pnj = dungeon->pnjs[0];
 
     while (sfRenderWindow_isOpen(display->window)) {
-        event_listener(display, player, dungeon);
+        event_listener_tuto(display, player, dungeon, pnj);
         display_tuto(dungeon, display, player);
     }
 }
