@@ -38,10 +38,11 @@ static void interaction_display_loop(display_t *display,
     sfClock_destroy(clock_combat);
 }
 
-sfBool can_focus(combat_t *info, int focus)
+sfBool can_focus(combat_t *info, int focus, int who)
 {
-    if (info->field[focus] == NULL || info->field[focus]->status == DEAD)
+    if (info->field[focus] == NULL || info->field[focus]->status == DEAD) {
         return sfFalse;
+    }
     if (CAPACITY[info->field[info->turn]->capacities[info->capa_pressed - 3]]
         .type == SELF && info->turn == focus)
         return sfTrue;
@@ -75,7 +76,7 @@ void monster_capacity_event(display_t *display, combat_t *info)
     info->capa_pressed = arc4random() % 5 + 3;
     while (can_hit_someone(info, info->capa_pressed) != sfTrue)
         info->capa_pressed = arc4random() % 5 + 3;
-    while (can_focus(info, random_focus) != sfTrue)
+    while (can_focus(info, random_focus, MONSTER_ENTITY) != sfTrue)
         random_focus = arc4random() % 4;
     capacity_event(display, info, info->capa_pressed, random_focus);
 }

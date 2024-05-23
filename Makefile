@@ -75,7 +75,7 @@ OBJ	=	$(SRC:.c=.o) $(MAIN:.c=.o)
 NAME	=	my_rpg
 
 ## COMMON FLAGS
-CSFML_CPL	=	-lcsfml-graphics -lcsfml-window -lcsfml-system
+CSFML_CPL	=	-lcsfml-graphics -lcsfml-window -lcsfml-system -lcsfml-audio
 CPPFLAGS =	-I include
 LDLIBS	=	-L$(SRC_PATH)/lib -lmy $(CSFML_CPL) -lm
 

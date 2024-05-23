@@ -8,14 +8,17 @@
 #include "statics.h"
 #include "entity.h"
 #include "maps.h"
+#include "sound.h"
 
 #ifndef GAME_H_
     #define GAME_H_
+
 ////////// STRUCTURE //////////
 
 typedef struct display_s {
     sfRenderWindow *window;
     sprite_t *tab;
+    sfMusic **sound;
     sfVector2f resolution;
 } display_t;
 

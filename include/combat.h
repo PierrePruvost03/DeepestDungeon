@@ -80,7 +80,7 @@ void clear_combat(combat_t *info);
 /* Events */
 void combat_event_manager(display_t *display, combat_t *info);
 sfBool position_capa(combat_t *info, entity_t *entity, int key);
-sfBool can_focus(combat_t *info, int focus);
+sfBool can_focus(combat_t *info, int focus, int who);
 void capacity_event(display_t *display, combat_t *info, int key,
     int focus);
 void monster_capacity_event(display_t *display, combat_t *info);

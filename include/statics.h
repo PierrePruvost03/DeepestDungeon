@@ -26,4 +26,7 @@ static const char LOG_FILE[] = "rpg.log";
 
     #define FONT "assets/font/pixels.ttf"
 
+//Sound
+    #define S_WRONG "assets/sound/wrong.wav"
+
 #endif
