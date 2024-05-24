@@ -39,6 +39,7 @@ void change_map(dungeon_t *dungeon, entity_t *player);
 void main_display(dungeon_t *dungeon, entity_t *player, display_t *display);
 
 //events
+void move_key(entity_t *player, display_t *display, dungeon_t *dungeon);
 void event_listener(display_t *display, entity_t *entity, dungeon_t *dungeon);
 
 //menus
