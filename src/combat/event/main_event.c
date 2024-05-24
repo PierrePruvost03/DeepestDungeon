@@ -16,6 +16,7 @@ static void keyboard_focus_event(display_t *display, combat_t *info)
 {
     if (info->capa_pressed == 0)
         return;
+    sfMusic_play(display->sounds[HOVER_WAV]);
     for (int num_key = sfKeyNum1; num_key <= sfKeyNum8; ++num_key) {
         if (sfKeyboard_isKeyPressed(num_key) &&
             can_focus(info, num_key - 27) == sfTrue)
