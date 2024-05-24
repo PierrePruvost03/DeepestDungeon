@@ -13,22 +13,18 @@
 void get_sprite_map(dungeon_t *dungeon, entity_t *player)
 {
     char **map = ACTUAL_MAP.char_map;
+    int i = 0;
 
-    dungeon->display = malloc(sizeof(sprite_t));
-    dungeon->display->texture = sfTexture_create(MAP_VISIBLE_X * 2,
-        MAP_VISIBLE_Y * 2);
+    dungeon->display = malloc(sizeof(sprite_t) *
+        (SIZE_MAP * SIZE_MAP));
     for (int y = 0; map[y] != NULL; ++y) {
         for (int x = 0; map[y][x] != '\0'; ++x) {
-            draw_square(dungeon, map, x, y);
+            dungeon->display[i] = draw_square(dungeon, map, x, y);
+            i += 1;
         }
     }
-    dungeon->display->sprite = sfSprite_create();
-    dungeon->rect = (sfIntRect){0, 0, MAP_VISIBLE_X, MAP_VISIBLE_Y};
-    sfSprite_setTexture(dungeon->display->sprite, dungeon->display->texture,
-        sfFalse);
-    dungeon->rect.left = player->pos[0] * MAP_SQUARE;
-    dungeon->rect.top = player->pos[1] * MAP_SQUARE;
-    sfSprite_setTextureRect(dungeon->display->sprite, dungeon->rect);
+    move_sprites_map(dungeon->display, (MAP_VISIBLE_X / 2) / MAP_SQUARE
+        - player->pos[0], (MAP_VISIBLE_Y / 2) / MAP_SQUARE - player->pos[1]);
 }
 
 static void set_pos_up_down(char **map, entity_t *player, int pos)
@@ -83,14 +79,20 @@ static void change_coordinates(dungeon_t *dungeon, entity_t *player)
     }
 }
 
+static void destroy_map_display(sprite_t *map)
+{
+    for (int i = 0; i < SIZE_MAP * SIZE_MAP; ++i) {
+        sfSprite_destroy(map[i].sprite);
+        sfTexture_destroy(map[i].texture);
+    }
+}
+
 void change_map(dungeon_t *dungeon, entity_t *player)
 {
     if (ACTUAL_MAP.char_map[player->pos[1]]
         [player->pos[0]] == MAP_DOOR) {
         if (dungeon->display != NULL) {
-            sfSprite_destroy(dungeon->display->sprite);
-            sfTexture_destroy(dungeon->display->texture);
-            free(dungeon->display);
+            destroy_map_display(dungeon->display);
         }
         change_coordinates(dungeon, player);
         get_sprite_map(dungeon, player);
@@ -98,10 +100,17 @@ void change_map(dungeon_t *dungeon, entity_t *player)
     }
 }
 
+void display_map(sprite_t *map, display_t *display)
+{
+    for (int i = 0; i < SIZE_MAP * SIZE_MAP; ++i) {
+        sfRenderWindow_drawSprite(display->window, map[i].sprite, NULL);
+    }
+}
+
 void main_display(dungeon_t *dungeon, entity_t *player, display_t *display)
 {
-    sfRenderWindow_drawSprite(display->window, dungeon->display->sprite, NULL);
     change_map(dungeon, player);
+    display_map(dungeon->display, display);
     player->rect = display_entity(display->window, player->clock,
         player->display[EXPLO_STATE], player->rect);
     sfRenderWindow_display(display->window);

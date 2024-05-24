@@ -17,8 +17,8 @@
     #define MAP_TUTO_ID 15
     #define ID_TUTO_PNJ_FILE 10
     #define ID_DIALOGUE_TUTO_START 4
-    #define ID_DIALOGUE_TUTO_END 13
-    #define ID_DIALOGUE_NO_TUTO 19
+    #define ID_DIALOGUE_TUTO_END 15
+    #define ID_DIALOGUE_NO_TUTO 21
     #define IN_PROGRESS 0
     #define END 1
 
