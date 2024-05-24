@@ -16,6 +16,8 @@ SRC	=	$(SRC_PATH)/game/launcher.c											\
 		$(SRC_PATH)/sprites/init.c											\
 		$(SRC_PATH)/sprites/destroy.c										\
 		$(SRC_PATH)/display/display_game.c									\
+		$(SRC_PATH)/display/display_entities.c								\
+		$(SRC_PATH)/display/draw_map.c										\
 		$(SRC_PATH)/events/manage_events.c									\
 		$(SRC_PATH)/map_generation/get_map_from_file.c 						\
 		$(SRC_PATH)/map_generation/setup_dungeon.c 							\
