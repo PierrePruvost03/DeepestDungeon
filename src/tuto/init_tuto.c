@@ -14,6 +14,7 @@ sprite_t *init_popup(void)
 {
     sprite_t *popup = malloc(sizeof(sprite_t));
 
+    printf("aaaaa\n");
     popup->sprite = sfSprite_create();
     popup->texture = sfTexture_createFromFile("assets/popup_tuto.png", NULL);
     sfSprite_setTexture(popup->sprite, popup->texture, sfTrue);

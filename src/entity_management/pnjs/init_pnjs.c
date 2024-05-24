@@ -11,6 +11,7 @@
 #include "entity.h"
 #include "statics.h"
 #include "my.h"
+#include "combat.h"
 
 void set_pnj_sprite_explo(pnj_t *pnj, int pnj_enum)
 {
@@ -26,8 +27,22 @@ void set_pnj_sprite_explo(pnj_t *pnj, int pnj_enum)
     sfSprite_setTextureRect(pnj->display[EXPLO_STATE]->sprite,
         pnj->rect);
     sfSprite_setScale(pnj->display[EXPLO_STATE]->sprite,
-        (sfVector2f){1.5, 1.5});
+        (sfVector2f){MAP_SQUARE / 32, MAP_SQUARE / 32});
     pnj->clock = sfClock_create();
+}
+
+void set_pnj_sprite_combat(pnj_t *pnj, int pnj_enum)
+{
+    pnj->display[COMBAT_STATE] = malloc(sizeof(sprite_t));
+    pnj->display[COMBAT_STATE]->sprite = sfSprite_create();
+    pnj->display[COMBAT_STATE]->texture = sfTexture_createFromFile(
+        COMBAT_ANIMATION[pnj_enum][IDLE].path, NULL);
+    sfSprite_setTexture(pnj->display[COMBAT_STATE]->sprite,
+        pnj->display[COMBAT_STATE]->texture, sfTrue);
+    sfSprite_setTextureRect(pnj->display[COMBAT_STATE]->sprite,
+        pnj->rect);
+    sfSprite_setScale(pnj->display[COMBAT_STATE]->sprite,
+        (sfVector2f){3, 3});
 }
 
 static void pars_info(pnj_t *pnj, char *buff)
@@ -111,6 +126,7 @@ void add_pnj(pnj_t **pnjs, int i, int player_id)
     pnjs[i]->type = get_pnj_type(pnjs, i, player_id);
     pars_pnj_file(pnjs[i], pnjs[i]->type);
     set_pnj_sprite_explo(pnjs[i], pnjs[i]->type);
+    set_pnj_sprite_combat(pnjs[i], pnjs[i]->type);
 }
 
 pnj_t **setup_pnjs(entity_t *player)
