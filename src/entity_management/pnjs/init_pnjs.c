@@ -17,7 +17,7 @@ void set_pnj_sprite_explo(pnj_t *pnj, int pnj_enum)
     pnj->display[EXPLO_STATE] = malloc(sizeof(sprite_t));
     pnj->display[EXPLO_STATE]->sprite = sfSprite_create();
     pnj->display[EXPLO_STATE]->texture = sfTexture_createFromFile(
-        ENTITY_EXPLO_SPRITE_FILEPATH[IDLE_EXPLO], NULL);
+        ENTITY_EXPLO_SPRITE_FILEPATH[ID_PNJ_SPRITE], NULL);
     pnj->rect = (sfIntRect){0, 0, 32, 32};
     sfSprite_setTexture(pnj->display[EXPLO_STATE]->sprite,
         pnj->display[EXPLO_STATE]->texture, sfTrue);

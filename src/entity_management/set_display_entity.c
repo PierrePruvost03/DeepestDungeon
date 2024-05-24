@@ -13,12 +13,14 @@ void set_entity_sprite_explo(entity_t *entity, int entity_enum)
     entity->display[EXPLO_STATE] = malloc(sizeof(sprite_t));
     entity->display[EXPLO_STATE]->sprite = sfSprite_create();
     entity->display[EXPLO_STATE]->texture = sfTexture_createFromFile(
-        ENTITY_EXPLO_SPRITE_FILEPATH[IDLE_EXPLO], NULL);
+        ENTITY_EXPLO_SPRITE_FILEPATH[ID_IDLE_RIGHT + entity->id], NULL);
     entity->rect = (sfIntRect){0, 0, 32, 32};
     sfSprite_setTexture(entity->display[EXPLO_STATE]->sprite,
         entity->display[EXPLO_STATE]->texture, sfTrue);
     sfSprite_setPosition(entity->display[EXPLO_STATE]->sprite, (sfVector2f){
-        MAP_VISIBLE_X / 2, MAP_VISIBLE_Y / 2});
+        MAP_SQUARE * ((MAP_VISIBLE_X / 2) / MAP_SQUARE - entity->pos[0])
+        + entity->pos[0] * MAP_SQUARE, MAP_SQUARE * ((MAP_VISIBLE_Y / 2) / MAP_SQUARE
+        - entity->pos[1]) + entity->pos[1] * MAP_SQUARE});
     sfSprite_setTextureRect(entity->display[EXPLO_STATE]->sprite,
         entity->rect);
     sfSprite_setScale(entity->display[EXPLO_STATE]->sprite,

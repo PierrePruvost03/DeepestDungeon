@@ -8,28 +8,42 @@
 #include "game.h"
 #include "combat.h"
 
-static void set_rect_entity(entity_t *p)
+static void set_rect_entity(entity_t *player)
 {
-    p->rect = (sfIntRect){16, 32, 32, 32};
-    sfSprite_setTextureRect(p->display[EXPLO_STATE]->sprite,
-        p->rect);
-    p->display[EXPLO_STATE]->texture = sfTexture_createFromFile(
-        ENTITY_EXPLO_SPRITE_FILEPATH[p->orientation], NULL);
-    sfSprite_setTexture(p->display[EXPLO_STATE]->sprite,
-        p->display[EXPLO_STATE]->texture, sfTrue);
+    player->rect = (sfIntRect){16, 32, 32, 32};
+    sfSprite_setTextureRect(player->display[EXPLO_STATE]->sprite,
+        player->rect);
+    if (player->orientation == LEFT)
+        player->display[EXPLO_STATE]->texture = sfTexture_createFromFile(
+            ENTITY_EXPLO_SPRITE_FILEPATH[ID_RUN_LEFT + player->id], NULL);
+    else
+        player->display[EXPLO_STATE]->texture = sfTexture_createFromFile(
+        ENTITY_EXPLO_SPRITE_FILEPATH[ID_RUN_RIGHT + player->id], NULL);  
+    sfSprite_setTexture(player->display[EXPLO_STATE]->sprite,
+        player->display[EXPLO_STATE]->texture, sfTrue);
+}
+
+void move_sprites_map(sprite_t *map, double x, double y)
+{
+    sfVector2f pos;
+
+    for (int i = 0; i < SIZE_MAP * SIZE_MAP; ++i) {
+        pos = sfSprite_getPosition(map[i].sprite);
+        sfSprite_setPosition(map[i].sprite,
+            (sfVector2f){x * MAP_SQUARE + pos.x, y * MAP_SQUARE + pos.y});
+    }
 }
 
 static void actu_rect_dungeon(dungeon_t *dungeon, entity_t *entity, int i)
 {
     if (entity->movement == RIGHT)
-        dungeon->rect.left += 10;
+        move_sprites_map(dungeon->display, -0.2, 0);
     if (entity->movement == LEFT)
-        dungeon->rect.left -= 10;
+        move_sprites_map(dungeon->display, 0.2, 0);
     if (entity->movement == UP)
-        dungeon->rect.top -= 10;
+        move_sprites_map(dungeon->display, 0, 0.2);
     if (entity->movement == DOWN)
-        dungeon->rect.top += 10;
-    sfSprite_setTextureRect(dungeon->display->sprite, dungeon->rect);
+        move_sprites_map(dungeon->display, 0, -0.2);
 }
 
 static void move_rect(dungeon_t *dungeon, entity_t *entity, sfTime time,
@@ -122,8 +136,12 @@ void move_key(entity_t *player, display_t *display, dungeon_t *dungeon)
 {
     up_down(player, display, dungeon);
     r_left(player, display, dungeon);
-    player->display[EXPLO_STATE]->texture = sfTexture_createFromFile(
-        ENTITY_EXPLO_SPRITE_FILEPATH[IDLE_EXPLO + player->orientation], NULL);
+    if (player->orientation == LEFT)
+        player->display[EXPLO_STATE]->texture = sfTexture_createFromFile(
+            ENTITY_EXPLO_SPRITE_FILEPATH[ID_IDLE_LEFT + player->id], NULL);
+    else
+        player->display[EXPLO_STATE]->texture = sfTexture_createFromFile(
+            ENTITY_EXPLO_SPRITE_FILEPATH[ID_IDLE_RIGHT + player->id], NULL);
     sfSprite_setTexture(player->display[EXPLO_STATE]->sprite,
         player->display[EXPLO_STATE]->texture, sfTrue);
     player->rect = (sfIntRect){0, 0, 32, 32};

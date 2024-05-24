@@ -22,6 +22,10 @@ static void display_health_bar(sfRenderWindow *window, sprite_t *sprites,
     sfVector2f ratio = {(act_hp / member->stats->HP) / 1.2, 1 / 1.2};
     sfVector2f pos = MEMBER_POS[nb];
 
+    if (act_hp <= 0) {
+        ratio.x = 0;
+        act_hp = 0;
+    }
     pos.y += HP_BAR_OFST.y;
     pos.x += HP_BAR_OFST.x;
     sfSprite_setRotation(sprites[RED_BAR].sprite, 0);
@@ -124,31 +128,40 @@ static void display_item(sfRenderWindow *window, sprite_t *sprites,
     }
 }
 
-static void display_case(sfRenderWindow *window, sprite_t *sprites, int nb)
+static void display_case(sfRenderWindow *window, sprite_t *sprites, int nb,
+    int *selection)
 {
     sfVector2i pos = sfMouse_getPosition((sfWindow *)window);
+    int inside = false;
     sfIntRect rect;
 
     if (pos.x - MEMBER_POS[nb].x >= 0 && pos.x - MEMBER_POS[nb].x <= 460 &&
-        pos.y - MEMBER_POS[nb].y >= 0 && pos.y - MEMBER_POS[nb].y <= 111) {
+        pos.y - MEMBER_POS[nb].y >= 0 && pos.y - MEMBER_POS[nb].y <= 111)
+        inside = true;
+    rect = get_rect(MEMBER_ICON, 0);
+    sfSprite_setTextureRect(sprites[MEMBER_ICON].sprite, rect);
+    if (inside == true) {
         rect = get_rect(MEMBER_ICON, 1);
         sfSprite_setTextureRect(sprites[MEMBER_ICON].sprite, rect);
-    } else {
-        rect = get_rect(MEMBER_ICON, 0);
+    }
+    if (selection[0] == nb) {
+        rect = get_rect(MEMBER_ICON, 2);
         sfSprite_setTextureRect(sprites[MEMBER_ICON].sprite, rect);
     }
     sfSprite_setPosition(sprites[MEMBER_ICON].sprite, MEMBER_POS[nb]);
     sfRenderWindow_drawSprite(window, sprites[MEMBER_ICON].sprite, NULL);
 }
 
-void display_squad(sfRenderWindow *window, sprite_t *sprites,
-    entity_t *player, sfText *text)
+void display_squad(display_t *display, entity_t *player, sfText *text,
+    int *selection)
 {
+    sfRenderWindow *window = display->window;
+    sprite_t *sprites = display->tab;
     sfVector2f pos = {10, 0};
 
     for (int k = 0; k < NB_ENTITY_SQUAD; k++) {
         if (player->squad[k] != NULL) {
-            display_case(window, sprites, k);
+            display_case(window, sprites, k, selection);
             sfText_setString(text, player->squad[k]->name);
             sfText_setCharacterSize(text, NAME_SIZE);
             pos = MEMBER_POS[k];

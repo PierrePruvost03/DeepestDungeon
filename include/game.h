@@ -30,10 +30,7 @@ display_t *setup_display(sfRenderWindow *window);
 int game_launcher(void);
 
 //display
-sfImage *draw_wall(int x, int y, char **map);
-sfImage *draw_ground(sfTexture *texture, int map_x, int map_y);
-void draw_bg_square(dungeon_t *dungeon, int bg_asset, int x, int y);
-void draw_square(dungeon_t *dungeon, char **map, int x, int y);
+sprite_t draw_square(dungeon_t *dungeon, char **map, int x, int y);
 void get_sprite_map(dungeon_t *dungeon, entity_t *player);
 void change_map(dungeon_t *dungeon, entity_t *player);
 void main_display(dungeon_t *dungeon, entity_t *player, display_t *display);
@@ -48,6 +45,7 @@ void inventory(display_t *display, entity_t *player);
 void display_inventory(display_t *display, entity_t *player, sfText *text,
     int *selection);
 int chose_stat(display_t *display, entity_t *player, entity_t *upgrading);
+int hero_selection(display_t *display);
 
 //utils
 sfText *init_text(sfFont *font, sfVector2f pos, sfColor color, int size);

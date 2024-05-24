@@ -9,9 +9,9 @@
 #include "game.h"
 #include "sprites.h"
 
-void destroy_sprites(sprite_t *sprites)
+void destroy_sprites(sprite_t *sprites, int len)
 {
-    for (int k = 0; k < SIZE_TAB; k++) {
+    for (int k = 0; k < len; k++) {
         sfSprite_destroy(sprites[k].sprite);
         sfTexture_destroy(sprites[k].texture);
     }

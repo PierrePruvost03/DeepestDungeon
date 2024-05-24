@@ -15,7 +15,8 @@ typedef struct sprite_s {
 } sprite_t;
 
 sprite_t *init_spritesarray(void);
-void destroy_sprites(sprite_t *sprites);
+sprite_t *init_menu_sprites(void);
+void destroy_sprites(sprite_t *sprites, int size);
 sfIntRect get_rect(int index, int offset);
 
 //ENUMS

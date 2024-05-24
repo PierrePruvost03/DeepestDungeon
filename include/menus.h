@@ -1,0 +1,83 @@
+/*
+** EPITECH PROJECT, 2024
+** rpg
+** File description:
+** statics.h
+*/
+
+#ifndef MENUS_H_
+    #define MENUS_H_
+    #include <SFML/Graphics.h>
+
+    #define NB_HEROES 3
+
+static const sfVector2f SELECTOR_POS = {0, 250};
+static const sfVector2f SELECTOR_OFST = {640, 0};
+
+    #define HERO_HEIGHT 700
+
+enum menus_sprites {
+    HEROES_BCKG = 0,
+    SELECT = 1,
+    IDLE_FIRE_KNIGHT = 2,
+    IDLE_WIZARD_WANDERER = 3,
+    IDLE_NINJA_PEASANT = 4,
+};
+
+//Images paths
+static const char *MENU_IMG_PATH[] = {
+    "assets/menus/heroes/back_selection.png",
+    "assets/menus/heroes/select.png",
+    "assets/characters/combat_sprites/fire_knight/Idle.png",
+    "assets/characters/combat_sprites/wizard_wanderer/Idle.png",
+    "assets/characters/combat_sprites/ninja_peasant/Idle.png"
+};
+
+static const int NB_FRAMES[] = {
+    0,
+    0,
+    8,
+    8,
+    6
+};
+
+static const int NB_MENU_IMG = sizeof(MENU_IMG_PATH) / sizeof(char *);
+
+static const sfIntRect FIRST_RECT[] = {
+    {0},
+    {0},
+    {0, 0, 96, 96},
+    {0, 0, 128, 128},
+    {0, 0, 96, 96}
+};
+
+//Image real size
+//fill with real .png/.jpg image size {x, y}
+static const sfVector2f MENU_IMG_SIZE[] = {
+    {1920, 1080},
+    {392, 62},
+    {768, 96},
+    {1024, 128},
+    {576, 96}
+};
+
+//Image desired size
+//fill with the targeted size you want for the sprite {x, y}
+static const sfVector2f MENU_IMG_RESIZE[] = {
+    {1920, 1080},
+    {392, 62},
+    {768 * 4, 96 * 4},
+    {1024 * 4, 128 * 4},
+    {576 * 4, 96 * 4}
+};
+
+//sprite position
+static const sfVector2f MENU_IMG_POSITION[] = {
+    {0, 0},
+    {-1000, -1000},
+    {130, 750},
+    {730, 750},
+    {1410, 750}
+};
+
+#endif
