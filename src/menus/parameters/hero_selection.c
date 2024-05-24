@@ -16,6 +16,11 @@ static void display_menu(sfRenderWindow *window, sprite_t *sprites)
     sfRenderWindow_clear(window, sfBlack);
     sfRenderWindow_drawSprite(window, sprites[HEROES_BCKG].sprite, NULL);
     sfRenderWindow_drawSprite(window, sprites[SELECT].sprite, NULL);
+    sfRenderWindow_drawSprite(window, sprites[IDLE_FIRE_KNIGHT].sprite, NULL);
+    sfRenderWindow_drawSprite(window,
+        sprites[IDLE_WIZARD_WANDERER].sprite, NULL);
+    sfRenderWindow_drawSprite(window,
+        sprites[IDLE_NINJA_PEASANT].sprite, NULL);
     sfRenderWindow_display(window);
 }
 
