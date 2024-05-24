@@ -14,9 +14,11 @@
 static void init_sprites_params(sprite_t *sprites)
 {
     sfColor color = {255, 255, 255, 150};
+
     for (int k = IDLE_FIRE_KNIGHT; k <= IDLE_NINJA_PEASANT; k++) {
         sfSprite_setTextureRect(sprites[k].sprite, FIRST_RECT[k]);
-        sfSprite_setOrigin(sprites[k].sprite, (sfVector2f){0, FIRST_RECT[k].height});
+        sfSprite_setOrigin(sprites[k].sprite,
+            (sfVector2f){0, FIRST_RECT[k].height});
     }
     for (int k = START_GAME; k <= QUIT_GAME; k++)
         sfSprite_setTextureRect(sprites[k].sprite, FIRST_RECT[k]);
