@@ -5,6 +5,8 @@
 ** creation
 */
 
+#include <stdbool.h>
+
 #ifndef CREATION_H_
     #define CREATION_H_
     #define NUMBER_ROOMS 17
@@ -137,6 +139,13 @@ static const room_t bot_door[] = {
 };
 
 //Functions to use
+
+void set_empty_map(room_t rooms[21][21]);
+room_t get_room(status_t status[4], room_t start, room_t end);
+bool make_a_good_move(room_t rooms[21][21], size_t *x, size_t *y, int nb);
+bool make_a_bad_move(room_t rooms[21][21], size_t *x, size_t *y, int nb);
+int get_random_nb(int n, int m);
+bool is_good_room(room_t room, const room_t directions[], status_t status);
 
 void generate_room(room_t rooms[21][21]);
 

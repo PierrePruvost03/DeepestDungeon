@@ -26,6 +26,7 @@ SRC	=	$(SRC_PATH)/game/launcher.c											\
 		$(SRC_PATH)/map_generation/setup_dungeon.c 							\
 		$(SRC_PATH)/map_generation/links_maps.c 							\
 		$(SRC_PATH)/game/create_dungeons.c									\
+		$(SRC_PATH)/game/create_rooms.c										\
 		$(SRC_PATH)/entity_management/setting_entity.c 						\
 		$(SRC_PATH)/entity_management/clear_entity.c 						\
 		$(SRC_PATH)/entity_management/set_display_entity.c 					\
