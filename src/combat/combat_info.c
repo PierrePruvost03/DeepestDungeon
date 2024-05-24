@@ -23,12 +23,37 @@ sfBool is_combat_finished(combat_t *info, entity_t *player, display_t *display)
     return sfTrue;
 }
 
+sfBool next_combat_start(dungeon_t *dungeon, entity_t *player, int x, int y)
+{
+    if (player->pos[1] + y >= 0 && player->pos[1] + y <= 19 &&
+        player->pos[1] + y >= 0 && player->pos[1] + y <= 19) {
+        if (ACTUAL_MAP.char_map[player->pos[1] + y][player->pos[0] + x] == MAP_MONSTER) {
+            ACTUAL_MAP.char_map[player->pos[1] + y][player->pos[0] + x] = ' ';
+            logs(INFO, "Combat starting...");
+            return sfTrue;
+        }
+    }
+    return sfFalse;
+}
+
 sfBool is_combat_start(dungeon_t *dungeon, entity_t *player)
 {
-    if (ACTUAL_MAP.char_map[player->pos[1]][player->pos[0]] == MAP_MONSTER) {
-        logs(INFO, "Combat starting...");
+    if (next_combat_start(dungeon, player, -1, -1) == sfTrue)
         return sfTrue;
-    }
+    if (next_combat_start(dungeon, player, -1, 0) == sfTrue)
+        return sfTrue;
+    if (next_combat_start(dungeon, player, -1, 1) == sfTrue)
+        return sfTrue;
+    if (next_combat_start(dungeon, player, 0, -1) == sfTrue)
+        return sfTrue;
+    if (next_combat_start(dungeon, player, 0, 1) == sfTrue)
+        return sfTrue;
+    if (next_combat_start(dungeon, player, 1, -1) == sfTrue)
+        return sfTrue;
+    if (next_combat_start(dungeon, player, 1, 0) == sfTrue)
+        return sfTrue;
+    if (next_combat_start(dungeon, player, 1, 1) == sfTrue)
+        return sfTrue;
     return sfFalse;
 }
 
