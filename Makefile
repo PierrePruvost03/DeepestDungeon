@@ -68,8 +68,13 @@ SRC	=	$(SRC_PATH)/game/launcher.c											\
 		$(SRC_PATH)/menus/popups/confirm_popup.c							\
 		$(SRC_PATH)/menus/popups/upgrade_popup.c							\
 		$(SRC_PATH)/menus/inventory/loop.c									\
-		$(SRC_PATH)/menus/inventory/drag_n_drop.c							\
+		$(SRC_PATH)/menus/inventory/click_items.c							\
+		$(SRC_PATH)/menus/inventory/click_members.c							\
+		$(SRC_PATH)/menus/inventory/drag_n_drop_member.c					\
+		$(SRC_PATH)/menus/inventory/drag_n_drop_item.c						\
+		$(SRC_PATH)/menus/inventory/drag_n_drop_eq_item.c					\
 		$(SRC_PATH)/menus/inventory/display.c								\
+		$(SRC_PATH)/menus/inventory/display_squad.c							\
 		$(SRC_PATH)/sprites/get_rect.c										\
 		$(SRC_PATH)/sound/manage_struct.c 									\
 		$(SRC_PATH)/utils.c													\
@@ -78,7 +83,7 @@ SRC	=	$(SRC_PATH)/game/launcher.c											\
 		$(SRC_PATH)/tuto/events_tuto.c 										\
 		$(SRC_PATH)/tuto/display_tuto.c 									\
 		$(SRC_PATH)/tuto/manage_dialogue.c 									\
-		$(SRC_PATH)/tuto/combat_tuto.c 									\
+		$(SRC_PATH)/tuto/combat_tuto.c 										\
 
 ## NORMAL COMPILATION OBJECTS
 OBJ	=	$(SRC:.c=.o) $(MAIN:.c=.o)

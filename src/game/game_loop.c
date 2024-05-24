@@ -17,9 +17,12 @@ int game(display_t *display, entity_t *player)
     get_sprite_map(dungeon, player);
     if (!display->window || dungeon == NULL)
         return 84;
+    sfMusic_play(display->sounds[BG_MUSIC_WAV]);
+    sfMusic_setLoop(display->sounds[BG_MUSIC_WAV], sfTrue);
     while (sfRenderWindow_isOpen(display->window)) {
         event_listener(display, player, dungeon);
         main_display(dungeon, player, display);
     }
+    sfMusic_stop(display->sounds[BG_MUSIC_WAV]);
     return 0;
 }

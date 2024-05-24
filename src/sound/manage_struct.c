@@ -14,6 +14,7 @@ sfMusic **init_sounds_array(void)
 
     for (int i = 0; i < NB_SOUNDS; ++i) {
         arr[i] = sfMusic_createFromFile(SOUND_PATH[i]);
+        sfMusic_setVolume(arr[i], SOUND_VOLUME[i]);
     }
     return arr;
 }

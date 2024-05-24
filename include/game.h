@@ -46,12 +46,13 @@ void parameters(display_t *display);
 void inventory(display_t *display, entity_t *player);
 void display_inventory(display_t *display, entity_t *player, sfText *text,
     int *selection);
-int chose_stat(display_t *display, entity_t *player, char *member_name);
+int chose_stat(display_t *display, entity_t *player, entity_t *upgrading);
 
 //utils
 sfText *init_text(sfFont *font, sfVector2f pos, sfColor color, int size);
 int is_in_hitbox(sfVector2i pos, int index);
 void level_up_entity(entity_t *entity, display_t *display,
     int identity, int lvl_gain);
+void play_sound(sfMusic *sound);
 
 #endif
