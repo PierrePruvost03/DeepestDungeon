@@ -60,7 +60,7 @@ static void display_popup(display_t *display, entity_t *player, sfText *text,
     sfRenderWindow_drawText(window, text, NULL);
     for (int k = BUT_ATTACK; k <= BUT_CRITIC; k++)
         sfRenderWindow_drawSprite(window, sprites[k].sprite, NULL);
-    display_hint(display, player, text,  upgrading);
+    display_hint(display, player, text, upgrading);
 }
 
 static void manage_button_hover(sfRenderWindow *window, sprite_t *sprites,
