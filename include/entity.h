@@ -82,17 +82,17 @@ static char *ENTITY_INFO_FILEPATH[] = {
 
 static char *ENTITY_EXPLO_SPRITE_FILEPATH[] = {
     "assets/Heroes/Knight/knight-run-right.png",
-    "assets/Heroes/Rogue/Run/Run-Sheet.png",
     "assets/Heroes/Wizzard/Run/Run-Sheet.png",
+    "assets/Heroes/Rogue/Run/Run-Sheet.png",
     "assets/Heroes/Knight/knight-run-left.png",
-    "assets/Heroes/Rogue/Run/Run-Sheet.png",
     "assets/Heroes/Wizzard/Run/Run-Sheet.png",
+    "assets/Heroes/Rogue/Run/Run-Sheet.png",
     "assets/Heroes/Knight/knight-idle-right.png",
-    "assets/Heroes/Rogue/Idle/Idle-Sheet.png",
     "assets/Heroes/Wizzard/Idle/Idle-Sheet.png",
+    "assets/Heroes/Rogue/Idle/Idle-Sheet.png",
     "assets/Heroes/Knight/knight-idle-left.png",
-    "assets/Heroes/Rogue/Idle/Idle-Sheet.png",
     "assets/Heroes/Wizzard/Idle/Idle-Sheet.png",
+    "assets/Heroes/Rogue/Idle/Idle-Sheet.png",
     "assets/characters/pnj.png"
 };
 

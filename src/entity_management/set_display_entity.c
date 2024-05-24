@@ -24,7 +24,7 @@ void set_entity_sprite_explo(entity_t *entity, int entity_enum)
     sfSprite_setTextureRect(entity->display[EXPLO_STATE]->sprite,
         entity->rect);
     sfSprite_setScale(entity->display[EXPLO_STATE]->sprite,
-        (sfVector2f){1.5, 1.5});
+        (sfVector2f){MAP_SQUARE / 32, MAP_SQUARE / 32});
     entity->clock = sfClock_create();
 }
 
