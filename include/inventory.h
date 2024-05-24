@@ -22,6 +22,8 @@ static const sfVector2f MEMBER_POS[NB_ENTITY_SQUAD] = {
     #define STATS_LITTLE_SIZE 20
     #define DESC_SIZE 30
 
+static const sfColor BUFF_COLOR = {150, 0, 0, 255};
+
 static const sfVector2f MEMBER_SIZE = {460, 111};
 
 static const sfVector2f NAME_OFST = {20, 20};
@@ -44,6 +46,14 @@ static const sfVector2f SPD_POS = {50, 870};
 static const sfVector2f PREC_POS = {250, 870};
 static const sfVector2f CRIT_POS = {50, 910};
 static const sfVector2f PROT_POS = {250, 910};
+
+static const sfVector2f BUFF_MSG = {50, 800};
+static const sfVector2f HP_BUFF_POS = {50, 850};
+static const sfVector2f ATK_BUFF_POS = {250, 850};
+static const sfVector2f SPD_BUFF_POS = {50, 890};
+static const sfVector2f PREC_BUFF_POS = {250, 890};
+static const sfVector2f CRIT_BUFF_POS = {50, 930};
+static const sfVector2f PROT_BUFF_POS = {250, 930};
 
 static const sfVector2f ITEM_HP_POS = {693, 830};
 static const sfVector2f ITEM_ATK_POS = {900, 830};

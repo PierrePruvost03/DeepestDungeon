@@ -41,6 +41,31 @@ static void display_stat(display_t *display, char *str, sfText *text,
     sfRenderWindow_drawText(display->window, text, NULL);
 }
 
+static void display_item_buffs(display_t *display, entity_t *member,
+    sfText *text)
+{
+    char str[256];
+
+    sfText_setColor(text, BUFF_COLOR);
+    sfText_setPosition(text, BUFF_MSG);
+    sprintf(str, "An item is buffing your stats !");
+    sfText_setString(text, str);
+    sfRenderWindow_drawText(display->window, text, NULL);
+    sprintf(str, "+%i", ITEM_STATS[member->item].HP);
+    display_stat(display, str, text, HP_BUFF_POS);
+    sprintf(str, "+%i", ITEM_STATS[member->item].ATK);
+    display_stat(display, str, text, ATK_BUFF_POS);
+    sprintf(str, "+%i", ITEM_STATS[member->item].SPD);
+    display_stat(display, str, text, SPD_BUFF_POS);
+    sprintf(str, "+%i", ITEM_STATS[member->item].PRE);
+    display_stat(display, str, text, PREC_BUFF_POS);
+    sprintf(str, "+%i", ITEM_STATS[member->item].CRT);
+    display_stat(display, str, text, CRIT_BUFF_POS);
+    sprintf(str, "+%i", ITEM_STATS[member->item].PRO);
+    display_stat(display, str, text, PROT_BUFF_POS);
+    sfText_setColor(text, sfBlack);
+}
+
 static void display_member_details(display_t *display, entity_t *member,
     sfText *text, int player_id)
 {
@@ -61,6 +86,8 @@ static void display_member_details(display_t *display, entity_t *member,
     display_stat(display, str, text, CRIT_POS);
     sprintf(str, "Protection : %i", member->stats->PRO);
     display_stat(display, str, text, PROT_POS);
+    if (member->item != -1)
+        display_item_buffs(display, member, text);
     if (member->id != player_id)
         sfRenderWindow_drawSprite(display->window,
             display->tab[REMOVE_MEMBER].sprite, NULL);
