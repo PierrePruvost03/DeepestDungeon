@@ -79,8 +79,8 @@ bool manage_item(display_t *display, entity_t *player,
 bool is_on_item(int nb, sfVector2i pos);
 bool manage_click_items(display_t *display, entity_t *player,
     int *selection, sfVector2i pos);
-void manage_eq_item_hover(display_t *display, entity_t *player,
-    int nb, int *selection);
+bool manage_eq_item_hover(display_t *display, entity_t *player,
+    int id);
 bool manage_click_members(display_t *display, entity_t *player,
     int *selection, sfVector2i pos);
 

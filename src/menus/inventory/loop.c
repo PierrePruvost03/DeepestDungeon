@@ -49,7 +49,8 @@ static void manage_item_hover(display_t *display, entity_t *player, int nb,
     int id = ITEM_SPRITE[player->inventory[nb]];
     sfIntRect rect;
 
-    if (is_on_item(nb, pos) == true) {
+    if (is_on_item(nb, pos) == true || manage_eq_item_hover(display, player,
+        player->inventory[nb])) {
         rect = get_rect(id, 1);
         sfSprite_setTextureRect(display->tab[id].sprite, rect);
     } else {
@@ -66,10 +67,6 @@ static void manage_options_hover(display_t *display, entity_t *player,
     manage_button_hover(display, CROSS, pos);
     manage_button_hover(display, REM_BUTTON, pos);
     manage_button_hover(display, REMOVE_MEMBER, pos);
-    for (int k = 0; k < NB_ENTITY_SQUAD; k++) {
-        if (player->squad[k] != NULL && player->squad[k]->item != -1)
-            manage_eq_item_hover(display, player, k, selection);
-    }
     for (int k = 0; k < INVENTORY_SIZE; k++)
         if (player->inventory[k] != -1 && selection[1] != k)
             manage_item_hover(display, player, k, pos);

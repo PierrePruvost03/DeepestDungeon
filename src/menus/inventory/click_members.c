@@ -69,20 +69,16 @@ bool manage_click_members(display_t *display, entity_t *player,
     return true;
 }
 
-void manage_eq_item_hover(display_t *display, entity_t *player,
-    int nb, int *selection)
+bool manage_eq_item_hover(display_t *display, entity_t *player,
+    int id)
 {
     sfVector2i pos = sfMouse_getPosition((sfWindow *)display->window);
-    int id = ITEM_SPRITE[player->squad[nb]->item];
     sfIntRect rect;
 
-    if (player->squad[nb]->item == player->inventory[selection[1]])
-        return;
-    if (is_on_eq_item(pos, nb) == true) {
-        rect = get_rect(id, 1);
-        sfSprite_setTextureRect(display->tab[id].sprite, rect);
-    } else {
-        rect = get_rect(id, 0);
-        sfSprite_setTextureRect(display->tab[id].sprite, rect);
+    for (int k = 0; k < NB_ENTITY_SQUAD; k++) {
+        if (player->squad[k] != NULL && player->squad[k]->item != -1 &&
+            is_on_eq_item(pos, k) == true)
+            return true;
     }
+    return false;
 }
