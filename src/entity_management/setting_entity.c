@@ -108,11 +108,11 @@ static entity_t *set_entity(char **file, int entity_enum)
     set_info_file(entity, file);
     entity->mod = set_mod_empty();
     set_inventory_empty(entity);
-    set_entity_sprite_explo(entity, entity_enum);
-    set_entity_sprite_combat(entity, entity_enum);
     entity->pos = malloc(sizeof(int) * 2);
     entity->pos[0] = 10;
     entity->pos[1] = 10;
+    set_entity_sprite_explo(entity, entity_enum);
+    set_entity_sprite_combat(entity, entity_enum);
     entity->item = -1;
     entity->squad = set_entity_squad(entity);
     entity->orientation = RIGHT;

@@ -32,7 +32,7 @@ static void destroy_game(display_t *display, entity_t *player)
 {
     logs(INFO, "Destroying game entities...");
     logs(INFO, "Starting sprites destruction...");
-    destroy_sprites(display->tab);
+    destroy_sprites(display->tab, SIZE_TAB);
     free_sounds(display->sounds);
     logs(SUCCESS, "All sprites destructed");
     logs(INFO, "Destroying game window...");
@@ -50,6 +50,7 @@ int game_launcher(void)
     sfRenderWindow* window = NULL;
     display_t *display = NULL;
     entity_t *player = NULL;
+    int hero = 0;
 
     logs(INFO, "Launching game entities...");
     window = sfRenderWindow_create((sfVideoMode){WIN_SIZE[0], WIN_SIZE[1], 32},
@@ -59,8 +60,11 @@ int game_launcher(void)
     sfRenderWindow_setFramerateLimit(window, FPS);
     display_loading(window);
     display = setup_display(window);
-    tuto_loop(display);
-    player = setting_entity_from_file(FIRE_KNIGHT);
+    //tuto_loop(display);
+    hero = hero_selection(display);
+    if (hero == -1)
+        return status;
+    player = setting_entity_from_file(hero);
     logs(SUCCESS, "Game entities launched");
     status = game(display, player);
     destroy_game(display, player);
