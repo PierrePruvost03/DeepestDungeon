@@ -9,6 +9,8 @@
 #include <stdlib.h>
 #include <fcntl.h>
 #include <sys/stat.h>
+#include <math.h>
+#include <stdio.h>
 
 #include "creation.h"
 #include "my.h"
@@ -30,7 +32,6 @@ static void three_doors_mess(maps_t *map, room_t room)
         number = B_L_T;
     if (room == ROOM_ALL)
         number = ALL;
-    map->id_filepath = number;
     map->char_map = get_map_from_file(number);
 }
 
@@ -39,16 +40,37 @@ static maps_t get_map_from_room(room_t room, int x, int y)
     maps_t map;
 
     map.co_map = (sfVector2i){x, y};
-    map.id_filepath = -1;
     map.char_map = NULL;
     if (room == NO_ROOM)
         return map;
     if (room <= TWO_DOOR_END) {
-        map.id_filepath = room;
         map.char_map = get_map_from_file(room);
     } else
         three_doors_mess(&map, room);
     return map;
+}
+
+static void get_dungeon_boss(dungeon_t *dungeon, room_t rooms[21][21])
+{
+    sfBool found = sfFalse;
+    sfVector2i far = {10, 10};
+    sfVector2i cmp = {0, 0};
+
+    while (cmp.y < 21) {
+        if (rooms[cmp.y][cmp.x] >= ONE_DOOR_START
+        && rooms[cmp.y][cmp.x] <= ONE_DOOR_END &&
+        sqrt(pow(10 - cmp.x, 2) + pow(10 - cmp.y, 2)) >=
+        sqrt(pow(10 - far.x, 2) + pow(10 - far.y, 2))) {
+            far.x = cmp.x;
+            far.y = cmp.y;
+        }
+        cmp.x++;
+        if (cmp.x >= 21) {
+            cmp.x = 0;
+            cmp.y++;
+        }
+    }
+    dungeon->maps[far.y][far.x].char_map = get_boss_file(rooms[far.y][far.x]);
 }
 
 static int setup_maps(dungeon_t *dungeon)
@@ -62,6 +84,7 @@ static int setup_maps(dungeon_t *dungeon)
             dungeon->maps[y][x] = get_map_from_room(rooms[y][x], x, y);
         }
     }
+    get_dungeon_boss(dungeon, rooms);
     logs(SUCCESS, "Setting up maps OK");
     return SUCCESS;
 }

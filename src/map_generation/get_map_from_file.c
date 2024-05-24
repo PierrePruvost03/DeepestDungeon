@@ -69,6 +69,22 @@ static char **read_file(FILE *stream, int length_y)
     return map;
 }
 
+char **get_boss_file(int map_enum)
+{
+    FILE *stream = NULL;
+    char **map = NULL;
+    int length_y = get_length_y_from_file(BOSS_FILEPATH[map_enum]);
+
+    stream = fopen(BOSS_FILEPATH[map_enum], "r");
+    if (stream == NULL || length_y <= 2) {
+        logs(ERROR, "Wrong map reading");
+        return NULL;
+    }
+    map = read_file(stream, length_y);
+    fclose(stream);
+    return map;
+}
+
 char **get_map_from_file(int map_enum)
 {
     FILE *stream = NULL;
