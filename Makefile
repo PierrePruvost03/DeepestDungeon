@@ -20,6 +20,8 @@ SRC	=	$(SRC_PATH)/game/launcher.c											\
 		$(SRC_PATH)/display/draw_map.c										\
 		$(SRC_PATH)/events/manage_events.c									\
 		$(SRC_PATH)/events/manage_player_moves.c							\
+		$(SRC_PATH)/events/manage_heal.c									\
+		$(SRC_PATH)/events/manage_chests.c									\
 		$(SRC_PATH)/map_generation/get_map_from_file.c 						\
 		$(SRC_PATH)/map_generation/setup_dungeon.c 							\
 		$(SRC_PATH)/map_generation/links_maps.c 							\

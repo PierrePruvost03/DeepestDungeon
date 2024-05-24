@@ -9,7 +9,6 @@
 #include "sprites.h"
 #include "statics.h"
 #include "my.h"
-#include "tuto.h"
 
 void display_loading(sfRenderWindow *window)
 {
