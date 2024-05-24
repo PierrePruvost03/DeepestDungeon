@@ -97,16 +97,16 @@ static char *ENTITY_EXPLO_SPRITE_FILEPATH[] = {
 };
 
 static char *PNJS_FILE[] = {
-    "files/pnjs/pnj1.txt",
-    "files/pnjs/pnj2.txt",
-    "files/pnjs/pnj3.txt",
-    "files/pnjs/pnj4.txt",
-    "files/pnjs/pnj5.txt",
-    "files/pnjs/pnj6.txt",
-    "files/pnjs/pnj7.txt",
-    "files/pnjs/pnj8.txt",
-    "files/pnjs/pnj9.txt",
-    "files/pnjs/pnj10.txt",
+    "files/pnjs/fire_knight.txt",
+    "files/pnjs/wizard_wanderer.txt",
+    "files/pnjs/ninja_peasant.txt",
+    "files/pnjs/samurai.txt",
+    "files/pnjs/fire_wizard.txt",
+    "files/pnjs/lightning_mage.txt",
+    "files/pnjs/samurai_archer.txt",
+    "files/pnjs/samurai_commander.txt",
+    "files/pnjs/ninja_monk.txt",
+    "files/pnjs/kunoichi.txt",
     "files/tutos/pnj.txt"
 };
 
