@@ -46,8 +46,7 @@ static maps_t get_map_from_room(room_t room, int x, int y)
     if (room <= TWO_DOOR_END) {
         map.id_filepath = room;
         map.char_map = get_map_from_file(room);
-    }
-    else
+    } else
         three_doors_mess(&map, room);
     return map;
 }

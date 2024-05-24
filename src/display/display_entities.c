@@ -6,21 +6,24 @@
 */
 
 #include "entity.h"
+#include "game.h"
 
-void display_player(sfRenderWindow *window, entity_t *player)
+sfIntRect display_entity(sfRenderWindow *window, sfClock *clock,
+    sprite_t *display, sfIntRect rect)
 {
     sfTime time;
 
-    time = sfClock_getElapsedTime(player->clock);
+    time = sfClock_getElapsedTime(clock);
     if (time.microseconds > 500000) {
-        if (player->rect.left + 32 > 96)
-            player->rect.left = 0;
+        if (rect.left + 32 > 96)
+            rect.left = 0;
         else
-            player->rect.left += 32;
-        sfSprite_setTextureRect(player->display[EXPLO_STATE]->sprite,
-            player->rect);
-        sfClock_restart(player->clock);
+            rect.left += 32;
+        sfSprite_setTextureRect(display->sprite,
+            rect);
+        sfClock_restart(clock);
     }
-    sfRenderWindow_drawSprite(window, player->display[EXPLO_STATE]->sprite,
+    sfRenderWindow_drawSprite(window, display->sprite,
         NULL);
+    return rect;
 }

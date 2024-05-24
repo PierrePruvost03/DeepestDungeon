@@ -102,7 +102,8 @@ void main_display(dungeon_t *dungeon, entity_t *player, display_t *display)
 {
     sfRenderWindow_drawSprite(display->window, dungeon->display->sprite, NULL);
     change_map(dungeon, player);
-    display_player(display->window, player);
+    player->rect = display_entity(display->window, player->clock,
+        player->display[EXPLO_STATE], player->rect);
     sfRenderWindow_display(display->window);
     sfRenderWindow_clear(display->window, sfBlack);
 }

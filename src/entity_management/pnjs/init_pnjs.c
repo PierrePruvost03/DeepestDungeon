@@ -12,6 +12,24 @@
 #include "statics.h"
 #include "my.h"
 
+void set_pnj_sprite_explo(pnj_t *pnj, int pnj_enum)
+{
+    pnj->display[EXPLO_STATE] = malloc(sizeof(sprite_t));
+    pnj->display[EXPLO_STATE]->sprite = sfSprite_create();
+    pnj->display[EXPLO_STATE]->texture = sfTexture_createFromFile(
+        ENTITY_EXPLO_SPRITE_FILEPATH[IDLE_EXPLO], NULL);
+    pnj->rect = (sfIntRect){0, 0, 32, 32};
+    sfSprite_setTexture(pnj->display[EXPLO_STATE]->sprite,
+        pnj->display[EXPLO_STATE]->texture, sfTrue);
+    sfSprite_setPosition(pnj->display[EXPLO_STATE]->sprite, (sfVector2f){
+        MAP_VISIBLE_X / 2, MAP_VISIBLE_Y / 2});
+    sfSprite_setTextureRect(pnj->display[EXPLO_STATE]->sprite,
+        pnj->rect);
+    sfSprite_setScale(pnj->display[EXPLO_STATE]->sprite,
+        (sfVector2f){1.5, 1.5});
+    pnj->clock = sfClock_create();
+}
+
 static void pars_info(pnj_t *pnj, char *buff)
 {
     char **content = my_str_to_word_arr(buff, ';');
@@ -92,6 +110,7 @@ void add_pnj(pnj_t **pnjs, int i, int player_id)
     pnjs[i]->text = set_text();
     pnjs[i]->type = get_pnj_type(pnjs, i, player_id);
     pars_pnj_file(pnjs[i], pnjs[i]->type);
+    set_pnj_sprite_explo(pnjs[i], pnjs[i]->type);
 }
 
 pnj_t **setup_pnjs(entity_t *player)

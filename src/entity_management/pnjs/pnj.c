@@ -103,7 +103,8 @@ void display_dialogue(dungeon_t *dungeon, entity_t *player,
 {
     sfRenderWindow_drawSprite(display->window, dungeon->display->sprite,
         NULL);
-    display_player(display->window, player);
+    player->rect = display_entity(display->window, player->clock,
+        player->display[EXPLO_STATE], player->rect);
     sfRenderWindow_drawSprite(display->window, pnj->text->sprite->sprite,
         NULL);
     sfRenderWindow_drawText(display->window, pnj->text->text, NULL);

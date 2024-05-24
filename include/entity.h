@@ -9,6 +9,7 @@
     #define PLAYER_H_
 
     #include "sprites.h"
+    
 
     #include <unistd.h>
     #include <stdlib.h>
@@ -172,6 +173,7 @@ typedef struct pnj_s {
     sprite_t *display[2];
     sfIntRect rect;
     int pos[2];
+    sfClock *clock;
 } pnj_t;
 
 /* Structure for the entity */
@@ -197,6 +199,7 @@ typedef struct entity_s {
 
 
     #include "maps.h"
+    #include "sprites.h"
 ///////// FUNCTIONS /////////
 
 /* Setting up */
@@ -227,7 +230,8 @@ void set_pnj(pnj_t **pnjs, maps_t *map, int x, int y);
 pnj_t *find_p_not_used(pnj_t **pnjs);
 
 /* Display */
-void display_player(sfRenderWindow *window, entity_t *player);
+sfIntRect display_entity(sfRenderWindow *window, sfClock *clock, 
+    sprite_t *display, sfIntRect rect);
 
 
 #endif
