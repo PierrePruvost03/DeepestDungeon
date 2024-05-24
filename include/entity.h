@@ -104,6 +104,7 @@ static char *PNJS_FILE[] = {
     "files/pnjs/pnj8.txt",
     "files/pnjs/pnj9.txt",
     "files/pnjs/pnj10.txt",
+    "files/tutos/pnj.txt"
 };
 
 // Reading file for setting up

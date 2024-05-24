@@ -9,6 +9,7 @@
 #include "sprites.h"
 #include "statics.h"
 #include "my.h"
+#include "tuto.h"
 
 void display_loading(sfRenderWindow *window)
 {
@@ -58,7 +59,7 @@ int game_launcher(void)
     sfRenderWindow_setFramerateLimit(window, FPS);
     display_loading(window);
     display = setup_display(window);
-    //tuto_loop()
+    //tuto_loop(display);
     player = setting_entity_from_file(FIRE_KNIGHT);
     logs(SUCCESS, "Game entities launched");
     status = game(display, player);

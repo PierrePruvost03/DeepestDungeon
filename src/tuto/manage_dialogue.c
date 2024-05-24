@@ -32,8 +32,11 @@ static void dialogue_before(pnj_t *pnj, display_t *display,
         set_next_dialogue(pnj);
     if (e.type == sfEvtKeyPressed && sfKeyboard_isKeyPressed(sfKeyY) &&
         pnj->dialogue_line == ID_DIALOGUE_TUTO_START) {
+        sfSprite_setPosition(pnj->text->sprite->sprite, (sfVector2f){0, 100});
+        sfText_setPosition(pnj->text->text, (sfVector2f){100, 150});
+        set_next_dialogue(pnj);
         add_pnj_to_squad(player, pnj);
-        combat_loop(display, player, NO_BOSS);
+        combat_loop_tuto(display, player, NO_BOSS, pnj);
         pnj->status_quest = DONE;
     }
     if (e.type == sfEvtKeyPressed && sfKeyboard_isKeyPressed(sfKeyN) &&
@@ -60,12 +63,49 @@ static void dialogue_after(pnj_t *pnj, display_t *display,
     sfText_setString(pnj->text->text, pnj->text->dialogue);
 }
 
+int dialogue_in_combat(display_t *display, entity_t *player, pnj_t *pnj, sfEvent e)
+{
+    while (sfRenderWindow_pollEvent(display->window, &e)) {
+        if (e.type == sfEvtClosed)
+            sfRenderWindow_close(display->window);
+        if (e.type == sfEvtKeyPressed && sfKeyboard_isKeyPressed(sfKeySpace) &&
+            pnj->dialogue_line < ID_DIALOGUE_TUTO_END)
+            set_next_dialogue(pnj);
+        if (e.type == sfEvtKeyPressed && sfKeyboard_isKeyPressed(sfKeySpace) &&
+            pnj->dialogue_line + 1 > ID_DIALOGUE_TUTO_END)
+            return END;
+        pnj->text->dialogue = pnj->dialogue[pnj->dialogue_line];
+        sfText_setString(pnj->text->text, pnj->text->dialogue);
+    }
+    return IN_PROGRESS;
+}
+
+void dialogue_combat_tuto(display_t *display, entity_t *player, pnj_t *pnj,
+    combat_t *info)
+{
+    sfEvent e;
+
+    while (sfRenderWindow_isOpen(display->window)) {
+        if (dialogue_in_combat(display, player, pnj, e) == END)
+            return;
+        sfRenderWindow_clear(display->window, sfBlack);
+        clock_restart(info);
+        anim_idle_field(info);
+        draw_combat(display, info);
+        sfRenderWindow_drawSprite(display->window, pnj->text->sprite->sprite, NULL);
+        sfRenderWindow_drawText(display->window, pnj->text->text, NULL);
+        sfRenderWindow_display(display->window);
+    }
+}
+
 void dialogue_tuto(dungeon_t *d ,pnj_t *pnj, display_t *display, entity_t *player)
 {
     sfEvent e;
 
     while (sfRenderWindow_isOpen(display->window) && pnj->is_talking == true) {
         while (sfRenderWindow_pollEvent(display->window, &e)) {
+            if (e.type == sfEvtClosed)
+                sfRenderWindow_close(display->window);
             if (pnj->status_quest == NOT_DONE)
                 dialogue_before(pnj, display, player, e);
             else
