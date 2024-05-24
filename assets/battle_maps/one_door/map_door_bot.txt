@@ -8,7 +8,7 @@ XX         XX     XX
 XX   XX   M   XX  XX
 XX   XX       XX  XX
 XX     XX      XX XX
-XX   M XX O    XX XX
+XX   M XX      XX XX
 XX       XXX M XX XX
 XX  XXX  XXX      XX
 XX   XXX        M XX

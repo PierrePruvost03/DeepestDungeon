@@ -8,7 +8,7 @@ D    XX           XX
 XX   XX MX  XXXXXXXX
 XX       X  XXXXXXXX
 XXXXX M XXX       XX
-XXH X   XXO   M   XX
+XXH X   XX    M   XX
 XX                XX
 XX      M   X X   XX
 XXXXXXX     X X   XX
