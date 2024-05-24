@@ -62,7 +62,6 @@ int game_launcher(void)
     display = setup_display(window);
     //tuto_loop(display);
     hero = hero_selection(display);
-    printf("hero = %d\n", hero);
     if (hero == -1)
         return status;
     player = setting_entity_from_file(hero);
