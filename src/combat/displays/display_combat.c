@@ -81,8 +81,10 @@ void draw_combat(display_t *display, combat_t *info)
 {
     sfRenderWindow_drawSprite(display->window,
         info->background->sprite, NULL);
-    if (info->turn < NB_ENTITY_SQUAD)
+    if (info->turn < NB_ENTITY_SQUAD) {
         display_stats_combat(display, info);
+        display_capacities_combat(display, info);
+    }
     display_health_bar(display->window, display->tab, info);
     display_lvl_combat(display, info);
     draw_filed_entity(display->window, info);

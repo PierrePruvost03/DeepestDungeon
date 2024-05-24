@@ -4,10 +4,11 @@
 ** File description:
 ** combat.h
 */
-#include "game.h"
 
 #ifndef COMBAT_H_
     #define COMBAT_H_
+    #include "game.h"
+    #include "items.h"
 
 //////////////// STATICS ////////////////
 
@@ -26,11 +27,6 @@
     #define CONTINUE 0
 
 ////////// POSITION UI //////////
-
-    #define CAPA_SQUARE_SIZE 80
-    #define CAPA_SQUARE_POS_X 300
-    #define CAPA_SQUARE_POS_Y 865
-    #define CAPA_SQUARE_SPLIT 20
 
 static const sfVector2f STATS_POS_COMBAT[] = {
     {50, 850},
@@ -114,6 +110,7 @@ void display_xp_combat(display_t *display, combat_t *info, int xp_gain,
     int i);
 void display_lvl_combat(display_t *display, combat_t *info);
 void display_stats_combat(display_t *display, combat_t *info);
+void display_capacities_combat(display_t *display, combat_t *info);
 
 /* Animation */
 void anim_idle_field(combat_t *info);

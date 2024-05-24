@@ -71,6 +71,13 @@ static void display_sugg(display_t *display, sfVector2i pos)
         (sfVector2f){pos.x, pos.y});
 }
 
+static int check_if_already_equipped(entity_t *player, int id)
+{
+    for (int k = 0; k < NB_ENTITY_SQUAD; k++)
+        if (player->squad[k] != NULL && player->squad[k]->item == id)
+            player->squad[k]->item = -1;
+}
+
 static int check_pos_action(entity_t *player, int id,
     sfVector2i pos)
 {
@@ -84,10 +91,12 @@ static int check_pos_action(entity_t *player, int id,
     }
     if (dest == -1)
         return 0;
-    if (player->squad[dest] != NULL)
+    if (player->squad[2] == NULL)
+        player->squad[2] = setting_entity_from_file(SAMURAI_COMMANDER);
+    if (player->squad[dest] != NULL) {
+        check_if_already_equipped(player, id);
         player->squad[dest]->item = id;
-    else
-        return 0;
+    }
     return 0;
 }
 

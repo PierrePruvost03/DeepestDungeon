@@ -106,7 +106,7 @@ static const char *IMG_PATH[] = {
     "assets/inventory/blue_bar.png",
     "assets/inventory/grey_bar.png",
     "assets/inventory/item_hint.png",
-    "assets/popups/upgrade_hint.png"
+    "assets/popups/upgrade_hint.png",
 };
 
 static const int SIZE_TAB = sizeof(IMG_PATH) / sizeof(char *);
@@ -154,7 +154,7 @@ static const sfVector2f IMG_SIZE[] = {
     {300, 12},
     {300, 12},
     {50, 50},
-    {90, 30}
+    {90, 30},
 };
 
 //Image desired size
@@ -200,7 +200,7 @@ static const sfVector2f RESIZE[] = {
     {300, 12},
     {300, 12},
     {50, 50},
-    {90, 30}
+    {90, 30},
 };
 
 //sprite position
@@ -245,7 +245,7 @@ static const sfVector2f POSITION[] = {
     {-1000, -1000},
     {-1000, -1000},
     {-1000, -1000},
-    {-1000, -1000}
+    {-1000, -1000},
 };
 
 #endif

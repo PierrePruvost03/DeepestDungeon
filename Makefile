@@ -49,6 +49,7 @@ SRC	=	$(SRC_PATH)/game/launcher.c											\
 		$(SRC_PATH)/combat/displays/display_hp_bar.c 						\
 		$(SRC_PATH)/combat/displays/display_xp_combat.c 					\
 		$(SRC_PATH)/combat/displays/display_stats.c 						\
+		$(SRC_PATH)/combat/displays/display_capacities.c 					\
 		$(SRC_PATH)/combat/animation/combat_animation.c 					\
 		$(SRC_PATH)/combat/capacity/capa_interaction.c 						\
 		$(SRC_PATH)/combat/capacity/basics.c 								\
