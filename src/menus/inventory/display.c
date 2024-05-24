@@ -67,7 +67,7 @@ static void display_item_buffs(display_t *display, entity_t *member,
 }
 
 static void display_member_details(display_t *display, entity_t *member,
-    sfText *text, int player_id)
+    sfText *text)
 {
     int max_hp = member->stats->HP;
     int act_hp = max_hp + member->mod->HP;
@@ -88,9 +88,6 @@ static void display_member_details(display_t *display, entity_t *member,
     display_stat(display, str, text, PROT_POS);
     if (member->item != -1)
         display_item_buffs(display, member, text);
-    if (member->id != player_id)
-        sfRenderWindow_drawSprite(display->window,
-            display->tab[REMOVE_MEMBER].sprite, NULL);
 }
 
 static void display_item_stats(display_t *display, int id, sfText *text)
@@ -130,9 +127,12 @@ static void display_item_details(display_t *display, int id, sfText *text)
 static void display_selection(display_t *display, entity_t *player,
     sfText *text, int *selection)
 {
-    if (selection[0] != -1 && player->squad[selection[0]] != NULL)
-        display_member_details(display, player->squad[selection[0]], text,
-            player->id);
+    if (selection[0] != -1 && player->squad[selection[0]] != NULL) {
+        display_member_details(display, player->squad[selection[0]], text);
+        if (player->squad[selection[0]]->id != player->id)
+            sfRenderWindow_drawSprite(display->window,
+                display->tab[REMOVE_MEMBER].sprite, NULL);
+    }
     if (selection[1] != -1)
         display_item_details(display, player->inventory[selection[1]], text);
 }
