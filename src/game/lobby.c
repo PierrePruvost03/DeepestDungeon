@@ -54,7 +54,7 @@ static int launch_game(display_t *display)
     int hero = 0;
     entity_t *player = {0};
 
-    //tuto_loop(display);
+    tuto_loop(display);
     hero = hero_selection(display);
     if (hero == -1)
         return false;
@@ -73,9 +73,6 @@ static int manage_menu_click(display_t *display, sprite_t *sprites)
         return false;
     if (is_in_hitbox_menu(pos, START_GAME) == true)
         return launch_game(display);
-    if (is_in_hitbox_menu(pos, LOAD_SAVE) == true) {
-//        return load_game();
-    }
     return true;
 }
 
