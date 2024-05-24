@@ -23,6 +23,7 @@ typedef struct display_s {
 } display_t;
 
 //game
+int lobby_loop(display_t *display);
 int game(display_t *display, entity_t *entity);
 void set_pnj_in_map(maps_t *map, pnj_t **pnj);
 void manage_pnj(dungeon_t *d, entity_t *p, display_t *display);
