@@ -92,7 +92,7 @@ static int check_pos_action(entity_t *player, int id,
     if (dest == -1)
         return 0;
     if (player->squad[2] == NULL)
-       player->squad[2] = setting_entity_from_file(SAMURAI_COMMANDER);
+        player->squad[2] = setting_entity_from_file(SAMURAI_COMMANDER);
     if (player->squad[dest] != NULL) {
         check_if_already_equipped(player, id);
         player->squad[dest]->item = id;
