@@ -54,7 +54,7 @@ int game_launcher(void)
 
     logs(INFO, "Launching game entities...");
     window = sfRenderWindow_create((sfVideoMode){WIN_SIZE[0], WIN_SIZE[1], 32},
-        "MY RPG", sfResize | sfClose, NULL);
+        "Deepest Dungeon", sfResize | sfClose, NULL);
     if (!window)
         return 84;
     sfRenderWindow_setFramerateLimit(window, FPS);
