@@ -7,60 +7,71 @@
 
 #include <stdbool.h>
 
-#include "my.h"
+#include "menus.h"
 #include "game.h"
+#include "entity.h"
+#include "my.h"
 
 static void display_menu(sfRenderWindow *window, sprite_t *sprites)
 {
     sfRenderWindow_clear(window, sfBlack);
-    sfRenderWindow_drawSprite(window, sprites[COVER].sprite, NULL);
-    sfRenderWindow_drawSprite(window, sprites[TEST_MENU].sprite, NULL);
-    sfRenderWindow_drawSprite(window, sprites[CROSS].sprite, NULL);
+    sfRenderWindow_drawSprite(window, sprites[IG_MENU_BCKG].sprite, NULL);
+    sfRenderWindow_drawSprite(window, sprites[BACK].sprite, NULL);
+    sfRenderWindow_drawSprite(window, sprites[OPTIONS].sprite, NULL);
+    sfRenderWindow_drawSprite(window, sprites[HELP].sprite, NULL);
     sfRenderWindow_display(window);
 }
 
-static int manage_menu_click(sfRenderWindow *window, sprite_t *sprites)
+static int manage_menu_click(display_t *display, sprite_t *sprites)
 {
-    sfVector2i pos = sfMouse_getPosition((sfWindow *)window);
+    sfVector2i pos = sfMouse_getPosition((sfWindow *)display->window);
 
-    if (is_in_hitbox(pos, TEST_MENU) == false)
+    if (is_in_hitbox_menu(pos, BACK) == true)
         return false;
-    if (is_in_hitbox(pos, CROSS) == true)
-        return false;
+    if (is_in_hitbox_menu(pos, OPTIONS) == true);
+    if (is_in_hitbox_menu(pos, HELP) == true);
     return true;
 }
 
 static void manage_button_hover(sfRenderWindow *window, sprite_t *sprites,
-    int k)
+    int k, sfVector2i pos)
 {
     sfIntRect rect;
-    sfVector2i pos = sfMouse_getPosition((sfWindow *)window);
 
-    if (is_in_hitbox(pos, k) == 1) {
-        rect = get_rect(k, 1);
+    if (is_in_hitbox_menu(pos, k) == 1) {
+        rect = get_rect_menu(k, 1);
         sfSprite_setTextureRect(sprites[k].sprite, rect);
     } else {
-        rect = get_rect(k, 0);
+        rect = get_rect_menu(k, 0);
         sfSprite_setTextureRect(sprites[k].sprite, rect);
     }
 }
 
 static void manage_options_hover(sfRenderWindow *window, sprite_t *sprites)
 {
-    manage_button_hover(window, sprites, CROSS);
+    sfVector2i pos = sfMouse_getPosition((sfWindow *)window);
+
+    manage_button_hover(window, sprites, BACK, pos);
+    manage_button_hover(window, sprites, OPTIONS, pos);
+    manage_button_hover(window, sprites, HELP, pos);
 }
 
-static int manage_menu_events(sfRenderWindow *window, sprite_t *sprites)
+static int manage_menu_events(display_t *display, sprite_t *sprites)
 {
     sfEvent event;
     int menu = true;
 
-    while (sfRenderWindow_pollEvent(window, &event)) {
-        manage_options_hover(window, sprites);
+    while (sfRenderWindow_pollEvent(display->window, &event)) {
+        manage_options_hover(display->window, sprites);
         if (event.type == sfEvtClosed)
-            sfRenderWindow_close(window);
+            sfRenderWindow_close(display->window);
+        if (event.type == sfEvtKeyPressed &&
+            sfKeyboard_isKeyPressed(sfKeyEscape) == true)
+            return false;
         if (event.type == sfEvtMouseButtonPressed)
-            menu = manage_menu_click(window, sprites);
+            menu = manage_menu_click(display, sprites);
+        if (menu == false)
+            return menu;
     }
     return menu;
 }
@@ -68,9 +79,11 @@ static int manage_menu_events(sfRenderWindow *window, sprite_t *sprites)
 void parameters(display_t *display)
 {
     int menu = true;
+    sprite_t *sprites = init_menu_sprites();
 
     while (sfRenderWindow_isOpen(display->window) && menu == true) {
-        display_menu(display->window, display->tab);
-        menu = manage_menu_events(display->window, display->tab);
+        display_menu(display->window, sprites);
+        menu = manage_menu_events(display, sprites);
     }
+    destroy_sprites(sprites, NB_MENU_IMG);
 }
