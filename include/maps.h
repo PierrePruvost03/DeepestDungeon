@@ -14,7 +14,7 @@
 //////////////// STATICS MAP READ ////////////////
 
 //Map display utils
-    #define MAP_SQUARE 80
+    #define MAP_SQUARE 100
     #define MAP_VISIBLE_X 1920
     #define MAP_VISIBLE_Y 1080
 
@@ -87,7 +87,7 @@ enum bg_assets {
     WALL_BOTTOM_LEFT,
     WALL_BOTTOM_RIGHT,
     WALL_BOTTOM,
-    WALL,
+    WALL = 11,
     CHEST,
     MONSTER = 13,
     PNJ = 14,

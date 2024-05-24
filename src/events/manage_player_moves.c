@@ -116,7 +116,7 @@ static void move_in_map_right_left(entity_t *player, display_t *display,
     dungeon_t *dungeon, int side)
 {
     maps_t map = ACTUAL_MAP;
-    int index;
+    double index = 0;
 
     if (side == LEFT) {
         player->pos[0] -= 1;
@@ -130,7 +130,7 @@ static void move_in_map_right_left(entity_t *player, display_t *display,
         player->orientation = RIGHT;
         player->movement = RIGHT;
         index = run_rect_sprite(player, display, dungeon);
-        move_sprites_map(dungeon->display, 1 - index, 0);
+        move_sprites_map(dungeon->display, -1 + index, 0);
     }
 }
 
