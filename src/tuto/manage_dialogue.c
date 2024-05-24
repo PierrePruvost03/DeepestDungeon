@@ -120,8 +120,11 @@ void dialogue_tuto(dungeon_t *d ,pnj_t *pnj, display_t *display,
     }
 }
 
-void manage_pnj_tuto(dungeon_t *d, entity_t *p, display_t *display, pnj_t *pnj)
+void manage_pnj_tuto(dungeon_t *d, entity_t *p, display_t *display,
+    sprite_t *popup)
 {
+    pnj_t *pnj = d->pnjs[0];
+
     if (sfKeyboard_isKeyPressed(sfKeyE)) {
         if (is_close_to_pnj(pnj, p) == true) {
             pnj->is_talking = true;
