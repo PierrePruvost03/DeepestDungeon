@@ -20,6 +20,7 @@ static void init_sprites_params(sprite_t *sprites)
     }
     for (int k = START_GAME; k <= QUIT_GAME; k++)
         sfSprite_setTextureRect(sprites[k].sprite, FIRST_RECT[k]);
+    sfSprite_setTextureRect(sprites[LOAD_SAVE].sprite, FIRST_RECT[LOAD_SAVE]);
 }
 
 sprite_t *init_menu_sprites(void)

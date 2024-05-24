@@ -25,6 +25,7 @@ enum menus_sprites {
     START_GAME = 5,
     QUIT_GAME = 6,
     LOBBY_BCKG = 7,
+    LOAD_SAVE = 8,
 };
 
 //Images paths
@@ -36,7 +37,8 @@ static const char *MENU_IMG_PATH[] = {
     "assets/characters/combat_sprites/ninja_peasant/Idle.png",
     "assets/menus/lobby/play.png",
     "assets/menus/lobby/quit.png",
-    "assets/menus/lobby/background.png"
+    "assets/menus/lobby/background.png",
+    "assets/menus/lobby/load.png"
 };
 
 static const int NB_MENU_IMG = sizeof(MENU_IMG_PATH) / sizeof(char *);
@@ -47,9 +49,10 @@ static const sfIntRect FIRST_RECT[] = {
     {0, 0, 96, 96},
     {0, 0, 128, 128},
     {0, 0, 96, 96},
-    {0},
     {0, 0, 540, 111},
-    {0, 0, 443, 96}
+    {0, 0, 443, 96},
+    {0},
+    {0, 0, 443, 96},
 };
 
 //Image real size
@@ -62,7 +65,8 @@ static const sfVector2f MENU_IMG_SIZE[] = {
     {576, 96},
     {540, 111},
     {443, 96},
-    {1920, 1080}
+    {1920, 1080},
+    {443, 96}
 };
 
 //Image desired size
@@ -75,7 +79,8 @@ static const sfVector2f MENU_IMG_RESIZE[] = {
     {576 * 4, 96 * 4},
     {540, 111},
     {443, 96},
-    {1920, 1080}
+    {1920, 1080},
+    {443, 96}
 };
 
 //sprite position
@@ -87,7 +92,8 @@ static const sfVector2f MENU_IMG_POSITION[] = {
     {1410, 750},
     {690, 564},
     {738, 701},
-    {0, 0}
+    {0, 0},
+    {738, 817}
 };
 
 #endif

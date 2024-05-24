@@ -18,6 +18,7 @@ static void display_menu(sfRenderWindow *window, sprite_t *sprites)
     sfRenderWindow_drawSprite(window, sprites[LOBBY_BCKG].sprite, NULL);
     sfRenderWindow_drawSprite(window, sprites[START_GAME].sprite, NULL);
     sfRenderWindow_drawSprite(window, sprites[QUIT_GAME].sprite, NULL);
+    sfRenderWindow_drawSprite(window, sprites[LOAD_SAVE].sprite, NULL);
     sfRenderWindow_display(window);
 }
 
@@ -72,6 +73,9 @@ static int manage_menu_click(display_t *display, sprite_t *sprites)
         return false;
     if (is_in_hitbox_menu(pos, START_GAME) == true)
         return launch_game(display);
+    if (is_in_hitbox_menu(pos, LOAD_SAVE) == true) {
+//        return load_game();
+    }
     return true;
 }
 
@@ -95,6 +99,7 @@ static void manage_options_hover(sfRenderWindow *window, sprite_t *sprites)
 
     manage_button_hover(window, sprites, START_GAME, pos);
     manage_button_hover(window, sprites, QUIT_GAME, pos);
+    manage_button_hover(window, sprites, LOAD_SAVE, pos);
 }
 
 static int manage_menu_events(display_t *display, sprite_t *sprites)
