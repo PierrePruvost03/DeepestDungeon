@@ -21,8 +21,7 @@ void combat_arrival(combat_t *info, display_t *display)
     float seconds = 0;
     sfEvent event;
 
-    sfMusic_play(display->sounds[COMBAT_MUSIC_WAV]);
-    sfMusic_setPlayingOffset(display->sounds[COMBAT_MUSIC_WAV], (sfTime){0});
+    play_sound(display->sounds[COMBAT_MUSIC_WAV]);
     sfMusic_setLoop(display->sounds[COMBAT_MUSIC_WAV], sfTrue);
     while (sfRenderWindow_isOpen(display->window) && seconds < 1.5) {
         time = sfClock_getElapsedTime(clock);

@@ -6,6 +6,7 @@
 */
 
 #include <SFML/Graphics.h>
+#include <SFML/Audio.h>
 #include <stdbool.h>
 #include "my.h"
 #include "sprites.h"
@@ -30,4 +31,10 @@ int is_in_hitbox(sfVector2i pos, int index)
         if (resy < RESIZE[index].y && resy > 0)
             return true;
     return false;
+}
+
+void play_sound(sfMusic *sound)
+{
+    sfMusic_setPlayingOffset(sound, (sfTime){0});
+    sfMusic_play(sound);
 }

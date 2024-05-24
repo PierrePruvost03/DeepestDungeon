@@ -53,5 +53,6 @@ sfText *init_text(sfFont *font, sfVector2f pos, sfColor color, int size);
 int is_in_hitbox(sfVector2i pos, int index);
 void level_up_entity(entity_t *entity, display_t *display,
     int identity, int lvl_gain);
+void play_sound(sfMusic *sound);
 
 #endif

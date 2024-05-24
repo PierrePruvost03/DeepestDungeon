@@ -19,16 +19,18 @@ static void close_event(sfRenderWindow *window, sfEvent event)
 static void set_sound_type(sfMusic **sounds, cap_info_t *cap)
 {
     for (int i = 0; i < NB_ENTITY_SQUAD * 2; ++i) {
+        if (cap->type[i] == CRIT)
+            play_sound(sounds[ATK_2_WAV]);
         if (cap->type[i] == HEAL || cap->type[i] == HEAL_CRIT)
-            sfMusic_play(sounds[HEAL]);
+            play_sound(sounds[HEAL]);
         if (cap->type[i] == STAT_DOWN)
-            sfMusic_play(sounds[DEBUFF_WAV]);
+            play_sound(sounds[DEBUFF_WAV]);
         if (cap->type[i] == STAT_UP)
-            sfMusic_play(sounds[BUFF_WAV]);
-        if (cap->type[i] == BASIC || cap->type[i] == CRIT)
-            sfMusic_play(sounds[ATK_1_WAV]);
+            play_sound(sounds[BUFF_WAV]);
+        if (cap->type[i] == BASIC)
+            play_sound(sounds[ATK_1_WAV]);
         if (cap->type[i] == MISS)
-            sfMusic_play(sounds[MISS_WAV]);
+            play_sound(sounds[MISS_WAV]);
     }
 }
 
