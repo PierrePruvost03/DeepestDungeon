@@ -23,10 +23,14 @@
     #define UP 2
     #define DOWN 3
     #define IDLE_EXPLO 2
+    #define ID_RUN_RIGHT 0
+    #define ID_RUN_LEFT 3
+    #define ID_IDLE_RIGHT 6
+    #define ID_IDLE_LEFT 9
     #define NB_PNJ 10
     #define DONE 0
     #define NOT_DONE 1
-    #define PNJ_INDEX 7
+    #define ID_PNJ_SPRITE 12
     #define DIALOGUE_SQUAD_FULL "Oh ! Your team is full... Come back later !"
 
     #define XP_TO_LVL_UP 40
@@ -78,20 +82,19 @@ static char *ENTITY_INFO_FILEPATH[] = {
 };
 
 static char *ENTITY_EXPLO_SPRITE_FILEPATH[] = {
-    "assets/Heroes/Knight/knight-run-left.png",
     "assets/Heroes/Knight/knight-run-right.png",
+    "assets/Heroes/Rogue/Run/Run-Sheet.png",
+    "assets/Heroes/Wizzard/Run/Run-Sheet.png",
+    "assets/Heroes/Knight/knight-run-left.png",
+    "assets/Heroes/Rogue/Run/Run-Sheet.png",
+    "assets/Heroes/Wizzard/Run/Run-Sheet.png",
+    "assets/Heroes/Knight/knight-idle-right.png",
+    "assets/Heroes/Rogue/Idle/Idle-Sheet.png",
+    "assets/Heroes/Wizzard/Idle/Idle-Sheet.png",
     "assets/Heroes/Knight/knight-idle-left.png",
-    "assets/Heroes/Knight/knight-idle-right.png",
-    "assets/Heroes/Knight/knight-idle-right.png",
-    "assets/Heroes/Knight/knight-idle-right.png",
-    "assets/Heroes/Knight/knight-idle-right.png",
-    "assets/Heroes/Knight/knight-idle-right.png",
-    "assets/Heroes/Knight/knight-idle-right.png",
-    "assets/Heroes/Knight/knight-idle-right.png",
-    "assets/Heroes/Knight/knight-idle-right.png",
-    "assets/Heroes/Knight/knight-idle-right.png",
-    "assets/Heroes/Knight/knight-idle-right.png",
-    "assets/Heroes/Knight/knight-idle-right.png",
+    "assets/Heroes/Rogue/Idle/Idle-Sheet.png",
+    "assets/Heroes/Wizzard/Idle/Idle-Sheet.png",
+    "assets/characters/pnj.png"
 };
 
 static char *PNJS_FILE[] = {

@@ -10,15 +10,19 @@
 #include "sprites.h"
 #include "tuto.h"
 
-static void set_rect_entity(entity_t *p)
+static void set_rect_entity(entity_t *player)
 {
-    p->rect = (sfIntRect){16, 32, 32, 32};
-    sfSprite_setTextureRect(p->display[EXPLO_STATE]->sprite,
-        p->rect);
-    p->display[EXPLO_STATE]->texture = sfTexture_createFromFile(
-        ENTITY_EXPLO_SPRITE_FILEPATH[p->orientation], NULL);
-    sfSprite_setTexture(p->display[EXPLO_STATE]->sprite,
-        p->display[EXPLO_STATE]->texture, sfTrue);
+    player->rect = (sfIntRect){16, 32, 32, 32};
+    sfSprite_setTextureRect(player->display[EXPLO_STATE]->sprite,
+        player->rect);
+    if (player->orientation == LEFT)
+        player->display[EXPLO_STATE]->texture = sfTexture_createFromFile(
+        ENTITY_EXPLO_SPRITE_FILEPATH[ID_RUN_LEFT + player->id], NULL);
+    if (player->orientation == RIGHT)
+        player->display[EXPLO_STATE]->texture = sfTexture_createFromFile(
+        ENTITY_EXPLO_SPRITE_FILEPATH[ID_RUN_RIGHT + player->id], NULL);   
+    sfSprite_setTexture(player->display[EXPLO_STATE]->sprite,
+        player->display[EXPLO_STATE]->texture, sfTrue);
 }
 
 static void actu_rect_dungeon(dungeon_t *dungeon, entity_t *entity, int i)
@@ -115,10 +119,16 @@ static void r_left(entity_t *p, display_t *display, dungeon_t *dungeon)
 
 static void move_key(entity_t *player, display_t *display, dungeon_t *dungeon)
 {
+    int id_image = 0;
+
     up_down(player, display, dungeon);
     r_left(player, display, dungeon);
-    player->display[EXPLO_STATE]->texture = sfTexture_createFromFile(
-        ENTITY_EXPLO_SPRITE_FILEPATH[IDLE_EXPLO + player->orientation], NULL);
+     if (player->orientation == LEFT)
+        player->display[EXPLO_STATE]->texture = sfTexture_createFromFile(
+        ENTITY_EXPLO_SPRITE_FILEPATH[ID_IDLE_LEFT + player->id], NULL);
+    if (player->orientation == RIGHT)
+        player->display[EXPLO_STATE]->texture = sfTexture_createFromFile(
+        ENTITY_EXPLO_SPRITE_FILEPATH[ID_IDLE_RIGHT + player->id], NULL); 
     sfSprite_setTexture(player->display[EXPLO_STATE]->sprite,
         player->display[EXPLO_STATE]->texture, sfTrue);
     player->rect = (sfIntRect){0, 0, 32, 32};
