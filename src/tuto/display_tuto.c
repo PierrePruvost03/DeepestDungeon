@@ -12,7 +12,7 @@
 void display_tuto(dungeon_t *dungeon, display_t *display, entity_t *player,
     sprite_t *popup)
 {
-    sfRenderWindow_drawSprite(display->window, dungeon->display->sprite, NULL);
+    display_map(dungeon->display, display);
     sfRenderWindow_drawSprite(display->window, popup->sprite, NULL);
     //dungeon->pnjs[0]->rect = display_entity(display->window,
       //  dungeon->pnjs[0]->clock,

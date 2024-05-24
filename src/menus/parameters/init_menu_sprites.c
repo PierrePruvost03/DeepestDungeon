@@ -18,6 +18,8 @@ static void init_sprites_params(sprite_t *sprites)
         sfSprite_setTextureRect(sprites[k].sprite, FIRST_RECT[k]);
         sfSprite_setOrigin(sprites[k].sprite, (sfVector2f){0, FIRST_RECT[k].height});
     }
+    for (int k = START_GAME; k <= QUIT_GAME; k++)
+        sfSprite_setTextureRect(sprites[k].sprite, FIRST_RECT[k]);
 }
 
 sprite_t *init_menu_sprites(void)
