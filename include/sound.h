@@ -17,6 +17,9 @@ enum sounds {
     ATK_1_WAV,
     ATK_2_WAV,
     BUFF_WAV,
+    DEBUFF_WAV,
+    HEAL_WAV,
+    MISS_WAV,
 };
 
 //Sounds paths
@@ -28,16 +31,22 @@ static const char *SOUND_PATH[] = {
     "assets/sound/combat/attack_1.wav",
     "assets/sound/combat/attack_2.wav",
     "assets/sound/combat/buff.wav",
+    "assets/sound/combat/debuff.wav",
+    "assets/sound/combat/heal.wav",
+    "assets/sound/combat/miss.wav",
 };
 
 static const double SOUND_VOLUME[] = {
-    10.0,
-    10.0,
-    10.0,
-    10.0,
-    10.0,
-    10.0,
-    10.0,
+    15.0,
+    15.0,
+    30.0,
+    30.0,
+    30.0,
+    30.0,
+    30.0,
+    30.0,
+    30.0,
+    30.0,
 };
 
 static const int NB_SOUNDS = sizeof(SOUND_PATH) / sizeof(char *);
