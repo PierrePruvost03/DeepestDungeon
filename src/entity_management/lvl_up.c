@@ -33,7 +33,7 @@ void level_up_entity(entity_t *entity, display_t *display,
             update_stat(entity, stat_to_upd);
         } else {
             stat_to_upd = arc4random() % (NB_STATS - 2);
-            stat_to_upd = chose_stat(display, entity, entity->name);
+            stat_to_upd = chose_stat(display, entity, entity);
             update_stat(entity, stat_to_upd);
         }
         lvl_gain -= 1;

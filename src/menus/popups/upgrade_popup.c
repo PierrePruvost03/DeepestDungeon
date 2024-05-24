@@ -5,11 +5,48 @@
 ** managing event
 */
 
+#include <stdio.h>
 #include "entity.h"
 #include "game.h"
 #include "sprites.h"
 
-static void display_popup(display_t *display, entity_t *player, sfText *text)
+static void display_text_hint(display_t *display, sfText *text,
+    int before, int buff)
+{
+    sfVector2i pos = sfMouse_getPosition((sfWindow *)display->window);
+    char str[256];
+
+    sfSprite_setPosition(display->tab[UPGRADE_HINT].sprite,
+        (sfVector2f){pos.x - 5, pos.y - 30});
+    sfRenderWindow_drawSprite(display->window,
+        display->tab[UPGRADE_HINT].sprite, NULL);
+    sfText_setColor(text, sfGreen);
+    sprintf(str, "%i --> %i", before, before + buff);
+    sfText_setString(text, str);
+    sfText_setPosition(text, (sfVector2f){pos.x, pos.y - 27});
+    sfRenderWindow_drawText(display->window, text, NULL);
+    sfText_setColor(text, sfBlack);
+}
+
+static void display_hint(display_t *display, entity_t *player, sfText *text,
+    entity_t *upgrading)
+{
+    sfVector2i pos = sfMouse_getPosition((sfWindow *)display->window);
+
+    if (is_in_hitbox(pos, BUT_ATTACK) == true)
+        return display_text_hint(display, text, upgrading->stats->ATK, UP_ATK);
+    if (is_in_hitbox(pos, BUT_HEALTH) == true)
+        return display_text_hint(display, text, upgrading->stats->HP, UP_HP);
+    if (is_in_hitbox(pos, BUT_SPEED) == true)
+        return display_text_hint(display, text, upgrading->stats->SPD, UP_SPD);
+    if (is_in_hitbox(pos, BUT_PRECISION) == true)
+        return display_text_hint(display, text, upgrading->stats->PRE, UP_PRE);
+    if (is_in_hitbox(pos, BUT_CRITIC) == true)
+        return display_text_hint(display, text, upgrading->stats->CRT, UP_CRT);
+}
+
+static void display_popup(display_t *display, entity_t *player, sfText *text,
+    entity_t *upgrading)
 {
     sfRenderWindow *window = display->window;
     sprite_t *sprites = display->tab;
@@ -18,9 +55,12 @@ static void display_popup(display_t *display, entity_t *player, sfText *text)
     sfRenderWindow_drawSprite(window, sprites[BACKGROUND].sprite, NULL);
     sfRenderWindow_drawSprite(window, sprites[COVER].sprite, NULL);
     sfRenderWindow_drawSprite(window, sprites[UP_POPUP].sprite, NULL);
+    sfText_setPosition(text, (sfVector2f){900, 425});
+    sfText_setString(text, upgrading->name);
     sfRenderWindow_drawText(window, text, NULL);
     for (int k = BUT_ATTACK; k <= BUT_CRITIC; k++)
         sfRenderWindow_drawSprite(window, sprites[k].sprite, NULL);
+    display_hint(display, player, text,  upgrading);
 }
 
 static void manage_button_hover(sfRenderWindow *window, sprite_t *sprites,
@@ -42,15 +82,15 @@ static int find_click(sfVector2i pos, sprite_t *sprites)
 {
     sfIntRect rect;
 
-    if (is_in_hitbox(pos, BUT_ATTACK) == 1)
+    if (is_in_hitbox(pos, BUT_ATTACK) == true)
         return ATK;
-    if (is_in_hitbox(pos, BUT_HEALTH) == 1)
+    if (is_in_hitbox(pos, BUT_HEALTH) == true)
         return HP;
-    if (is_in_hitbox(pos, BUT_SPEED) == 1)
+    if (is_in_hitbox(pos, BUT_SPEED) == true)
         return SPD;
-    if (is_in_hitbox(pos, BUT_PRECISION) == 1)
+    if (is_in_hitbox(pos, BUT_PRECISION) == true)
         return PRE;
-    if (is_in_hitbox(pos, BUT_CRITIC) == 1)
+    if (is_in_hitbox(pos, BUT_CRITIC) == true)
         return CRT;
     return -1;
 }
@@ -81,16 +121,16 @@ static char *manage_popup_events(display_t *display, int *run)
     }
 }
 
-int chose_stat(display_t *display, entity_t *player, char *member_name)
+int chose_stat(display_t *display, entity_t *player, entity_t *upgrading)
 {
     int res = -1;
     sfFont *font = sfFont_createFromFile(FONT);
     sfText *text = init_text(font, (sfVector2f){900, 425}, sfBlack, 25);
 
-    sfText_setString(text, member_name);
+    sfText_setString(text, upgrading->name);
     while (res == -1 && sfRenderWindow_isOpen(display->window)) {
         manage_popup_events(display, &res);
-        display_popup(display, player, text);
+        display_popup(display, player, text, upgrading);
         sfRenderWindow_display(display->window);
     }
     sfText_destroy(text);

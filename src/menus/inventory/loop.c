@@ -116,6 +116,7 @@ void inventory(display_t *display, entity_t *player)
 
     player->inventory[0] = 1;
     player->inventory[1] = 11;
+    chose_stat(display, player, player);
     while (sfRenderWindow_isOpen(display->window) && menu == true) {
         display_inventory(display, player, text, selection);
         sfRenderWindow_display(display->window);
