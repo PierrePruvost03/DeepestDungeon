@@ -87,7 +87,7 @@ enum bg_assets {
     WALL_BOTTOM_LEFT,
     WALL_BOTTOM_RIGHT,
     WALL_BOTTOM,
-    WALL,
+    WALL = 11,
     CHEST,
     MONSTER = 13,
     PNJ = 14,
