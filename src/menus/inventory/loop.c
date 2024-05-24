@@ -111,15 +111,11 @@ void inventory(display_t *display, entity_t *player)
     sfFont *font = sfFont_createFromFile(FONT);
     sfText *text = init_text(font, (sfVector2f){0, 0}, sfBlack, 25);
 
-    player->inventory[0] = 1;
-    player->inventory[1] = 11;
     while (sfRenderWindow_isOpen(display->window) && menu == true) {
         display_inventory(display, player, text, selection);
         sfRenderWindow_display(display->window);
         menu = manage_menu_events(display, player, selection);
     }
-    player->inventory[0] = -1;
-    player->inventory[1] = -1;
     sfText_destroy(text);
     sfFont_destroy(font);
 }
