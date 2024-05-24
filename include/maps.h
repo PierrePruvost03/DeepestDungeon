@@ -60,6 +60,13 @@ static char *MAPS_FILEPATH[] = {
     "files/tutos/map.txt"
 };
 
+static char *BOSS_FILEPATH[] = {
+    "assets/battle_maps/boss/boss_left.txt",
+    "assets/battle_maps/boss/boss_up.txt",
+    "assets/battle_maps/boss/boss_right.txt",
+    "assets/battle_maps/boss/boss_down.txt",
+};
+
 //Number of maps
 static const int NB_MAPS = sizeof(MAPS_FILEPATH) / sizeof(char *);
 
@@ -106,7 +113,6 @@ static char *BG_FILEPATH_ASSETS[] = {
 
 typedef struct maps_s {
     sfVector2i co_map;
-    int id_filepath;
     char **char_map;
 } maps_t;
 
@@ -121,6 +127,7 @@ typedef struct dungeon_s {
 
 //////////////// FUNCTION ////////////////
 
+char **get_boss_file(int map_enum);
 char **get_map_from_file(int map_enum);
 dungeon_t *setup_dungeon(entity_t *player);
 maps_t **setup_empty_links(void);
