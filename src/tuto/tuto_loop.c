@@ -11,6 +11,16 @@
 #include "entity.h"
 #include "combat.h"
 
+void destroy_tuto(entity_t *player, dungeon_t *dungeon, sprite_t *popup)
+{
+    destroy_entities(player);
+    sfTexture_destroy(popup->texture);
+    sfSprite_destroy(popup->sprite);
+    free(popup);
+    sfTexture_destroy(dungeon->display->texture);
+    sfSprite_destroy(dungeon->display->sprite);
+}
+
 void tuto_loop(display_t *display)
 {
     entity_t *player = setting_entity_from_file(FIRE_KNIGHT);
@@ -23,4 +33,5 @@ void tuto_loop(display_t *display)
         event_listener_tuto(display, player, dungeon, popup);
         display_tuto(dungeon, display, player, popup);
     }
+    destroy_tuto(player, dungeon, popup);
 }
