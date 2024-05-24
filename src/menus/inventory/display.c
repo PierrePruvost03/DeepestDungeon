@@ -144,7 +144,7 @@ void display_inventory(display_t *display, entity_t *player, sfText *text,
     sfRenderWindow_drawSprite(display->window,
         display->tab[INVENTORY].sprite, NULL);
     display_items(display->window, display->tab, player);
-    display_squad(display->window, display->tab, player, text);
+    display_squad(display, player, text, selection);
     display_selection(display, player, text, selection);
     sfRenderWindow_drawSprite(display->window,
         display->tab[CROSS].sprite, NULL);

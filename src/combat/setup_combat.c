@@ -32,10 +32,23 @@ sprite_t *set_background(void)
     return background;
 }
 
+static void set_item_stats_combat(entity_t *entity)
+{
+    if (entity->item != -1) {
+        entity->stats->ATK += ITEM_STATS[entity->item].ATK;
+        entity->stats->SPD += ITEM_STATS[entity->item].SPD;
+        entity->stats->PRO += ITEM_STATS[entity->item].PRO;
+        entity->stats->CRT += ITEM_STATS[entity->item].CRT;
+        entity->stats->HP += ITEM_STATS[entity->item].HP;
+        entity->stats->PRE += ITEM_STATS[entity->item].PRE;
+    }
+}
+
 static void set_field_player(combat_t *info, entity_t *player)
 {
     for (int i = 0; i < NB_ENTITY_SQUAD; ++i) {
         if (player->squad[i] != NULL) {
+            set_item_stats_combat(player->squad[i]);
             info->field[i] = player->squad[i];
             player->squad[i]->rect.left = arc4random() % COMBAT_ANIMATION
                 [info->field[i]->id][IDLE].nb_anim *

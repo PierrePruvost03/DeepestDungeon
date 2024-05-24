@@ -71,8 +71,8 @@ int drag_n_drop_item(display_t *display, entity_t *player, int *selection,
 int drag_n_drop_eq_item(display_t *display, entity_t *player, int *selection,
     int id);
 
-void display_squad(sfRenderWindow *window, sprite_t *sprites,
-    entity_t *player, sfText *text);
+void display_squad(display_t *display, entity_t *player, sfText *text,
+    int *selection);
 
 bool manage_item(display_t *display, entity_t *player,
     int *selection, sfVector2i pos);

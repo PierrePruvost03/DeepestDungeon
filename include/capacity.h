@@ -98,6 +98,65 @@ void kt_bleeder(combat_t *info, int self, int focus, cap_info_t *cap);
 void kt_slash(combat_t *info, int self, int focus, cap_info_t *cap);
 void kt_crow_eye(combat_t *info, int self, int focus, cap_info_t *cap);
 
+//////////////// SPRITES CAPACITIES ////////////////
+
+    #define NB_CAPA_BY_ENTITY 4
+
+static const sfVector2f CAPA_POS_COMBAT[] = {
+    {500, 880},
+    {600, 880},
+    {700, 880},
+    {800, 880},
+};
+
+static const char *CAPA_DISP_PATH[] = {
+    NULL,
+    "assets/combat/icons/Buffs/attack_boost.png",
+    "assets/combat/icons/Spells/summoning_spell.png",
+    "assets/combat/icons/Debuffs/blinded.png",
+    "assets/combat/icons/Buffs/swiftness.png",
+    "assets/combat/icons/Buffs/magic_amplification.png",
+    "assets/combat/icons/Spells/summoning_spell.png",
+    "assets/combat/icons/Spells/summoning_spell.png",
+    "assets/combat/icons/Spells/summoning_spell.png",
+    "assets/combat/icons/Spells/fire_spell_2.png",
+    "assets/combat/icons/Spells/fortify_spell.png",
+    "assets/combat/icons/Spells/fire_spell.png",
+    "assets/combat/icons/Buffs/glow.png",
+    "assets/combat/icons/Spells/fire_spell_2.png",
+    "assets/combat/icons/Spells/fire_spell.png",
+    "assets/combat/icons/Debuffs/slowed.png",
+    "assets/combat/icons/Buffs/lucky_boost.png",
+    "assets/combat/icons/Buffs/regeneration.png",
+    "assets/combat/icons/Spells/blinding_light_spell.png",
+    "assets/combat/icons/Buffs/glow.png",
+    "assets/combat/icons/Spells/lightning_spell.png",
+    "assets/combat/icons/Buffs/knockback_boost.png",
+    "assets/combat/icons/Buffs/critical_boost.png",
+    "assets/combat/icons/Buffs/negative_status_resistance.png",
+    "assets/combat/icons/Buffs/attack_speed_boost.png",
+    "assets/combat/icons/Buffs/knockback_resistance.png",
+    "assets/combat/icons/Spells/poison_dagger.png",
+    "assets/combat/icons/Spells/poison_dagger.png",
+    "assets/combat/icons/Buffs/attack_speed_boost.png",
+    "assets/combat/icons/Buffs/knockback_boost.png",
+    "assets/combat/icons/Buffs/attack_speed_boost.png",
+    "assets/combat/icons/Buffs/negative_status_resistance.png",
+    "assets/combat/icons/Spells/fortify_spell.png",
+    "assets/combat/icons/Buffs/critical_boost.png",
+    "assets/combat/icons/Debuffs/blinded.png",
+    "assets/combat/icons/Spells/fortify_spell.png",
+    "assets/combat/icons/Spells/summoning_spell.png",
+    "assets/combat/icons/Spells/summoning_spell.png",
+    "assets/combat/icons/Spells/summoning_spell.png",
+    "assets/combat/icons/Spells/summoning_spell.png",
+    "assets/combat/icons/Spells/summoning_spell.png",
+    "assets/combat/icons/Spells/summoning_spell.png",
+    "assets/combat/icons/Spells/summoning_spell.png",
+    "assets/combat/icons/Spells/summoning_spell.png",
+    "assets/combat/icons/Spells/summoning_spell.png",
+};
+
 //////////////// STRUCTURE ////////////////
 
 enum type_target {
@@ -173,7 +232,7 @@ static capa_t CAPACITY[] = {
     },
     {
         DEFINED,
-        {0, 0, 1, 1, 0, 0, 0, 0}, {0, 0, 0, 0, 1, 1, 1, 0},
+        {0, 0, 1, 1, 0, 0, 0, 0}, {0, 0, 0, 0, 1, 1, 0, 0},
         &kf_flame_blade
     },
     {

@@ -19,6 +19,7 @@ SRC	=	$(SRC_PATH)/game/launcher.c											\
 		$(SRC_PATH)/display/display_entities.c								\
 		$(SRC_PATH)/display/draw_map.c										\
 		$(SRC_PATH)/events/manage_events.c									\
+		$(SRC_PATH)/events/manage_player_moves.c							\
 		$(SRC_PATH)/map_generation/get_map_from_file.c 						\
 		$(SRC_PATH)/map_generation/setup_dungeon.c 							\
 		$(SRC_PATH)/map_generation/links_maps.c 							\
@@ -48,6 +49,7 @@ SRC	=	$(SRC_PATH)/game/launcher.c											\
 		$(SRC_PATH)/combat/displays/display_hp_bar.c 						\
 		$(SRC_PATH)/combat/displays/display_xp_combat.c 					\
 		$(SRC_PATH)/combat/displays/display_stats.c 						\
+		$(SRC_PATH)/combat/displays/display_capacities.c 					\
 		$(SRC_PATH)/combat/animation/combat_animation.c 					\
 		$(SRC_PATH)/combat/capacity/capa_interaction.c 						\
 		$(SRC_PATH)/combat/capacity/basics.c 								\
