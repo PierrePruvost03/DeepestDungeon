@@ -23,13 +23,15 @@
     #define END 1
 
 void tuto_loop(display_t *display);
+sprite_t *init_popup(void);
 dungeon_t *init_tuto(entity_t *player);
 void event_listener_tuto(display_t *display, entity_t *player,
-    dungeon_t *dungeon, pnj_t *pnj);
+    dungeon_t *dungeon, sprite_t *popup);
 void manage_pnj_tuto(dungeon_t *d, entity_t *p, display_t *display,
-    pnj_t *pnj);
+    sprite_t *popup);
 void manage_dialogue(pnj_t *pnj, display_t *display, entity_t *player);
-void display_tuto(dungeon_t *dungeon, display_t *display, entity_t *player);
+void display_tuto(dungeon_t *dungeon, display_t *display, entity_t *player,
+    sprite_t *popup);
 void display_dialogue(dungeon_t *dungeon, entity_t *player,
     display_t *display, pnj_t *pnj);
 void combat_loop_tuto(display_t *display, entity_t *player, int boss,

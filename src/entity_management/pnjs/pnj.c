@@ -103,6 +103,8 @@ void display_dialogue(dungeon_t *dungeon, entity_t *player,
 {
     sfRenderWindow_drawSprite(display->window, dungeon->display->sprite,
         NULL);
+    sfRenderWindow_drawSprite(display->window,
+        pnj->display[COMBAT_STATE]->sprite, NULL);
     player->rect = display_entity(display->window, player->clock,
         player->display[EXPLO_STATE], player->rect);
     sfRenderWindow_drawSprite(display->window, pnj->text->sprite->sprite,
@@ -117,6 +119,7 @@ static void dialogue(dungeon_t *d, entity_t *p, display_t *display)
     sfEvent e;
     pnj_t *pnj = find_pnj(d);
 
+    sfSprite_setPosition(pnj->display[COMBAT_STATE], (sfVector2f){200, 400});
     while (sfRenderWindow_isOpen(display->window) && pnj->is_talking == true &&
         pnj->status_quest != DONE) {
         manage_dialogue(pnj, display, p);

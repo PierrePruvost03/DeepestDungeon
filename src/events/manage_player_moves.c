@@ -37,16 +37,16 @@ void move_sprites_map(sprite_t *map, double x, double y)
 static void actu_rect_dungeon(dungeon_t *dungeon, entity_t *entity, int i)
 {
     if (entity->movement == RIGHT)
-        move_sprites_map(dungeon->display, -0.2, 0);
+        move_sprites_map(dungeon->display, -(MOVE_EXPLO_ANIM), 0);
     if (entity->movement == LEFT)
-        move_sprites_map(dungeon->display, 0.2, 0);
+        move_sprites_map(dungeon->display, (MOVE_EXPLO_ANIM), 0);
     if (entity->movement == UP)
-        move_sprites_map(dungeon->display, 0, 0.2);
+        move_sprites_map(dungeon->display, 0, (MOVE_EXPLO_ANIM));
     if (entity->movement == DOWN)
-        move_sprites_map(dungeon->display, 0, -0.2);
+        move_sprites_map(dungeon->display, 0, -(MOVE_EXPLO_ANIM));
 }
 
-static void move_rect(dungeon_t *dungeon, entity_t *entity, sfTime time,
+static double move_rect(dungeon_t *dungeon, entity_t *entity, sfTime time,
     int i)
 {
     if (time.microseconds > 99999) {
@@ -56,31 +56,34 @@ static void move_rect(dungeon_t *dungeon, entity_t *entity, sfTime time,
             entity->rect.left += 64;
         sfClock_restart(entity->clock);
         actu_rect_dungeon(dungeon, entity, i);
+        return MOVE_EXPLO_ANIM;
     }
+    return 0;
 }
 
-static void run_rect_sprite(entity_t *entity, display_t *display,
+static double run_rect_sprite(entity_t *entity, display_t *display,
     dungeon_t *dungeon)
 {
     sfClock *clock = sfClock_create();
     sfTime anim_time = sfClock_getElapsedTime(clock);
     sfTime time_player;
+    double index = 0;
 
     set_rect_entity(entity);
     for (size_t i = 0; anim_time.microseconds < 500000; i++) {
         anim_time = sfClock_getElapsedTime(clock);
         time_player = sfClock_getElapsedTime(entity->clock);
-        move_rect(dungeon, entity, time_player, i);
+        index += move_rect(dungeon, entity, time_player, i);
         sfSprite_setTextureRect(entity->display[EXPLO_STATE]->sprite,
             entity->rect);
-        sfRenderWindow_drawSprite(display->window, dungeon->display->sprite,
-            NULL);
+        display_map(dungeon->display, display);
         sfRenderWindow_drawSprite(display->window,
             entity->display[EXPLO_STATE]->sprite, NULL);
         sfRenderWindow_display(display->window);
         sfRenderWindow_clear(display->window, sfBlack);
     }
     sfClock_destroy(clock);
+    return index;
 }
 
 static sfBool can_move_here(char c)
@@ -90,52 +93,59 @@ static sfBool can_move_here(char c)
     return sfFalse;
 }
 
-static void up_down(entity_t *p, display_t *display, dungeon_t *dungeon)
+static void move_in_map(entity_t *p, display_t *display, dungeon_t *dungeon,
+    int side)
 {
-    maps_t map = ACTUAL_MAP;
+    double index = 0;
 
-    if (sfKeyboard_isKeyPressed(sfKeyZ)) {
-        if (p->pos[1] > 0 && can_move_here(map.char_map[p->pos[1] - 1][p->pos[0]]) == sfTrue) {
-            p->pos[1] -= 1;
-            p->movement = UP;
-            run_rect_sprite(p, display, dungeon);
-        }
+    if (side == UP) {
+        p->pos[1] -= 1;
+        p->movement = UP;
+        index = run_rect_sprite(p, display, dungeon);
+        move_sprites_map(dungeon->display, 0, 1 - index);
     }
-    if (sfKeyboard_isKeyPressed(sfKeyS)) {
-        if (p->pos[1] < 19 && can_move_here(map.char_map[p->pos[1] + 1][p->pos[0]]) == sfTrue) {
-            p->pos[1] += 1;
-            p->movement = DOWN;
-            run_rect_sprite(p, display, dungeon);
-        }
+    if (side == DOWN) {
+        p->pos[1] += 1;
+        p->movement = DOWN;
+        index = run_rect_sprite(p, display, dungeon);
+        move_sprites_map(dungeon->display, 0, -1 + index);
+    }
+    if (side == RIGHT) {
+        p->pos[0] -= 1;
+        p->orientation = LEFT;
+        p->movement = LEFT;
+        index = run_rect_sprite(p, display, dungeon);
+        move_sprites_map(dungeon->display, 1 - index, 0);
     }
 }
 
-static void r_left(entity_t *p, display_t *display, dungeon_t *dungeon)
+static void up_down_right_left(entity_t *p, display_t *display,
+    dungeon_t *dungeon)
 {
     maps_t map = ACTUAL_MAP;
 
-    if (sfKeyboard_isKeyPressed(sfKeyQ)) {
-        if (p->pos[0] > 0 && can_move_here(map.char_map[p->pos[1]][p->pos[0] - 1]) == sfTrue) {
-            p->pos[0] -= 1;
-            p->orientation = LEFT;
-            p->movement = LEFT;
-            run_rect_sprite(p, display, dungeon);
-        }
-    }
+    if (sfKeyboard_isKeyPressed(sfKeyZ))
+        if (p->pos[1] > 0 && can_move_here(map.char_map[p->pos[1] - 1][p->pos[0]]) == sfTrue)
+            move_in_map(p, display, dungeon, UP);
+    if (sfKeyboard_isKeyPressed(sfKeyS))
+        if (p->pos[1] < 19 && can_move_here(map.char_map[p->pos[1] + 1][p->pos[0]]) == sfTrue)
+            move_in_map(p, display, dungeon, DOWN);
+    if (sfKeyboard_isKeyPressed(sfKeyQ))
+        if (p->pos[0] > 0 && can_move_here(map.char_map[p->pos[1]][p->pos[0] - 1]) == sfTrue)
+            move_in_map(p, display, dungeon, LEFT);
     if (sfKeyboard_isKeyPressed(sfKeyD)) {
         if (p->pos[0] < 19 && can_move_here(map.char_map[p->pos[1]][p->pos[0] + 1]) == sfTrue) {
             p->pos[0] += 1;
             p->orientation = RIGHT;
             p->movement = RIGHT;
-            run_rect_sprite(p, display, dungeon);
+            move_sprites_map(dungeon->display, -1 + run_rect_sprite(p, display, dungeon), 0);
         }
     }
 }
 
 void move_key(entity_t *player, display_t *display, dungeon_t *dungeon)
 {
-    up_down(player, display, dungeon);
-    r_left(player, display, dungeon);
+    up_down_right_left(player, display, dungeon);
     if (player->orientation == LEFT)
         player->display[EXPLO_STATE]->texture = sfTexture_createFromFile(
             ENTITY_EXPLO_SPRITE_FILEPATH[ID_IDLE_LEFT + player->id], NULL);

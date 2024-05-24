@@ -10,12 +10,17 @@
 
 static void create_sprites_square(sprite_t *square, int asset, int x, int y)
 {
+    sfVector2f size;
+
     square->sprite = sfSprite_create();
     square->texture = sfTexture_createFromFile(BG_FILEPATH_ASSETS[asset],
         NULL);
     sfSprite_setTexture(square->sprite, square->texture, sfFalse);
     sfSprite_setPosition(square->sprite,
         (sfVector2f){x * MAP_SQUARE, y * MAP_SQUARE});
+    size.x = MAP_SQUARE / BG_SIZE_ASSETS[asset].x;
+    size.y = MAP_SQUARE / BG_SIZE_ASSETS[asset].y;
+    sfSprite_scale(square->sprite, size);
 }
 
 static sprite_t get_wall(int x, int y, char **map)
@@ -37,7 +42,7 @@ static sprite_t get_wall(int x, int y, char **map)
     if (y == 18 && (x > 1 && x < 18))
         create_sprites_square(&square, WALL_BOTTOM, x, y);
     if ((x == 1 && y == 18) || (x == 18 && y == 18))
-        create_sprites_square(&square, CHEST, x, y);
+        create_sprites_square(&square, EMPTY, x, y);
     return square;
 }
 
@@ -65,15 +70,15 @@ static sprite_t draw_bg_square(dungeon_t *dungeon, int bg_asset, int x, int y)
     if (bg_asset == WALL)
         square = get_wall(x, y, ACTUAL_MAP.char_map);
     else if (bg_asset == EMPTY)
-        create_sprites_square(&square, CHEST, x, y);
+        create_sprites_square(&square, EMPTY, x, y);
     else if (bg_asset == PNJ)
-        create_sprites_square(&square, CHEST, x, y);
+        create_sprites_square(&square, EMPTY, x, y);
     else if (bg_asset == FOUNTAIN)
-        create_sprites_square(&square, CHEST, x, y);
+        create_sprites_square(&square, EMPTY, x, y);
     else if (bg_asset == ROCK_GROUND_1)
         square = get_ground(x, y);
     else
-        create_sprites_square(&square, CHEST, x, y);
+        create_sprites_square(&square, EMPTY, x, y);
     return square;
 }
 

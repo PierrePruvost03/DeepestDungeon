@@ -14,7 +14,7 @@
 //////////////// STATICS MAP READ ////////////////
 
 //Map display utils
-    #define MAP_SQUARE 100
+    #define MAP_SQUARE 80
     #define MAP_VISIBLE_X 1920
     #define MAP_VISIBLE_Y 1080
 
@@ -28,6 +28,7 @@
     #define MAP_FLOOR ' '
     #define MAP_HEAL 'H'
     #define SIZE_MAP 20
+    #define MOVE_EXPLO_ANIM 0.2
 
 //Mapping inside the dungeon
     #define ACTUAL_MAP dungeon->maps[dungeon->co_map.y][dungeon->co_map.x]
@@ -94,7 +95,7 @@ enum bg_assets {
 };
 
 static char *BG_FILEPATH_ASSETS[] = {
-    "none",
+    "assets/battle_maps/background/empty.png",
     "assets/battle_maps/background/ground1.png",
     "assets/battle_maps/background/ground2.png",
     "assets/battle_maps/background/ground3.png",
@@ -108,6 +109,23 @@ static char *BG_FILEPATH_ASSETS[] = {
     "assets/battle_maps/background/wall.png",
     "assets/battle_maps/background/chest.png",
     "assets/battle_maps/background/monster.png"
+};
+
+static sfVector2f BG_SIZE_ASSETS[] = {
+    {50, 50},
+    {50, 50},
+    {50, 50},
+    {50, 50},
+    {50, 50},
+    {50, 50},
+    {50, 50},
+    {50, 50},
+    {50, 50},
+    {50, 50},
+    {50, 50},
+    {50, 50},
+    {50, 50},
+    {50, 50},
 };
 
 //////////////// STRUCTURE ////////////////
