@@ -7,6 +7,7 @@
 
 #include <stdbool.h>
 
+#include "tuto.h"
 #include "menus.h"
 #include "game.h"
 #include "entity.h"
