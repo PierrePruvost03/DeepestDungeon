@@ -10,6 +10,18 @@
 #include "entity.h"
 #include "tuto.h"
 
+sprite_t *init_popup(void)
+{
+    sprite_t *popup = malloc(sizeof(sprite_t));
+
+    popup->sprite = sfSprite_create();
+    popup->texture = sfTexture_createFromFile("assets/popup_tuto.png", NULL);
+    sfSprite_setTexture(popup->sprite, popup->texture, sfTrue);
+    sfSprite_setPosition(popup->sprite, (sfVector2f){100, 100});
+    sfSprite_setScale(popup->sprite, (sfVector2f){0.8, 0.8});
+    return popup;
+}
+
 dungeon_t *init_tuto(entity_t *player)
 {
     dungeon_t *dungeon = setup_dungeon(player);
