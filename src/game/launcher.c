@@ -56,6 +56,8 @@ int game_launcher(void)
     sfRenderWindow_setFramerateLimit(window, FPS);
     display_loading(window);
     display = setup_display(window);
+    play_sound(display->sounds[BG_MUSIC_WAV]);
+    sfMusic_setLoop(display->sounds[BG_MUSIC_WAV], sfTrue);
     status = lobby_loop(display);
     destroy_game(display);
     return status;
