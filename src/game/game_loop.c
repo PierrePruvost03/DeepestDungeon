@@ -13,13 +13,15 @@
 int game(display_t *display, entity_t *player)
 {
     dungeon_t *dungeon = setup_dungeon(player);
+    int run_game = true;
 
     get_sprite_map(dungeon, player);
     if (!display->window || dungeon == NULL)
         return 84;
-    while (sfRenderWindow_isOpen(display->window)) {
-        event_listener(display, player, dungeon);
-        main_display(dungeon, player, display);
+    while (sfRenderWindow_isOpen(display->window) && run_game == true) {
+        event_listener(display, player, dungeon, &run_game);
+        if (run_game == true)
+            main_display(dungeon, player, display);
     }
     sfMusic_stop(display->sounds[BG_MUSIC_WAV]);
     sfMusic_stop(display->sounds[COMBAT_MUSIC_WAV]);

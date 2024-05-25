@@ -23,12 +23,17 @@ static void display_menu(sfRenderWindow *window, sprite_t *sprites)
     sfRenderWindow_display(window);
 }
 
-static int manage_menu_click(display_t *display, sprite_t *sprites)
+static int manage_menu_click(display_t *display, sprite_t *sprites,
+    int *run_game)
 {
     sfVector2i pos = sfMouse_getPosition((sfWindow *)display->window);
 
     if (is_in_hitbox_menu(pos, BACK) == true)
         return false;
+    if (is_in_hitbox_menu(pos, MAIN_MENU) == true) {
+        *run_game = false;
+        return false;
+    }
     if (is_in_hitbox_menu(pos, OPTIONS) == true);
     if (is_in_hitbox_menu(pos, HELP) == true)
         help_popup(display, sprites);
@@ -74,7 +79,7 @@ static void manage_options_hover(display_t *display, sprite_t *sprites,
 }
 
 static int manage_menu_events(display_t *display, sprite_t *sprites,
-    int *hover)
+    int *hover, int *run_game)
 {
     sfEvent event;
     int menu = true;
@@ -87,22 +92,23 @@ static int manage_menu_events(display_t *display, sprite_t *sprites,
             sfKeyboard_isKeyPressed(sfKeyEscape) == true)
             return false;
         if (event.type == sfEvtMouseButtonPressed)
-            menu = manage_menu_click(display, sprites);
+            menu = manage_menu_click(display, sprites, run_game);
         if (menu == false)
             return menu;
     }
     return menu;
 }
 
-void parameters(display_t *display)
+void parameters(display_t *display, int *run_game)
 {
     int menu = true;
     sprite_t *sprites = init_menu_sprites();
     int hover = OUT;
 
+    play_sound(display->sounds[CLICK_WAV]);
     while (sfRenderWindow_isOpen(display->window) && menu == true) {
         display_menu(display->window, sprites);
-        menu = manage_menu_events(display, sprites, &hover);
+        menu = manage_menu_events(display, sprites, &hover, run_game);
     }
     destroy_sprites(sprites, NB_MENU_IMG);
 }

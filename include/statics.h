@@ -8,14 +8,17 @@
 #ifndef STATICS_H_
     #define STATICS_H_
 
+    #define RUN_GAME 1
+    #define STOP_GAME 0
+
 //FPS
-static const int FPS = 60;
+    #define FPS 60
 
 //Window size when default
 static const double WIN_SIZE[] = {1920, 1080};
 
 //Log file name
-static const char LOG_FILE[] = "rpg.log";
+    #define LOG_FILE "rpg.log"
 
 //Dungeon number of maps
     #define NB_MAPS_LEVEL 8

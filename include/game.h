@@ -43,12 +43,13 @@ void main_display(dungeon_t *dungeon, entity_t *player, display_t *display);
 
 //events
 void move_key(entity_t *player, display_t *display, dungeon_t *dungeon);
-void event_listener(display_t *display, entity_t *entity, dungeon_t *dungeon);
+void event_listener(display_t *display, entity_t *entity, dungeon_t *dungeon,
+    int *run_game);
 void manage_heal(dungeon_t *dungeon, entity_t *player, display_t *display);
 void manage_chest(dungeon_t *dungeon, entity_t *player, display_t *display);
 
 //menus
-void parameters(display_t *display);
+void parameters(display_t *display, int *run_game);
 void inventory(display_t *display, entity_t *player);
 void display_inventory(display_t *display, entity_t *player, sfText *text,
     int *selection);

@@ -26,6 +26,8 @@ static void init_sprites_params(sprite_t *sprites)
     sfSprite_setTextureRect(sprites[HELP].sprite, FIRST_RECT[HELP]);
     sfSprite_setTextureRect(sprites[OPTIONS].sprite, FIRST_RECT[OPTIONS]);
     sfSprite_setTextureRect(sprites[BACK].sprite, FIRST_RECT[BACK]);
+    sfSprite_setTextureRect(sprites[BACK].sprite, FIRST_RECT[BACK]);
+    sfSprite_setTextureRect(sprites[MAIN_MENU].sprite, FIRST_RECT[MAIN_MENU]);
     sfSprite_setTextureRect(sprites[RED_CROSS].sprite, FIRST_RECT[RED_CROSS]);
 }
 

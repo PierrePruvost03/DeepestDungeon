@@ -47,18 +47,13 @@ int is_in_hitbox_menu(sfVector2i pos, int index)
     return false;
 }
 
-static int destroy_player(entity_t *player)
-{
-    free(player);
-}
-
 static int launch_game(display_t *display, sprite_t *sprites)
 {
     int hero = 0;
     entity_t *player = {0};
 
     play_sound(display->sounds[START_WAV]);
-    tuto_loop(display);
+//    tuto_loop(display);
     hero = hero_selection(display, sprites);
     play_sound(display->sounds[START_WAV]);
     if (hero == -1)
@@ -66,7 +61,7 @@ static int launch_game(display_t *display, sprite_t *sprites)
     player = setting_entity_from_file(hero);
     logs(SUCCESS, "Game entities launched");
     game(display, player);
-    destroy_player(player);
+    destroy_entities(player);
     return true;
 }
 

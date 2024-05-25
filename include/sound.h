@@ -39,7 +39,7 @@ static const char *SOUND_PATH[] = {
     "assets/sound/combat/miss.wav",
     "assets/sound/menus/hover.wav",
     "assets/sound/menus/start.wav",
-    "assets/sound/menus/click.wav"
+    "assets/sound/menus/click.wav",
 };
 
 static const double SOUND_VOLUME[] = {
@@ -55,7 +55,7 @@ static const double SOUND_VOLUME[] = {
     30.0,
     15.0,
     15.0,
-    15.0
+    15.0,
 };
 
 static const int NB_SOUNDS = sizeof(SOUND_PATH) / sizeof(char *);

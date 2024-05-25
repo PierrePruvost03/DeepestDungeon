@@ -9,13 +9,13 @@
 #include "combat.h"
 #include "sprites.h"
 
-static void manage_keyboard_click(display_t *display,
-    entity_t *player, dungeon_t *dungeon)
+static void manage_keyboard_click(display_t *display, entity_t *player,
+    dungeon_t *dungeon, int *run_game)
 {
     maps_t map = ACTUAL_MAP;
 
     if (sfKeyboard_isKeyPressed(sfKeyEscape))
-        parameters(display);
+        parameters(display, run_game);
     if (sfKeyboard_isKeyPressed(sfKeyTab)) {
         usleep(100000);
         inventory(display, player);
@@ -33,7 +33,8 @@ static void manage_mouse_click(display_t *display)
     sfVector2i pos = sfMouse_getPositionRenderWindow(display->window);
 }
 
-void event_listener(display_t *display, entity_t *player, dungeon_t *dungeon)
+void event_listener(display_t *display, entity_t *player, dungeon_t *dungeon,
+    int *run_game)
 {
     sfEvent event;
 
@@ -43,7 +44,7 @@ void event_listener(display_t *display, entity_t *player, dungeon_t *dungeon)
         if (event.type == sfEvtMouseButtonPressed)
             manage_mouse_click(display);
         if (event.type == sfEvtKeyPressed) {
-            manage_keyboard_click(display, player, dungeon);
+            manage_keyboard_click(display, player, dungeon, run_game);
             manage_pnj(dungeon, player, display);
             manage_heal(dungeon, player, display);
             manage_chest(dungeon, player, display);
