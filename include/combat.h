@@ -4,10 +4,11 @@
 ** File description:
 ** combat.h
 */
-#include "game.h"
 
 #ifndef COMBAT_H_
     #define COMBAT_H_
+    #include "game.h"
+    #include "items.h"
 
 //////////////// STATICS ////////////////
 
