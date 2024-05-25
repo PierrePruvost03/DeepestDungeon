@@ -30,7 +30,7 @@ static int manage_menu_click(display_t *display, sprite_t *sprites)
         return false;
     if (is_in_hitbox_menu(pos, OPTIONS) == true);
     if (is_in_hitbox_menu(pos, HELP) == true)
-        help_popup(display);
+        help_popup(display, sprites);
     return true;
 }
 

@@ -50,13 +50,13 @@ static int destroy_player(entity_t *player)
     free(player);
 }
 
-static int launch_game(display_t *display)
+static int launch_game(display_t *display, sprite_t *sprites)
 {
     int hero = 0;
     entity_t *player = {0};
 
     tuto_loop(display);
-    hero = hero_selection(display);
+    hero = hero_selection(display, sprites);
     if (hero == -1)
         return false;
     player = setting_entity_from_file(hero);
@@ -73,7 +73,7 @@ static int manage_menu_click(display_t *display, sprite_t *sprites)
     if (is_in_hitbox_menu(pos, QUIT_GAME) == true)
         return false;
     if (is_in_hitbox_menu(pos, START_GAME) == true)
-        return launch_game(display);
+        return launch_game(display, sprites);
     if (is_in_hitbox_menu(pos, LOAD_SAVE) == true)
         return set_save_from_file(display);
     return true;

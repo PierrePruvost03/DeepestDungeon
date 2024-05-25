@@ -77,9 +77,8 @@ static int manage_menu_events(sfRenderWindow *window, sprite_t *sprites)
     return res;
 }
 
-int hero_selection(display_t *display)
+int hero_selection(display_t *display, sprite_t *sprites)
 {
-    sprite_t *sprites = init_menu_sprites();
     sfClock *clock;
     int res = -1;
 
@@ -87,6 +86,5 @@ int hero_selection(display_t *display)
         res = manage_menu_events(display->window, sprites);
         display_menu(display->window, sprites);
     }
-    destroy_sprites(sprites, NB_MENU_IMG);
     return res;
 }

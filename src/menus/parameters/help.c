@@ -70,14 +70,12 @@ static int manage_menu_events(display_t *display, sprite_t *sprites)
     return menu;
 }
 
-void help_popup(display_t *display)
+void help_popup(display_t *display, sprite_t *sprites)
 {
     int menu = true;
-    sprite_t *sprites = init_menu_sprites();
 
     while (sfRenderWindow_isOpen(display->window) && menu == true) {
         display_menu(display->window, sprites);
         menu = manage_menu_events(display, sprites);
     }
-    destroy_sprites(sprites, NB_MENU_IMG);
 }
