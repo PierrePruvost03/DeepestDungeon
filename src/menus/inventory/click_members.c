@@ -77,7 +77,7 @@ bool manage_eq_item_hover(display_t *display, entity_t *player,
 
     for (int k = 0; k < NB_ENTITY_SQUAD; k++) {
         if (player->squad[k] != NULL && player->squad[k]->item != -1 &&
-            is_on_eq_item(pos, k) == true)
+            player->squad[k]->item == id && is_on_eq_item(pos, k) == true)
             return true;
     }
     return false;
