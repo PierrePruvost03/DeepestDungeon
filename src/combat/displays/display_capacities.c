@@ -48,7 +48,7 @@ static void display_focus(display_t *display, combat_t *info, int i)
                 (sfVector2f){920 + (35 * i) + 35 * 5, 910});
             sfRenderWindow_drawSprite(display->window,
                 display->tab[CANT_FOCUS].sprite, NULL);
-        } 
+        }
     }
 }
 
@@ -66,7 +66,7 @@ static void display_range(display_t *display, combat_t *info, int i)
                 (sfVector2f){920 + (35 * i), 910});
             sfRenderWindow_drawSprite(display->window,
                 display->tab[CANT_RANGE].sprite, NULL);
-        } 
+        }
     }
 }
 
