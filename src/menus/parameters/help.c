@@ -24,39 +24,46 @@ static int manage_menu_click(display_t *display, sprite_t *sprites)
 {
     sfVector2i pos = sfMouse_getPosition((sfWindow *)display->window);
 
-    if (is_in_hitbox_menu(pos, RED_CROSS) == true)
+    if (is_in_hitbox_menu(pos, RED_CROSS) == true) {
+        play_sound(display->sounds[CLICK_WAV]);
         return false;
+    }
     return true;
 }
 
-static void manage_button_hover(sfRenderWindow *window, sprite_t *sprites,
-    int k, sfVector2i pos)
+static int manage_button_hover(display_t *display, sprite_t *sprites,
+    int k, int *hover)
 {
     sfIntRect rect;
+    sfVector2i pos = sfMouse_getPosition((sfWindow *)display->window);
 
     if (is_in_hitbox_menu(pos, k) == 1) {
+        if (*hover == OUT)
+            play_sound(display->sounds[DROP_WAV]);
         rect = get_rect_menu(k, 1);
         sfSprite_setTextureRect(sprites[k].sprite, rect);
+        return IN;
     } else {
         rect = get_rect_menu(k, 0);
         sfSprite_setTextureRect(sprites[k].sprite, rect);
+        return OUT;
     }
 }
 
-static void manage_options_hover(sfRenderWindow *window, sprite_t *sprites)
+static void manage_options_hover(display_t *display, sprite_t *sprites,
+    int *hover)
 {
-    sfVector2i pos = sfMouse_getPosition((sfWindow *)window);
-
-    manage_button_hover(window, sprites, RED_CROSS, pos);
+    *hover = manage_button_hover(display, sprites, RED_CROSS, hover);
 }
 
-static int manage_menu_events(display_t *display, sprite_t *sprites)
+static int manage_menu_events(display_t *display, sprite_t *sprites,
+    int *hover)
 {
     sfEvent event;
     int menu = true;
 
     while (sfRenderWindow_pollEvent(display->window, &event)) {
-        manage_options_hover(display->window, sprites);
+        manage_options_hover(display, sprites, hover);
         if (event.type == sfEvtClosed)
             sfRenderWindow_close(display->window);
         if (event.type == sfEvtKeyPressed &&
@@ -73,9 +80,11 @@ static int manage_menu_events(display_t *display, sprite_t *sprites)
 void help_popup(display_t *display, sprite_t *sprites)
 {
     int menu = true;
+    int hover = OUT;
 
+    play_sound(display->sounds[CLICK_WAV]);
     while (sfRenderWindow_isOpen(display->window) && menu == true) {
+        menu = manage_menu_events(display, sprites, &hover);
         display_menu(display->window, sprites);
-        menu = manage_menu_events(display, sprites);
     }
 }

@@ -21,6 +21,8 @@ enum sounds {
     HEAL_WAV,
     MISS_WAV,
     DROP_WAV,
+    START_WAV,
+    CLICK_WAV
 };
 
 //Sounds paths
@@ -35,7 +37,9 @@ static const char *SOUND_PATH[] = {
     "assets/sound/combat/debuff.wav",
     "assets/sound/combat/heal.wav",
     "assets/sound/combat/miss.wav",
-    "assets/sound/drop.wav"
+    "assets/sound/menus/hover.wav",
+    "assets/sound/menus/start.wav",
+    "assets/sound/menus/click.wav"
 };
 
 static const double SOUND_VOLUME[] = {
@@ -50,6 +54,8 @@ static const double SOUND_VOLUME[] = {
     30.0,
     30.0,
     15.0,
+    15.0,
+    15.0
 };
 
 static const int NB_SOUNDS = sizeof(SOUND_PATH) / sizeof(char *);

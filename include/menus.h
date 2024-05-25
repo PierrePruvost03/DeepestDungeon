@@ -9,6 +9,7 @@
     #define MENUS_H_
     #include <SFML/Graphics.h>
 
+    #define UNSELECTED -1
     #define OUT 0
     #define IN 1
 

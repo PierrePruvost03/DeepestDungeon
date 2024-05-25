@@ -57,8 +57,10 @@ static int launch_game(display_t *display, sprite_t *sprites)
     int hero = 0;
     entity_t *player = {0};
 
+    play_sound(display->sounds[START_WAV]);
     tuto_loop(display);
     hero = hero_selection(display, sprites);
+    play_sound(display->sounds[START_WAV]);
     if (hero == -1)
         return false;
     player = setting_entity_from_file(hero);
@@ -72,12 +74,19 @@ static int manage_menu_click(display_t *display, sprite_t *sprites)
 {
     sfVector2i pos = sfMouse_getPosition((sfWindow *)display->window);
 
-    if (is_in_hitbox_menu(pos, QUIT_GAME) == true)
+    if (is_in_hitbox_menu(pos, QUIT_GAME) == true) {
+        play_sound(display->sounds[CLICK_WAV]);
+        usleep(100000);
         return false;
+    }
     if (is_in_hitbox_menu(pos, START_GAME) == true)
         return launch_game(display, sprites);
-    if (is_in_hitbox_menu(pos, LOAD_SAVE) == true)
+    if (is_in_hitbox_menu(pos, LOAD_SAVE) == true) {
+        play_sound(display->sounds[CLICK_WAV]);
         return set_save_from_file(display);
+    }
+    if (is_in_hitbox_menu(pos, HELP) == true)
+        help_popup(display, sprites);
     return true;
 }
 
