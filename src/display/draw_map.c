@@ -85,7 +85,7 @@ static sprite_t get_door(int x, int y)
         return create_sprites_square(DOOR_BOT, x, y);
 }
 
-static sprite_t get_ground(int map_x, int map_y)
+sprite_t get_ground(int map_x, int map_y)
 {
     int rand = 0;
 

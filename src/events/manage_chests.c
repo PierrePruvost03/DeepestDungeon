@@ -20,7 +20,7 @@ sfBool next_to_chest(dungeon_t *dungeon, entity_t *player, int x, int y)
         player->pos[1] + y >= 0 && player->pos[1] + y <= 19) {
         if (ACTUAL_MAP.char_map[player->pos[1] + y][player->pos[0] + x]
             == MAP_CHEST) {
-            ACTUAL_MAP.char_map[player->pos[1] + y][player->pos[0] + x] = ' ';
+            ACTUAL_MAP.char_map[player->pos[1] + y][player->pos[0] + x] = EMPTY;
             return sfTrue;
         }
     }
