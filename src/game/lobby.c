@@ -78,35 +78,50 @@ static int manage_menu_click(display_t *display, sprite_t *sprites)
 }
 
 static void manage_button_hover(sfRenderWindow *window, sprite_t *sprites,
-    int k, sfVector2i pos)
+    int k, int *hover)
 {
+    sfVector2i pos = sfMouse_getPosition((sfWindow *)window);    
     sfIntRect rect;
 
-    if (is_in_hitbox_menu(pos, k) == 1) {
+    if (is_in_hitbox_menu(pos, k) == true) {
+        hover[0] = hover[1];
+        hover[1] = IN;
         rect = get_rect_menu(k, 1);
         sfSprite_setTextureRect(sprites[k].sprite, rect);
     } else {
+        hover[0] = hover[1];
+        hover[1] = OUT;
         rect = get_rect_menu(k, 0);
         sfSprite_setTextureRect(sprites[k].sprite, rect);
     }
 }
 
-static void manage_options_hover(sfRenderWindow *window, sprite_t *sprites)
+static void manage_options_hover(sfRenderWindow *window, sprite_t *sprites,
+    int *hover)
 {
     sfVector2i pos = sfMouse_getPosition((sfWindow *)window);
 
-    manage_button_hover(window, sprites, START_GAME, pos);
-    manage_button_hover(window, sprites, QUIT_GAME, pos);
-    manage_button_hover(window, sprites, LOAD_SAVE, pos);
+    manage_button_hover(window, sprites, START_GAME, hover);
+    manage_button_hover(window, sprites, QUIT_GAME, hover);
+    manage_button_hover(window, sprites, LOAD_SAVE, hover);
 }
 
-static int manage_menu_events(display_t *display, sprite_t *sprites)
+static void manage_sound_hover(display_t *display, int *hover)
+{
+    if (hover[0] == OUT && hover[1] == IN)
+        play_sound(display->sounds[WRONG_WAV]);
+    else
+        sfMusic_pause(display->sounds[WRONG_WAV]);
+}
+
+static int manage_menu_events(display_t *display, sprite_t *sprites, int *hover)
 {
     sfEvent event;
     int menu = true;
 
     while (sfRenderWindow_pollEvent(display->window, &event)) {
-        manage_options_hover(display->window, sprites);
+        manage_options_hover(display->window, sprites, hover);
+        manage_sound_hover(display, hover);
         if (event.type == sfEvtClosed)
             sfRenderWindow_close(display->window);
         if (event.type == sfEvtMouseButtonPressed)
@@ -121,10 +136,11 @@ int lobby_loop(display_t *display)
 {
     int menu = true;
     sprite_t *sprites = init_menu_sprites();
+    int hover[2] = {OUT, OUT};
 
     while (sfRenderWindow_isOpen(display->window) && menu == true) {
         display_menu(display->window, sprites);
-        menu = manage_menu_events(display, sprites);
+        menu = manage_menu_events(display, sprites, hover);
     }
     destroy_sprites(sprites, NB_MENU_IMG);
     return 0;
