@@ -22,6 +22,9 @@ enum menus_sprites {
     IDLE_FIRE_KNIGHT = 2,
     IDLE_WIZARD_WANDERER = 3,
     IDLE_NINJA_PEASANT = 4,
+    START_GAME = 5,
+    QUIT_GAME = 6,
+    LOBBY_BCKG = 7,
 };
 
 //Images paths
@@ -30,15 +33,10 @@ static const char *MENU_IMG_PATH[] = {
     "assets/menus/heroes/select.png",
     "assets/characters/combat_sprites/fire_knight/Idle.png",
     "assets/characters/combat_sprites/wizard_wanderer/Idle.png",
-    "assets/characters/combat_sprites/ninja_peasant/Idle.png"
-};
-
-static const int NB_FRAMES[] = {
-    0,
-    0,
-    8,
-    8,
-    6
+    "assets/characters/combat_sprites/ninja_peasant/Idle.png",
+    "assets/menus/lobby/play.png",
+    "assets/menus/lobby/quit.png",
+    "assets/menus/lobby/background.png"
 };
 
 static const int NB_MENU_IMG = sizeof(MENU_IMG_PATH) / sizeof(char *);
@@ -48,7 +46,10 @@ static const sfIntRect FIRST_RECT[] = {
     {0},
     {0, 0, 96, 96},
     {0, 0, 128, 128},
-    {0, 0, 96, 96}
+    {0, 0, 96, 96},
+    {0},
+    {0, 0, 540, 111},
+    {0, 0, 443, 96}
 };
 
 //Image real size
@@ -58,7 +59,10 @@ static const sfVector2f MENU_IMG_SIZE[] = {
     {392, 62},
     {768, 96},
     {1024, 128},
-    {576, 96}
+    {576, 96},
+    {540, 111},
+    {443, 96},
+    {1920, 1080}
 };
 
 //Image desired size
@@ -68,7 +72,10 @@ static const sfVector2f MENU_IMG_RESIZE[] = {
     {392, 62},
     {768 * 4, 96 * 4},
     {1024 * 4, 128 * 4},
-    {576 * 4, 96 * 4}
+    {576 * 4, 96 * 4},
+    {540, 111},
+    {443, 96},
+    {1920, 1080}
 };
 
 //sprite position
@@ -77,7 +84,10 @@ static const sfVector2f MENU_IMG_POSITION[] = {
     {-1000, -1000},
     {130, 750},
     {730, 750},
-    {1410, 750}
+    {1410, 750},
+    {690, 564},
+    {738, 701},
+    {0, 0}
 };
 
 #endif

@@ -28,7 +28,7 @@ void display_loading(sfRenderWindow *window)
     sfTexture_destroy(t);
 }
 
-static void destroy_game(display_t *display, entity_t *player)
+static void destroy_game(display_t *display)
 {
     logs(INFO, "Destroying game entities...");
     logs(INFO, "Starting sprites destruction...");
@@ -38,8 +38,6 @@ static void destroy_game(display_t *display, entity_t *player)
     logs(INFO, "Destroying game window...");
     sfRenderWindow_destroy(display->window);
     logs(SUCCESS, "Game window destroyed");
-    logs(INFO, "Destroying player entity...");
-    free(player);
     logs(SUCCESS, "Player entity destroyed");
     logs(SUCCESS, "All game entities destroyed");
 }
@@ -60,13 +58,7 @@ int game_launcher(void)
     sfRenderWindow_setFramerateLimit(window, FPS);
     display_loading(window);
     display = setup_display(window);
-    tuto_loop(display);
-    hero = hero_selection(display);
-    if (hero == -1)
-        return status;
-    player = setting_entity_from_file(hero);
-    logs(SUCCESS, "Game entities launched");
-    status = game(display, player);
-    destroy_game(display, player);
+    status = lobby_loop(display);
+    destroy_game(display);
     return status;
 }

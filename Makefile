@@ -80,6 +80,7 @@ SRC	=	$(SRC_PATH)/game/launcher.c											\
 		$(SRC_PATH)/menus/inventory/display_squad.c							\
 		$(SRC_PATH)/menus/parameters/hero_selection.c						\
 		$(SRC_PATH)/menus/parameters/init_menu_sprites.c					\
+		$(SRC_PATH)/game/lobby.c											\
 		$(SRC_PATH)/sprites/get_rect.c										\
 		$(SRC_PATH)/sound/manage_struct.c 									\
 		$(SRC_PATH)/utils.c													\
