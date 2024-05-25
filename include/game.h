@@ -31,6 +31,7 @@ int game_launcher(void);
 
 //display
 sprite_t draw_square(dungeon_t *dungeon, char **map, int x, int y);
+void display_map(sprite_t *map, display_t *display);
 void get_sprite_map(dungeon_t *dungeon, entity_t *player);
 void change_map(dungeon_t *dungeon, entity_t *player);
 void main_display(dungeon_t *dungeon, entity_t *player, display_t *display);

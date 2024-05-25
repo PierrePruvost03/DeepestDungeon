@@ -42,7 +42,7 @@ static sprite_t get_wall(int x, int y, char **map)
     if (y == 18 && (x > 1 && x < 18))
         create_sprites_square(&square, WALL_BOTTOM, x, y);
     if ((x == 1 && y == 18) || (x == 18 && y == 18))
-        create_sprites_square(&square, CHEST, x, y);
+        create_sprites_square(&square, EMPTY, x, y);
     return square;
 }
 
