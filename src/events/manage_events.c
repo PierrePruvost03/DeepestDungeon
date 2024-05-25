@@ -21,7 +21,6 @@ static void manage_keyboard_click(display_t *display,
         inventory(display, player);
     }
     move_key(player, display, dungeon);
-    move_sprites_map(dungeon->display, player->pos[0], player->pos[1]);
     if (is_combat_start(dungeon, player) == sfTrue) {
         sfMusic_pause(display->sounds[BG_MUSIC_WAV]);
         combat_loop(display, player, NO_BOSS);

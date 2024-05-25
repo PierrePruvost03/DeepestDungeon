@@ -18,7 +18,9 @@ void set_entity_sprite_explo(entity_t *entity, int entity_enum)
     sfSprite_setTexture(entity->display[EXPLO_STATE]->sprite,
         entity->display[EXPLO_STATE]->texture, sfTrue);
     sfSprite_setPosition(entity->display[EXPLO_STATE]->sprite, (sfVector2f){
-        MAP_VISIBLE_X / 2, MAP_VISIBLE_Y / 2});
+        MAP_SQUARE * ((MAP_VISIBLE_X / 2) / MAP_SQUARE - entity->pos[0])
+        + entity->pos[0] * MAP_SQUARE, MAP_SQUARE * ((MAP_VISIBLE_Y / 2) / MAP_SQUARE
+        - entity->pos[1]) + entity->pos[1] * MAP_SQUARE});
     sfSprite_setTextureRect(entity->display[EXPLO_STATE]->sprite,
         entity->rect);
     sfSprite_setScale(entity->display[EXPLO_STATE]->sprite,

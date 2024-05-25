@@ -14,7 +14,7 @@
 //////////////// STATICS MAP READ ////////////////
 
 //Map display utils
-    #define MAP_SQUARE 50
+    #define MAP_SQUARE 100
     #define MAP_VISIBLE_X 1920
     #define MAP_VISIBLE_Y 1080
 
@@ -126,6 +126,6 @@ dungeon_t *setup_dungeon(entity_t *player);
 maps_t **setup_empty_links(void);
 int setup_links_map(maps_t **maps);
 void get_sprite_map(dungeon_t *dungeon, entity_t *player);
-void move_sprites_map(sprite_t *map, int x, int y);
+void move_sprites_map(sprite_t *map, double x, double y);
 
 #endif

@@ -23,7 +23,7 @@ static void set_rect_entity(entity_t *player)
         player->display[EXPLO_STATE]->texture, sfTrue);
 }
 
-void move_sprites_map(sprite_t *map, int x, int y)
+void move_sprites_map(sprite_t *map, double x, double y)
 {
     sfVector2f pos;
 
@@ -37,13 +37,13 @@ void move_sprites_map(sprite_t *map, int x, int y)
 static void actu_rect_dungeon(dungeon_t *dungeon, entity_t *entity, int i)
 {
     if (entity->movement == RIGHT)
-        move_sprites_map(dungeon->display, -1, 0);
+        move_sprites_map(dungeon->display, -0.2, 0);
     if (entity->movement == LEFT)
-        move_sprites_map(dungeon->display, 1, 0);
+        move_sprites_map(dungeon->display, 0.2, 0);
     if (entity->movement == UP)
-        move_sprites_map(dungeon->display, 0, 1);
+        move_sprites_map(dungeon->display, 0, 0.2);
     if (entity->movement == DOWN)
-        move_sprites_map(dungeon->display, 0, -1);
+        move_sprites_map(dungeon->display, 0, -0.2);
 }
 
 static void move_rect(dungeon_t *dungeon, entity_t *entity, sfTime time,

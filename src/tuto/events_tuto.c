@@ -16,9 +16,6 @@ static void manage_keyboard_click(display_t *display,
     maps_t map = ACTUAL_MAP;
 
     move_key(player, display, dungeon);
-    dungeon->rect.left = player->pos[0] * MAP_SQUARE;
-    dungeon->rect.top = player->pos[1] * MAP_SQUARE;
-    sfSprite_setTextureRect(dungeon->display->sprite, dungeon->rect);
     if (is_combat_start(dungeon, player) == sfTrue) {
         add_pnj_to_squad(player, pnj);
         combat_loop_tuto(display, player, NO_BOSS, pnj);

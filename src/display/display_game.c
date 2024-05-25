@@ -23,7 +23,8 @@ void get_sprite_map(dungeon_t *dungeon, entity_t *player)
             i += 1;
         }
     }
-    move_sprites_map(dungeon->display, player->pos[0], player->pos[1]);
+    move_sprites_map(dungeon->display, (MAP_VISIBLE_X / 2) / MAP_SQUARE
+        - player->pos[0], (MAP_VISIBLE_Y / 2) / MAP_SQUARE - player->pos[1]);
 }
 
 static void set_pos_up_down(char **map, entity_t *player, int pos)
