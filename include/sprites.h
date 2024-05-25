@@ -62,6 +62,10 @@ enum sprites {
     GREY_BAR = 38,
     ITEM_HINT = 39,
     UPGRADE_HINT = 40,
+    CAN_FOCUS = 41,
+    CANT_FOCUS = 42,
+    CAN_RANGE = 43,
+    CANT_RANGE = 44,
 };
 
 //Images paths
@@ -107,6 +111,10 @@ static const char *IMG_PATH[] = {
     "assets/inventory/grey_bar.png",
     "assets/inventory/item_hint.png",
     "assets/popups/upgrade_hint.png",
+    "assets/combat/icons/can_focus.png",
+    "assets/combat/icons/cant_focus.png",
+    "assets/combat/icons/can_range.png",
+    "assets/combat/icons/cant_range.png",
 };
 
 static const int SIZE_TAB = sizeof(IMG_PATH) / sizeof(char *);
@@ -155,6 +163,10 @@ static const sfVector2f IMG_SIZE[] = {
     {300, 12},
     {50, 50},
     {90, 30},
+    {40, 40},
+    {40, 40},
+    {40, 40},
+    {40, 40},
 };
 
 //Image desired size
@@ -201,6 +213,10 @@ static const sfVector2f RESIZE[] = {
     {300, 12},
     {50, 50},
     {90, 30},
+    {20, 20},
+    {20, 20},
+    {20, 20},
+    {20, 20},
 };
 
 //sprite position
@@ -246,6 +262,10 @@ static const sfVector2f POSITION[] = {
     {-1000, -1000},
     {-1000, -1000},
     {-1000, -1000},
+    {0, 0},
+    {0, 0},
+    {0, 0},
+    {0, 0},
 };
 
 #endif
