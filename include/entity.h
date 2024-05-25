@@ -116,11 +116,6 @@ static char *PNJS_FILE[] = {
     #define CAPA_ENT "##capacity"
     #define XP_ENT "##experience"
 
-enum item_type {
-    RING,
-    TRINKET
-};
-
 ///////// STATS /////////
 
     #define NB_STATS 6
@@ -184,13 +179,13 @@ typedef struct entity_s {
     sprite_t *display[2];           /* Displays [0]-Explo [1]-Combat */
     sfIntRect rect;                 /* Display rect for sprite */
     int status;                     /* Status of the entity (Combat) */
-    int *pos;                       /* Position in the dungeon */
-    char *name;                     /* Name of the entity */
+    int pos[2];                     /* Position in the dungeon */
+    char name[128];                 /* Name of the entity */
     int level;                      /* Level of the entity */
     int xp;                         /* Experience to level up */
     stats_t *stats;                 /* Base stats (Combat) */
     stats_t *mod;                   /* Modification stats (Combat) */
-    int *capacities;                /* Index of every capacities */
+    int capacities[4];              /* Index of every capacities */
     int inventory[INVENTORY_SIZE];  /* Inventory of the entity */
     int item;                       /* Active Item of the entity */
     struct entity_s **squad;        /* Squad of the entity */
@@ -202,6 +197,7 @@ typedef struct entity_s {
 
     #include "maps.h"
     #include "sprites.h"
+
 ///////// FUNCTIONS /////////
 
 /* Setting up */

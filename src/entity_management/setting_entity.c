@@ -31,16 +31,14 @@ static stats_t *set_stats(char *line)
     return stats;
 }
 
-static int *set_spells(char *line)
+static void set_spells(char *line, entity_t **entity)
 {
-    int *capa = malloc(sizeof(int) * 4);
     char **line_arr = my_str_to_word_arr(line, ';');
 
     for (int i = 0; line_arr[i] != NULL && i < 4; ++i) {
-        capa[i] = atoi(line_arr[i]);
+        (*entity)->capacities[i] = atoi(line_arr[i]);
     }
     free_arr(line_arr);
-    return capa;
 }
 
 static void set_xp(char *line, entity_t **entity)
@@ -52,15 +50,25 @@ static void set_xp(char *line, entity_t **entity)
     free_arr(line_arr);
 }
 
+static void get_name(char *line, entity_t **entity)
+{
+    int i = 0;
+
+    for (i; i < strlen(line) && line[i] != '\0'; ++i) {
+        (*entity)->name[i] = line[i];
+    }
+    (*entity)->name[i] = '\0';
+}
+
 static void set_info_file(entity_t *entity, char **file)
 {
     for (int i = 0; file[i] != NULL; ++i) {
         if (strcmp(file[i], NAME_ENT) == 0 && file[i + 1] != NULL)
-            entity->name = strdup(file[i + 1]);
+            get_name(file[i + 1], &entity);
         if (strcmp(file[i], STATS_ENT) == 0 && file[i + 1] != NULL)
             entity->stats = set_stats(file[i + 1]);
         if (strcmp(file[i], CAPA_ENT) == 0 && file[i + 1] != NULL)
-            entity->capacities = set_spells(file[i + 1]);
+            set_spells(file[i + 1], &entity);
         if (strcmp(file[i], XP_ENT) == 0 && file[i + 1] != NULL)
             set_xp(file[i + 1], &entity);
     }
@@ -108,7 +116,6 @@ static entity_t *set_entity(char **file, int entity_enum)
     set_info_file(entity, file);
     entity->mod = set_mod_empty();
     set_inventory_empty(entity);
-    entity->pos = malloc(sizeof(int) * 2);
     entity->pos[0] = 10;
     entity->pos[1] = 10;
     set_entity_sprite_explo(entity, entity_enum);

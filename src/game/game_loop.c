@@ -23,5 +23,5 @@ int game(display_t *display, entity_t *player)
     }
     sfMusic_stop(display->sounds[BG_MUSIC_WAV]);
     sfMusic_stop(display->sounds[COMBAT_MUSIC_WAV]);
-    return 0;
+    return save_game_in_file(dungeon, player);
 }
