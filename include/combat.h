@@ -25,12 +25,23 @@
     #define STOP 1
     #define CONTINUE 0
 
-// Capacity spots
+////////// POSITION UI //////////
+
     #define CAPA_SQUARE_SIZE 80
     #define CAPA_SQUARE_POS_X 300
     #define CAPA_SQUARE_POS_Y 865
     #define CAPA_SQUARE_SPLIT 20
 
+static const sfVector2f STATS_POS_COMBAT[] = {
+    {50, 850},
+    {50, 900},
+    {50, 950},
+    {250, 850},
+    {250, 900},
+    {250, 950},
+};
+
+// Information combat stats
     #define CRIT_RATIO 1.5
     #define PROT_RATIO 0.1
     #define IGNORE -42
@@ -102,6 +113,7 @@ void display_health_bar(sfRenderWindow *window, sprite_t *sprites,
 void display_xp_combat(display_t *display, combat_t *info, int xp_gain,
     int i);
 void display_lvl_combat(display_t *display, combat_t *info);
+void display_stats_combat(display_t *display, combat_t *info);
 
 /* Animation */
 void anim_idle_field(combat_t *info);
