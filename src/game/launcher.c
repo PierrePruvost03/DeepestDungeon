@@ -60,7 +60,7 @@ int game_launcher(void)
     sfRenderWindow_setFramerateLimit(window, FPS);
     display_loading(window);
     display = setup_display(window);
-    //tuto_loop(display);
+    tuto_loop(display);
     hero = hero_selection(display);
     if (hero == -1)
         return status;
