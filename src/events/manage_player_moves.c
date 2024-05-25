@@ -8,15 +8,19 @@
 #include "game.h"
 #include "combat.h"
 
-static void set_rect_entity(entity_t *p)
+static void set_rect_entity(entity_t *player)
 {
-    p->rect = (sfIntRect){16, 32, 32, 32};
-    sfSprite_setTextureRect(p->display[EXPLO_STATE]->sprite,
-        p->rect);
-    p->display[EXPLO_STATE]->texture = sfTexture_createFromFile(
-        ENTITY_EXPLO_SPRITE_FILEPATH[p->orientation], NULL);
-    sfSprite_setTexture(p->display[EXPLO_STATE]->sprite,
-        p->display[EXPLO_STATE]->texture, sfTrue);
+    player->rect = (sfIntRect){16, 32, 32, 32};
+    sfSprite_setTextureRect(player->display[EXPLO_STATE]->sprite,
+        player->rect);
+    if (player->orientation == LEFT)
+        player->display[EXPLO_STATE]->texture = sfTexture_createFromFile(
+            ENTITY_EXPLO_SPRITE_FILEPATH[ID_RUN_LEFT + player->id], NULL);
+    else
+        player->display[EXPLO_STATE]->texture = sfTexture_createFromFile(
+        ENTITY_EXPLO_SPRITE_FILEPATH[ID_RUN_RIGHT + player->id], NULL);  
+    sfSprite_setTexture(player->display[EXPLO_STATE]->sprite,
+        player->display[EXPLO_STATE]->texture, sfTrue);
 }
 
 void move_sprites_map(sprite_t *map, int x, int y)
@@ -132,8 +136,12 @@ void move_key(entity_t *player, display_t *display, dungeon_t *dungeon)
 {
     up_down(player, display, dungeon);
     r_left(player, display, dungeon);
-    player->display[EXPLO_STATE]->texture = sfTexture_createFromFile(
-        ENTITY_EXPLO_SPRITE_FILEPATH[IDLE_EXPLO + player->orientation], NULL);
+    if (player->orientation == LEFT)
+        player->display[EXPLO_STATE]->texture = sfTexture_createFromFile(
+            ENTITY_EXPLO_SPRITE_FILEPATH[ID_IDLE_LEFT + player->id], NULL);
+    else
+        player->display[EXPLO_STATE]->texture = sfTexture_createFromFile(
+            ENTITY_EXPLO_SPRITE_FILEPATH[ID_IDLE_RIGHT + player->id], NULL);
     sfSprite_setTexture(player->display[EXPLO_STATE]->sprite,
         player->display[EXPLO_STATE]->texture, sfTrue);
     player->rect = (sfIntRect){0, 0, 32, 32};
