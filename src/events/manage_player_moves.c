@@ -110,7 +110,7 @@ static void move_in_map(entity_t *p, display_t *display, dungeon_t *dungeon,
         index = run_rect_sprite(p, display, dungeon);
         move_sprites_map(dungeon->display, 0, -1 + index);
     }
-    if (side == RIGHT) {
+    if (side == LEFT) {
         p->pos[0] -= 1;
         p->orientation = LEFT;
         p->movement = LEFT;
