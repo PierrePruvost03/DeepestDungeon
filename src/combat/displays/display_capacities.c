@@ -22,14 +22,14 @@ static void display_capa_selected(display_t *display, combat_t *info,
 
 static sfBool is_position_good(int i, entity_t *entity, int capa)
 {
-    if (capa >= 3 && CAPACITY[entity->capacities[capa]].range[i] == 1)
+    if (capa >= 0 && CAPACITY[entity->capacities[capa]].range[i] == 1)
         return sfTrue;
     return sfFalse;
 }
 
 static sfBool is_focus_good(int i, entity_t *entity, int capa)
 {
-    if (capa >= 3 && CAPACITY[entity->capacities[capa]].focus[i] == 1)
+    if (capa >= 0 && CAPACITY[entity->capacities[capa]].focus[i] == 1)
         return sfTrue;
     return sfFalse;
 }

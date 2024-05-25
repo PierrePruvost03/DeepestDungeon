@@ -19,7 +19,7 @@ static void set_rect_back_to_explo(combat_t *info)
 static void set_stats_mod_back(combat_t *info)
 {
     for (int i = 0; i < NB_ENTITY_SQUAD * 2; ++i) {
-        if (info->field[i] != NULL) {
+        if (info->field[i] != NULL && info->field[i]->item != -1) {
             info->field[i]->mod->ATK = 0;
             info->field[i]->mod->CRT = 0;
             info->field[i]->mod->SPD = 0;
