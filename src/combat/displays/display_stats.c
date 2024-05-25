@@ -5,6 +5,7 @@
 ** display_stats.c
 */
 
+#include <stdio.h>
 #include "combat.h"
 
 static void set_style(sfText *stats, sfFont *font)
