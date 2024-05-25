@@ -59,7 +59,7 @@ static sprite_t get_wall_2(int x, int y, char **map)
         create_sprites_square(&square, EMPTY, x, y);
         return square;
     }
-    create_sprites_square(&square, EMPTY, x, y);
+    create_sprites_square(&square, WALL, x, y);
     return square;
 }
 
