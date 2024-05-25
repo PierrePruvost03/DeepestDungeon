@@ -35,6 +35,7 @@ enum menus_sprites {
     OPTIONS = 12,
     RED_CROSS = 13,
     HELP_POP = 14,
+    MAIN_MENU = 15
 };
 
 //Images paths
@@ -53,7 +54,8 @@ static const char *MENU_IMG_PATH[] = {
     "assets/menus/in_game/help.png",
     "assets/menus/in_game/options.png",
     "assets/menus/in_game/cross.png",
-    "assets/menus/in_game/help_pop.png"
+    "assets/menus/in_game/help_pop.png",
+    "assets/menus/in_game/main_menu.png"
 };
 
 static const int NB_MENU_IMG = sizeof(MENU_IMG_PATH) / sizeof(char *);
@@ -75,16 +77,17 @@ static const sfIntRect FIRST_RECT[] = {
     {0, 0, 96, 96},
     {0, 0, 128, 128},
     {0, 0, 96, 96},
-    {0, 0, 540, 111},
-    {0, 0, 443, 96},
+    {0, 0, 550, 118},
+    {0, 0, 440, 95},
     {0},
-    {0, 0, 443, 96},
+    {0, 0, 440, 95},
     {0, 0, 440, 95},
     {0},
     {0, 0, 440, 95},
     {0, 0, 440, 95},
     {0, 0, 50, 50},
-    {0}
+    {0},
+    {0, 0, 440, 95},
 };
 
 //Image real size
@@ -95,16 +98,17 @@ static const sfVector2f MENU_IMG_SIZE[] = {
     {768, 96},
     {1024, 128},
     {576, 96},
-    {540, 111},
-    {443, 96},
+    {550, 118},
+    {440, 95},
     {1920, 1080},
-    {443, 96},
+    {440, 95},
     {440, 95},
     {1920, 1080},
     {440, 95},
     {440, 95},
     {50, 50},
-    {1920, 1080}
+    {1920, 1080},
+    {440, 95}
 };
 
 //Image desired size
@@ -115,16 +119,17 @@ static const sfVector2f MENU_IMG_RESIZE[] = {
     {768 * 4, 96 * 4},
     {1024 * 4, 128 * 4},
     {576 * 4, 96 * 4},
-    {540, 111},
-    {443, 96},
+    {550, 118},
+    {440, 95},
     {1920, 1080},
-    {443, 96},
+    {440, 95},
     {440, 95},
     {1920, 1080},
     {440, 95},
     {440, 95},
     {50, 50},
-    {1920, 1080}
+    {1920, 1080},
+    {440, 95}
 };
 
 //sprite position
@@ -134,16 +139,17 @@ static const sfVector2f MENU_IMG_POSITION[] = {
     {130, 750},
     {730, 750},
     {1410, 750},
-    {690, 564},
-    {738, 701},
+    {685, 343},
+    {740, 830},
     {0, 0},
-    {738, 817},
-    {740, 335},
+    {740, 484},
+    {740, 370},
     {0, 0},
-    {740, 450},
-    {740, 565},
+    {740, 715},
+    {740, 600},
     {1765, 90},
-    {0, 0}
+    {0, 0},
+    {740, 484}
 };
 
 #endif

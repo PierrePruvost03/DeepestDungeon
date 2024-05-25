@@ -20,6 +20,8 @@ static void display_menu(sfRenderWindow *window, sprite_t *sprites)
     sfRenderWindow_drawSprite(window, sprites[START_GAME].sprite, NULL);
     sfRenderWindow_drawSprite(window, sprites[QUIT_GAME].sprite, NULL);
     sfRenderWindow_drawSprite(window, sprites[LOAD_SAVE].sprite, NULL);
+    sfRenderWindow_drawSprite(window, sprites[OPTIONS].sprite, NULL);
+    sfRenderWindow_drawSprite(window, sprites[HELP].sprite, NULL);
     sfRenderWindow_display(window);
 }
 
@@ -101,7 +103,6 @@ static int manage_button_hover(display_t *display, sprite_t *sprites,
 static void manage_options_hover(display_t *display, sprite_t *sprites,
     int *hover)
 {
-    sfVector2i pos = sfMouse_getPosition((sfWindow *)display->window);
     int buttons = OUT;
 
     if (manage_button_hover(display, sprites, START_GAME, hover) == IN)
@@ -109,6 +110,10 @@ static void manage_options_hover(display_t *display, sprite_t *sprites,
     if (manage_button_hover(display, sprites, QUIT_GAME, hover) == IN)
         buttons = IN;
     if (manage_button_hover(display, sprites, LOAD_SAVE, hover) == IN)
+        buttons = IN;
+    if (manage_button_hover(display, sprites, OPTIONS, hover) == IN)
+        buttons = IN;
+    if (manage_button_hover(display, sprites, HELP, hover) == IN)
         buttons = IN;
     if (buttons == OUT)
         *hover = OUT;
