@@ -13,7 +13,7 @@
 
 static void display_menu(sfRenderWindow *window, sprite_t *sprites)
 {
-    sfRenderWindow_clear(window, sfBlack);
+    sfRenderWindow_clear(window, BG_DEFAULT_COLOR);
     sfRenderWindow_drawSprite(window, sprites[HEROES_BCKG].sprite, NULL);
     sfRenderWindow_drawSprite(window, sprites[SELECT].sprite, NULL);
     sfRenderWindow_drawSprite(window, sprites[IDLE_FIRE_KNIGHT].sprite, NULL);

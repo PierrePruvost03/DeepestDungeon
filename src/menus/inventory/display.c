@@ -140,7 +140,7 @@ static void display_selection(display_t *display, entity_t *player,
 void display_inventory(display_t *display, entity_t *player, sfText *text,
     int *selection)
 {
-    sfRenderWindow_clear(display->window, sfBlack);
+    sfRenderWindow_clear(display->window, BG_DEFAULT_COLOR);
     sfRenderWindow_drawSprite(display->window,
         display->tab[INVENTORY].sprite, NULL);
     display_items(display->window, display->tab, player);

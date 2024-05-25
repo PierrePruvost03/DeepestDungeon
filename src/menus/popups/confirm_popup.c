@@ -15,7 +15,7 @@ static void display_popup(display_t *display, entity_t *player, int *selection,
     sfRenderWindow *window = display->window;
     sprite_t *sprites = display->tab;
 
-    sfRenderWindow_clear(window, sfBlack);
+    sfRenderWindow_clear(window, BG_DEFAULT_COLOR);
     display_inventory(display, player, text, selection);
     sfRenderWindow_drawSprite(window, sprites[COVER].sprite, NULL);
     sfRenderWindow_drawSprite(window, sprites[CONFIRM_POPUP].sprite, NULL);

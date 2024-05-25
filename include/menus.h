@@ -9,6 +9,9 @@
     #define MENUS_H_
     #include <SFML/Graphics.h>
 
+    #define OUT 0
+    #define IN 1
+
     #define NB_HEROES 3
 
 static const sfVector2f SELECTOR_POS = {0, 250};

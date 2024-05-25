@@ -13,6 +13,9 @@
 #ifndef GAME_H_
     #define GAME_H_
 
+//Window default background color
+static const sfColor BG_DEFAULT_COLOR = {24, 19, 38, 255};
+
 ////////// STRUCTURE //////////
 
 typedef struct display_s {

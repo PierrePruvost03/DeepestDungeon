@@ -86,7 +86,7 @@ void dialogue_combat_tuto(display_t *display, entity_t *player, pnj_t *pnj,
     while (sfRenderWindow_isOpen(display->window)) {
         if (dialogue_in_combat(display, player, pnj, e) == END)
             return;
-        sfRenderWindow_clear(display->window, sfBlack);
+        sfRenderWindow_clear(display->window, BG_DEFAULT_COLOR);
         clock_restart(info);
         anim_idle_field(info);
         draw_combat(display, info);
