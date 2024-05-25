@@ -26,7 +26,7 @@ bool is_good_room(room_t room, const room_t directions[], status_t status)
     return true;
 }
 
-static int get_random_nb(int n, int m)
+int get_random_nb(int n, int m)
 {
     int random_nb = 0;
 

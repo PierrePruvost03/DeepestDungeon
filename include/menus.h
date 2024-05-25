@@ -26,6 +26,10 @@ enum menus_sprites {
     QUIT_GAME = 6,
     LOBBY_BCKG = 7,
     LOAD_SAVE = 8,
+    BACK = 9,
+    IG_MENU_BCKG = 10,
+    HELP = 11,
+    OPTIONS = 12,
 };
 
 //Images paths
@@ -38,7 +42,12 @@ static const char *MENU_IMG_PATH[] = {
     "assets/menus/lobby/play.png",
     "assets/menus/lobby/quit.png",
     "assets/menus/lobby/background.png",
-    "assets/menus/lobby/load.png"
+    "assets/menus/lobby/load.png",
+    "assets/menus/in_game/back.png",
+    "assets/menus/in_game/background.png",
+    "assets/menus/in_game/help.png",
+    "assets/menus/in_game/options.png",
+    "assets/menus/in_game/cross.png"
 };
 
 static const int NB_MENU_IMG = sizeof(MENU_IMG_PATH) / sizeof(char *);
@@ -53,6 +62,11 @@ static const sfIntRect FIRST_RECT[] = {
     {0, 0, 443, 96},
     {0},
     {0, 0, 443, 96},
+    {0, 0, 440, 95},
+    {0},
+    {0, 0, 440, 95},
+    {0, 0, 440, 95},
+    {0, 0, 50, 50}
 };
 
 //Image real size
@@ -66,7 +80,12 @@ static const sfVector2f MENU_IMG_SIZE[] = {
     {540, 111},
     {443, 96},
     {1920, 1080},
-    {443, 96}
+    {443, 96},
+    {440, 95},
+    {1920, 1080},
+    {440, 95},
+    {440, 95},
+    {50, 50}
 };
 
 //Image desired size
@@ -80,7 +99,12 @@ static const sfVector2f MENU_IMG_RESIZE[] = {
     {540, 111},
     {443, 96},
     {1920, 1080},
-    {443, 96}
+    {443, 96},
+    {440, 95},
+    {1920, 1080},
+    {440, 95},
+    {440, 95},
+    {50, 50}
 };
 
 //sprite position
@@ -93,7 +117,12 @@ static const sfVector2f MENU_IMG_POSITION[] = {
     {690, 564},
     {738, 701},
     {0, 0},
-    {738, 817}
+    {738, 817},
+    {740, 335},
+    {0, 0},
+    {740, 450},
+    {740, 565},
+    {1765, 90}
 };
 
 #endif

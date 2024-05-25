@@ -118,7 +118,8 @@ static void dialogue(dungeon_t *d, entity_t *p, display_t *display)
     sfEvent e;
     pnj_t *pnj = find_pnj(d);
 
-    sfSprite_setPosition(pnj->display[COMBAT_STATE]->sprite, (sfVector2f){200, 400});
+    sfSprite_setPosition(pnj->display[COMBAT_STATE]->sprite,
+        (sfVector2f){200, 400});
     while (sfRenderWindow_isOpen(display->window) && pnj->is_talking == true &&
         pnj->status_quest != DONE) {
         manage_dialogue(pnj, display, p);

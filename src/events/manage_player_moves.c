@@ -18,7 +18,7 @@ static void set_rect_entity(entity_t *player)
             ENTITY_EXPLO_SPRITE_FILEPATH[ID_RUN_LEFT + player->id], NULL);
     else
         player->display[EXPLO_STATE]->texture = sfTexture_createFromFile(
-        ENTITY_EXPLO_SPRITE_FILEPATH[ID_RUN_RIGHT + player->id], NULL);  
+        ENTITY_EXPLO_SPRITE_FILEPATH[ID_RUN_RIGHT + player->id], NULL);
     sfSprite_setTexture(player->display[EXPLO_STATE]->sprite,
         player->display[EXPLO_STATE]->texture, sfTrue);
 }
@@ -110,11 +110,26 @@ static void move_in_map(entity_t *p, display_t *display, dungeon_t *dungeon,
         index = run_rect_sprite(p, display, dungeon);
         move_sprites_map(dungeon->display, 0, -1 + index);
     }
+}
+
+static void move_in_map_right_left(entity_t *player, display_t *display,
+    dungeon_t *dungeon, int side)
+{
+    maps_t map = ACTUAL_MAP;
+    int index;
+
     if (side == LEFT) {
-        p->pos[0] -= 1;
-        p->orientation = LEFT;
-        p->movement = LEFT;
-        index = run_rect_sprite(p, display, dungeon);
+        player->pos[0] -= 1;
+        player->orientation = LEFT;
+        player->movement = LEFT;
+        index = run_rect_sprite(player, display, dungeon);
+        move_sprites_map(dungeon->display, 1 - index, 0);
+    }
+    if (side == RIGHT) {
+        player->pos[0] += 1;
+        player->orientation = RIGHT;
+        player->movement = RIGHT;
+        index = run_rect_sprite(player, display, dungeon);
         move_sprites_map(dungeon->display, 1 - index, 0);
     }
 }
@@ -125,22 +140,21 @@ static void up_down_right_left(entity_t *p, display_t *display,
     maps_t map = ACTUAL_MAP;
 
     if (sfKeyboard_isKeyPressed(sfKeyZ))
-        if (p->pos[1] > 0 && can_move_here(map.char_map[p->pos[1] - 1][p->pos[0]]) == sfTrue)
+        if (p->pos[1] > 0 && can_move_here(map.char_map[p->pos[1] - 1]
+            [p->pos[0]]) == sfTrue)
             move_in_map(p, display, dungeon, UP);
     if (sfKeyboard_isKeyPressed(sfKeyS))
-        if (p->pos[1] < 19 && can_move_here(map.char_map[p->pos[1] + 1][p->pos[0]]) == sfTrue)
+        if (p->pos[1] < 19 && can_move_here(map.char_map[p->pos[1] + 1]
+            [p->pos[0]]) == sfTrue)
             move_in_map(p, display, dungeon, DOWN);
     if (sfKeyboard_isKeyPressed(sfKeyQ))
-        if (p->pos[0] > 0 && can_move_here(map.char_map[p->pos[1]][p->pos[0] - 1]) == sfTrue)
-            move_in_map(p, display, dungeon, LEFT);
-    if (sfKeyboard_isKeyPressed(sfKeyD)) {
-        if (p->pos[0] < 19 && can_move_here(map.char_map[p->pos[1]][p->pos[0] + 1]) == sfTrue) {
-            p->pos[0] += 1;
-            p->orientation = RIGHT;
-            p->movement = RIGHT;
-            move_sprites_map(dungeon->display, -1 + run_rect_sprite(p, display, dungeon), 0);
-        }
-    }
+        if (p->pos[0] > 0 && can_move_here(map.char_map[p->pos[1]]
+            [p->pos[0] - 1]) == sfTrue)
+            move_in_map_right_left(p, display, dungeon, LEFT);
+    if (sfKeyboard_isKeyPressed(sfKeyD))
+        if (p->pos[0] < 19 && can_move_here(map.char_map[p->pos[1]]
+            [p->pos[0] + 1]) == sfTrue)
+            move_in_map_right_left(p, display, dungeon, RIGHT);
 }
 
 void move_key(entity_t *player, display_t *display, dungeon_t *dungeon)

@@ -45,6 +45,8 @@ void event_listener(display_t *display, entity_t *player, dungeon_t *dungeon)
         if (event.type == sfEvtKeyPressed) {
             manage_keyboard_click(display, player, dungeon);
             manage_pnj(dungeon, player, display);
+            manage_heal(dungeon, player, display);
+            manage_chest(dungeon, player, display);
         }
     }
 }

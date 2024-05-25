@@ -74,4 +74,7 @@ static const stats_t ITEM_STATS[NB_ITEMS] = {
     {0, 0, 0, 5, 5, -10} //Trophy
 };
 
+// Get an item in a chest
+int get_random_nb(int n, int m);
+
 #endif
