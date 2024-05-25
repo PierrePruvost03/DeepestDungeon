@@ -47,8 +47,8 @@ void display_loading(sfRenderWindow *window, int number)
 {
     sfSprite *sprite = sfSprite_create();
     sfTexture *t = sfTexture_createFromFile("assets/loading.png", NULL);
-    int sizex = WIN_SIZE[0] / 2 - 400;
-    int sizey = WIN_SIZE[1] / 2 - 100;
+    int sizex = WIN_SIZE[0] / 2 - (680 / 2);
+    int sizey = WIN_SIZE[1] / 2 - (200 / 2);
     sfVector2f pos = (sfVector2f){sizex, sizey};
 
     sfRenderWindow_clear(window, sfWhite);
