@@ -14,7 +14,7 @@
 //////////////// STATICS MAP READ ////////////////
 
 //Map display utils
-    #define MAP_SQUARE 80
+    #define MAP_SQUARE 100
     #define MAP_VISIBLE_X 1920
     #define MAP_VISIBLE_Y 1080
 
