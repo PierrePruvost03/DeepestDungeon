@@ -89,9 +89,9 @@ enum bg_assets {
     WALL_BOTTOM,
     WALL,
     CHEST,
-    MONSTER,
-    PNJ,
-    FOUNTAIN
+    MONSTER = 13,
+    PNJ = 14,
+    FOUNTAIN = 15,
 };
 
 static char *BG_FILEPATH_ASSETS[] = {
@@ -108,7 +108,10 @@ static char *BG_FILEPATH_ASSETS[] = {
     "assets/battle_maps/background/wall_bottom.jpg",
     "assets/battle_maps/background/wall.png",
     "assets/battle_maps/background/chest.png",
-    "assets/battle_maps/background/monster.png"
+    "assets/combat/icons/Debuffs/hungry.png"
+    "",
+    "assets/combat/icons/Buffs/knockback_resistance.png",
+    "assets/combat/icons/Spells/divine_protection_spell.png",
 };
 
 static sfVector2f BG_SIZE_ASSETS[] = {
@@ -124,8 +127,10 @@ static sfVector2f BG_SIZE_ASSETS[] = {
     {50, 50},
     {50, 50},
     {50, 50},
-    {50, 50},
-    {50, 50},
+    {40, 50},
+    {16, 16},
+    {16, 16},
+    {16, 16},
 };
 
 //////////////// STRUCTURE ////////////////

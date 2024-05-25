@@ -54,7 +54,7 @@ static int launch_game(display_t *display)
     int hero = 0;
     entity_t *player = {0};
 
-    //tuto_loop(display);
+    tuto_loop(display);
     hero = hero_selection(display);
     if (hero == -1)
         return false;
