@@ -31,7 +31,7 @@ static void create_entity_square(sprite_t *square, int asset, int x, int y)
     square->texture = sfTexture_createFromFile(BG_FILEPATH_ASSETS[asset],
         NULL);
     sfSprite_setTexture(square->sprite, square->texture, sfFalse);
-    //sfSprite_setTextureRect(square->sprite, (sfIntRect){0, 0, 32, 32});
+    sfSprite_setTextureRect(square->sprite, (sfIntRect){0, 0, 32, 32});
     sfSprite_setPosition(square->sprite,
         (sfVector2f){x * MAP_SQUARE, y * MAP_SQUARE});
     size.x = MAP_SQUARE / BG_SIZE_ASSETS[asset].x;
@@ -87,6 +87,21 @@ static sprite_t get_wall(int x, int y, char **map)
     return square;
 }
 
+static sprite_t get_door(int x, int y)
+{
+    sprite_t square;
+
+    if (y == 0)
+        create_sprites_square(&square, DOOR_TOP, x, y);
+    else if (x == 0)
+        create_sprites_square(&square, DOOR_LEFT, x, y);
+    else if (x == SIZE_MAP - 1)
+        create_sprites_square(&square, DOOR_RIGHT, x, y);
+    else
+        create_sprites_square(&square, DOOR_BOT, x, y);
+    return square;
+}
+
 static sprite_t get_ground(int map_x, int map_y)
 {
     sprite_t square;
@@ -120,10 +135,10 @@ static sprite_t draw_bg_square(dungeon_t *dungeon, int bg_asset, int x, int y)
         create_sprites_square(&square, FOUNTAIN, x, y);
     if (bg_asset == MONSTER)
         create_sprites_square(&square, MONSTER, x, y);
-    if (bg_asset == DOOR)
-        create_entity_square(&square, DOOR, x, y);
+    if (bg_asset == DOOR_TOP)
+        square = get_door(x, y);
     if (bg_asset == CHEST)
-        create_entity_square(&square, CHEST, x, y);
+        create_sprites_square(&square, CHEST, x, y);
     return square;
 }
 
@@ -142,7 +157,7 @@ sprite_t draw_square(dungeon_t *dungeon, char **map, int x, int y)
     if (map[y][x] == MAP_BOSS)
         return draw_bg_square(dungeon, MONSTER, x, y);
     if (map[y][x] == MAP_DOOR)
-        return draw_bg_square(dungeon, DOOR, x, y);
+        return draw_bg_square(dungeon, DOOR_TOP, x, y);
     if (map[y][x] == MAP_HEAL)
         return draw_bg_square(dungeon, FOUNTAIN, x, y);
     return draw_bg_square(dungeon, EMPTY, x, y);

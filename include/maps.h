@@ -92,7 +92,10 @@ enum bg_assets {
     MONSTER,
     PNJ,
     FOUNTAIN ,
-    DOOR 
+    DOOR_LEFT,
+    DOOR_TOP,
+    DOOR_BOT,
+    DOOR_RIGHT
 };
 
 static char *BG_FILEPATH_ASSETS[] = {
@@ -113,9 +116,17 @@ static char *BG_FILEPATH_ASSETS[] = {
     "assets/combat/icons/Buffs/knockback_resistance.png",
     "assets/combat/icons/Spells/divine_protection_spell.png",
     "assets/battle_maps/background/door_left.png",
+    "assets/battle_maps/background/top_door.png",
+    "assets/battle_maps/background/bottom_door.png",
+    "assets/battle_maps/background/right_door.png",
 };
 
 static sfVector2f BG_SIZE_ASSETS[] = {
+    {50, 50}, // EMPTY
+    {50, 50}, // GROUNDS
+    {50, 50},
+    {50, 50},
+    {50, 50}, // WALLS
     {50, 50},
     {50, 50},
     {50, 50},
@@ -123,15 +134,13 @@ static sfVector2f BG_SIZE_ASSETS[] = {
     {50, 50},
     {50, 50},
     {50, 50},
-    {50, 50},
-    {50, 50},
-    {50, 50},
-    {50, 50},
-    {50, 50},
-    {40, 50},
-    {16, 16},
-    {16, 16},
-    {16, 16},
+    {40, 50}, // CHEST
+    {16, 16}, // MONSTER
+    {16, 16}, // PNJ
+    {16, 16}, // FOUNTAIN
+    {64, 80}, // DOORS
+    {64, 68},
+    {64, 68},
     {64, 80},
 };
 
