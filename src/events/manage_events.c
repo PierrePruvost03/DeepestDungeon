@@ -21,14 +21,12 @@ static void manage_keyboard_click(display_t *display,
         inventory(display, player);
     }
     move_key(player, display, dungeon);
-    dungeon->rect.left = player->pos[0] * MAP_SQUARE;
-    dungeon->rect.top = player->pos[1] * MAP_SQUARE;
+    move_sprites_map(dungeon->display, player->pos[0], player->pos[1]);
     if (is_combat_start(dungeon, player) == sfTrue) {
         sfMusic_pause(display->sounds[BG_MUSIC_WAV]);
         combat_loop(display, player, NO_BOSS);
         sfMusic_play(display->sounds[BG_MUSIC_WAV]);
     }
-    sfSprite_setTextureRect(dungeon->display->sprite, dungeon->rect);
 }
 
 static void manage_mouse_click(display_t *display)

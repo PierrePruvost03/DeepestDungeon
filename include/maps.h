@@ -27,6 +27,7 @@
     #define MAP_WALL 'X'
     #define MAP_FLOOR ' '
     #define MAP_HEAL 'H'
+    #define SIZE_MAP 20
 
 //Mapping inside the dungeon
     #define ACTUAL_MAP dungeon->maps[dungeon->co_map.y][dungeon->co_map.x]
@@ -112,7 +113,6 @@ typedef struct maps_s {
 
 typedef struct dungeon_s {
     int floor;
-    sfIntRect rect;
     sprite_t *display;
     sfVector2i co_map;
     maps_t maps[SIZE_DUNGEON][SIZE_DUNGEON];
@@ -126,5 +126,6 @@ dungeon_t *setup_dungeon(entity_t *player);
 maps_t **setup_empty_links(void);
 int setup_links_map(maps_t **maps);
 void get_sprite_map(dungeon_t *dungeon, entity_t *player);
+void move_sprites_map(sprite_t *map, int x, int y);
 
 #endif

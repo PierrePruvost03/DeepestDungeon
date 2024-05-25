@@ -19,17 +19,27 @@ static void set_rect_entity(entity_t *p)
         p->display[EXPLO_STATE]->texture, sfTrue);
 }
 
+void move_sprites_map(sprite_t *map, int x, int y)
+{
+    sfVector2f pos;
+
+    for (int i = 0; i < SIZE_MAP * SIZE_MAP; ++i) {
+        pos = sfSprite_getPosition(map[i].sprite);
+        sfSprite_setPosition(map[i].sprite,
+            (sfVector2f){x * MAP_SQUARE + pos.x, y * MAP_SQUARE + pos.y});
+    }
+}
+
 static void actu_rect_dungeon(dungeon_t *dungeon, entity_t *entity, int i)
 {
     if (entity->movement == RIGHT)
-        dungeon->rect.left += 10;
+        move_sprites_map(dungeon->display, -1, 0);
     if (entity->movement == LEFT)
-        dungeon->rect.left -= 10;
+        move_sprites_map(dungeon->display, 1, 0);
     if (entity->movement == UP)
-        dungeon->rect.top -= 10;
+        move_sprites_map(dungeon->display, 0, 1);
     if (entity->movement == DOWN)
-        dungeon->rect.top += 10;
-    sfSprite_setTextureRect(dungeon->display->sprite, dungeon->rect);
+        move_sprites_map(dungeon->display, 0, -1);
 }
 
 static void move_rect(dungeon_t *dungeon, entity_t *entity, sfTime time,
