@@ -108,8 +108,7 @@ static char *BG_FILEPATH_ASSETS[] = {
     "assets/battle_maps/background/wall_bottom.jpg",
     "assets/battle_maps/background/wall.png",
     "assets/battle_maps/background/chest.png",
-    "assets/combat/icons/Debuffs/hungry.png"
-    "",
+    "assets/combat/icons/Debuffs/hungry.png",
     "assets/combat/icons/Buffs/knockback_resistance.png",
     "assets/combat/icons/Spells/divine_protection_spell.png",
 };
