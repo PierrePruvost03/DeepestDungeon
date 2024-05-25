@@ -70,7 +70,6 @@ void manage_heal(dungeon_t *dungeon, entity_t *player, display_t *display)
 {
     if (sfKeyboard_isKeyPressed(sfKeyE) == sfTrue) {
         if (is_close_to_heal(dungeon, player) == sfTrue) {
-            printf("wanna heal?\n");
             heal_main_player(player);
         }
     }
