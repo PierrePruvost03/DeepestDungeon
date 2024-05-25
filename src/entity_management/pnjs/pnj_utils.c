@@ -10,13 +10,30 @@
 #include "combat.h"
 #include "my.h"
 
+static bool is_all_pnj_used(pnj_t **pnjs)
+{
+    int nb_used = 0;
+
+    for (size_t i = 0; i < NB_PNJ; i++) {
+        if (pnjs[i]->pos[0] == -1)
+            nb_used++;
+    }
+    if (nb_used == NB_PNJ)
+        return true;
+    else
+        return false;
+}
+
 pnj_t *find_p_not_used(pnj_t **pnjs)
 {
     int id = 0;
 
-    for (size_t i = 0; i < NB_PNJ; i++) {
-        if (pnjs[i]->pos[0] == -1 && pnjs[i]->pos[1] == -1)
-            return pnjs[i];
+    if (is_all_pnj_used(pnjs) == false)
+        return NULL;
+    while (1) {
+        id = arc4random() % (NB_PNJ - 1);
+        if (pnjs[id]->pos[0] == -1)
+            return pnjs[id];
     }
     return NULL;
 }
