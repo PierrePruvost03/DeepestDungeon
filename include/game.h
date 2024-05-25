@@ -52,6 +52,7 @@ int chose_stat(display_t *display, entity_t *player, entity_t *upgrading);
 int hero_selection(display_t *display);
 int is_in_hitbox_menu(sfVector2i pos, int index);
 sfIntRect get_rect_menu(int index, int offset);
+void help_popup(display_t *display);
 
 //utils
 sfText *init_text(sfFont *font, sfVector2f pos, sfColor color, int size);
