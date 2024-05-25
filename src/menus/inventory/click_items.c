@@ -40,8 +40,10 @@ bool manage_click_items(display_t *display, entity_t *player,
     sfIntRect rect0 = get_rect(ITEM_SPRITE[0], 0);
     sfIntRect rect2 = get_rect(ITEM_SPRITE[0], 2);
     int id = 0;
-    int prev = ITEM_SPRITE[selection[1]];
+    int prev = ITEM_SPRITE[0];
 
+    if (selection[1] != -1)
+        prev = ITEM_SPRITE[selection[1]];
     for (int k = 0; k < INVENTORY_SIZE; k++) {
         id = ITEM_SPRITE[player->inventory[k]];
         if (player->inventory[k] != -1 && is_on_item(k, pos)) {
