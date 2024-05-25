@@ -30,5 +30,7 @@ void combat_loop_tuto(display_t *display, entity_t *player, int boss,
         draw_combat(display, info);
         sfRenderWindow_display(display->window);
     }
+    sfMusic_pause(display->sounds[COMBAT_MUSIC_WAV]);
+    play_sound(display->sounds[BG_MUSIC_WAV]);
     clear_combat(info);
 }

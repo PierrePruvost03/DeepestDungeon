@@ -34,6 +34,7 @@ static void dialogue_before(pnj_t *pnj, display_t *display,
         sfText_setPosition(pnj->text->text, (sfVector2f){100, 150});
         set_next_dialogue(pnj);
         add_pnj_to_squad(player, pnj);
+        sfMusic_pause(display->sounds);
         combat_loop_tuto(display, player, NO_BOSS, pnj);
         pnj->status_quest = DONE;
     }

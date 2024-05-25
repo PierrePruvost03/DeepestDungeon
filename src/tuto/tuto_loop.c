@@ -10,6 +10,7 @@
 #include "maps.h"
 #include "entity.h"
 #include "combat.h"
+#include "sound.h"
 
 void destroy_tuto(entity_t *player, dungeon_t *dungeon, sprite_t *popup)
 {
