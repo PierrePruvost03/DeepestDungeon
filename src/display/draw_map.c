@@ -15,7 +15,7 @@ static void create_sprites_square(sprite_t *square, int asset, int x, int y)
     square->sprite = sfSprite_create();
     square->texture = sfTexture_createFromFile(BG_FILEPATH_ASSETS[asset],
         NULL);
-    sfSprite_setTexture(square->sprite, square->texture, sfFalse);
+    sfSprite_setTexture(square->sprite, square->texture, sfTrue);
     sfSprite_setPosition(square->sprite,
         (sfVector2f){x * MAP_SQUARE, y * MAP_SQUARE});
     size.x = MAP_SQUARE / BG_SIZE_ASSETS[asset].x;
@@ -31,7 +31,7 @@ static void create_entity_square(sprite_t *square, int asset, int x, int y)
     square->texture = sfTexture_createFromFile(BG_FILEPATH_ASSETS[asset],
         NULL);
     sfSprite_setTexture(square->sprite, square->texture, sfFalse);
-    sfSprite_setTextureRect(square->sprite, (sfIntRect){0, 0, 32, 32});
+    //sfSprite_setTextureRect(square->sprite, (sfIntRect){0, 0, 32, 32});
     sfSprite_setPosition(square->sprite,
         (sfVector2f){x * MAP_SQUARE, y * MAP_SQUARE});
     size.x = MAP_SQUARE / BG_SIZE_ASSETS[asset].x;
@@ -120,8 +120,8 @@ static sprite_t draw_bg_square(dungeon_t *dungeon, int bg_asset, int x, int y)
         create_sprites_square(&square, FOUNTAIN, x, y);
     if (bg_asset == MONSTER)
         create_sprites_square(&square, MONSTER, x, y);
-    if (bg_asset == ROCK_GROUND_2)
-        create_entity_square(&square, EMPTY, x, y);
+    if (bg_asset == DOOR)
+        create_entity_square(&square, DOOR, x, y);
     if (bg_asset == CHEST)
         create_entity_square(&square, CHEST, x, y);
     return square;
@@ -142,7 +142,7 @@ sprite_t draw_square(dungeon_t *dungeon, char **map, int x, int y)
     if (map[y][x] == MAP_BOSS)
         return draw_bg_square(dungeon, MONSTER, x, y);
     if (map[y][x] == MAP_DOOR)
-        return draw_bg_square(dungeon, ROCK_GROUND_2, x, y);
+        return draw_bg_square(dungeon, DOOR, x, y);
     if (map[y][x] == MAP_HEAL)
         return draw_bg_square(dungeon, FOUNTAIN, x, y);
     return draw_bg_square(dungeon, EMPTY, x, y);

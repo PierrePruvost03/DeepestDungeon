@@ -15,7 +15,7 @@
 
 static void display_menu(sfRenderWindow *window, sprite_t *sprites)
 {
-    sfRenderWindow_clear(window, sfBlack);
+    sfRenderWindow_clear(window, BG_DEFAULT_COLOR);
     sfRenderWindow_drawSprite(window, sprites[LOBBY_BCKG].sprite, NULL);
     sfRenderWindow_drawSprite(window, sprites[START_GAME].sprite, NULL);
     sfRenderWindow_drawSprite(window, sprites[QUIT_GAME].sprite, NULL);

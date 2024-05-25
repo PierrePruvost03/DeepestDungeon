@@ -46,7 +46,6 @@ int game_launcher(void)
     int status = 0;
     sfRenderWindow* window = NULL;
     display_t *display = NULL;
-    entity_t *player = NULL;
     int hero = 0;
 
     logs(INFO, "Launching game entities...");

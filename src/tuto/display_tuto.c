@@ -17,5 +17,5 @@ void display_tuto(dungeon_t *dungeon, display_t *display, entity_t *player,
     player->rect = display_entity(display->window, player->clock,
         player->display[EXPLO_STATE], player->rect);
     sfRenderWindow_display(display->window);
-    sfRenderWindow_clear(display->window, sfBlack);
+    sfRenderWindow_clear(display->window, BG_DEFAULT_COLOR);
 }

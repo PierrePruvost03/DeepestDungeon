@@ -80,7 +80,7 @@ static double run_rect_sprite(entity_t *entity, display_t *display,
         sfRenderWindow_drawSprite(display->window,
             entity->display[EXPLO_STATE]->sprite, NULL);
         sfRenderWindow_display(display->window);
-        sfRenderWindow_clear(display->window, sfBlack);
+        sfRenderWindow_clear(display->window, BG_DEFAULT_COLOR);
     }
     sfClock_destroy(clock);
     return index;

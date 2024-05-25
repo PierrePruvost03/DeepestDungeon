@@ -110,7 +110,7 @@ void display_dialogue(dungeon_t *dungeon, entity_t *player,
         NULL);
     sfRenderWindow_drawText(display->window, pnj->text->text, NULL);
     sfRenderWindow_display(display->window);
-    sfRenderWindow_clear(display->window, sfBlack);
+    sfRenderWindow_clear(display->window, BG_DEFAULT_COLOR);
 }
 
 static void dialogue(dungeon_t *d, entity_t *p, display_t *display)
