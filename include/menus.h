@@ -58,6 +58,17 @@ static const char *MENU_IMG_PATH[] = {
 
 static const int NB_MENU_IMG = sizeof(MENU_IMG_PATH) / sizeof(char *);
 
+static const sfVector2f LOAD_BAR_POS = {640, 670};
+static const sfVector2f RESIZE_LOAD_BORDER = {10, 10};
+static const sfVector2f LOAD_BORDER_ORIGIN = {4.5, 32};
+static const sfVector2f LOAD_BAR_SIZES[] = {
+    {0.1, 1},
+    {0.7, 1},
+    {0.9, 1},
+    {1, 1}
+};
+static const sfVector2f LOAD_BAR_OFST = {29, 26};
+
 static const sfIntRect FIRST_RECT[] = {
     {0},
     {0},

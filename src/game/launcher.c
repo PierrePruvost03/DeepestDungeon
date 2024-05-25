@@ -9,8 +9,41 @@
 #include "sprites.h"
 #include "statics.h"
 #include "my.h"
+#include "menus.h"
 
-void display_loading(sfRenderWindow *window)
+static void display_loading_border(sfRenderWindow *window)
+{
+    sfSprite *sprite = sfSprite_create();
+    sfTexture *texture = sfTexture_createFromFile("assets/combat/HP_bar1.png",
+        NULL);
+
+    sfSprite_setTexture(sprite, texture, sfTrue);
+    sfSprite_setPosition(sprite,
+        (sfVector2f){LOAD_BAR_POS.x + 640, LOAD_BAR_POS.y});
+    sfSprite_setRotation(sprite, 90);
+    sfSprite_setScale(sprite, RESIZE_LOAD_BORDER);
+    sfRenderWindow_drawSprite(window, sprite, NULL);
+    sfSprite_destroy(sprite);
+    sfTexture_destroy(texture);
+}
+
+static void display_loading_bar(sfRenderWindow *window, int number)
+{
+    sfSprite *sprite = sfSprite_create();
+    sfTexture *texture = sfTexture_createFromFile("assets/load_bar.png",
+        NULL);
+
+    sfSprite_setTexture(sprite, texture, sfTrue);
+    sfSprite_setPosition(sprite, (sfVector2f){LOAD_BAR_POS.x + LOAD_BAR_OFST.x,
+        LOAD_BAR_POS.y + LOAD_BAR_OFST.y});
+    sfSprite_setScale(sprite, LOAD_BAR_SIZES[number]);
+    sfRenderWindow_drawSprite(window, sprite, NULL);
+    display_loading_border(window);
+    sfSprite_destroy(sprite);
+    sfTexture_destroy(texture);
+}
+
+void display_loading(sfRenderWindow *window, int number)
 {
     sfSprite *sprite = sfSprite_create();
     sfTexture *t = sfTexture_createFromFile("assets/loading.png", NULL);
@@ -22,6 +55,7 @@ void display_loading(sfRenderWindow *window)
     sfSprite_setTexture(sprite, t, sfTrue);
     sfSprite_setPosition(sprite, pos);
     sfRenderWindow_drawSprite(window, sprite, NULL);
+    display_loading_bar(window, number);
     sfRenderWindow_display(window);
     sfSprite_destroy(sprite);
     sfTexture_destroy(t);
@@ -46,7 +80,6 @@ int game_launcher(void)
     int status = 0;
     sfRenderWindow* window = NULL;
     display_t *display = NULL;
-    int hero = 0;
 
     logs(INFO, "Launching game entities...");
     window = sfRenderWindow_create((sfVideoMode){WIN_SIZE[0], WIN_SIZE[1], 32},
@@ -54,10 +87,13 @@ int game_launcher(void)
     if (!window)
         return 84;
     sfRenderWindow_setFramerateLimit(window, FPS);
-    display_loading(window);
+    display_loading(window, 0);
     display = setup_display(window);
+    display_loading(window, 1);
     play_sound(display->sounds[BG_MUSIC_WAV]);
+    display_loading(window, 2);
     sfMusic_setLoop(display->sounds[BG_MUSIC_WAV], sfTrue);
+    display_loading(window, 3);
     status = lobby_loop(display);
     destroy_game(display);
     return status;

@@ -116,7 +116,8 @@ static void manage_options_hover(display_t *display, sprite_t *sprites,
         *hover = IN;
 }
 
-static int manage_menu_events(display_t *display, sprite_t *sprites, int *hover)
+static int manage_menu_events(display_t *display, sprite_t *sprites,
+    int *hover)
 {
     sfEvent event;
     int menu = true;
