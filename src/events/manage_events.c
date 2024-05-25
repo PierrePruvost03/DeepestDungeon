@@ -42,8 +42,9 @@ void event_listener(display_t *display, entity_t *player, dungeon_t *dungeon)
             sfRenderWindow_close(display->window);
         if (event.type == sfEvtMouseButtonPressed)
             manage_mouse_click(display);
-        if (event.type == sfEvtKeyPressed)
+        if (event.type == sfEvtKeyPressed) {
             manage_keyboard_click(display, player, dungeon);
-        manage_pnj(dungeon, player, display);
+            manage_pnj(dungeon, player, display);
+        }
     }
 }
