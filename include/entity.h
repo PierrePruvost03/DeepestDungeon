@@ -9,12 +9,11 @@
     #define PLAYER_H_
 
     #include "sprites.h"
-    
-
     #include <unistd.h>
     #include <stdlib.h>
     #include <stdbool.h>
     #include <SFML/Graphics.h>
+
 //Sprite for entitys
     #define EXPLO_STATE 0
     #define COMBAT_STATE 1
@@ -230,7 +229,7 @@ void set_pnj(pnj_t **pnjs, maps_t *map, int x, int y);
 pnj_t *find_p_not_used(pnj_t **pnjs);
 
 /* Display */
-sfIntRect display_entity(sfRenderWindow *window, sfClock *clock, 
+sfIntRect display_entity(sfRenderWindow *window, sfClock *clock,
     sprite_t *display, sfIntRect rect);
 
 
