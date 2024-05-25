@@ -53,7 +53,7 @@ static int launch_game(display_t *display, sprite_t *sprites)
     entity_t *player = {0};
 
     play_sound(display->sounds[START_WAV]);
-//    tuto_loop(display);
+    tuto_loop(display);
     hero = hero_selection(display, sprites);
     play_sound(display->sounds[START_WAV]);
     if (hero == -1)
