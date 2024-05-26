@@ -9,11 +9,8 @@
 
 void destroy_entities(entity_t *entity)
 {
-    free(entity->pos);
-    free(entity->name);
     free(entity->stats);
     free(entity->mod);
-    free(entity->capacities);
     free(entity->squad);
     sfClock_destroy(entity->clock);
     free(entity);

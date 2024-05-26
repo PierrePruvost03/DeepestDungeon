@@ -94,6 +94,8 @@ SRC	=	$(SRC_PATH)/game/launcher.c											\
 		$(SRC_PATH)/tuto/display_tuto.c 									\
 		$(SRC_PATH)/tuto/manage_dialogue.c 									\
 		$(SRC_PATH)/tuto/combat_tuto.c 										\
+		$(SRC_PATH)/saves/load_save.c 										\
+		$(SRC_PATH)/saves/save_game.c 										\
 
 ## NORMAL COMPILATION OBJECTS
 OBJ	=	$(SRC:.c=.o) $(MAIN:.c=.o)

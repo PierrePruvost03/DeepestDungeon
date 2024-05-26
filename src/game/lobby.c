@@ -74,6 +74,8 @@ static int manage_menu_click(display_t *display, sprite_t *sprites)
         return false;
     if (is_in_hitbox_menu(pos, START_GAME) == true)
         return launch_game(display);
+    if (is_in_hitbox_menu(pos, LOAD_SAVE) == true)
+        return set_save_from_file(display);
     return true;
 }
 
