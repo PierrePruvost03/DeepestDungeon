@@ -6,6 +6,7 @@
 */
 
 #include "game.h"
+#include "my.h"
 
 static int is_entity(char **map, int x, int y)
 {
@@ -31,6 +32,7 @@ void get_sprite_map(dungeon_t *dungeon, entity_t *player)
     char **map = ACTUAL_MAP.char_map;
     int i = 0;
 
+    logs(INFO, "Setting new dungeon map...");
     dungeon->nb_entity = get_nb_entity_in_map(map);
     dungeon->display = malloc(sizeof(sprite_t) *
         (SIZE_MAP * SIZE_MAP + dungeon->nb_entity));
@@ -39,6 +41,7 @@ void get_sprite_map(dungeon_t *dungeon, entity_t *player)
             i = draw_square(dungeon, i, x, y);
         }
     }
+    logs(SUCCESS, "Map set OK");
     move_sprites_map(dungeon, (MAP_VISIBLE_X / 2) / MAP_SQUARE
         - player->pos[0], (MAP_VISIBLE_Y / 2) / MAP_SQUARE - player->pos[1]);
 }

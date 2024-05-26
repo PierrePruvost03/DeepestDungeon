@@ -6,6 +6,7 @@
 */
 
 #include "combat.h"
+#include "my.h"
 
 static int get_difficulty_squad(entity_t **squad)
 {
@@ -72,6 +73,7 @@ static entity_t *set_random_monster(entity_t *player)
     int index = 0;
     int add_entity = 0;
 
+    logs(INFO, "Setting monsters for combat...");
     monster = setting_entity_from_file(arc4random() % 3 + SQ_WARRIOR);
     index = get_place_monster(monster, monster->id);
     swap_entity(monster, NB_ENTITY_SQUAD - 1, index);
@@ -84,6 +86,7 @@ static entity_t *set_random_monster(entity_t *player)
         }
         difficulty -= 1;
     }
+    logs(SUCCESS, "Monster set OK");
     return monster;
 }
 

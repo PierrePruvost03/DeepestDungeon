@@ -6,6 +6,7 @@
 */
 
 #include "game.h"
+#include "my.h"
 #include <fcntl.h>
 
 int play_game_from_save(display_t *display, entity_t *player,
@@ -46,6 +47,7 @@ sfBool set_save_from_file(display_t *display)
     int fd = 0;
 
     return sfTrue;
+    logs(INFO, "Loading game from file...");
     fd = open(SAVE_FILEPATH, O_RDONLY);
     if (fd != -1) {
         dungeon = malloc(sizeof(dungeon_t));
@@ -54,8 +56,11 @@ sfBool set_save_from_file(display_t *display)
         setup_malloc_entity(player);
         read(fd, dungeon, sizeof(dungeon_t));
         read(fd, player, sizeof(entity_t));
-    } else
+    } else {
+        logs(ERROR, "Could not open the save file");
         return sfTrue;
+    }
+    logs(SUCCESS, "File loaded, launching game...");
     if (play_game_from_save(display, player, dungeon) == 84)
         return sfFalse;
     return sfTrue;

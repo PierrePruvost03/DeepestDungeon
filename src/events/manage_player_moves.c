@@ -7,6 +7,7 @@
 
 #include "game.h"
 #include "combat.h"
+#include "my.h"
 
 static void set_rect_entity(entity_t *player)
 {
@@ -27,11 +28,13 @@ void move_sprites_map(dungeon_t *dungeon, double x, double y)
 {
     sfVector2f pos;
 
+    logs(INFO, "Moving dungeon map [EXPLO STATE]");
     for (int i = 0; i < SIZE_MAP * SIZE_MAP + dungeon->nb_entity; ++i) {
         pos = sfSprite_getPosition(dungeon->display[i].sprite);
         sfSprite_setPosition(dungeon->display[i].sprite,
             (sfVector2f){x * MAP_SQUARE + pos.x, y * MAP_SQUARE + pos.y});
     }
+    logs(SUCCESS, "Dungeon moved OK");
 }
 
 static void actu_rect_dungeon(dungeon_t *dungeon, entity_t *entity, int i)
