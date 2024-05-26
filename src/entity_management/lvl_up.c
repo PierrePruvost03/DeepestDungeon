@@ -38,4 +38,5 @@ void level_up_entity(entity_t *entity, display_t *display,
         }
         lvl_gain -= 1;
     }
+    entity->stats->HP += 2;
 }
