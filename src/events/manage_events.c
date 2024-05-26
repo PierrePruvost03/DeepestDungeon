@@ -47,7 +47,7 @@ void event_listener(display_t *display, entity_t *player, dungeon_t *dungeon)
             manage_pnj(dungeon, player, display);
             manage_heal(dungeon, player, display);
             manage_chest(dungeon, player, display);
-            move_sprites_map(dungeon, 0, 0);
+            get_sprite_map(dungeon, player);
         }
     }
 }
