@@ -24,6 +24,7 @@ static void manage_keyboard_click(display_t *display, entity_t *player,
     if (is_combat_start(dungeon, player) == sfTrue) {
         sfMusic_pause(display->sounds[BG_MUSIC_WAV]);
         combat_loop(display, player, NO_BOSS, run_game);
+        get_an_item(player, 30);
         sfMusic_play(display->sounds[BG_MUSIC_WAV]);
     }
 }
