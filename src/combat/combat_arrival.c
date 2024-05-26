@@ -27,7 +27,7 @@ void combat_arrival(combat_t *info, display_t *display)
         time = sfClock_getElapsedTime(clock);
         seconds = time.microseconds / 1000000.0;
         close_event(display->window, event);
-        sfRenderWindow_clear(display->window, sfBlack);
+        sfRenderWindow_clear(display->window, BG_DEFAULT_COLOR);
         clock_restart(info);
         anim_idle_field(info);
         sfRenderWindow_drawSprite(display->window,
