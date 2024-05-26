@@ -18,6 +18,7 @@ SRC	=	$(SRC_PATH)/game/launcher.c											\
 		$(SRC_PATH)/display/display_game.c									\
 		$(SRC_PATH)/display/display_entities.c								\
 		$(SRC_PATH)/display/draw_map.c										\
+		$(SRC_PATH)/display/get_new_map.c 									\
 		$(SRC_PATH)/events/manage_events.c									\
 		$(SRC_PATH)/events/manage_player_moves.c							\
 		$(SRC_PATH)/events/manage_heal.c									\

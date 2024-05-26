@@ -112,8 +112,8 @@ static char *BG_FILEPATH_ASSETS[] = {
     "assets/battle_maps/background/wall_bottom.jpg",
     "assets/battle_maps/background/wall.png",
     "assets/battle_maps/background/chest.png",
-    "assets/combat/icons/Debuffs/hungry.png",
-    "assets/combat/icons/Buffs/knockback_resistance.png",
+    "assets/battle_maps/background/monster_Idle.png",
+    "assets/characters/pnj.png",
     "assets/combat/icons/Spells/divine_protection_spell.png",
     "assets/battle_maps/background/door_left.png",
     "assets/battle_maps/background/top_door.png",
@@ -135,8 +135,8 @@ static sfVector2f BG_SIZE_ASSETS[] = {
     {50, 50},
     {50, 50},
     {40, 50}, // CHEST
-    {16, 16}, // MONSTER
-    {16, 16}, // PNJ
+    {32, 32}, // MONSTER
+    {32, 32}, // PNJ
     {16, 16}, // FOUNTAIN
     {64, 80}, // DOORS
     {64, 68},
@@ -156,6 +156,7 @@ typedef struct dungeon_s {
     sprite_t *display;
     sfVector2i co_map;
     maps_t maps[SIZE_DUNGEON][SIZE_DUNGEON];
+    int nb_entity;
     pnj_t **pnjs;
 } dungeon_t;
 
@@ -167,6 +168,6 @@ dungeon_t *setup_dungeon(entity_t *player);
 maps_t **setup_empty_links(void);
 int setup_links_map(maps_t **maps);
 void get_sprite_map(dungeon_t *dungeon, entity_t *player);
-void move_sprites_map(sprite_t *map, double x, double y);
+void move_sprites_map(dungeon_t *dungeon, double x, double y);
 
 #endif
