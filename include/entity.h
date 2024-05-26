@@ -89,7 +89,7 @@ static char *ENTITY_EXPLO_SPRITE_FILEPATH[] = {
     "assets/Heroes/Rogue/Run/rogue-run-left.png",
     "assets/Heroes/Knight/knight-idle-right.png",
     "assets/Heroes/Wizzard/Idle/wizzard-idle-right.png",
-    "assets/Heroes/Rogue/Idle/wizzard-idle-right.png",
+    "assets/Heroes/Rogue/Idle/rogue-idle-right.png",
     "assets/Heroes/Knight/knight-idle-left.png",
     "assets/Heroes/Wizzard/Idle/wizzard-idle-left.png",
     "assets/Heroes/Rogue/Idle/rogue-idle-left.png",
