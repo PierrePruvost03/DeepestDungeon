@@ -138,7 +138,7 @@ static sprite_t draw_bg_square(dungeon_t *dungeon, int bg_asset, int x, int y)
     if (bg_asset == DOOR_TOP)
         square = get_door(x, y);
     if (bg_asset == CHEST)
-        create_entity_square(&square, CHEST, x, y);
+        create_sprites_square(&square, CHEST, x, y);
     return square;
 }
 
