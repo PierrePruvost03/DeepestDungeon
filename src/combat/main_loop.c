@@ -20,22 +20,25 @@ void clock_restart(combat_t *info)
     }
 }
 
-void combat_loop(display_t *display, entity_t *player, int boss)
+void combat_loop(display_t *display, entity_t *player, int boss,
+    int *run_game)
 {
     entity_t *monster = set_monster_squad(player, boss);
     combat_t *info = set_combat(player, monster);
+    int run_combat = true;
 
     logs(INFO, "Combat loop start");
     combat_arrival(info, display);
     next_turn(info);
-    while (sfRenderWindow_isOpen(display->window) &&
+    while (sfRenderWindow_isOpen(display->window) && run_combat == true &&
         is_combat_finished(info, player, display) != sfTrue) {
-        combat_event_manager(display, info);
+        combat_event_manager(display, info, run_game, &run_combat);
         if (info->turn >= NB_ENTITY_SQUAD)
             monster_capacity_event(display, info);
         clock_restart(info);
         anim_idle_field(info);
         draw_combat(display, info);
+        sfRenderWindow_display(display->window);
     }
     logs(INFO, "Combat loop end");
     sfMusic_pause(display->sounds[COMBAT_MUSIC_WAV]);

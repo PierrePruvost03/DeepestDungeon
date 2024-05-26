@@ -80,12 +80,14 @@ typedef struct cap_info_s {
 
 /* Main loop */
 void combat_arrival(combat_t *info, display_t *display);
-void combat_loop(display_t *display, entity_t *player, int boss);
+void combat_loop(display_t *display, entity_t *player, int boss,
+    int *run_game);
 void clock_restart(combat_t *info);
 void clear_combat(combat_t *info);
 
 /* Events */
-void combat_event_manager(display_t *display, combat_t *info);
+void combat_event_manager(display_t *display, combat_t *info, int *run_game,
+    int *run_combat);
 sfBool position_capa(combat_t *info, entity_t *entity, int key);
 sfBool can_focus(combat_t *info, int focus);
 void capacity_event(display_t *display, combat_t *info, int key,

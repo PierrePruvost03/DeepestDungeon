@@ -23,7 +23,7 @@ static void manage_keyboard_click(display_t *display, entity_t *player,
     move_key(player, display, dungeon);
     if (is_combat_start(dungeon, player) == sfTrue) {
         sfMusic_pause(display->sounds[BG_MUSIC_WAV]);
-        combat_loop(display, player, NO_BOSS);
+        combat_loop(display, player, NO_BOSS, run_game);
         sfMusic_play(display->sounds[BG_MUSIC_WAV]);
     }
 }
@@ -45,7 +45,7 @@ void event_listener(display_t *display, entity_t *player, dungeon_t *dungeon,
             manage_mouse_click(display);
         if (event.type == sfEvtKeyPressed) {
             manage_keyboard_click(display, player, dungeon, run_game);
-            manage_pnj(dungeon, player, display);
+            manage_pnj(dungeon, player, display, run_game);
             manage_heal(dungeon, player, display);
             manage_chest(dungeon, player, display);
         }

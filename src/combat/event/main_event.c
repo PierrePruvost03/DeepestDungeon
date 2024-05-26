@@ -27,8 +27,11 @@ static void keyboard_focus_event(display_t *display, combat_t *info)
     }
 }
 
-static void combat_keyboard_click(display_t *display, combat_t *info)
+static void combat_keyboard_click(display_t *display, combat_t *info,
+    int *run_game)
 {
+    if (sfKeyboard_isKeyPressed(sfKeyEscape))
+        parameters(display, run_game);
     if (info->turn >= NB_ENTITY_SQUAD)
         return;
     if (sfKeyboard_isKeyPressed(sfKeyA) &&
@@ -46,7 +49,8 @@ static void combat_keyboard_click(display_t *display, combat_t *info)
     keyboard_focus_event(display, info);
 }
 
-void combat_event_manager(display_t *display, combat_t *info)
+void combat_event_manager(display_t *display, combat_t *info, int *run_game,
+    int *run_combat)
 {
     sfEvent event;
 
@@ -56,6 +60,8 @@ void combat_event_manager(display_t *display, combat_t *info)
         if (event.type == sfEvtMouseButtonPressed)
             combat_mouse_click(display, info);
         if (event.type == sfEvtKeyPressed)
-            combat_keyboard_click(display, info);
+            combat_keyboard_click(display, info, run_game);
     }
+    if (*run_game == false)
+        *run_combat = false;
 }

@@ -22,10 +22,10 @@
     #define IN_PROGRESS 0
     #define END 1
 
-void tuto_loop(display_t *display);
+int tuto_loop(display_t *display);
 sprite_t *init_popup(void);
 dungeon_t *init_tuto(entity_t *player);
-void event_listener_tuto(display_t *display, entity_t *player,
+int event_listener_tuto(display_t *display, entity_t *player,
     dungeon_t *dungeon, sprite_t *popup);
 void manage_pnj_tuto(dungeon_t *d, entity_t *p, display_t *display,
     sprite_t *popup);
@@ -34,7 +34,7 @@ void display_tuto(dungeon_t *dungeon, display_t *display, entity_t *player,
     sprite_t *popup);
 void display_dialogue(dungeon_t *dungeon, entity_t *player,
     display_t *display, pnj_t *pnj);
-void combat_loop_tuto(display_t *display, entity_t *player, int boss,
+int combat_loop_tuto(display_t *display, entity_t *player, int boss,
     pnj_t *pnj);
 void dialogue_combat_tuto(display_t *display, entity_t *player, pnj_t *pnj,
     combat_t *info);
