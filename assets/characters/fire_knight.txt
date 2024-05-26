@@ -1,7 +1,7 @@
 ##name
 Fire Knight
 ##stats
-5;22;2;1;90;0
+5;35;2;1;90;0
 ##capacity
 1;9;10;11
 ##experience

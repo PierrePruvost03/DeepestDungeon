@@ -1,7 +1,7 @@
 ##name
 Samurai Commander
 ##stats
-4;20;2;1;95;0
+4;35;2;1;95;0
 ##capacity
 1;30;31;32
 ##experience

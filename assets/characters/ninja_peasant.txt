@@ -1,7 +1,7 @@
 ##name
 Ninja Peasant
 ##stats
-5;18;4;5;90;0
+5;28;4;5;90;0
 ##capacity
 1;24;25;26
 ##experience

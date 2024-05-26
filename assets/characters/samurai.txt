@@ -1,7 +1,7 @@
 ##name
 Samurai
 ##stats
-5;20;2;5;90;0
+5;32;2;5;90;0
 ##capacity
 1;33;34;35
 ##experience
