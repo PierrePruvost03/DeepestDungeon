@@ -28,13 +28,18 @@ static int manage_menu_click(display_t *display, sprite_t *sprites,
 {
     sfVector2i pos = sfMouse_getPosition((sfWindow *)display->window);
 
-    if (is_in_hitbox_menu(pos, BACK) == true)
+    if (is_in_hitbox_menu(pos, BACK) == true) {
+        play_sound(display->sounds[CLICK_WAV]);
         return false;
+    }
     if (is_in_hitbox_menu(pos, MAIN_MENU) == true) {
+        play_sound(display->sounds[CLICK_WAV]);
         *run_game = false;
         return false;
     }
-    if (is_in_hitbox_menu(pos, OPTIONS) == true);
+    if (is_in_hitbox_menu(pos, OPTIONS) == true) {
+        play_sound(display->sounds[CLICK_WAV]);
+    }
     if (is_in_hitbox_menu(pos, HELP) == true)
         help_popup(display, sprites);
     return true;
