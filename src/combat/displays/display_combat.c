@@ -79,6 +79,7 @@ void draw_filed_entity(sfRenderWindow *window, combat_t *info)
 
 void draw_combat(display_t *display, combat_t *info)
 {
+    sfRenderWindow_clear(display->window, sfBlack);
     sfRenderWindow_drawSprite(display->window,
         info->background->sprite, NULL);
     if (info->turn < NB_ENTITY_SQUAD) {
@@ -90,4 +91,5 @@ void draw_combat(display_t *display, combat_t *info)
     draw_filed_entity(display->window, info);
     draw_turn_entity(display, info);
     draw_focus(display, info);
+    sfRenderWindow_display(display->window);
 }

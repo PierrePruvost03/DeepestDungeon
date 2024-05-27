@@ -33,11 +33,9 @@ void combat_loop(display_t *display, entity_t *player, int boss)
         combat_event_manager(display, info);
         if (info->turn >= NB_ENTITY_SQUAD)
             monster_capacity_event(display, info);
-        sfRenderWindow_clear(display->window, sfBlack);
         clock_restart(info);
         anim_idle_field(info);
         draw_combat(display, info);
-        sfRenderWindow_display(display->window);
     }
     logs(INFO, "Combat loop end");
     sfMusic_pause(display->sounds[COMBAT_MUSIC_WAV]);

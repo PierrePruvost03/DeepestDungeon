@@ -53,7 +53,7 @@ static const double SOUND_VOLUME[] = {
     30.0,
     30.0,
     30.0,
-    15.0,
+    3.0,
     15.0,
     15.0,
 };
