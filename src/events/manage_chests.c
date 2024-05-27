@@ -9,7 +9,6 @@
 #include <stdbool.h>
 
 #include "items.h"
-#include "entity.h"
 #include "game.h"
 #include "combat.h"
 #include "my.h"
@@ -57,18 +56,18 @@ static sfBool have_the_item(int item, int inventory[INVENTORY_SIZE])
     return sfFalse;
 }
 
-int coffer_offer(entity_t *player)
+int coffer_offer(entity_t *player, int chance)
 {
     int item = get_random_nb(0, NB_ITEMS - 1);
 
-    if (get_random_nb(1, 3) == 2 ||
-        have_the_item(item, player->inventory) == sfTrue) {
-        return -1;
+    if (get_random_nb(1, 100) > chance ||
+        have_the_item(item, player->inventory) == sfFalse) {
+        return item;
     }
-    return item;
+    return -1;
 }
 
-static void get_an_item(entity_t *player)
+void get_an_item(entity_t *player, int chance)
 {
     int i = 0;
 
@@ -76,14 +75,14 @@ static void get_an_item(entity_t *player)
         return;
     }
     for (; player->inventory[i] != -1; i++);
-    player->inventory[i] = coffer_offer(player);
+    player->inventory[i] = coffer_offer(player, chance);
 }
 
 void manage_chest(dungeon_t *dungeon, entity_t *player, display_t *display)
 {
     if (sfKeyboard_isKeyPressed(sfKeyE) == sfTrue) {
         if (is_close_to_chest(dungeon, player) == sfTrue) {
-            get_an_item(player);
+            get_an_item(player, 90);
         }
     }
 }
