@@ -124,8 +124,9 @@ void add_pnj(pnj_t **pnjs, int i, int player_id)
     pnjs[i]->rect = (sfIntRect){0, 0, 32, 32};
     pnjs[i]->text = set_text();
     pnjs[i]->type = get_pnj_type(pnjs, i, player_id);
+    pnjs[i]->dialogue = NULL;
     pars_pnj_file(pnjs[i], pnjs[i]->type);
-    if (pnjs[i]->dialogue[pnjs[0]->dialogue_line] != NULL) {
+    if (pnjs[i]->dialogue != NULL) {
         pnjs[i]->text->dialogue = pnjs[i]->dialogue[pnjs[i]->dialogue_line];
         sfText_setString(pnjs[i]->text->text, pnjs[i]->text->dialogue);
     }

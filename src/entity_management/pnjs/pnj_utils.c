@@ -46,7 +46,7 @@ pnj_t *find_p_not_used(pnj_t **pnjs, entity_t *player)
 {
     int id = 0;
 
-    if (is_all_pnj_used(pnjs) == false)
+    if (is_all_pnj_used(pnjs) == true)
         return find_pnj_not_in_squad(pnjs, player);
     while (1) {
         id = arc4random() % (NB_PNJ - 1);
