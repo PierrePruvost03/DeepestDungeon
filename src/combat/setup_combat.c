@@ -48,7 +48,7 @@ static void set_field_player(combat_t *info, entity_t *player)
 {
     for (int i = 0; i < NB_ENTITY_SQUAD; ++i) {
         if (player->squad[i] != NULL) {
-            set_item_stats_combat(player->squad[i]);
+            //set_item_stats_combat(player->squad[i]);
             info->field[i] = player->squad[i];
             player->squad[i]->rect.left = arc4random() % COMBAT_ANIMATION
                 [info->field[i]->id][IDLE].nb_anim *
