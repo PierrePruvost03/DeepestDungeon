@@ -56,10 +56,10 @@ static int get_place_monster(entity_t *monster, int id)
 static void add_random_monster(entity_t *monster)
 {
     int index = -1;
-    int random_monster = arc4random() % 3 + SQ_WARRIOR;
+    int random_monster = get_random_nb(SQ_WARRIOR, SQ_ARC);
 
     while (index == -1) {
-        random_monster = arc4random() % 3 + SQ_WARRIOR;
+        random_monster = get_random_nb(SQ_WARRIOR, SQ_ARC);
         index = get_place_monster(monster, random_monster);
     }
     monster->squad[index] = setting_entity_from_file(random_monster);
@@ -69,12 +69,12 @@ static entity_t *set_random_monster(entity_t *player)
 {
     entity_t *monster = NULL;
     int diff_squad = get_difficulty_squad(player->squad);
-    int difficulty = (arc4random() % (0 - (-1) + 1) + (-1)) + diff_squad;
+    int difficulty = get_random_nb(-1, 1) + diff_squad;
     int index = 0;
     int add_entity = 0;
 
     logs(INFO, "Setting monsters for combat...");
-    monster = setting_entity_from_file(arc4random() % 3 + SQ_WARRIOR);
+    monster = setting_entity_from_file(get_random_nb(SQ_WARRIOR, SQ_ARC));
     index = get_place_monster(monster, monster->id);
     swap_entity(monster, NB_ENTITY_SQUAD - 1, index);
     while (difficulty > 0) {

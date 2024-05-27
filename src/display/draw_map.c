@@ -112,15 +112,15 @@ int draw_square(dungeon_t *dungeon, int index, int x, int y)
         dungeon->display[index] = get_ground(x, y);
         index += 1;
         dungeon->display[index] = create_entity_square(MONSTER, x, y);
-    }
-    else if (ACTUAL_MAP.char_map[y][x] == MAP_PNJ) {
+    } else if (ACTUAL_MAP.char_map[y][x] == MAP_PNJ) {
         dungeon->display[index] = get_ground(x, y);
         index += 1;
         dungeon->display[index] = create_entity_square(PNJ, x, y);
-    }
-    else if (ACTUAL_MAP.char_map[y][x] == MAP_BOSS)
+    } else if (ACTUAL_MAP.char_map[y][x] == MAP_BOSS) {
+        dungeon->display[index] = get_ground(x, y);
+        index += 1;
         dungeon->display[index] = create_entity_square(MONSTER, x, y);
-    else if (ACTUAL_MAP.char_map[y][x] == MAP_HEAL)
+    } else if (ACTUAL_MAP.char_map[y][x] == MAP_HEAL)
         dungeon->display[index] = create_sprites_square(FOUNTAIN, x, y);
     else
         dungeon->display[index] = create_sprites_square(EMPTY, x, y);

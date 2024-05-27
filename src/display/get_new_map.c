@@ -10,7 +10,8 @@
 
 static int is_entity(char **map, int x, int y)
 {
-    if (map[x][y] == MAP_PNJ || map[x][y] == MAP_MONSTER)
+    if (map[x][y] == MAP_PNJ || map[x][y] == MAP_MONSTER ||
+        map[x][y] == MAP_BOSS)
         return 1;
     return 0;
 }
