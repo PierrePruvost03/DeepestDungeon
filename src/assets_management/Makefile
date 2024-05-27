@@ -24,25 +24,25 @@ SRC	= 	./sprites/init.c						\
 		./entity/pnjs/pnj_utils.c   			\
 
 ## NORMAL COMPILATION OBJECTS
-LIB	=	$(SRC:.c=.o)
+OBJ	=	$(SRC:.c=.o)
 
 ## COMMON FLAGS
 CPPFLAGS 	=	-I ../../include
-NAME_LIB	=	libassets.a
+LIB	=	libassets.a
 
 ## NORMAL MAIN COMPILATION
 all:	init
 
-init:	$(LIB)
-	ar rc $(NAME_LIB) $(LIB)
+init:	$(OBJ)
+	ar rc $(LIB) $(OBJ)
 
 re: fclean all
 
 ## CLEANING RULES
 clean:
-	rm -f $(LIB)
+	rm -f $(OBJ)
 
 fclean:	clean
-	rm -f $(NAME_LIB)
+	rm -f $(LIB)
 
 .PHONY: all init re clean fclean

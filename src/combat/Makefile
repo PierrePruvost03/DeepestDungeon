@@ -28,29 +28,29 @@ SRC	=			./main_loop.c 										\
 				./capacity/basics.c 								\
 
 ## NORMAL COMPILATION OBJECTS
-LIB	=	$(SRC:.c=.o)
+OBJ	=	$(SRC:.c=.o)
 
 ## COMMON FLAGS
 CPPFLAGS 	=	-I ../../include
-LIBS	=	-L./capacity -lcapa
-NAME_LIB	=	libcombat.a
+LIBS	=	-L./capacity -lcapa 
+LIB	=	libcombat.a
 
 ## NORMAL MAIN COMPILATION
 all:	init
 
-init:	$(LIB)
+init:	$(OBJ)
 	$(MAKE) -C ./capacity -j
-	ar rc $(NAME_LIB) $(LIB)
+	ar rc $(LIB) $(OBJ)
 
 re: fclean all
 
 ## CLEANING RULES
 clean:
 	$(MAKE) clean -C ./capacity
-	rm -f $(LIB)
+	rm -f $(OBJ)
 
 fclean:	clean
 	$(MAKE) fclean -C ./capacity
-	rm -f $(NAME_LIB)
+	rm -f $(LIB)
 
 .PHONY: all init re clean fclean

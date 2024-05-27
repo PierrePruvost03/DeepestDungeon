@@ -6,7 +6,7 @@
 ##
 
 ## FILES SOURCES
-FILES 	=	my/my_str_to_word_arr.c	\
+SRC 	=	my/my_str_to_word_arr.c	\
 			my/free_arr.c	\
 			my/log_in_file.c \
 			my/env_check.c \
@@ -17,25 +17,25 @@ FILES 	=	my/my_str_to_word_arr.c	\
 			my/my_strcmp.c	\
 
 ## NORMAL COMPILATION OBJECTS
-LIB	=	$(FILES:.c=.o)
+OBJ	=	$(SRC:.c=.o)
 
 ## COMMON FLAGS
 CPPFLAGS 	=	-I ../../include
-NAME_LIB	=	libmy.a
+LIB	=	libmy.a
 
 ## NORMAL LIB COMPILATION
 all:	init
 
-init:	$(LIB)
-	ar rc $(NAME_LIB) $(LIB)
+init:	$(OBJ)
+	ar rc $(LIB) $(OBJ)
 
 re: fclean all
 
 ## CLEANING RULES
 clean:
-	rm -f $(LIB)
+	rm -f $(OBJ)
 
 fclean:	clean
-	rm -f $(NAME_LIB)
+	rm -f $(LIB)
 
 .PHONY: all init re clean fclean
