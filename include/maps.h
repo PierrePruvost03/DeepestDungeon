@@ -115,7 +115,7 @@ static char *BG_FILEPATH_ASSETS[] = {
     "assets/battle_maps/background/wall.png",
     "assets/battle_maps/background/chest.png",
     "assets/battle_maps/background/monster_Idle.png",
-    "assets/characters/pnj.png",
+    "assets/characters/pnj_idle_left.png",
     "assets/combat/icons/Spells/divine_protection_spell.png",
     "assets/battle_maps/background/door_left.png",
     "assets/battle_maps/background/top_door.png",
