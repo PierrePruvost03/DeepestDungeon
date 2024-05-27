@@ -66,11 +66,48 @@ static void heal_main_player(entity_t *player)
     }
 }
 
+static int get_event(display_t *display)
+{
+    sfEvent event;
+
+    while (sfRenderWindow_pollEvent(display->window, &event)) {
+        if (event.type == sfEvtClosed)
+            sfRenderWindow_close(display->window);
+        if (event.type == sfEvtKeyPressed)
+            return 1;
+    }
+    return 0;
+}
+
+void display_heal(dungeon_t *dungeon, entity_t *player, display_t *display)
+{
+    int continu = 0;
+    sfText *text = sfText_create();
+    sfFont *font = sfFont_createFromFile(FONT);
+
+    sfText_setPosition(text,
+    (sfVector2f){get_random_nb(800, 1000), get_random_nb(400, 600)});
+    sfText_setFont(text, font);
+    sfText_setColor(text, sfGreen);
+    sfText_setCharacterSize(text, 40);
+    sfText_setString(text, "Healed!");
+    while (sfRenderWindow_isOpen(display->window) && continu == 0) {
+        continu = get_event(display);
+        display_map(dungeon->display, display);
+        player->rect = display_entity(display->window, player->clock,
+        player->display[EXPLO_STATE], player->rect);
+        sfRenderWindow_drawText(display->window, text, NULL);
+        sfRenderWindow_display(display->window);
+        sfRenderWindow_clear(display->window, BG_DEFAULT_COLOR);
+    }
+}
+
 void manage_heal(dungeon_t *dungeon, entity_t *player, display_t *display)
 {
     if (sfKeyboard_isKeyPressed(sfKeyE) == sfTrue) {
         if (is_close_to_heal(dungeon, player) == sfTrue) {
             heal_main_player(player);
+            display_heal(dungeon, player, display);
         }
     }
 }
