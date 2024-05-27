@@ -127,6 +127,10 @@ void add_pnj(pnj_t **pnjs, int i, int player_id)
     pars_pnj_file(pnjs[i], pnjs[i]->type);
     set_pnj_sprite_explo(pnjs[i], pnjs[i]->type);
     set_pnj_sprite_combat(pnjs[i], pnjs[i]->type);
+    if (pnjs[i]->dialogue[pnjs[0]->dialogue_line] != NULL) {
+        pnjs[i]->text->dialogue = pnjs[i]->dialogue[pnjs[i]->dialogue_line];
+        sfText_setString(pnjs[i]->text->text, pnjs[i]->text->dialogue);
+    }
 }
 
 pnj_t **setup_pnjs(entity_t *player)
