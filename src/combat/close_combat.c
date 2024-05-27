@@ -61,9 +61,20 @@ static void delete_item_stats_combat(combat_t *info)
     }
 }
 
+static void dead_ally_removing(combat_t *info)
+{
+    for (int i = 0; i < NB_ENTITY_SQUAD; ++i) {
+        if (info->field[i] != NULL && info->field[i]->status == DEAD) {
+            destroy_entities(info->field[i]);
+            info->field[i] = NULL;
+        }
+    }
+}
+
 void clear_combat(combat_t *info)
 {
     logs(INFO, "Clearing combat...");
+    dead_ally_removing(info);
     delete_item_stats_combat(info);
     set_rect_back_to_explo(info);
     set_stats_mod_back(info);
