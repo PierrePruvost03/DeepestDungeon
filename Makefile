@@ -75,9 +75,10 @@ CSFML_CPL	=	-lcsfml-graphics -lcsfml-window -lcsfml-system -lcsfml-audio
 CPPFLAGS =	-I include
 
 ## LIBS
-COMBAT_LIBS	=	-L$(SRC_PATH)/combat -lcombat -lcapa
 MY_LIBS	=	-L$(SRC_PATH)/mylib -lmy
-LDLIBS 	=	$(MY_LIBS) $(COMBAT_LIBS) $(CSFML_CPL) -lm
+COMBAT_LIBS	=	-L$(SRC_PATH)/combat -lcombat -lcapa
+ASSET_LIBS	=	-L$(SRC_PATH)/assets_management -lassets
+LDLIBS 	=	$(MY_LIBS) $(COMBAT_LIBS) $(ASSET_LIBS) $(CSFML_CPL) -lm
 
 ## UNIT-TESTS OBJECTS
 TESTS   =       -lcriterion --coverage
@@ -90,6 +91,7 @@ all: $(NAME)
 
 $(NAME):	$(OBJ)
 		$(MAKE) -C $(SRC_PATH)/mylib -j
+		$(MAKE) -C $(SRC_PATH)/assets_management -j
 		$(MAKE) -C $(SRC_PATH)/combat -j
 		$(CC) -o $(NAME) $(OBJ) $(LDLIBS)
 
@@ -103,6 +105,7 @@ debug: re
 tests_run: CPPFLAGS += --coverage
 tests_run: fclean
 	$(MAKE) -C $(SRC_PATH)/mylib -j
+	$(MAKE) -C $(SRC_PATH)/assets_management -j
 	$(MAKE) -C $(SRC_PATH)/combat -j
 	$(CC) -o $(TEST_NAME) $(TESTS_FILES) $(SRC) $(LDLIBS) $(TESTS) $(I)
 	./$(TEST_NAME)
@@ -110,12 +113,14 @@ tests_run: fclean
 ## CLEANING RULES
 clean:
 	$(MAKE) clean -C $(SRC_PATH)/combat
+	$(MAKE) clean -C $(SRC_PATH)/assets_management
 	$(MAKE) clean -C $(SRC_PATH)/mylib
 	$(RM) -f *.gcno *.gcda
 	$(RM) $(OBJ)
 
 fclean: clean
 	$(MAKE) fclean -C $(SRC_PATH)/combat
+	$(MAKE) fclean -C $(SRC_PATH)/assets_management
 	$(MAKE) fclean -C $(SRC_PATH)/mylib
 	$(RM) $(TEST_NAME) rpg.log
 	$(RM) $(NAME)
