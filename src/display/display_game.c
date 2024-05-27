@@ -79,7 +79,7 @@ void change_map(dungeon_t *dungeon, entity_t *player)
         }
         change_coordinates(dungeon, player);
         get_sprite_map(dungeon, player);
-        set_pnj_in_map(&ACTUAL_MAP, dungeon->pnjs);
+        set_pnj_in_map(&ACTUAL_MAP, dungeon->pnjs, player);
     }
 }
 

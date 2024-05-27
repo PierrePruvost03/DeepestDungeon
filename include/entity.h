@@ -230,9 +230,7 @@ void add_entity_to_squad(entity_t *entity_squad, entity_t *new_entity,
 
 /* Utils Pnjs */
 bool is_close_to_pnj(pnj_t *pnj, entity_t *play);
-void set_pnj_in_map(maps_t *map, pnj_t **pnjs);
-void set_pnj(pnj_t **pnjs, maps_t *map, int x, int y);
-pnj_t *find_p_not_used(pnj_t **pnjs);
+void set_pnj_in_map(maps_t *map, pnj_t **pnjs, entity_t *player);
 
 /* Display */
 sfIntRect display_entity(sfRenderWindow *window, sfClock *clock,
