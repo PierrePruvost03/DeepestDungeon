@@ -122,7 +122,7 @@ static const stats_t ITEM_STATS[NB_ITEMS] = {
     {2, 0, 0, 5, 0, 0},         //Infernal Scroll
     {0, 0, 0, 0, 0, 20},        //Ocean Scroll
     {0, 0, 1, 0, 5, 0},         //Lightning Scroll
-    {0, -10, 0, 0, 0, 0},       //Explorer Skull
+    {-1, 0, 2, -10, 5, 5},       //Explorer Skull
     {0, 0, 0, 15, 0, 0},        //Void Staff
 };
 
