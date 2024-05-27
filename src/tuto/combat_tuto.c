@@ -24,7 +24,6 @@ void combat_loop_tuto(display_t *display, entity_t *player, int boss,
         combat_event_manager(display, info);
         if (info->turn >= NB_ENTITY_SQUAD)
             monster_capacity_event(display, info);
-        sfRenderWindow_clear(display->window, BG_DEFAULT_COLOR);
         clock_restart(info);
         anim_idle_field(info);
         draw_combat(display, info);

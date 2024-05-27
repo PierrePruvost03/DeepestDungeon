@@ -10,7 +10,7 @@
     #include "entity.h"
     #include "sprites.h"
 
-    #define NB_ITEMS 12
+    #define NB_ITEMS 25
     #define ACTIVE 1
     #define PASSIVE 2
 
@@ -26,7 +26,20 @@ static const int ITEM_SPRITE[NB_ITEMS] = {
     RED_POTION,
     SHIELD,
     STONE,
-    TROPHY
+    TROPHY,
+    RABADON,
+    NECKLACE_1,
+    NECKLACE_2,
+    NECKLACE_3,
+    NECKLACE_4,
+    RING_1,
+    RING_2,
+    RING_3,
+    SCROLL_1,
+    SCROLL_2,
+    SCROLL_3,
+    SKULL,
+    VOID_SAFF,
 };
 
 static const char *ITEM_NAME[NB_ITEMS] = {
@@ -41,7 +54,20 @@ static const char *ITEM_NAME[NB_ITEMS] = {
     "Red Potion",
     "Shield",
     "Stone",
-    "Trophy"
+    "Trophy",
+    "Rabadon Deathcap",
+    "Leaf Necklace",
+    "Fire Necklace",
+    "Water Necklace",
+    "Golden Necklace",
+    "Golden Ring",
+    "Volcanic Ring",
+    "Natural Ring",
+    "Infernal Scroll",
+    "Ocean Scroll",
+    "Lightning Scroll",
+    "Explorer Skull",
+    "Void Staff"
 };
 
 static const char *ITEM_DESCRIPTION[NB_ITEMS] = {
@@ -56,22 +82,48 @@ static const char *ITEM_DESCRIPTION[NB_ITEMS] = {
     "Description of the Red Potion",
     "Description of the Shield",
     "Description of the Stone",
-    "Description of the Trophy"
+    "Description of the Trophy",
+    "Description",
+    "Description",
+    "Description",
+    "Description",
+    "Description",
+    "Description",
+    "Description",
+    "Description",
+    "Description",
+    "Description",
+    "Description",
+    "Description",
+    "Description",
 };
 
 static const stats_t ITEM_STATS[NB_ITEMS] = {
-    {2, -10, 0, 0, 5, 0}, //Black Book
-    {0, 5, 0, 0, 0, 5}, //Blue Relic
-    {4, 0, 0, 0, 0, 0}, //Brown Book
-    {0, 0, 0, 0, 7, 0}, //Gold Relic
-    {0, 0, 2, 0, 0, 0}, //Green Potion
-    {0, 0, 0, 0, 0, 0}, //Letter
-    {0, 0, 0, 0, 10, 0}, //Medal
-    {0, 10, 0, 0, -5, 0}, //Red Book
-    {0, 6, 0, 0, 0, 0}, //Red Potion
-    {0, 0, -1, 0, 0, 20}, //Shield
-    {-2, 30, -1, -20, 0, 30}, //Stone
-    {0, 0, 0, 5, 5, -10} //Trophy
+    {2, -10, 0, 0, 5, 0},       //Black Book
+    {0, 8, 0, 0, 0, 5},         //Blue Relic
+    {1, 5, 0, 0, 0, 0},         //Brown Book
+    {0, 0, 0, 0, 7, 0},         //Gold Relic
+    {0, 0, 2, 0, 0, 0},         //Green Potion
+    {0, 0, 0, 0, 0, 0},         //Letter
+    {0, 0, 0, 0, 10, 0},        //Medal
+    {0, 10, 0, 0, -5, 0},       //Red Book
+    {0, 6, 0, 0, 0, 0},         //Red Potion
+    {0, 0, -1, 0, 0, 20},       //Shield
+    {-2, 30, -1, -20, 0, 30},   //Stone
+    {0, 0, 0, 5, 5, -10},       //Trophy
+    {5, 0, 0, 0, 0, 0},         //Rabadon
+    {0, 10, 0, 0, 0, 0},        //Leaf Necklace
+    {0, 0, 0, 5, 0, 0},         //Fire Necklace
+    {0, 0, 1, 0, 3, 0},         //Water Necklace
+    {1, -3, 1, 1, -3, -3},      //Golden Neclace
+    {0, 0, 0, 5, 5, 0},         //Golden Ring
+    {1, 0, 0, 10, -5, 0},       //Volcanic Ring
+    {0, 5, 0, 0, 5, 0},         //Natural Ring
+    {2, 0, 0, 5, 0, 0},         //Infernal Scroll
+    {0, 0, 0, 0, 0, 20},        //Ocean Scroll
+    {0, 0, 1, 0, 5, 0},         //Lightning Scroll
+    {0, -10, 0, 0, 0, 0},       //Explorer Skull
+    {0, 0, 0, 15, 0, 0},        //Void Staff
 };
 
 // Get an item in a chest
