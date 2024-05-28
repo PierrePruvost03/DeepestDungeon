@@ -108,13 +108,13 @@ void display_dialogue(dungeon_t *dungeon, entity_t *player,
     display_t *display, pnj_t *pnj)
 {
     display_map(dungeon->display, display);
-    sfRenderWindow_drawSprite(display->window,
-        pnj->display[COMBAT_STATE]->sprite, NULL);
     player->rect = display_entity(display->window, player->clock,
         player->display[EXPLO_STATE], player->rect);
     sfRenderWindow_drawSprite(display->window, pnj->text->sprite->sprite,
         NULL);
     sfRenderWindow_drawText(display->window, pnj->text->text, NULL);
+    sfRenderWindow_drawSprite(display->window,
+        pnj->display[COMBAT_STATE]->sprite, NULL);
     sfRenderWindow_display(display->window);
     sfRenderWindow_clear(display->window, BG_DEFAULT_COLOR);
 }
@@ -126,7 +126,7 @@ static void dialogue(dungeon_t *d, entity_t *p, display_t *display,
     pnj_t *pnj = find_pnj(d);
 
     sfSprite_setPosition(pnj->display[COMBAT_STATE]->sprite,
-        (sfVector2f){200, 400});
+        (sfVector2f){50, 400});
     while (sfRenderWindow_isOpen(display->window) && pnj->is_talking == true &&
         pnj->status_quest != DONE) {
         manage_dialogue(pnj, display, p, run_game);
@@ -143,6 +143,10 @@ void manage_pnj(dungeon_t *d, entity_t *p, display_t *display, int *run_game)
     if (sfKeyboard_isKeyPressed(sfKeyE)) {
         if (is_close_to_pnj(pnj, p) == true) {
             pnj->is_talking = true;
+            pnj->rect = (sfIntRect){0, 0,
+                COMBAT_ANIMATION[pnj->type]->frame_x,
+                COMBAT_ANIMATION[pnj->type]->y_max};
+            sfSprite_setTextureRect(pnj->display[COMBAT_STATE]->sprite, pnj->rect);
             dialogue(d, p, display, run_game);
         }
     }
