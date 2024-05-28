@@ -13,8 +13,21 @@ SRC_PATH 	=	./src
 SRC	=	$(SRC_PATH)/game/launcher.c											\
 		$(SRC_PATH)/game/init_game.c 										\
 		$(SRC_PATH)/game/game_loop.c										\
-		$(SRC_PATH)/sprites/init.c											\
-		$(SRC_PATH)/sprites/destroy.c										\
+		$(SRC_PATH)/assets_management/sprites/init.c						\
+		$(SRC_PATH)/assets_management/sprites/destroy.c						\
+		$(SRC_PATH)/assets_management/sprites/get_rect.c					\
+		$(SRC_PATH)/assets_management/entity/setting_entity.c 				\
+		$(SRC_PATH)/assets_management/entity/clear_entity.c 				\
+		$(SRC_PATH)/assets_management/entity/set_display_entity.c 			\
+		$(SRC_PATH)/assets_management/entity/add_entity_to_squad.c 			\
+		$(SRC_PATH)/assets_management/entity/move_entity_in_squad.c 		\
+		$(SRC_PATH)/assets_management/entity/lvl_up.c 						\
+		$(SRC_PATH)/assets_management/entity/pnjs/pnj.c						\
+		$(SRC_PATH)/assets_management/entity/pnjs/init_pnjs.c 				\
+		$(SRC_PATH)/assets_management/entity/pnjs/add_pnj_to_squad.c   		\
+		$(SRC_PATH)/assets_management/entity/pnjs/pnj_utils.c   			\
+		$(SRC_PATH)/assets_management/sound/manage_struct.c 				\
+		$(SRC_PATH)/assets_management/sound/play_sound.c 					\
 		$(SRC_PATH)/display/display_game.c									\
 		$(SRC_PATH)/display/display_entities.c								\
 		$(SRC_PATH)/events/manage_events.c									\
@@ -24,20 +37,10 @@ SRC	=	$(SRC_PATH)/game/launcher.c											\
 		$(SRC_PATH)/map_management/get_map_from_file.c 						\
 		$(SRC_PATH)/map_management/setup_dungeon.c 							\
 		$(SRC_PATH)/map_management/links_maps.c 							\
-		$(SRC_PATH)/map_management/draw_map.c										\
-		$(SRC_PATH)/map_management/get_new_map.c 									\
+		$(SRC_PATH)/map_management/draw_map.c								\
+		$(SRC_PATH)/map_management/get_new_map.c 							\
 		$(SRC_PATH)/game/create_dungeons.c									\
 		$(SRC_PATH)/game/create_rooms.c										\
-		$(SRC_PATH)/entity_management/setting_entity.c 						\
-		$(SRC_PATH)/entity_management/clear_entity.c 						\
-		$(SRC_PATH)/entity_management/set_display_entity.c 					\
-		$(SRC_PATH)/entity_management/add_entity_to_squad.c 				\
-		$(SRC_PATH)/entity_management/move_entity_in_squad.c 				\
-		$(SRC_PATH)/entity_management/lvl_up.c 								\
-		$(SRC_PATH)/entity_management/pnjs/pnj.c							\
-		$(SRC_PATH)/entity_management/pnjs/init_pnjs.c 						\
-		$(SRC_PATH)/entity_management/pnjs/add_pnj_to_squad.c   			\
-		$(SRC_PATH)/entity_management/pnjs/pnj_utils.c   					\
 		$(SRC_PATH)/menus/parameters/loop.c									\
 		$(SRC_PATH)/menus/popups/confirm_popup.c							\
 		$(SRC_PATH)/menus/popups/upgrade_popup.c							\
@@ -53,9 +56,6 @@ SRC	=	$(SRC_PATH)/game/launcher.c											\
 		$(SRC_PATH)/menus/parameters/init_menu_sprites.c					\
 		$(SRC_PATH)/menus/parameters/help.c									\
 		$(SRC_PATH)/game/lobby.c											\
-		$(SRC_PATH)/sprites/get_rect.c										\
-		$(SRC_PATH)/sound/manage_struct.c 									\
-		$(SRC_PATH)/sound/play_sound.c 										\
 		$(SRC_PATH)/utils.c													\
 		$(SRC_PATH)/tuto/init_tuto.c 										\
 		$(SRC_PATH)/tuto/tuto_loop.c 										\
