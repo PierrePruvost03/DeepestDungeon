@@ -26,41 +26,31 @@ SRC	=			./main_loop.c 										\
 				./animation/combat_animation.c 						\
 				./capacity/capa_interaction.c 						\
 				./capacity/basics.c 								\
-				./capacity/entity_capa/fire_knight.c 				\
-				./capacity/entity_capa/fire_wizard.c 				\
-				./capacity/entity_capa/kunoichi.c 					\
-				./capacity/entity_capa/lightning_mage.c 			\
-				./capacity/entity_capa/ninja_monk.c 				\
-				./capacity/entity_capa/ninja_peasant.c 				\
-				./capacity/entity_capa/samurai_archer.c 			\
-				./capacity/entity_capa/samurai_commander.c 			\
-				./capacity/entity_capa/samurai.c 					\
-				./capacity/entity_capa/squeleton_archer.c 			\
-				./capacity/entity_capa/squeleton_warrior.c 			\
-				./capacity/entity_capa/squeleton_spear.c	 		\
-				./capacity/entity_capa/wizard_wanderer.c 			\
-				./capacity/entity_capa/karasu_tengu.c 				\
 
 ## NORMAL COMPILATION OBJECTS
 LIB	=	$(SRC:.c=.o)
 
 ## COMMON FLAGS
 CPPFLAGS 	=	-I ../../include
+LIBS	=	-L./capacity -lcapa
 NAME_LIB	=	libcombat.a
 
 ## NORMAL MAIN COMPILATION
 all:	init
 
 init:	$(LIB)
+	$(MAKE) -C ./capacity -j
 	ar rc $(NAME_LIB) $(LIB)
 
 re: fclean all
 
 ## CLEANING RULES
 clean:
+	$(MAKE) clean -C ./capacity
 	rm -f $(LIB)
 
 fclean:	clean
+	$(MAKE) fclean -C ./capacity
 	rm -f $(NAME_LIB)
 
 .PHONY: all init re clean fclean

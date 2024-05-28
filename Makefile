@@ -73,8 +73,11 @@ NAME	=	my_rpg
 ## COMMON FLAGS
 CSFML_CPL	=	-lcsfml-graphics -lcsfml-window -lcsfml-system -lcsfml-audio
 CPPFLAGS =	-I include
-LIBS	=	-L$(SRC_PATH)/lib -lmy -L$(SRC_PATH)/combat -lcombat
-LDLIBS 	=	$(LIBS) $(CSFML_CPL) -lm
+
+## LIBS
+COMBAT_LIBS	=	-L$(SRC_PATH)/combat -lcombat -lcapa
+MY_LIBS	=	-L$(SRC_PATH)/lib -lmy
+LDLIBS 	=	$(MY_LIBS) $(COMBAT_LIBS) $(CSFML_CPL) -lm
 
 ## UNIT-TESTS OBJECTS
 TESTS   =       -lcriterion --coverage
