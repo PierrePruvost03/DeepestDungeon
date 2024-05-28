@@ -32,7 +32,8 @@ static bool check_eq_items_member(entity_t *player, sfVector2i pos, int index)
         return false;
     for (int k = 0; k < NB_ITEMS_MEMBER; k++) {
         combined = combine_vectors(MEMBER_POS[index], MEMBER_ITEM_OFST[k]);
-        if (is_in_zone(pos, combined, MEMBER_ITEM_SIZE) == true) {
+        if (is_in_zone(pos, combined, MEMBER_ITEM_SIZE) == true &&
+            player->squad[index]->items[k] != EMPTY) {
             remove_stats(player, player->squad[index]->items[k], index);
             player->squad[index]->items[k] = EMPTY;
             return true;

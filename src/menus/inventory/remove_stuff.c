@@ -39,8 +39,6 @@ static void seek_for_item(entity_t *player, int *selection, int member)
 void remove_item(entity_t *player, int *selection)
 {
     int item = player->inventory[selection[ITEM_SELECT]];
-    int k = 0;
-    int i = 0;
 
    for (int k = 0; k < NB_ENTITY_SQUAD; k++) {
         if (player->squad[k] != NULL) {
