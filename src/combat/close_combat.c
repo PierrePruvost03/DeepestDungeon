@@ -47,20 +47,6 @@ static void clear_monster_squad(combat_t *info)
     }
 }
 
-static void delete_item_stats_combat(combat_t *info)
-{
-    for (int i = 0; i < NB_ENTITY_SQUAD; ++i) {
-        if (info->field[i] != NULL && info->field[i]->item != -1) {
-            info->field[i]->stats->ATK -= ITEM_STATS[info->field[i]->item].ATK;
-            info->field[i]->stats->SPD -= ITEM_STATS[info->field[i]->item].SPD;
-            info->field[i]->stats->PRO -= ITEM_STATS[info->field[i]->item].PRO;
-            info->field[i]->stats->CRT -= ITEM_STATS[info->field[i]->item].CRT;
-            info->field[i]->stats->HP -= ITEM_STATS[info->field[i]->item].HP;
-            info->field[i]->stats->PRE -= ITEM_STATS[info->field[i]->item].PRE;
-        }
-    }
-}
-
 static void dead_ally_removing(combat_t *info)
 {
     for (int i = 0; i < NB_ENTITY_SQUAD; ++i) {
