@@ -32,9 +32,3 @@ int is_in_hitbox(sfVector2i pos, int index)
             return true;
     return false;
 }
-
-void play_sound(sfMusic *sound)
-{
-    sfMusic_setPlayingOffset(sound, (sfTime){0});
-    sfMusic_play(sound);
-}

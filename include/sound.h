@@ -63,6 +63,7 @@ static const int NB_SOUNDS = sizeof(SOUND_PATH) / sizeof(char *);
 ////////// FUNCTIONS ///////////
 
 sfMusic **init_sounds_array(void);
+void play_sound(sfMusic *sound);
 void free_sounds(sfMusic **arr);
 
 #endif
