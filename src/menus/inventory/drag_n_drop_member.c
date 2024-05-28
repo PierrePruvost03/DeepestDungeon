@@ -19,7 +19,7 @@ static void display_drag(display_t *display, entity_t *player, int *selection,
     sfRenderWindow_clear(window, BG_DEFAULT_COLOR);
     display_inventory(display, player, text, selection);
     sfRenderWindow_drawSprite(window, sprites[HOVER_MEMBER].sprite, NULL);
-    sfRenderWindow_drawSprite(window, sprites[MEMBER_DRAG].sprite, NULL);
+    sfRenderWindow_drawSprite(window, sprites[MEMBER_DRAG_HINT].sprite, NULL);
 }
 
 static void manage_button_hover(sfRenderWindow *window, sprite_t *sprites,
@@ -67,28 +67,27 @@ static char *manage_events(display_t *display, sfVector2i pos,
 
 static void display_sugg(display_t *display, sfVector2i pos)
 {
-    sfSprite_setPosition(display->tab[MEMBER_DRAG].sprite,
+    sfSprite_setPosition(display->tab[MEMBER_DRAG_HINT].sprite,
         (sfVector2f){pos.x, pos.y});
 }
 
 static int check_pos_action(entity_t *player, int index_click,
     sfVector2i pos, int *selection)
 {
-    int to_swap = -1;
+    int to_swap = OFF;
 
     for (int k = 0; k < NB_ENTITY_SQUAD; k++) {
-        if (pos.x - MEMBER_POS[k].x >= 0 && pos.x - MEMBER_POS[k].x <= 460 &&
-            pos.y - MEMBER_POS[k].y >= 0 && pos.y - MEMBER_POS[k].y <= 111) {
+        if (is_in_zone(pos, MEMBER_POS[k], MEMBER_SIZE) == true) {
             to_swap = k;
         }
     }
-    if (to_swap == -1 || to_swap == index_click)
-        return 0;
+    if (to_swap == OFF || to_swap == index_click)
+        return OFF;
     swap_entity(player, index_click, to_swap);
-    if (selection[0] == index_click)
-        selection[0] = to_swap;
-    else if (selection[0] == to_swap)
-        selection[0] = index_click;
+    if (selection[MEMBER_SELECT] == index_click)
+        selection[MEMBER_SELECT] = to_swap;
+    else if (selection[MEMBER_SELECT] == to_swap)
+        selection[MEMBER_SELECT] = index_click;
     return 0;
 }
 
@@ -96,7 +95,7 @@ int drag_n_drop_member(display_t *display, entity_t *player, int *selection,
     int index_click)
 {
     sfFont *font = sfFont_createFromFile(FONT);
-    sfText *text = init_text(font, (sfVector2f){0, 0}, sfBlack, 25);
+    sfText *text = init_text(font, (sfVector2f){0, 0}, sfWhite, 25);
     sfVector2i pos = sfMouse_getPosition((sfWindow *)display->window);
     int hover = -1;
 
@@ -105,12 +104,10 @@ int drag_n_drop_member(display_t *display, entity_t *player, int *selection,
         sfRenderWindow_isOpen(display->window)) {
         pos = sfMouse_getPosition((sfWindow *)display->window);
         manage_events(display, pos, &hover);
-        display_drag(display, player, selection, text);
         display_sugg(display, pos);
+        display_drag(display, player, selection, text);
         sfRenderWindow_display(display->window);
     }
-    sfSprite_setPosition(display->tab[HOVER_MEMBER].sprite,
-        (sfVector2f){-1000, -1000});
     sfText_destroy(text);
     sfFont_destroy(font);
     return check_pos_action(player, index_click, pos, selection);

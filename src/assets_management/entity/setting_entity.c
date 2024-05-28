@@ -92,6 +92,9 @@ static void set_inventory_empty(entity_t *actuall_entity)
     for (int k = 0; k < INVENTORY_SIZE; k++) {
         actuall_entity->inventory[k] = -1;
     }
+    for (int k = 0; k < NB_ITEMS_SQUAD; k++) {
+        actuall_entity->items[k] = -1;
+    }
 }
 
 static entity_t **set_entity_squad(entity_t *actuall_entity)
@@ -120,7 +123,6 @@ static entity_t *set_entity(char **file, int entity_enum)
     entity->pos[1] = 10;
     set_entity_sprite_explo(entity, entity_enum);
     set_entity_sprite_combat(entity, entity_enum);
-    entity->item = -1;
     entity->squad = set_entity_squad(entity);
     entity->orientation = RIGHT;
     return entity;
