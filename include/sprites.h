@@ -7,6 +7,7 @@
 
 #ifndef SPRITES_H_
     #define SPRITES_H_
+
     #include <SFML/Graphics.h>
 
 typedef struct sprite_s {

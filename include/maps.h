@@ -4,12 +4,14 @@
 ** File description:
 ** maps.h
 */
-#include <SFML/Graphics.h>
-#include "sprites.h"
+
 #include "entity.h"
 
 #ifndef MAPS_H_
     #define MAPS_H_
+
+    #include "sprites.h"
+    #include <SFML/Graphics.h>
 
 //////////////// STATICS MAP READ ////////////////
 
@@ -162,12 +164,18 @@ typedef struct dungeon_s {
 
 //////////////// FUNCTION ////////////////
 
+/* MAP MANAGEMENT */
+void get_sprite_map(dungeon_t *dungeon, entity_t *player);
+void move_sprites_map(dungeon_t *dungeon, double x, double y);
+void change_map(dungeon_t *dungeon, entity_t *player);
+int draw_square(dungeon_t *dungeon, int index, int x, int y);
+sprite_t get_ground(int map_x, int map_y);
+
+/* SETTING UP */
 char **get_boss_file(int map_enum);
 char **get_map_from_file(int map_enum);
 dungeon_t *setup_dungeon(entity_t *player);
 maps_t **setup_empty_links(void);
 int setup_links_map(maps_t **maps);
-void get_sprite_map(dungeon_t *dungeon, entity_t *player);
-void move_sprites_map(dungeon_t *dungeon, double x, double y);
 
 #endif

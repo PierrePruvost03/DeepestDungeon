@@ -17,15 +17,15 @@ SRC	=	$(SRC_PATH)/game/launcher.c											\
 		$(SRC_PATH)/sprites/destroy.c										\
 		$(SRC_PATH)/display/display_game.c									\
 		$(SRC_PATH)/display/display_entities.c								\
-		$(SRC_PATH)/display/draw_map.c										\
-		$(SRC_PATH)/display/get_new_map.c 									\
 		$(SRC_PATH)/events/manage_events.c									\
 		$(SRC_PATH)/events/manage_player_moves.c							\
 		$(SRC_PATH)/events/manage_heal.c									\
 		$(SRC_PATH)/events/manage_chests.c									\
-		$(SRC_PATH)/map_generation/get_map_from_file.c 						\
-		$(SRC_PATH)/map_generation/setup_dungeon.c 							\
-		$(SRC_PATH)/map_generation/links_maps.c 							\
+		$(SRC_PATH)/map_management/get_map_from_file.c 						\
+		$(SRC_PATH)/map_management/setup_dungeon.c 							\
+		$(SRC_PATH)/map_management/links_maps.c 							\
+		$(SRC_PATH)/map_management/draw_map.c										\
+		$(SRC_PATH)/map_management/get_new_map.c 									\
 		$(SRC_PATH)/game/create_dungeons.c									\
 		$(SRC_PATH)/game/create_rooms.c										\
 		$(SRC_PATH)/entity_management/setting_entity.c 						\
@@ -76,7 +76,7 @@ CPPFLAGS =	-I include
 
 ## LIBS
 COMBAT_LIBS	=	-L$(SRC_PATH)/combat -lcombat -lcapa
-MY_LIBS	=	-L$(SRC_PATH)/lib -lmy
+MY_LIBS	=	-L$(SRC_PATH)/mylib -lmy
 LDLIBS 	=	$(MY_LIBS) $(COMBAT_LIBS) $(CSFML_CPL) -lm
 
 ## UNIT-TESTS OBJECTS
@@ -89,7 +89,7 @@ TESTS_FILES =   tests/test.c
 all: $(NAME)
 
 $(NAME):	$(OBJ)
-		$(MAKE) -C $(SRC_PATH)/lib -j
+		$(MAKE) -C $(SRC_PATH)/mylib -j
 		$(MAKE) -C $(SRC_PATH)/combat -j
 		$(CC) -o $(NAME) $(OBJ) $(LDLIBS)
 
@@ -102,7 +102,7 @@ debug: re
 ## UNIT-TESTS COMPILATION
 tests_run: CPPFLAGS += --coverage
 tests_run: fclean
-	$(MAKE) -C $(SRC_PATH)/lib -j
+	$(MAKE) -C $(SRC_PATH)/mylib -j
 	$(MAKE) -C $(SRC_PATH)/combat -j
 	$(CC) -o $(TEST_NAME) $(TESTS_FILES) $(SRC) $(LDLIBS) $(TESTS) $(I)
 	./$(TEST_NAME)
@@ -110,13 +110,13 @@ tests_run: fclean
 ## CLEANING RULES
 clean:
 	$(MAKE) clean -C $(SRC_PATH)/combat
-	$(MAKE) clean -C $(SRC_PATH)/lib
+	$(MAKE) clean -C $(SRC_PATH)/mylib
 	$(RM) -f *.gcno *.gcda
 	$(RM) $(OBJ)
 
 fclean: clean
 	$(MAKE) fclean -C $(SRC_PATH)/combat
-	$(MAKE) fclean -C $(SRC_PATH)/lib
+	$(MAKE) fclean -C $(SRC_PATH)/mylib
 	$(RM) $(TEST_NAME) rpg.log
 	$(RM) $(NAME)
 

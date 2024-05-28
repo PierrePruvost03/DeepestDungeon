@@ -4,14 +4,15 @@
 ** File description:
 ** game.h
 */
-#include "sprites.h"
-#include "statics.h"
-#include "entity.h"
-#include "maps.h"
-#include "sound.h"
 
 #ifndef GAME_H_
     #define GAME_H_
+
+    #include "sprites.h"
+    #include "statics.h"
+    #include "entity.h"
+    #include "maps.h"
+    #include "sound.h"
 
 //Window default background color
 static const sfColor BG_DEFAULT_COLOR = {24, 19, 38, 255};
@@ -33,12 +34,8 @@ display_t *setup_display(sfRenderWindow *window);
 int game_launcher(void);
 
 //display
-int draw_square(dungeon_t *dungeon, int index, int x, int y);
-sprite_t get_ground(int map_x, int map_y);
-void display_map(sprite_t *map, display_t *display);
-void get_sprite_map(dungeon_t *dungeon, entity_t *player);
-void change_map(dungeon_t *dungeon, entity_t *player);
 void main_display(dungeon_t *dungeon, entity_t *player, display_t *display);
+void display_map(sprite_t *map, display_t *display);
 
 //events
 void move_key(entity_t *player, display_t *display, dungeon_t *dungeon);

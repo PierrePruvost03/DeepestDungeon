@@ -5,10 +5,10 @@
 ** capacity.h
 */
 
-#include "combat.h"
-
 #ifndef CAPACITY_H_
     #define CAPACITY_H_
+
+    #include "combat.h"
 
 //////////////// FUNCTIONS ////////////////
 

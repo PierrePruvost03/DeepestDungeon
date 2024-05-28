@@ -12,7 +12,6 @@
     #include <unistd.h>
     #include <stdlib.h>
     #include <stdbool.h>
-    #include <SFML/Graphics.h>
 
 //Sprite for entitys
     #define EXPLO_STATE 0
