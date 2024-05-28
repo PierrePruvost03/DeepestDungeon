@@ -37,6 +37,8 @@ static void dialogue_before(pnj_t *pnj, display_t *display,
         sfMusic_pause(display->sounds[BG_MUSIC_WAV]);
         combat_loop_tuto(display, player, NO_BOSS, pnj);
         pnj->status_quest = DONE;
+        sfSprite_setPosition(pnj->text->sprite->sprite, (sfVector2f){0, 765});
+        sfText_setPosition(pnj->text->text, (sfVector2f){100, 830});
     }
     if (e.type == sfEvtKeyPressed && sfKeyboard_isKeyPressed(sfKeyN) &&
         pnj->dialogue_line == ID_DIALOGUE_TUTO_START) {
@@ -128,6 +130,10 @@ void manage_pnj_tuto(dungeon_t *d, entity_t *p, display_t *display,
     if (sfKeyboard_isKeyPressed(sfKeyE)) {
         if (is_close_to_pnj(pnj, p) == true) {
             pnj->is_talking = true;
+            pnj->rect = (sfIntRect){0, 0,
+                COMBAT_ANIMATION[pnj->type]->frame_x,
+                COMBAT_ANIMATION[pnj->type]->y_max};
+            sfSprite_setTextureRect(pnj->display[COMBAT_STATE]->sprite, pnj->rect);
             dialogue_tuto(d, pnj, display, p);
         }
     }

@@ -93,14 +93,13 @@ static char *ENTITY_EXPLO_SPRITE_FILEPATH[] = {
     "assets/Heroes/Knight/knight-idle-left.png",
     "assets/Heroes/Wizzard/Idle/wizzard-idle-left.png",
     "assets/Heroes/Rogue/Idle/rogue-idle-left.png",
-    "assets/characters/pnj.png",
-    "assets/characters/pnj.png",
-    "assets/characters/pnj.png",
-    "assets/characters/pnj.png",
-    "assets/characters/pnj.png",
-    "assets/characters/pnj.png",
-    "assets/characters/pnj.png",
-    "assets/characters/pnj.png",
+    "assets/characters/pnj_idle_left.png",
+    "assets/characters/pnj_idle_left.png",
+    "assets/characters/pnj_idle_left.png",
+    "assets/characters/pnj_idle_left.png",
+    "assets/characters/pnj_idle_left.png",
+    "assets/characters/pnj_idle_left.png",
+    "assets/characters/pnj_idle_left.png"
 };
 
 static char *PNJS_FILE[] = {
@@ -201,9 +200,7 @@ typedef struct entity_s {
     sfClock *clock;                 /* Clock for the animation */
 } entity_t;
 
-
     #include "maps.h"
-    #include "sprites.h"
 
 ///////// FUNCTIONS /////////
 
