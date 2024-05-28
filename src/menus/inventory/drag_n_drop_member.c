@@ -99,7 +99,7 @@ int drag_n_drop_member(display_t *display, entity_t *player, int *selection,
     sfVector2i pos = sfMouse_getPosition((sfWindow *)display->window);
     int hover = -1;
 
-    usleep(100000);
+    usleep(180000);
     while (sfMouse_isButtonPressed(sfMouseLeft) &&
         sfRenderWindow_isOpen(display->window)) {
         pos = sfMouse_getPosition((sfWindow *)display->window);
