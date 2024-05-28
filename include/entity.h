@@ -153,7 +153,7 @@ typedef struct stats_s {
 
 ///////// EQUIPEMENT /////////
 
-    #define INVENTORY_SIZE 10
+    #define INVENTORY_SIZE 12
     #define NB_ENTITY_SQUAD 4
 
 ///////// ENTITY /////////
