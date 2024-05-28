@@ -67,7 +67,6 @@ void level_up_entity(entity_t *entity, display_t *display,
     int identity, int lvl_gain);
 
 ////////////// SAVES //////////////
-
     #define SAVE_FILEPATH "src/saves/deepest_dungeon.save"
 
 sfBool set_save_from_file(display_t *display);
