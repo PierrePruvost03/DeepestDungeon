@@ -68,13 +68,6 @@ void inventory(display_t *display, entity_t *player)
     sfFont *font = sfFont_createFromFile(FONT);
     sfText *text = init_text(font, (sfVector2f){0, 0}, sfWhite, 25);
 
-    player->items[0] = 11;
-    player->items[1] = 16;
-    player->items[2] = 20;
-    player->inventory[0] = 11;
-    player->inventory[1] = 16;
-    player->inventory[2] = 20;
-    player->squad[2] = setting_entity_from_file(SAMURAI);
     while (sfRenderWindow_isOpen(display->window) && menu == true) {
         display_inventory(display, player, text, selection);
         sfRenderWindow_display(display->window);
