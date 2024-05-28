@@ -29,13 +29,15 @@ SRC	=	$(SRC_PATH)/game/launcher.c											\
 		$(SRC_PATH)/menus/popups/confirm_popup.c							\
 		$(SRC_PATH)/menus/popups/upgrade_popup.c							\
 		$(SRC_PATH)/menus/inventory/loop.c									\
-		$(SRC_PATH)/menus/inventory/click_items.c							\
-		$(SRC_PATH)/menus/inventory/click_members.c							\
+		$(SRC_PATH)/menus/inventory/manage_clicks.c							\
+		$(SRC_PATH)/menus/inventory/display/display.c						\
+		$(SRC_PATH)/menus/inventory/display/display_squad.c					\
+		$(SRC_PATH)/menus/inventory/display/display_buttons.c				\
+		$(SRC_PATH)/menus/inventory/display/display_selection.c				\
+		$(SRC_PATH)/menus/inventory/display/display_items.c					\
+		$(SRC_PATH)/menus/inventory/display/display_stats.c					\
 		$(SRC_PATH)/menus/inventory/drag_n_drop_member.c					\
 		$(SRC_PATH)/menus/inventory/drag_n_drop_item.c						\
-		$(SRC_PATH)/menus/inventory/drag_n_drop_eq_item.c					\
-		$(SRC_PATH)/menus/inventory/display.c								\
-		$(SRC_PATH)/menus/inventory/display_squad.c							\
 		$(SRC_PATH)/menus/parameters/hero_selection.c						\
 		$(SRC_PATH)/menus/parameters/init_menu_sprites.c					\
 		$(SRC_PATH)/menus/parameters/help.c									\
