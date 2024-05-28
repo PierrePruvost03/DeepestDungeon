@@ -12,6 +12,7 @@ SRC_PATH 	=	./src
 SRC	=	$(SRC_PATH)/game/launcher.c											\
 		$(SRC_PATH)/game/init_game.c 										\
 		$(SRC_PATH)/game/game_loop.c										\
+		$(SRC_PATH)/game/destroy_dungeon.c									\
 		$(SRC_PATH)/display/display_game.c									\
 		$(SRC_PATH)/display/display_entities.c								\
 		$(SRC_PATH)/events/manage_events.c									\
