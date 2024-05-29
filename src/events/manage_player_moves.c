@@ -29,7 +29,7 @@ void move_sprites_map(dungeon_t *dungeon, double x, double y)
     sfVector2f pos;
 
     logs(INFO, "Moving dungeon map [EXPLO STATE]");
-    for (int i = 0; i < SIZE_MAP * SIZE_MAP + dungeon->nb_entity; ++i) {
+    for (int i = 0; i < (SIZE_MAP * SIZE_MAP + dungeon->nb_entity) - 1; ++i) {
         pos = sfSprite_getPosition(dungeon->display[i].sprite);
         sfSprite_setPosition(dungeon->display[i].sprite,
             (sfVector2f){x * MAP_SQUARE + pos.x, y * MAP_SQUARE + pos.y});
