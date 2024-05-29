@@ -30,7 +30,8 @@
 //Frame animation combat
     #define FRAME_COMBAT 3
 
-    #define FONT "assets/font/medieval.ttf"
+    #define FONT "assets/font/pixels.ttf"
+    #define MENU_FONT "assets/font/medieval.ttf"
 
 //Sound
     #define S_WRONG "assets/sound/wrong.wav"
