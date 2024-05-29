@@ -31,7 +31,7 @@ static void combat_keyboard_click(display_t *display, combat_t *info,
     int *run_game)
 {
     if (sfKeyboard_isKeyPressed(sfKeyEscape))
-        parameters(display, run_game);
+        pause_menu(display, run_game);
     if (info->turn >= NB_ENTITY_SQUAD)
         return;
     if (sfKeyboard_isKeyPressed(sfKeyA) &&
