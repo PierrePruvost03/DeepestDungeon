@@ -30,6 +30,8 @@ void set_entity_sprite_explo(entity_t *entity, int entity_enum)
 
 void set_entity_sprite_combat(entity_t *entity, int entity_enum)
 {
+    sfVector2f ratio = {0, 0};
+
     entity->display[COMBAT_STATE] = malloc(sizeof(sprite_t));
     entity->display[COMBAT_STATE]->sprite = sfSprite_create();
     entity->display[COMBAT_STATE]->texture = sfTexture_createFromFile(
@@ -38,7 +40,8 @@ void set_entity_sprite_combat(entity_t *entity, int entity_enum)
         entity->display[COMBAT_STATE]->texture, sfTrue);
     sfSprite_setTextureRect(entity->display[COMBAT_STATE]->sprite,
         entity->rect);
-    sfSprite_setScale(entity->display[COMBAT_STATE]->sprite,
-        (sfVector2f){3, 3});
+    ratio.x = COMBAT_SPRITE_SIZE / COMBAT_ANIMATION[entity_enum][IDLE].frame_x;
+    ratio.y = COMBAT_SPRITE_SIZE / COMBAT_ANIMATION[entity_enum][IDLE].frame_x;
+    sfSprite_setScale(entity->display[COMBAT_STATE]->sprite, ratio);
     entity->status = IDLE;
 }

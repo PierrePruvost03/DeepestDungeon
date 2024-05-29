@@ -15,16 +15,12 @@ void draw_turn_entity(display_t *display, combat_t *info)
 
     if (info->turn < NB_ENTITY_SQUAD) {
         sfSprite_setPosition(display->tab[TURN_CHOOSE].sprite, (sfVector2f)
-            {pos.x + 130 - (128 - COMBAT_ANIMATION[info->field[info->turn]
-            ->id][IDLE].frame_x), pos.y + 140 - (128 - COMBAT_ANIMATION
-            [info->field[info->turn]->id][IDLE].frame_x) * 3});
+            {pos.x + 130, pos.y + 140});
         sfRenderWindow_drawSprite(display->window,
             display->tab[TURN_CHOOSE].sprite, NULL);
     } else {
         sfSprite_setPosition(display->tab[TURN_CHOOSE].sprite, (sfVector2f)
-            {pos.x - 230 + (128 - COMBAT_ANIMATION[info->field[info->turn]
-            ->id][IDLE].frame_x), pos.y + 140 - (128 - COMBAT_ANIMATION
-            [info->field[info->turn]->id][IDLE].frame_x) * 3});
+            {pos.x - 230, pos.y + 140});
         sfRenderWindow_drawSprite(display->window,
             display->tab[TURN_CHOOSE].sprite, NULL);
     }
@@ -81,7 +77,7 @@ void draw_combat(display_t *display, combat_t *info)
 {
     sfRenderWindow_clear(display->window, sfBlack);
     sfRenderWindow_drawSprite(display->window,
-        info->background->sprite, NULL);
+        info->background.sprite, NULL);
     if (info->turn < NB_ENTITY_SQUAD) {
         display_stats_combat(display, info);
         display_capacities_combat(display, info);

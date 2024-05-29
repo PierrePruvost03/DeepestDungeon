@@ -17,35 +17,33 @@ static void set_rect_to_combat(combat_t *info)
     }
 }
 
-sprite_t *set_background(void)
+sprite_t set_background(void)
 {
-    sprite_t *background = NULL;
+    sprite_t background = {0};
 
     logs(INFO, "Setting background map...");
-    background = malloc(sizeof(sprite_t));
-    background->sprite = sfSprite_create();
-    background->texture = sfTexture_createFromFile(COMBAT_BG, NULL);
-    sfSprite_setTexture(background->sprite, background->texture, sfTrue);
-    sfSprite_setScale(background->sprite, (sfVector2f){3, 3});
-    sfSprite_setPosition(background->sprite, (sfVector2f){-200, 0});
+    background.sprite = sfSprite_create();
+    background.texture = sfTexture_createFromFile(COMBAT_BG, NULL);
+    sfSprite_setTexture(background.sprite, background.texture, sfTrue);
+    sfSprite_setPosition(background.sprite, COMBAT_BG_POS);
     logs(SUCCESS, "Bacground set OK");
     return background;
+}
+
+static void set_random_rect_left(entity_t *entity)
+{
+    entity->rect.left = arc4random() % COMBAT_ANIMATION[entity->id][IDLE]
+        .nb_anim * COMBAT_ANIMATION[entity->id][IDLE].y_max;
 }
 
 static void set_field_player(combat_t *info, entity_t *player)
 {
     for (int i = 0; i < NB_ENTITY_SQUAD; ++i) {
         if (player->squad[i] != NULL) {
-            //set_item_stats_combat(player->squad[i]);
             info->field[i] = player->squad[i];
-            player->squad[i]->rect.left = arc4random() % COMBAT_ANIMATION
-                [info->field[i]->id][IDLE].nb_anim *
-                COMBAT_ANIMATION[i][IDLE].y_max;
+            set_random_rect_left(info->field[i]);
             sfSprite_setPosition(info->field[i]->display[COMBAT_STATE]->sprite,
-                (sfVector2f){((i * 180) + 390) - 320 + (128 -
-                COMBAT_ANIMATION[info->field[i]->id][IDLE].frame_x),
-                350 + (128 - COMBAT_ANIMATION[info->field[i]->id]
-                [IDLE].frame_x) * 3});
+                (sfVector2f){ENTITY_DISTANCE * i, ENTITY_POS_Y});
         } else
             info->field[i] = NULL;
     }
@@ -54,20 +52,20 @@ static void set_field_player(combat_t *info, entity_t *player)
 static void set_field_monster(combat_t *info, entity_t *monster)
 {
     int ind = NB_ENTITY_SQUAD;
+    sfVector2f ratio = {0};
 
     for (int i = 7; i > NB_ENTITY_SQUAD - 1; --i) {
         if (monster->squad[i - NB_ENTITY_SQUAD] != NULL) {
             info->field[ind] = monster->squad[i - NB_ENTITY_SQUAD];
-            sfSprite_setScale(monster->squad[i - NB_ENTITY_SQUAD]->display
-                [COMBAT_STATE]->sprite, (sfVector2f){-3, 3});
-            monster->squad[i - NB_ENTITY_SQUAD]->rect.left = arc4random() %
-                COMBAT_ANIMATION[info->field[ind]->id]->nb_anim *
-                COMBAT_ANIMATION[info->field[ind]->id]->y_max;
+            ratio.x = -(COMBAT_SPRITE_SIZE / COMBAT_ANIMATION
+                [info->field[ind]->id][IDLE].frame_x);
+            ratio.y = COMBAT_SPRITE_SIZE / COMBAT_ANIMATION
+                [info->field[ind]->id][IDLE].frame_x;
+            sfSprite_setScale(info->field[ind]->display[COMBAT_STATE]
+                ->sprite, ratio);
+            set_random_rect_left(info->field[ind]);
             sfSprite_setPosition(info->field[ind]->display[COMBAT_STATE]->
-                sprite, (sfVector2f){((ind * 180) + 390) + 180 + (128 -
-                COMBAT_ANIMATION[info->field[ind]->id][IDLE].frame_x),
-                350 + (128 - COMBAT_ANIMATION[info->field[ind]->id][IDLE]
-                .frame_x) * 3});
+                sprite, (sfVector2f){(ENTITY_DISTANCE * ind) + MONSTER_POS_X - COMBAT_SPRITE_SIZE, ENTITY_POS_Y});
         } else
             info->field[ind] = NULL;
         ind += 1;

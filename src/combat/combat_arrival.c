@@ -31,7 +31,7 @@ void combat_arrival(combat_t *info, display_t *display)
         clock_restart(info);
         anim_idle_field(info);
         sfRenderWindow_drawSprite(display->window,
-            info->background->sprite, NULL);
+            info->background.sprite, NULL);
         draw_filed_entity(display->window, info);
         sfRenderWindow_display(display->window);
     }

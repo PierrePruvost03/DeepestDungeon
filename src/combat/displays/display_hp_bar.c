@@ -12,21 +12,15 @@ static void change_hp_pos(combat_t *info, sprite_t *sprites, int i)
 {
     sfVector2f pos = sfSprite_getPosition(info->field[i]->
         display[COMBAT_STATE]->sprite);
-    sfVector2f monster = (sfVector2f){pos.x - 119 + (128 - COMBAT_ANIMATION
-        [info->field[i]->id][IDLE].frame_x), pos.y + 380 - (128
-        - COMBAT_ANIMATION[info->field[i]->id][IDLE].frame_x) * 3};
-    sfVector2f ally = (sfVector2f){pos.x + 99 - (128 - COMBAT_ANIMATION
-        [info->field[i]->id][IDLE].frame_x), pos.y + 380 - (128
-        - COMBAT_ANIMATION[info->field[i]->id][IDLE].frame_x) * 3};
+    sfVector2f monster = (sfVector2f){pos.x + HP_BAR_MONSTER_X, HP_BAR_POS_Y};
+    sfVector2f ally = (sfVector2f){pos.x + HP_BAR_ALLY_X, HP_BAR_POS_Y};
 
     if (i < NB_ENTITY_SQUAD) {
-        sfSprite_setPosition(sprites[HP_BAR_1].sprite, (sfVector2f)
-            {ally.x - 7, ally.y - 124});
+        sfSprite_setPosition(sprites[HP_BAR_1].sprite, ally);
         sfSprite_setPosition(sprites[RED_BAR].sprite, ally);
         sfSprite_setPosition(sprites[GREEN_BAR].sprite, ally);
     } else {
-        sfSprite_setPosition(sprites[HP_BAR_1].sprite, (sfVector2f)
-            {monster.x - 4, monster.y - 124});
+        sfSprite_setPosition(sprites[HP_BAR_1].sprite, monster);
         sfSprite_setPosition(sprites[RED_BAR].sprite, monster);
         sfSprite_setPosition(sprites[GREEN_BAR].sprite, monster);
     }
@@ -36,23 +30,18 @@ static void change_lvl_pos(combat_t *info, sfText *lvl, int i)
 {
     sfVector2f pos = sfSprite_getPosition(info->field[i]->
         display[COMBAT_STATE]->sprite);
-    sfVector2f monster = (sfVector2f){pos.x - 119 + (128 - COMBAT_ANIMATION
-        [info->field[i]->id][IDLE].frame_x), pos.y + 380 - (128
-        - COMBAT_ANIMATION[info->field[i]->id][IDLE].frame_x) * 3};
-    sfVector2f ally = (sfVector2f){pos.x + 99 - (128 - COMBAT_ANIMATION
-        [info->field[i]->id][IDLE].frame_x), pos.y + 380 - (128
-        - COMBAT_ANIMATION[info->field[i]->id][IDLE].frame_x) * 3};
+    sfVector2f monster = (sfVector2f){pos.x + LVL_MONSTER_X, LVL_POS_Y};
+    sfVector2f ally = (sfVector2f){pos.x + LVL_ALLY_X, LVL_POS_Y};
 
     if (i < NB_ENTITY_SQUAD) {
-        sfText_setPosition(lvl, (sfVector2f){ally.x - 2, ally.y - 150});
+        sfText_setPosition(lvl, ally);
     } else {
-        sfText_setPosition(lvl, (sfVector2f){monster.x, monster.y - 150});
+        sfText_setPosition(lvl, monster);
     }
 }
 
 void display_lvl_combat(display_t *display, combat_t *info)
 {
-    sfVector2f pos;
     sfText *lvl = NULL;
     sfFont *font = sfFont_createFromFile(FONT);
     char str_lvl[100];
@@ -91,7 +80,6 @@ void display_health_bar(sfRenderWindow *window, sprite_t *sprites,
 
     for (int i = 0; i < NB_ENTITY_SQUAD * 2; ++i) {
         if (info->field[i] != NULL) {
-            sfSprite_setScale(sprites[HP_BAR_1].sprite, (sfVector2f){2, 2});
             change_hp_pos(info, sprites, i);
             act_hp = get_actual_hp(info->field[i]);
             ratio = (sfVector2f){(act_hp / info->field[i]->stats->HP)

@@ -31,7 +31,6 @@ static void set_stats_mod_back(combat_t *info)
 
 static void free_combat(combat_t *info)
 {
-    free(info->background);
     free(info->field);
     free(info->played);
     sfClock_destroy(info->clock);
@@ -61,7 +60,6 @@ void clear_combat(combat_t *info)
 {
     logs(INFO, "Clearing combat...");
     dead_ally_removing(info);
-    //delete_item_stats_combat(info);
     set_rect_back_to_explo(info);
     set_stats_mod_back(info);
     clear_monster_squad(info);
