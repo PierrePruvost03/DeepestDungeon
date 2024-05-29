@@ -12,7 +12,30 @@
 
 //////////////// STATICS ////////////////
 
-    #define COMBAT_BG "assets/combat_bg.jpg"
+// Background
+    #define COMBAT_BG "assets/combat/background.jpg"
+static sfVector2f COMBAT_BG_POS = {0, -93};
+
+
+/*      POSITION ASSETS     */
+
+// Entity pos in field
+    #define ENTITY_POS_Y 348
+    #define ENTITY_DISTANCE (COMBAT_SPRITE_SIZE / 2)
+    #define MONSTER_POS_X 952
+
+// HP bar pos
+    #define HP_BAR_POS_Y 572
+    #define HP_BAR_RATIO 2.5
+    #define HP_BAR_MONSTER_X -95
+    #define HP_BAR_ALLY_X 95
+
+// Lvl pos
+    #define LVL_POS_Y 545
+    #define LVL_MONSTER_X (HP_BAR_MONSTER_X + 5)
+    #define LVL_ALLY_X (HP_BAR_ALLY_X + 5)
+
+/*                          */
 
 // Animation clock
     #define CLOCK_RESTART 5.0
@@ -62,7 +85,7 @@ enum boss_list {
 //////////////// STRUCTURE ////////////////
 
 typedef struct combat_s {
-    sprite_t *background;
+    sprite_t background;
     entity_t **field;
     int index_clock;
     sfClock *clock;
@@ -98,7 +121,6 @@ void next_turn(combat_t *info);
 /* Set up */
 combat_t *set_combat(entity_t *player, entity_t *monster);
 entity_t *set_monster_squad(entity_t *player, int boss);
-sprite_t *set_background(void);
 
 /* Display */
 void draw_filed_entity(sfRenderWindow *window, combat_t *info);
@@ -144,7 +166,7 @@ enum combat_anim {
 };
 
 typedef struct special_state_s {
-    
+
 } special_state_t;
 
 typedef struct animation_s {

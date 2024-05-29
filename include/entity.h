@@ -39,6 +39,8 @@
     #define MONSTER_ENTITY 666
     #define ALLY_ENTITY 0
 
+    #define COMBAT_SPRITE_SIZE 384.0
+
 enum entity {
     FIRE_KNIGHT = 0,
     WIZARD_WANDERER = 1,
