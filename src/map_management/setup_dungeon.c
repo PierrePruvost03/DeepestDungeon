@@ -50,6 +50,25 @@ static maps_t get_map_from_room(room_t room, int x, int y)
     return map;
 }
 
+static void get_another_boss(sfVector2i *far, sfVector2i *cmp,
+    room_t rooms[21][21])
+{
+    while (cmp->y < 21) {
+        if (rooms[cmp->y][cmp->x] >= ROOM_LEFT_TOP
+        && rooms[cmp->y][cmp->x] <= TWO_DOOR_END &&
+        sqrt(pow(10 - cmp->x, 2) + pow(10 - cmp->y, 2)) >=
+        sqrt(pow(10 - far->x, 2) + pow(10 - far->y, 2))) {
+            far->x = cmp->x;
+            far->y = cmp->y;
+        }
+        cmp->x++;
+        if (cmp->x >= 21) {
+            cmp->x = 0;
+            cmp->y++;
+        }
+    }
+}
+
 static void get_dungeon_boss(dungeon_t *dungeon, room_t rooms[21][21])
 {
     sfBool found = sfFalse;
@@ -70,6 +89,8 @@ static void get_dungeon_boss(dungeon_t *dungeon, room_t rooms[21][21])
             cmp.y++;
         }
     }
+    if (far.x == 10 && far.y == 10)
+        get_another_boss(&far, &cmp, rooms);
     dungeon->maps[far.y][far.x].char_map = get_boss_file(rooms[far.y][far.x]);
 }
 

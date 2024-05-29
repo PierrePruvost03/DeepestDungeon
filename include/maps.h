@@ -69,6 +69,12 @@ static char *BOSS_FILEPATH[] = {
     "assets/battle_maps/boss/boss_up.txt",
     "assets/battle_maps/boss/boss_right.txt",
     "assets/battle_maps/boss/boss_down.txt",
+    "",
+    "",
+    "assets/battle_maps/boss/boss_left_up.txt",
+    "assets/battle_maps/boss/boss_up_right.txt",
+    "assets/battle_maps/boss/boss_right_down.txt",
+    "assets/battle_maps/boss/boss_down_left.txt"
 };
 
 //Number of maps
