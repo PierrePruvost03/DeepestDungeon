@@ -17,8 +17,8 @@ static void set_next_dialogue(pnj_t *pnj)
         return;
     else {
         pnj->dialogue_line++;
-        pnj->text->dialogue = pnj->dialogue[pnj->dialogue_line];
-        sfText_setString(pnj->text->text, pnj->text->dialogue);
+        pnj->text[DIALOGUE]->dialogue = pnj->dialogue[pnj->dialogue_line];
+        sfText_setString(pnj->text[DIALOGUE]->text, pnj->text[DIALOGUE]->dialogue);
     }
 }
 
@@ -30,23 +30,23 @@ static void dialogue_before(pnj_t *pnj, display_t *display,
         set_next_dialogue(pnj);
     if (e.type == sfEvtKeyPressed && sfKeyboard_isKeyPressed(sfKeyY) &&
         pnj->dialogue_line == ID_DIALOGUE_TUTO_START) {
-        sfSprite_setPosition(pnj->text->sprite->sprite, (sfVector2f){0, 100});
-        sfText_setPosition(pnj->text->text, (sfVector2f){100, 150});
+        sfSprite_setPosition(pnj->text[DIALOGUE]->sprite->sprite, (sfVector2f){0, 100});
+        sfText_setPosition(pnj->text[DIALOGUE]->text, (sfVector2f){100, 150});
         set_next_dialogue(pnj);
         add_pnj_to_squad(player, pnj);
         sfMusic_pause(display->sounds[BG_MUSIC_WAV]);
         combat_loop_tuto(display, player, NO_BOSS, pnj);
         pnj->status_quest = DONE;
-        sfSprite_setPosition(pnj->text->sprite->sprite, (sfVector2f){0, 765});
-        sfText_setPosition(pnj->text->text, (sfVector2f){100, 830});
+        sfSprite_setPosition(pnj->text[DIALOGUE]->sprite->sprite, (sfVector2f){0, 765});
+        sfText_setPosition(pnj->text[DIALOGUE]->text, (sfVector2f){100, 830});
     }
     if (e.type == sfEvtKeyPressed && sfKeyboard_isKeyPressed(sfKeyN) &&
         pnj->dialogue_line == ID_DIALOGUE_TUTO_START) {
         pnj->dialogue_line = ID_DIALOGUE_NO_TUTO;
         pnj->status_quest = DONE;
     }
-    pnj->text->dialogue = pnj->dialogue[pnj->dialogue_line];
-    sfText_setString(pnj->text->text, pnj->text->dialogue);
+    pnj->text[DIALOGUE]->dialogue = pnj->dialogue[pnj->dialogue_line];
+    sfText_setString(pnj->text[DIALOGUE]->text, pnj->text[DIALOGUE]->dialogue);
 }
 
 static void dialogue_after(pnj_t *pnj, display_t *display,
@@ -58,8 +58,8 @@ static void dialogue_after(pnj_t *pnj, display_t *display,
     if (e.type == sfEvtKeyPressed && sfKeyboard_isKeyPressed(sfKeySpace) &&
         (pnj->dialogue_line + 1 >= ID_DIALOGUE_NO_TUTO))
         pnj->is_talking = false;
-    pnj->text->dialogue = pnj->dialogue[pnj->dialogue_line];
-    sfText_setString(pnj->text->text, pnj->text->dialogue);
+    pnj->text[DIALOGUE]->dialogue = pnj->dialogue[pnj->dialogue_line];
+    sfText_setString(pnj->text[DIALOGUE]->text, pnj->text[DIALOGUE]->dialogue);
 }
 
 int dialogue_in_combat(display_t *display, entity_t *player, pnj_t *pnj,
@@ -74,8 +74,8 @@ int dialogue_in_combat(display_t *display, entity_t *player, pnj_t *pnj,
         if (e.type == sfEvtKeyPressed && sfKeyboard_isKeyPressed(sfKeySpace) &&
             pnj->dialogue_line + 1 > ID_DIALOGUE_TUTO_END)
             return END;
-        pnj->text->dialogue = pnj->dialogue[pnj->dialogue_line];
-        sfText_setString(pnj->text->text, pnj->text->dialogue);
+        pnj->text[DIALOGUE]->dialogue = pnj->dialogue[pnj->dialogue_line];
+        sfText_setString(pnj->text[DIALOGUE]->text, pnj->text[DIALOGUE]->dialogue);
     }
     return IN_PROGRESS;
 }
@@ -91,9 +91,9 @@ void dialogue_combat_tuto(display_t *display, entity_t *player, pnj_t *pnj,
         clock_restart(info);
         anim_idle_field(info);
         draw_combat(display, info);
-        sfRenderWindow_drawSprite(display->window, pnj->text->sprite->sprite,
+        sfRenderWindow_drawSprite(display->window, pnj->text[DIALOGUE]->sprite->sprite,
             NULL);
-        sfRenderWindow_drawText(display->window, pnj->text->text, NULL);
+        sfRenderWindow_drawText(display->window, pnj->text[DIALOGUE]->text, NULL);
         sfRenderWindow_display(display->window);
     }
 }

@@ -123,13 +123,13 @@ void add_pnj(pnj_t **pnjs, int i, int player_id)
     pnjs[i]->pos[0] = -1;
     pnjs[i]->pos[1] = -1;
     pnjs[i]->rect = (sfIntRect){0, 0, 32, 32};
-    pnjs[i]->text = set_text();
+    pnjs[i]->text[DIALOGUE] = set_text();
     pnjs[i]->type = get_pnj_type(pnjs, i, player_id);
     pnjs[i]->dialogue = NULL;
     pars_pnj_file(pnjs[i], pnjs[i]->type);
     if (pnjs[i]->dialogue != NULL) {
-        pnjs[i]->text->dialogue = pnjs[i]->dialogue[pnjs[i]->dialogue_line];
-        sfText_setString(pnjs[i]->text->text, pnjs[i]->text->dialogue);
+        pnjs[i]->text[DIALOGUE]->dialogue = pnjs[i]->dialogue[pnjs[i]->dialogue_line];
+        sfText_setString(pnjs[i]->text[DIALOGUE]->text, pnjs[i]->text[DIALOGUE]->dialogue);
     }
     set_pnj_sprite_explo(pnjs[i], pnjs[i]->type);
     set_pnj_sprite_combat(pnjs[i], pnjs[i]->type);

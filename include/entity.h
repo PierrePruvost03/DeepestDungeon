@@ -17,6 +17,8 @@
 //Sprite for entitys
     #define EXPLO_STATE 0
     #define COMBAT_STATE 1
+    #define DIALOGUE 0
+    #define NAME 1
     #define LEFT 0
     #define RIGHT 1
     #define UP 2
@@ -175,7 +177,7 @@ typedef struct pnj_s {
     int status_quest;
     char **dialogue;
     int dialogue_line;
-    text_t *text;
+    text_t *text[2];
     sprite_t *display[2];
     sfIntRect rect;
     int pos[2];

@@ -45,17 +45,17 @@ static void set_next_dialogue(pnj_t *pnj)
         return;
     else {
         pnj->dialogue_line++;
-        pnj->text->dialogue = pnj->dialogue[pnj->dialogue_line];
-        sfText_setString(pnj->text->text, pnj->text->dialogue);
+        pnj->text[DIALOGUE]->dialogue = pnj->dialogue[pnj->dialogue_line];
+        sfText_setString(pnj->text[DIALOGUE]->text, pnj->text[DIALOGUE]->dialogue);
     }
 }
 
 static void dialogue_if_squad_full(pnj_t *pnj, display_t *display,
     entity_t *player, int *run_game)
 {
-    if (my_strcmp(pnj->text->dialogue, DIALOGUE_SQUAD_FULL) != 0) {
-        pnj->text->dialogue = DIALOGUE_SQUAD_FULL;
-        sfText_setString(pnj->text->text, pnj->text->dialogue);
+    if (my_strcmp(pnj->text[DIALOGUE]->dialogue, DIALOGUE_SQUAD_FULL) != 0) {
+        pnj->text[DIALOGUE]->dialogue = DIALOGUE_SQUAD_FULL;
+        sfText_setString(pnj->text[DIALOGUE]->text, pnj->text[DIALOGUE]->dialogue);
     }
     if (sfKeyboard_isKeyPressed(sfKeySpace))
         pnj->is_talking = false;
@@ -76,10 +76,10 @@ static void dialogue_if_squad_not_full(pnj_t *pnj, display_t *display,
         pnj->dialogue[pnj->dialogue_line + 1] == NULL) {
         pnj->is_talking = false;
         pnj->dialogue_line = 0;
-        pnj->text->dialogue = pnj->dialogue[pnj->dialogue_line];
+        pnj->text[DIALOGUE]->dialogue = pnj->dialogue[pnj->dialogue_line];
     }
-    pnj->text->dialogue = pnj->dialogue[pnj->dialogue_line];
-    sfText_setString(pnj->text->text, pnj->text->dialogue);
+    pnj->text[DIALOGUE]->dialogue = pnj->dialogue[pnj->dialogue_line];
+    sfText_setString(pnj->text[DIALOGUE]->text, pnj->text[DIALOGUE]->dialogue);
 }
 
 static void manage_keyboard_click(pnj_t *pnj, display_t *display,
@@ -112,9 +112,9 @@ void display_dialogue(dungeon_t *dungeon, entity_t *player,
         player->display[EXPLO_STATE], player->rect);
     sfRenderWindow_drawSprite(display->window,
         pnj->display[COMBAT_STATE]->sprite, NULL);
-    sfRenderWindow_drawSprite(display->window, pnj->text->sprite->sprite,
+    sfRenderWindow_drawSprite(display->window, pnj->text[DIALOGUE]->sprite->sprite,
         NULL);
-    sfRenderWindow_drawText(display->window, pnj->text->text, NULL);
+    sfRenderWindow_drawText(display->window, pnj->text[DIALOGUE]->text, NULL);
     sfRenderWindow_display(display->window);
     sfRenderWindow_clear(display->window, BG_DEFAULT_COLOR);
 }

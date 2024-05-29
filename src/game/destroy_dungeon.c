@@ -13,11 +13,11 @@ static void destroy_a_pnj(pnj_t *pnj)
     for (size_t i = 0; pnj->dialogue[i] != NULL; i++)
         free(pnj->dialogue[i]);
     free(pnj->dialogue);
-    sfText_destroy(pnj->text->text);
-    sfTexture_destroy(pnj->text->sprite->texture);
-    sfSprite_destroy(pnj->text->sprite->sprite);
-    free(pnj->text->sprite);
-    free(pnj->text);
+    sfText_destroy(pnj->text[DIALOGUE]->text);
+    sfTexture_destroy(pnj->text[DIALOGUE]->sprite->texture);
+    sfSprite_destroy(pnj->text[DIALOGUE]->sprite->sprite);
+    free(pnj->text[DIALOGUE]->sprite);
+    free(pnj->text[DIALOGUE]);
     sfTexture_destroy(pnj->display[EXPLO_STATE]->texture);
     sfSprite_destroy(pnj->display[EXPLO_STATE]->sprite);
     sfTexture_destroy(pnj->display[COMBAT_STATE]->texture);
