@@ -15,27 +15,30 @@ void draw_turn_entity(display_t *display, combat_t *info)
 
     if (info->turn < NB_ENTITY_SQUAD) {
         sfSprite_setPosition(display->tab[TURN_CHOOSE].sprite, (sfVector2f)
-            {pos.x + 130, pos.y + 140});
+            {pos.x + ALLY_TURN_INDICATOR_X, TURN_INDICATOR_Y});
         sfRenderWindow_drawSprite(display->window,
             display->tab[TURN_CHOOSE].sprite, NULL);
     } else {
         sfSprite_setPosition(display->tab[TURN_CHOOSE].sprite, (sfVector2f)
-            {pos.x - 230, pos.y + 140});
+            {pos.x + MONSTER_TURN_INDICATOR_X, TURN_INDICATOR_Y});
         sfRenderWindow_drawSprite(display->window,
             display->tab[TURN_CHOOSE].sprite, NULL);
     }
 }
 
-static void display_focus_pos(display_t *display, int i)
+static void display_focus_pos(display_t *display, int i, combat_t *info)
 {
+    sfVector2f pos = sfSprite_getPosition(info->field[i]->
+        display[COMBAT_STATE]->sprite);
+
     if (i < NB_ENTITY_SQUAD) {
         sfSprite_setPosition(display->tab[SELECT_BUFF].sprite,
-            (sfVector2f){(i * 180) + 190, 750});
+            (sfVector2f){pos.x + ALLY_FOCUS_INDI_X, FOCUS_INDICATOR_Y});
         sfRenderWindow_drawSprite(display->window,
             display->tab[SELECT_BUFF].sprite, NULL);
     } else {
         sfSprite_setPosition(display->tab[SELECT_DMG].sprite,
-            (sfVector2f){(i * 180) + 340, 750});
+            (sfVector2f){pos.x + MONSTER_FOCUS_INDI_X, FOCUS_INDICATOR_Y});
         sfRenderWindow_drawSprite(display->window,
             display->tab[SELECT_DMG].sprite, NULL);
     }
@@ -47,14 +50,14 @@ static void draw_focus(display_t *display, combat_t *info)
         return;
     if (CAPACITY[info->field[info->turn]->capacities
         [info->capa_pressed - 3]].type == SELF) {
-        display_focus_pos(display, info->turn);
+        display_focus_pos(display, info->turn, info);
         return;
     }
     for (int i = 0; i < NB_ENTITY_SQUAD * 2; ++i) {
         if (info->field[i] != NULL && CAPACITY[info->field[info->turn]->
             capacities[info->capa_pressed - 3]].focus[i] == 1 &&
             info->field[i]->status != DEAD) {
-            display_focus_pos(display, i);
+            display_focus_pos(display, i, info);
         }
     }
 }

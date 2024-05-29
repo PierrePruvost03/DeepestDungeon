@@ -8,18 +8,14 @@
 #include <stdio.h>
 #include "combat.h"
 
-static void set_position(sfText *hit, sfVector2f pos, int i, combat_t *info)
+static void set_position(sfText *hit, sfVector2f pos, int i)
 {
     if (i < NB_ENTITY_SQUAD)
-        sfText_setPosition(hit, (sfVector2f){pos.x + 100 - (128 -
-            COMBAT_ANIMATION[info->field[i]->id][IDLE].frame_x), pos.y +
-            160 - (128 - COMBAT_ANIMATION[info->field[i]->id][IDLE].frame_x)
-            * 3});
+        sfText_setPosition(hit,
+            (sfVector2f){pos.x + ALLY_HIT_INDI_X, HIT_INDICATOR_Y});
     else
-        sfText_setPosition(hit, (sfVector2f){pos.x - 150 - (128 -
-            COMBAT_ANIMATION[info->field[i]->id][IDLE].frame_x), pos.y +
-            160 - (128 - COMBAT_ANIMATION[info->field[i]->id][IDLE].frame_x)
-            * 3});
+        sfText_setPosition(hit,
+            (sfVector2f){pos.x + MONSTER_HIT_INDI_X, HIT_INDICATOR_Y});
 }
 
 static void set_style(sfText *xp, sfFont *font)
@@ -43,7 +39,7 @@ void display_xp_combat(display_t *display, combat_t *info, int xp_gain,
     pos = sfSprite_getPosition(info->field[i]->
         display[COMBAT_STATE]->sprite);
     sfText_setString(xp, char_xp);
-    set_position(xp, pos, i, info);
+    set_position(xp, pos, i);
     set_style(xp, font);
     sfRenderWindow_drawText(display->window, xp, NULL);
     sfText_destroy(xp);

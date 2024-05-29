@@ -16,7 +16,6 @@
     #define COMBAT_BG "assets/combat/background.jpg"
 static sfVector2f COMBAT_BG_POS = {0, -93};
 
-
 /*      POSITION ASSETS     */
 
 // Entity pos in field
@@ -34,6 +33,21 @@ static sfVector2f COMBAT_BG_POS = {0, -93};
     #define LVL_POS_Y 545
     #define LVL_MONSTER_X (HP_BAR_MONSTER_X + 5)
     #define LVL_ALLY_X (HP_BAR_ALLY_X + 5)
+
+// Entity turn indicator
+    #define TURN_INDICATOR_Y (ENTITY_POS_Y + 140)
+    #define ALLY_TURN_INDICATOR_X 130
+    #define MONSTER_TURN_INDICATOR_X -230
+
+// Focus indicator
+    #define FOCUS_INDICATOR_Y (ENTITY_POS_Y + COMBAT_SPRITE_SIZE)
+    #define ALLY_FOCUS_INDI_X 130
+    #define MONSTER_FOCUS_INDI_X -230
+
+// Hit and XP indicator
+    #define HIT_INDICATOR_Y (ENTITY_POS_Y + 160)
+    #define ALLY_HIT_INDI_X 120
+    #define MONSTER_HIT_INDI_X -140
 
 /*                          */
 
