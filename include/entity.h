@@ -201,9 +201,7 @@ typedef struct entity_s {
     sfClock *clock;                 /* Clock for the animation */
 } entity_t;
 
-
     #include "maps.h"
-    #include "sprites.h"
 
 ///////// FUNCTIONS /////////
 
