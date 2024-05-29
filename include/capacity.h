@@ -101,12 +101,15 @@ void kt_crow_eye(combat_t *info, int self, int focus, cap_info_t *cap);
 //////////////// SPRITES CAPACITIES ////////////////
 
     #define NB_CAPA_BY_ENTITY 4
+    #define CAPA_INDI_Y 950
+    #define CAPA_INDI_X 540
+    #define CAPA_INDI_SEPARATOR 35
 
 static const sfVector2f CAPA_POS_COMBAT[] = {
-    {500, 880},
-    {600, 880},
-    {700, 880},
-    {800, 880},
+    {500, 820},
+    {600, 820},
+    {700, 820},
+    {800, 820},
 };
 
 static const char *CAPA_DISP_PATH[] = {

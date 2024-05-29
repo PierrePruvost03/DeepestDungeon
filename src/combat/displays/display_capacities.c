@@ -36,16 +36,18 @@ static sfBool is_focus_good(int i, entity_t *entity, int capa)
 
 static void display_focus(display_t *display, combat_t *info, int i)
 {
-    for (int i = 0; i < 4; ++i) {
-        if (is_focus_good(i + 4, info->field[info->turn],
+    for (int i = 0; i < NB_ENTITY_SQUAD; ++i) {
+        if (is_focus_good(i + NB_ENTITY_SQUAD, info->field[info->turn],
             info->capa_pressed - 3) == sfTrue) {
             sfSprite_setPosition(display->tab[CAN_FOCUS].sprite,
-                (sfVector2f){920 + (35 * i) + 35 * 5, 910});
+                (sfVector2f){CAPA_INDI_X + (CAPA_INDI_SEPARATOR *
+                (i + NB_ENTITY_SQUAD)) + CAPA_INDI_SEPARATOR, CAPA_INDI_Y});
             sfRenderWindow_drawSprite(display->window,
                 display->tab[CAN_FOCUS].sprite, NULL);
         } else {
             sfSprite_setPosition(display->tab[CANT_FOCUS].sprite,
-                (sfVector2f){920 + (35 * i) + 35 * 5, 910});
+                (sfVector2f){CAPA_INDI_X + (CAPA_INDI_SEPARATOR *
+                (i + NB_ENTITY_SQUAD)) + CAPA_INDI_SEPARATOR, CAPA_INDI_Y});
             sfRenderWindow_drawSprite(display->window,
                 display->tab[CANT_FOCUS].sprite, NULL);
         }
@@ -54,16 +56,18 @@ static void display_focus(display_t *display, combat_t *info, int i)
 
 static void display_range(display_t *display, combat_t *info, int i)
 {
-    for (int i = 0; i < 4; ++i) {
+    for (int i = 0; i < NB_ENTITY_SQUAD; ++i) {
         if (is_position_good(i, info->field[info->turn],
             info->capa_pressed - 3) == sfTrue) {
             sfSprite_setPosition(display->tab[CAN_RANGE].sprite,
-                (sfVector2f){920 + (35 * i), 910});
+                (sfVector2f){CAPA_INDI_X + (CAPA_INDI_SEPARATOR * i),
+                CAPA_INDI_Y});
             sfRenderWindow_drawSprite(display->window,
                 display->tab[CAN_RANGE].sprite, NULL);
         } else {
             sfSprite_setPosition(display->tab[CANT_RANGE].sprite,
-                (sfVector2f){920 + (35 * i), 910});
+                (sfVector2f){CAPA_INDI_X + (CAPA_INDI_SEPARATOR * i),
+                CAPA_INDI_Y});
             sfRenderWindow_drawSprite(display->window,
                 display->tab[CANT_RANGE].sprite, NULL);
         }
