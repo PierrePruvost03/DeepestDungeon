@@ -13,6 +13,7 @@ int save_game_in_file(dungeon_t *dungeon, entity_t *player)
 {
     FILE *stream = 0;
 
+    return 0;
     logs(INFO, "Saving game in file...");
     stream = fopen(SAVE_FILEPATH, "w");
     if (!dungeon || !player) {
