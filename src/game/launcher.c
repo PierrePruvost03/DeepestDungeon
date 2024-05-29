@@ -47,8 +47,8 @@ void display_loading(sfRenderWindow *window, int number)
 {
     sfSprite *sprite = sfSprite_create();
     sfTexture *t = sfTexture_createFromFile("assets/loading.png", NULL);
-    int sizex = WIN_SIZE[0] / 2 - (680 / 2);
-    int sizey = WIN_SIZE[1] / 2 - (200 / 2);
+    int sizex = VIDEOMODE.width / 2 - (680 / 2);
+    int sizey = VIDEOMODE.height / 2 - (200 / 2);
     sfVector2f pos = (sfVector2f){sizex, sizey};
 
     sfRenderWindow_clear(window, sfWhite);
@@ -82,8 +82,8 @@ int game_launcher(void)
     display_t *display = NULL;
 
     logs(INFO, "Launching game entities...");
-    window = sfRenderWindow_create((sfVideoMode){WIN_SIZE[0], WIN_SIZE[1], 32},
-        "Deepest Dungeon", sfResize | sfClose | sfFullscreen, NULL);
+    window = sfRenderWindow_create(VIDEOMODE, GAME_NAME, sfResize | sfClose,
+        NULL);
     if (!window)
         return 84;
     sfRenderWindow_setFramerateLimit(window, FPS);

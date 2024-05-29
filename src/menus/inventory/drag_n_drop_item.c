@@ -9,6 +9,7 @@
 #include "game.h"
 #include "sprites.h"
 #include "inventory.h"
+#include "items.h"
 
 static void display_drag(display_t *display, entity_t *player, int *selection,
     sfText *text)
@@ -71,30 +72,41 @@ static void display_sugg(display_t *display, sfVector2i pos)
         (sfVector2f){pos.x, pos.y});
 }
 
-static int check_if_already_equipped(entity_t *player, int id)
+static int find_next_place(int *inv)
 {
-    for (int k = 0; k < NB_ENTITY_SQUAD; k++)
-        if (player->squad[k] != NULL && player->squad[k]->item == id)
-            player->squad[k]->item = -1;
+    for (int k = 0; k < NB_ITEMS_MEMBER; k += 1) {
+        if (inv[k] == EMPTY)
+            return k;
+    }
+    return OFF;
+}
+
+static void add_stats(entity_t *player, int id, int dest)
+{
+    player->squad[dest]->stats->HP += ITEM_STATS[id].HP;
+    player->squad[dest]->stats->ATK += ITEM_STATS[id].ATK;
+    player->squad[dest]->stats->SPD += ITEM_STATS[id].SPD;
+    player->squad[dest]->stats->PRE += ITEM_STATS[id].PRE;
+    player->squad[dest]->stats->PRO += ITEM_STATS[id].PRO;
+    player->squad[dest]->stats->CRT += ITEM_STATS[id].CRT;
 }
 
 static int check_pos_action(entity_t *player, int id,
     sfVector2i pos)
 {
-    int dest = -1;
+    int dest = OFF;
+    int next_place = OFF;
 
-    for (int k = 0; k < NB_ENTITY_SQUAD; k++) {
-        if (pos.x - MEMBER_POS[k].x >= 0 && pos.x - MEMBER_POS[k].x <= 460 &&
-            pos.y - MEMBER_POS[k].y >= 0 && pos.y - MEMBER_POS[k].y <= 111) {
+    for (int k = 0; k < NB_ENTITY_SQUAD; k++)
+        if (is_in_zone(pos, MEMBER_POS[k], MEMBER_SIZE) == true)
             dest = k;
-            }
-    }
-    if (dest == -1)
+    if (dest == OFF || player->squad[dest] == NULL)
+        return OFF;
+    next_place = find_next_place(player->squad[dest]->items);
+    if (next_place == OFF)
         return 0;
-    if (player->squad[dest] != NULL) {
-        check_if_already_equipped(player, id);
-        player->squad[dest]->item = id;
-    }
+    player->squad[dest]->items[next_place] = id;
+    add_stats(player, id, dest);
     return 0;
 }
 
@@ -111,9 +123,9 @@ int drag_n_drop_item(display_t *display, entity_t *player, int *selection,
     int id)
 {
     sfFont *font = sfFont_createFromFile(FONT);
-    sfText *text = init_text(font, (sfVector2f){0, 0}, sfBlack, 25);
+    sfText *text = init_text(font, (sfVector2f){0, 0}, sfWhite, 25);
     sfVector2i pos = sfMouse_getPosition((sfWindow *)display->window);
-    int hover = -1;
+    int hover = OFF;
 
     usleep(100000);
     sfSprite_setScale(display->tab[ITEM_HINT].sprite, (sfVector2f){2, 2});
@@ -121,8 +133,8 @@ int drag_n_drop_item(display_t *display, entity_t *player, int *selection,
         sfRenderWindow_isOpen(display->window)) {
         pos = sfMouse_getPosition((sfWindow *)display->window);
         manage_events(display, pos, &hover);
-        display_drag(display, player, selection, text);
         display_sugg(display, pos);
+        display_drag(display, player, selection, text);
         sfRenderWindow_display(display->window);
     }
     unset_params(display, text, font);

@@ -15,14 +15,14 @@ static void init_sprites_params(sprite_t *sprites)
 
     logs(INFO, "Sprites specific parameters initialization...");
     sfSprite_setColor(sprites[COVER].sprite, color);
-    for (int k = 0; k < SIZE_TAB; k++) {
+    for (int k = 0; k < SIZE_TAB; k++)
         sfSprite_setTextureRect(sprites[k].sprite, get_rect(k, 0));
-    }
     sfSprite_setOrigin(sprites[ITEM_HINT].sprite,
         (sfVector2f){RESIZE[ITEM_HINT].x / 2, RESIZE[ITEM_HINT].y / 2});
-    sfSprite_setOrigin(sprites[MEMBER_DRAG].sprite,
-        (sfVector2f){RESIZE[MEMBER_DRAG].x / 2, RESIZE[MEMBER_DRAG].y / 2});
-    sfSprite_setTextureRect(sprites[CROSS].sprite, get_rect(CROSS, 0));
+    sfSprite_setOrigin(sprites[MEMBER_DRAG_HINT].sprite,
+        (sfVector2f){RESIZE[MEMBER_DRAG_HINT].x / 2,
+            RESIZE[MEMBER_DRAG_HINT].y / 2});
+    sfSprite_setColor(sprites[MEMBER_DRAG_HINT].sprite, HINT_COLOR);
     logs(SUCCESS, "Sprites specific parameters initialized");
 }
 

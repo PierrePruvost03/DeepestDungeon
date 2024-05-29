@@ -32,3 +32,19 @@ int is_in_hitbox(sfVector2i pos, int index)
             return true;
     return false;
 }
+
+sfVector2f combine_vectors(sfVector2f vect1, sfVector2f vect2)
+{
+    return (sfVector2f){vect1.x + vect2.x, vect1.y + vect2.y};
+}
+
+int is_in_zone(sfVector2i pos, sfVector2f zone, sfVector2f zone_size)
+{
+    int resx = pos.x - zone.x;
+    int resy = pos.y - zone.y;
+
+    if (resx >= 0 && resx <= zone_size.x)
+        if (resy >= 0 && resy <= zone_size.y)
+            return true;
+    return false;
+}

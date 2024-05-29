@@ -102,7 +102,7 @@ int confirmation(display_t *display, entity_t *player, int *selection)
 {
     int res = false;
     sfFont *font = sfFont_createFromFile(FONT);
-    sfText *text = init_text(font, (sfVector2f){0, 0}, sfBlack, 25);
+    sfText *text = init_text(font, (sfVector2f){0, 0}, sfWhite, 25);
 
     while (res == false && sfRenderWindow_isOpen(display->window)) {
         manage_popup_events(display, &res);

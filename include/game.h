@@ -32,6 +32,7 @@ int game(display_t *display, entity_t *entity);
 void manage_pnj(dungeon_t *d, entity_t *p, display_t *display, int *run_game);
 display_t *setup_display(sfRenderWindow *window);
 int game_launcher(void);
+void destroy_dungeon(dungeon_t *dungeon);
 
 //display
 void main_display(dungeon_t *dungeon, entity_t *player, display_t *display);
@@ -59,11 +60,14 @@ void help_popup(display_t *display, sprite_t *sprites);
 //utils
 sfText *init_text(sfFont *font, sfVector2f pos, sfColor color, int size);
 int is_in_hitbox(sfVector2i pos, int index);
+sfVector2f combine_vectors(sfVector2f vect1, sfVector2f vect2);
+int is_in_zone(sfVector2i pos, sfVector2f zone, sfVector2f zone_size);
+
+
 void level_up_entity(entity_t *entity, display_t *display,
     int identity, int lvl_gain);
 
 ////////////// SAVES //////////////
-
     #define SAVE_FILEPATH "src/saves/deepest_dungeon.save"
 
 sfBool set_save_from_file(display_t *display);

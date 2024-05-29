@@ -18,8 +18,7 @@ void destroy_tuto(entity_t *player, dungeon_t *dungeon, sprite_t *popup)
     sfTexture_destroy(popup->texture);
     sfSprite_destroy(popup->sprite);
     free(popup);
-    sfTexture_destroy(dungeon->display->texture);
-    sfSprite_destroy(dungeon->display->sprite);
+    destroy_dungeon(dungeon);
 }
 
 int tuto_loop(display_t *display)

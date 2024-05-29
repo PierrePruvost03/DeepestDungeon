@@ -15,7 +15,10 @@
     #define FPS 60
 
 //Window size when default
-static const double WIN_SIZE[] = {1920, 1080};
+    #define VIDEOMODE (sfVideoMode){1920, 1080, 32}
+
+//game name
+    #define GAME_NAME "Deepest Dungeon"
 
 //Log file name
     #define LOG_FILE "rpg.log"
@@ -27,7 +30,7 @@ static const double WIN_SIZE[] = {1920, 1080};
 //Frame animation combat
     #define FRAME_COMBAT 3
 
-    #define FONT "assets/font/pixels.ttf"
+    #define FONT "assets/font/medieval.ttf"
 
 //Sound
     #define S_WRONG "assets/sound/wrong.wav"

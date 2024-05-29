@@ -19,57 +19,15 @@ static bool manage_menu_click(display_t *display, entity_t *player,
 {
     sfVector2i pos = sfMouse_getPosition((sfWindow *)display->window);
 
-    if (is_in_hitbox(pos, INVENTORY) == false)
-        return false;
-    if (is_in_hitbox(pos, CROSS) == true)
-        return false;
-    if (selection[1] != -1)
-        manage_item(display, player, selection, pos);
-    manage_click_items(display, player, selection, pos);
-    manage_click_members(display, player, selection, pos);
+    if (pos.x < 500) {
+        manage_click_items(display, player, selection, pos);
+    } else {
+        if (pos.y < 765)
+            manage_click_members(display, player, selection, pos);
+        else
+            manage_click_spells(display, player, selection, pos);
+    }
     return true;
-}
-
-static void manage_button_hover(display_t *display, int k, sfVector2i pos)
-{
-    sfIntRect rect;
-
-    if (is_in_hitbox(pos, k) == 1) {
-        rect = get_rect(k, 1);
-        sfSprite_setTextureRect(display->tab[k].sprite, rect);
-    } else {
-        rect = get_rect(k, 0);
-        sfSprite_setTextureRect(display->tab[k].sprite, rect);
-    }
-}
-
-static void manage_item_hover(display_t *display, entity_t *player, int nb,
-    sfVector2i pos)
-{
-    int id = ITEM_SPRITE[player->inventory[nb]];
-    sfIntRect rect;
-
-    if (is_on_item(nb, pos) == true || manage_eq_item_hover(display, player,
-        player->inventory[nb])) {
-        rect = get_rect(id, 1);
-        sfSprite_setTextureRect(display->tab[id].sprite, rect);
-    } else {
-        rect = get_rect(id, 0);
-        sfSprite_setTextureRect(display->tab[id].sprite, rect);
-    }
-}
-
-static void manage_options_hover(display_t *display, entity_t *player,
-    int *selection)
-{
-    sfVector2i pos = sfMouse_getPosition((sfWindow *)display->window);
-
-    manage_button_hover(display, CROSS, pos);
-    manage_button_hover(display, REM_BUTTON, pos);
-    manage_button_hover(display, REMOVE_MEMBER, pos);
-    for (int k = 0; k < INVENTORY_SIZE; k++)
-        if (player->inventory[k] != -1 && selection[1] != k)
-            manage_item_hover(display, player, k, pos);
 }
 
 static bool manage_keyboard_click(display_t *display, entity_t *player,
@@ -93,7 +51,6 @@ static int manage_menu_events(display_t *display, entity_t *player,
             sfRenderWindow_close(display->window);
             return false;
         }
-        manage_options_hover(display, player, selection);
         if (event.type == sfEvtMouseButtonPressed)
             menu = manage_menu_click(display, player, selection);
         if (event.type == sfEvtKeyPressed)
@@ -107,9 +64,9 @@ static int manage_menu_events(display_t *display, entity_t *player,
 void inventory(display_t *display, entity_t *player)
 {
     bool menu = true;
-    int selection[2] = {-1, -1};
+    int selection[3] = {OFF, OFF, OFF};
     sfFont *font = sfFont_createFromFile(FONT);
-    sfText *text = init_text(font, (sfVector2f){0, 0}, sfBlack, 25);
+    sfText *text = init_text(font, (sfVector2f){0, 0}, sfWhite, 25);
 
     while (sfRenderWindow_isOpen(display->window) && menu == true) {
         display_inventory(display, player, text, selection);
