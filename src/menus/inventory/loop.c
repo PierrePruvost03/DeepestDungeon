@@ -30,6 +30,15 @@ static bool manage_menu_click(display_t *display, entity_t *player,
     return true;
 }
 
+static bool switch_selection(int *selection, int index, int new)
+{
+    if (selection[index] == new)
+        selection[index] = OFF;
+    else
+        selection[index] = new;
+    return true;
+}
+
 static bool manage_keyboard_click(display_t *display, entity_t *player,
     int *selection)
 {
@@ -37,6 +46,14 @@ static bool manage_keyboard_click(display_t *display, entity_t *player,
         return false;
     if (sfKeyboard_isKeyPressed(sfKeyEscape))
         return false;
+    if (sfKeyboard_isKeyPressed(sfKeyA))
+        return switch_selection(selection, SPELL_SELECT, 0);
+    if (sfKeyboard_isKeyPressed(sfKeyZ))
+        return switch_selection(selection, SPELL_SELECT, 1);
+    if (sfKeyboard_isKeyPressed(sfKeyE))
+        return switch_selection(selection, SPELL_SELECT, 2);
+    if (sfKeyboard_isKeyPressed(sfKeyR))
+        return switch_selection(selection, SPELL_SELECT, 3);
     return true;
 }
 
