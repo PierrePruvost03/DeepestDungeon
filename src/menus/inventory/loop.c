@@ -82,7 +82,7 @@ void inventory(display_t *display, entity_t *player)
 {
     bool menu = true;
     int selection[3] = {OFF, OFF, OFF};
-    sfFont *font = sfFont_createFromFile(FONT);
+    sfFont *font = sfFont_createFromFile(MENU_FONT);
     sfText *text = init_text(font, (sfVector2f){0, 0}, sfWhite, 25);
 
     while (sfRenderWindow_isOpen(display->window) && menu == true) {

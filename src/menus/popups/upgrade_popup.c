@@ -124,7 +124,7 @@ static char *manage_popup_events(display_t *display, int *run)
 int chose_stat(display_t *display, entity_t *player, entity_t *upgrading)
 {
     int res = -1;
-    sfFont *font = sfFont_createFromFile(FONT);
+    sfFont *font = sfFont_createFromFile(MENU_FONT);
     sfText *text = init_text(font, (sfVector2f){900, 425}, sfBlack, 25);
 
     sfText_setString(text, upgrading->name);

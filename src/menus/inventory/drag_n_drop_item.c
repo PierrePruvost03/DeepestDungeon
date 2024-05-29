@@ -122,7 +122,7 @@ static int unset_params(display_t *display, sfText *text, sfFont *font)
 int drag_n_drop_item(display_t *display, entity_t *player, int *selection,
     int id)
 {
-    sfFont *font = sfFont_createFromFile(FONT);
+    sfFont *font = sfFont_createFromFile(MENU_FONT);
     sfText *text = init_text(font, (sfVector2f){0, 0}, sfWhite, 25);
     sfVector2i pos = sfMouse_getPosition((sfWindow *)display->window);
     int hover = OFF;

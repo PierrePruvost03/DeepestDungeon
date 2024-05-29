@@ -94,7 +94,7 @@ static int check_pos_action(entity_t *player, int index_click,
 int drag_n_drop_member(display_t *display, entity_t *player, int *selection,
     int index_click)
 {
-    sfFont *font = sfFont_createFromFile(FONT);
+    sfFont *font = sfFont_createFromFile(MENU_FONT);
     sfText *text = init_text(font, (sfVector2f){0, 0}, sfWhite, 25);
     sfVector2i pos = sfMouse_getPosition((sfWindow *)display->window);
     int hover = -1;
