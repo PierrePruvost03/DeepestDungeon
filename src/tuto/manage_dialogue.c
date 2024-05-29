@@ -129,6 +129,7 @@ void manage_pnj_tuto(dungeon_t *d, entity_t *p, display_t *display,
 
     if (sfKeyboard_isKeyPressed(sfKeyE)) {
         if (is_close_to_pnj(pnj, p) == true) {
+            sfSprite_setScale(pnj->display[COMBAT_STATE]->sprite, (sfVector2f){4, 4});
             pnj->is_talking = true;
             pnj->rect = (sfIntRect){0, 0,
                 COMBAT_ANIMATION[pnj->type]->frame_x,
@@ -137,4 +138,5 @@ void manage_pnj_tuto(dungeon_t *d, entity_t *p, display_t *display,
             dialogue_tuto(d, pnj, display, p);
         }
     }
+    sfSprite_setScale(pnj->display[COMBAT_STATE]->sprite, (sfVector2f){3, 3});
 }

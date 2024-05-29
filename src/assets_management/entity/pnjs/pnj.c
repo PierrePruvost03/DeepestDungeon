@@ -110,11 +110,11 @@ void display_dialogue(dungeon_t *dungeon, entity_t *player,
     display_map(dungeon->display, display);
     player->rect = display_entity(display->window, player->clock,
         player->display[EXPLO_STATE], player->rect);
+    sfRenderWindow_drawSprite(display->window,
+        pnj->display[COMBAT_STATE]->sprite, NULL);
     sfRenderWindow_drawSprite(display->window, pnj->text->sprite->sprite,
         NULL);
     sfRenderWindow_drawText(display->window, pnj->text->text, NULL);
-    sfRenderWindow_drawSprite(display->window,
-        pnj->display[COMBAT_STATE]->sprite, NULL);
     sfRenderWindow_display(display->window);
     sfRenderWindow_clear(display->window, BG_DEFAULT_COLOR);
 }
@@ -126,12 +126,14 @@ static void dialogue(dungeon_t *d, entity_t *p, display_t *display,
     pnj_t *pnj = find_pnj(d);
 
     sfSprite_setPosition(pnj->display[COMBAT_STATE]->sprite,
-        (sfVector2f){50, 400});
+        (sfVector2f){0, 400});
+    sfSprite_setScale(pnj->display[COMBAT_STATE]->sprite, (sfVector2f){4, 4});
     while (sfRenderWindow_isOpen(display->window) && pnj->is_talking == true &&
         pnj->status_quest != DONE) {
         manage_dialogue(pnj, display, p, run_game);
         display_dialogue(d, p, display, pnj);
     }
+    sfSprite_setScale(pnj->display[COMBAT_STATE]->sprite, (sfVector2f){3, 3});
 }
 
 void manage_pnj(dungeon_t *d, entity_t *p, display_t *display, int *run_game)

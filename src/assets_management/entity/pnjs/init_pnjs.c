@@ -44,7 +44,7 @@ void set_pnj_sprite_combat(pnj_t *pnj, int pnj_enum)
     sfSprite_setScale(pnj->display[COMBAT_STATE]->sprite,
         (sfVector2f){3, 3});
     sfSprite_setPosition(pnj->display[COMBAT_STATE]->sprite,
-        (sfVector2f){50, 400});
+        (sfVector2f){0, 400});
 }
 
 static void pars_info(pnj_t *pnj, char *buff)
