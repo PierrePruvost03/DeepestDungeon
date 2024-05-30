@@ -105,7 +105,7 @@ enum sprites {
 //Images paths
 static const char *IMG_PATH[] = {
     "assets/combat_bg.jpg",
-    "assets/cover.png",
+    "assets/menus/cover.png",
     "assets/combat/turn_selector.png",
     "assets/combat/select_buff.png",
     "assets/combat/select_dmg.png",
