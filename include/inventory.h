@@ -192,8 +192,8 @@ void display_selection(display_t *display, entity_t *player, sfText *text,
     int *selection);
 void display_items(display_t *display, entity_t *player, sfText *text,
     int *selection);
-void display_stats(display_t *display, sfText *text, stats_t stats,
-    sfVector2f pos);
+void display_member_stats(display_t *display, sfText *text, stats_t stats,
+    int *items);
 void display_part_stats(display_t *display, sfText *text, stats_t stats,
     sfVector2f pos);
 void check_eq_item(display_t *display, sfVector2f member_pos, sfVector2i pos,
