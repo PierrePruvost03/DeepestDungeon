@@ -131,8 +131,12 @@ static void display_xp_txt(display_t *display, entity_t *member, sfText *text,
     sfVector2f combined = combine_vectors(member_pos, MEMBER_XP_TXT_OFST);
     char str[256];
 
-    sprintf(str, "XP : %i / %i", member->xp,
-        (XP_TO_LVL_UP * (int)pow(RATIO_XP_LVL_UP, member->level + 1)));
+    if (member->level == 1)
+        sprintf(str, "XP : %i / %i", member->xp,
+            (int)(XP_TO_LVL_UP * RATIO_XP_LVL_UP));
+    else
+        sprintf(str, "XP : %i / %i", member->xp,
+            (XP_TO_LVL_UP * (int)pow(RATIO_XP_LVL_UP, member->level + 1)));
     sfText_setString(text, str);
     sfText_setPosition(text, combined);
     sfRenderWindow_drawText(display->window, text, NULL);
