@@ -14,16 +14,20 @@ static void display_text_hint(display_t *display, sfText *text,
     int before, int buff)
 {
     sfVector2i pos = sfMouse_getPosition((sfWindow *)display->window);
+    int size_text = 0;
     char str[256];
 
+    sfText_setColor(text, sfGreen);
+    sprintf(str, "%i --> %i", before, before + buff);
+    sfText_setString(text, str);
+    size_text = (int)sfText_getLocalBounds(text).width;
+    sfText_setPosition(text, (sfVector2f){pos.x, pos.y - 27});
+    sfSprite_setScale(display->tab[UPGRADE_HINT].sprite,
+        (sfVector2f){(size_text + 13) / RESIZE[UPGRADE_HINT].x, 1.2});
     sfSprite_setPosition(display->tab[UPGRADE_HINT].sprite,
         (sfVector2f){pos.x - 5, pos.y - 30});
     sfRenderWindow_drawSprite(display->window,
         display->tab[UPGRADE_HINT].sprite, NULL);
-    sfText_setColor(text, sfGreen);
-    sprintf(str, "%i --> %i", before, before + buff);
-    sfText_setString(text, str);
-    sfText_setPosition(text, (sfVector2f){pos.x, pos.y - 27});
     sfRenderWindow_drawText(display->window, text, NULL);
     sfText_setColor(text, sfBlack);
 }

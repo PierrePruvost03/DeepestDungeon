@@ -7,3 +7,4 @@ coding-style-reports.log
 rpg.log
 .vscode
 vgcore.*
+*.save
