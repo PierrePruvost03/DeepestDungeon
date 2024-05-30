@@ -110,8 +110,9 @@ sfBool set_save_from_file(display_t *display)
     entity_t *player = NULL;
     dungeon_t *dungeon = NULL;
 
+    return sfTrue;
     logs(INFO, "Loading game from file...");
-    fd = open(SAVE_FILEPATH, O_RDONLY);
+    fd = open(SAVE_FOLDER, O_RDONLY);
     if (fd != -1) {
         read(fd, &save, sizeof(saves_t));
         logs(INFO, "File readed..");
