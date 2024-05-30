@@ -19,7 +19,6 @@ static void display_drag(display_t *display, entity_t *player, int *selection,
 
     sfRenderWindow_clear(window, BG_DEFAULT_COLOR);
     display_inventory(display, player, text, selection);
-    sfRenderWindow_drawSprite(window, sprites[HOVER_MEMBER].sprite, NULL);
     sfRenderWindow_drawSprite(window, sprites[ITEM_HINT].sprite, NULL);
 }
 
@@ -38,29 +37,12 @@ static void manage_button_hover(sfRenderWindow *window, sprite_t *sprites,
     }
 }
 
-static void manage_hover(display_t *display, sfVector2i pos,
-    int *hover)
-{
-    for (int k = 0; k < NB_ENTITY_SQUAD; k++) {
-        if (pos.x - MEMBER_POS[k].x >= 0 && pos.x - MEMBER_POS[k].x <= 460 &&
-            pos.y - MEMBER_POS[k].y >= 0 && pos.y - MEMBER_POS[k].y <= 111) {
-            sfSprite_setPosition(display->tab[HOVER_MEMBER].sprite,
-                MEMBER_POS[k]);
-            sfSprite_setColor(display->tab[HOVER_MEMBER].sprite,
-                sfWhite);
-            return;
-        }
-    }
-    sfSprite_setColor(display->tab[HOVER_MEMBER].sprite, sfTransparent);
-}
-
 static char *manage_events(display_t *display, sfVector2i pos,
     int *hover)
 {
     sfEvent event;
 
     while (sfRenderWindow_pollEvent(display->window, &event)) {
-        manage_hover(display, pos, hover);
         if (event.type == sfEvtClosed)
             sfRenderWindow_close(display->window);
     }
@@ -112,8 +94,6 @@ static int check_pos_action(entity_t *player, int id,
 
 static int unset_params(display_t *display, sfText *text, sfFont *font)
 {
-    sfSprite_setPosition(display->tab[HOVER_MEMBER].sprite,
-        (sfVector2f){-1000, -1000});
     sfText_destroy(text);
     sfFont_destroy(font);
     sfSprite_setScale(display->tab[ITEM_HINT].sprite, (sfVector2f){1, 1});

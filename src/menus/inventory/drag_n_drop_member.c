@@ -18,39 +18,7 @@ static void display_drag(display_t *display, entity_t *player, int *selection,
 
     sfRenderWindow_clear(window, BG_DEFAULT_COLOR);
     display_inventory(display, player, text, selection);
-    sfRenderWindow_drawSprite(window, sprites[HOVER_MEMBER].sprite, NULL);
     sfRenderWindow_drawSprite(window, sprites[MEMBER_DRAG_HINT].sprite, NULL);
-}
-
-static void manage_button_hover(sfRenderWindow *window, sprite_t *sprites,
-    int k)
-{
-    sfIntRect rect;
-    sfVector2i pos = sfMouse_getPosition((sfWindow *)window);
-
-    if (is_in_hitbox(pos, k) == 1) {
-        rect = get_rect(k, 1);
-        sfSprite_setTextureRect(sprites[k].sprite, rect);
-    } else {
-        rect = get_rect(k, 0);
-        sfSprite_setTextureRect(sprites[k].sprite, rect);
-    }
-}
-
-static void manage_hover(display_t *display, sfVector2i pos,
-    int *hover)
-{
-    for (int k = 0; k < NB_ENTITY_SQUAD; k++) {
-        if (pos.x - MEMBER_POS[k].x >= 0 && pos.x - MEMBER_POS[k].x <= 460 &&
-            pos.y - MEMBER_POS[k].y >= 0 && pos.y - MEMBER_POS[k].y <= 111) {
-            sfSprite_setPosition(display->tab[HOVER_MEMBER].sprite,
-                MEMBER_POS[k]);
-            sfSprite_setColor(display->tab[HOVER_MEMBER].sprite,
-                sfWhite);
-            return;
-        }
-    }
-    sfSprite_setColor(display->tab[HOVER_MEMBER].sprite, sfTransparent);
 }
 
 static char *manage_events(display_t *display, sfVector2i pos,
@@ -59,7 +27,6 @@ static char *manage_events(display_t *display, sfVector2i pos,
     sfEvent event;
 
     while (sfRenderWindow_pollEvent(display->window, &event)) {
-        manage_hover(display, pos, hover);
         if (event.type == sfEvtClosed)
             sfRenderWindow_close(display->window);
     }
