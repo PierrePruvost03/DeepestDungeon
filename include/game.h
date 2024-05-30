@@ -68,7 +68,30 @@ void level_up_entity(entity_t *entity, display_t *display,
     int identity, int lvl_gain);
 
 ////////////// SAVES //////////////
-    #define SAVE_FILEPATH "src/saves/deepest_dungeon.save"
+    #define SAVE_FILEPATH "src/menus/saves/deepest_dungeon.save"
+
+typedef struct save_entity_s {
+    int player_id;
+    sfVector2f pos;
+    int level;
+    int xp;
+    stats_t stats;
+    stats_t mod;
+    int items[3];
+} save_entity_t;
+
+typedef struct save_dungeon_s {
+    int floor;
+    sfVector2i co_map;
+    maps_t maps[SIZE_DUNGEON][SIZE_DUNGEON];
+} save_dungeon_t;
+
+typedef struct saves_s {
+    save_entity_t player;
+    int inventory[INVENTORY_SIZE];
+    save_entity_t squad[NB_ENTITY_SQUAD];
+    //save_dungeon_t dungeon;
+} saves_t;
 
 sfBool set_save_from_file(display_t *display);
 int save_game_in_file(dungeon_t *dungeon, entity_t *player);
