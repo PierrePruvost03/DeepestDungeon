@@ -23,7 +23,7 @@ void combat_arrival(combat_t *info, display_t *display)
 
     play_sound(display->sounds[COMBAT_MUSIC_WAV]);
     sfMusic_setLoop(display->sounds[COMBAT_MUSIC_WAV], sfTrue);
-    while (sfRenderWindow_isOpen(display->window) && seconds < 1.5) {
+    while (sfRenderWindow_isOpen(display->window) && seconds < 1) {
         time = sfClock_getElapsedTime(clock);
         seconds = time.microseconds / 1000000.0;
         close_event(display->window, event);

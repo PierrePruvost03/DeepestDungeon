@@ -17,10 +17,14 @@ static void change_hp_pos(combat_t *info, sprite_t *sprites, int i)
 
     if (i < NB_ENTITY_SQUAD) {
         sfSprite_setPosition(sprites[HP_BAR_1].sprite, ally);
+        ally.x += 9;
+        ally.y += RESIZE[HP_BAR_1].y - 5;
         sfSprite_setPosition(sprites[RED_BAR].sprite, ally);
         sfSprite_setPosition(sprites[GREEN_BAR].sprite, ally);
     } else {
         sfSprite_setPosition(sprites[HP_BAR_1].sprite, monster);
+        monster.x += 5;
+        monster.y += RESIZE[HP_BAR_1].y - 5;
         sfSprite_setPosition(sprites[RED_BAR].sprite, monster);
         sfSprite_setPosition(sprites[GREEN_BAR].sprite, monster);
     }
@@ -83,10 +87,10 @@ void display_health_bar(sfRenderWindow *window, sprite_t *sprites,
             change_hp_pos(info, sprites, i);
             act_hp = get_actual_hp(info->field[i]);
             ratio = (sfVector2f){(act_hp / info->field[i]->stats->HP)
-                * 0.4, 1 * 0.6};
+                * 0.5, 1 * 0.75};
             sfSprite_setRotation(sprites[RED_BAR].sprite, -90);
             sfSprite_setRotation(sprites[GREEN_BAR].sprite, -90);
-            sfSprite_setScale(sprites[RED_BAR].sprite, (sfVector2f){0.4, 0.6});
+            sfSprite_setScale(sprites[RED_BAR].sprite, (sfVector2f){0.5, 0.75});
             sfSprite_setScale(sprites[GREEN_BAR].sprite, ratio);
             sfRenderWindow_drawSprite(window, sprites[HP_BAR_1].sprite, NULL);
             sfRenderWindow_drawSprite(window, sprites[RED_BAR].sprite, NULL);
