@@ -105,6 +105,23 @@ static text_t *set_text(void)
     return text;
 }
 
+static text_t *set_text_name(pnj_t *pnj)
+{
+    text_t *text = malloc(sizeof(text_t));
+    sfFont *font = sfFont_createFromFile(FONT);
+    sfVector2f pos = sfSprite_getPosition(pnj->text[DIALOGUE]->sprite->sprite);
+
+    pos.x += 180;
+    pos.y += 15;
+    text->text = sfText_create();
+    sfText_setPosition(text->text, pos);
+    sfText_setFont(text->text, font);
+    sfText_setColor(text->text, sfBlack);
+    sfText_setCharacterSize(text->text, 35);
+    sfText_setString(text->text, pnj->name);
+    return text;
+}
+
 static int get_pnj_type(pnj_t **pnjs, int i, int player_id)
 {
     if (i == player_id)
@@ -127,6 +144,7 @@ void add_pnj(pnj_t **pnjs, int i, int player_id)
     pnjs[i]->type = get_pnj_type(pnjs, i, player_id);
     pnjs[i]->dialogue = NULL;
     pars_pnj_file(pnjs[i], pnjs[i]->type);
+    pnjs[i]->text[NAME] = set_text_name(pnjs[i]);
     if (pnjs[i]->dialogue != NULL) {
         pnjs[i]->text[DIALOGUE]->dialogue = pnjs[i]->dialogue[pnjs[i]->dialogue_line];
         sfText_setString(pnjs[i]->text[DIALOGUE]->text, pnjs[i]->text[DIALOGUE]->dialogue);

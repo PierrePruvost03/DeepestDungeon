@@ -43,7 +43,7 @@ static const int ITEM_SPRITE[NB_ITEMS] = {
 };
 
 static const char *ITEM_NAME[NB_ITEMS] = {
-    "Black Book",
+    "Obsidian Grimoire",
     "Blue Relic",
     "Brown Book",
     "Gold Relic",
@@ -71,7 +71,7 @@ static const char *ITEM_NAME[NB_ITEMS] = {
 };
 
 static const char *ITEM_DESCRIPTION[NB_ITEMS] = {
-    "Description of the Black Book",
+    "A relic of ancient power, shrouded in\nmystery and fear.",
     "Description of the Blue Relic",
     "Description of the Brown Book",
     "Description of the Gold Relic",

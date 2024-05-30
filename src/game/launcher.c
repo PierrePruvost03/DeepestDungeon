@@ -14,8 +14,8 @@
 static void display_loading_border(sfRenderWindow *window)
 {
     sfSprite *sprite = sfSprite_create();
-    sfTexture *texture = sfTexture_createFromFile("assets/combat/HP_bar1.png",
-        NULL);
+    sfTexture *texture = sfTexture_createFromFile(
+        "assets/combat/HP_bar1.png", NULL);
 
     sfSprite_setTexture(sprite, texture, sfTrue);
     sfSprite_setPosition(sprite,
@@ -30,8 +30,8 @@ static void display_loading_border(sfRenderWindow *window)
 static void display_loading_bar(sfRenderWindow *window, int number)
 {
     sfSprite *sprite = sfSprite_create();
-    sfTexture *texture = sfTexture_createFromFile("assets/load_bar.png",
-        NULL);
+    sfTexture *texture = sfTexture_createFromFile(
+        "assets/menus/loading/load_bar.png", NULL);
 
     sfSprite_setTexture(sprite, texture, sfTrue);
     sfSprite_setPosition(sprite, (sfVector2f){LOAD_BAR_POS.x + LOAD_BAR_OFST.x,
@@ -46,7 +46,8 @@ static void display_loading_bar(sfRenderWindow *window, int number)
 void display_loading(sfRenderWindow *window, int number)
 {
     sfSprite *sprite = sfSprite_create();
-    sfTexture *t = sfTexture_createFromFile("assets/loading.png", NULL);
+    sfTexture *t = sfTexture_createFromFile(
+        "assets/menus/loading/loading.png", NULL);
     int sizex = VIDEOMODE.width / 2 - (680 / 2);
     int sizey = VIDEOMODE.height / 2 - (200 / 2);
     sfVector2f pos = (sfVector2f){sizex, sizey};

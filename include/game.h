@@ -47,7 +47,8 @@ void manage_chest(dungeon_t *dungeon, entity_t *player, display_t *display);
 void get_an_item(entity_t *player, int chance);
 
 //menus
-void parameters(display_t *display, int *run_game);
+void pause_menu(display_t *display, int *run_game);
+void options(display_t *display, sprite_t *sprites);
 void inventory(display_t *display, entity_t *player);
 void display_inventory(display_t *display, entity_t *player, sfText *text,
     int *selection);

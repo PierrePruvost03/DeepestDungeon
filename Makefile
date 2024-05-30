@@ -26,7 +26,7 @@ SRC	=	$(SRC_PATH)/game/launcher.c											\
 		$(SRC_PATH)/map_management/get_new_map.c 							\
 		$(SRC_PATH)/game/create_dungeons.c									\
 		$(SRC_PATH)/game/create_rooms.c										\
-		$(SRC_PATH)/menus/parameters/loop.c									\
+		$(SRC_PATH)/menus/options/loop.c									\
 		$(SRC_PATH)/menus/popups/confirm_popup.c							\
 		$(SRC_PATH)/menus/popups/upgrade_popup.c							\
 		$(SRC_PATH)/menus/inventory/loop.c									\
@@ -40,9 +40,10 @@ SRC	=	$(SRC_PATH)/game/launcher.c											\
 		$(SRC_PATH)/menus/inventory/drag_n_drop_member.c					\
 		$(SRC_PATH)/menus/inventory/drag_n_drop_item.c						\
 		$(SRC_PATH)/menus/inventory/remove_stuff.c							\
-		$(SRC_PATH)/menus/parameters/hero_selection.c						\
-		$(SRC_PATH)/menus/parameters/init_menu_sprites.c					\
-		$(SRC_PATH)/menus/parameters/help.c									\
+		$(SRC_PATH)/menus/hero_selection.c									\
+		$(SRC_PATH)/menus/pause.c											\
+		$(SRC_PATH)/menus/init_menu_sprites.c								\
+		$(SRC_PATH)/menus/help.c											\
 		$(SRC_PATH)/menus/saves/load_save.c 								\
 		$(SRC_PATH)/menus/saves/save_game.c 								\
 		$(SRC_PATH)/game/lobby.c											\

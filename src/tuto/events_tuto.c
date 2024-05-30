@@ -18,7 +18,7 @@ static int manage_keyboard_click(display_t *display,
     int run_game = true;
 
     if (sfKeyboard_isKeyPressed(sfKeyEscape))
-        parameters(display, &run_game);
+        pause_menu(display, &run_game);
     if (run_game == false)
         return false;
     move_key(player, display, dungeon);

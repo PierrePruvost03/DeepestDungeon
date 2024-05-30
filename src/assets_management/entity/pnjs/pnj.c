@@ -114,6 +114,7 @@ void display_dialogue(dungeon_t *dungeon, entity_t *player,
         pnj->display[COMBAT_STATE]->sprite, NULL);
     sfRenderWindow_drawSprite(display->window, pnj->text[DIALOGUE]->sprite->sprite,
         NULL);
+    sfRenderWindow_drawText(display->window, pnj->text[NAME]->text, NULL);
     sfRenderWindow_drawText(display->window, pnj->text[DIALOGUE]->text, NULL);
     sfRenderWindow_display(display->window);
     sfRenderWindow_clear(display->window, BG_DEFAULT_COLOR);
@@ -143,7 +144,7 @@ void manage_pnj(dungeon_t *d, entity_t *p, display_t *display, int *run_game)
     if (pnj == NULL)
         return;
     if (sfKeyboard_isKeyPressed(sfKeyE)) {
-        if (is_close_to_pnj(pnj, p) == true) {
+        if (is_close_to_pnj(pnj, p) == true && pnj->status_quest == NOT_DONE) {
             pnj->is_talking = true;
             pnj->rect = (sfIntRect){0, 0,
                 COMBAT_ANIMATION[pnj->type]->frame_x,

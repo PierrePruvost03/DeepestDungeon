@@ -22,6 +22,30 @@ static void set_next_dialogue(pnj_t *pnj)
     }
 }
 
+static void set_pos_text_fight(pnj_t *pnj)
+{
+    sfVector2f pos;
+
+    sfSprite_setPosition(pnj->text[DIALOGUE]->sprite->sprite, (sfVector2f){0, 100});
+    sfText_setPosition(pnj->text[DIALOGUE]->text, (sfVector2f){100, 150});
+    pos = sfSprite_getPosition(pnj->text[DIALOGUE]->sprite->sprite);
+    pos.x += 180;
+    pos.y += 15;
+    sfText_setPosition(pnj->text[NAME]->text, pos);
+}
+
+static void reset_pos_text(pnj_t *pnj)
+{
+    sfVector2f pos;
+
+    sfSprite_setPosition(pnj->text[DIALOGUE]->sprite->sprite, (sfVector2f){0, 765});
+    sfText_setPosition(pnj->text[DIALOGUE]->text, (sfVector2f){100, 830});
+    pos = sfSprite_getPosition(pnj->text[DIALOGUE]->sprite->sprite);
+    pos.x += 180;
+    pos.y += 15;
+    sfText_setPosition(pnj->text[NAME]->text, pos);
+}
+
 static void dialogue_before(pnj_t *pnj, display_t *display,
     entity_t *player, sfEvent e)
 {
@@ -30,15 +54,13 @@ static void dialogue_before(pnj_t *pnj, display_t *display,
         set_next_dialogue(pnj);
     if (e.type == sfEvtKeyPressed && sfKeyboard_isKeyPressed(sfKeyY) &&
         pnj->dialogue_line == ID_DIALOGUE_TUTO_START) {
-        sfSprite_setPosition(pnj->text[DIALOGUE]->sprite->sprite, (sfVector2f){0, 100});
-        sfText_setPosition(pnj->text[DIALOGUE]->text, (sfVector2f){100, 150});
+        set_pos_text_fight(pnj);
         set_next_dialogue(pnj);
         add_pnj_to_squad(player, pnj);
         sfMusic_pause(display->sounds[BG_MUSIC_WAV]);
         combat_loop_tuto(display, player, NO_BOSS, pnj);
         pnj->status_quest = DONE;
-        sfSprite_setPosition(pnj->text[DIALOGUE]->sprite->sprite, (sfVector2f){0, 765});
-        sfText_setPosition(pnj->text[DIALOGUE]->text, (sfVector2f){100, 830});
+        reset_pos_text(pnj);
     }
     if (e.type == sfEvtKeyPressed && sfKeyboard_isKeyPressed(sfKeyN) &&
         pnj->dialogue_line == ID_DIALOGUE_TUTO_START) {
@@ -94,6 +116,7 @@ void dialogue_combat_tuto(display_t *display, entity_t *player, pnj_t *pnj,
         sfRenderWindow_drawSprite(display->window, pnj->text[DIALOGUE]->sprite->sprite,
             NULL);
         sfRenderWindow_drawText(display->window, pnj->text[DIALOGUE]->text, NULL);
+        sfRenderWindow_drawText(display->window, pnj->text[NAME]->text, NULL);
         sfRenderWindow_display(display->window);
     }
 }

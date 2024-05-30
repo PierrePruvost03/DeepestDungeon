@@ -15,7 +15,7 @@ static void manage_keyboard_click(display_t *display, entity_t *player,
     maps_t map = ACTUAL_MAP;
 
     if (sfKeyboard_isKeyPressed(sfKeyEscape))
-        parameters(display, run_game);
+        pause_menu(display, run_game);
     if (sfKeyboard_isKeyPressed(sfKeyTab)) {
         usleep(100000);
         inventory(display, player);
