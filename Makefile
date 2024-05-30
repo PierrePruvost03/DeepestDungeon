@@ -37,6 +37,7 @@ SRC	=	$(SRC_PATH)/game/launcher.c											\
 		$(SRC_PATH)/menus/inventory/display/display_selection.c				\
 		$(SRC_PATH)/menus/inventory/display/display_items.c					\
 		$(SRC_PATH)/menus/inventory/display/display_stats.c					\
+		$(SRC_PATH)/menus/inventory/display/display_part_stats.c			\
 		$(SRC_PATH)/menus/inventory/drag_n_drop_member.c					\
 		$(SRC_PATH)/menus/inventory/drag_n_drop_item.c						\
 		$(SRC_PATH)/menus/inventory/remove_stuff.c							\

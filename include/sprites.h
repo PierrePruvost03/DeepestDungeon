@@ -100,6 +100,12 @@ enum sprites {
     EQ_ITEM_HOVER,
     MEMBER_DRAG_HINT,
     REMOVE_ITEM,
+    STAT_PROTECTION,
+    STAT_SPEED,
+    STAT_CRITIC,
+    STAT_HEALTH,
+    STAT_ATTACK,
+    STAT_PRECISION
 };
 
 //Images paths
@@ -180,7 +186,13 @@ static const char *IMG_PATH[] = {
     "assets/menus/inventory/spell_4.png",
     "assets/menus/inventory/squad_items_hover.png",
     "assets/menus/inventory/drag_hint.png",
-    "assets/menus/inventory/remove_item.png"
+    "assets/menus/inventory/remove_item.png",
+    "assets/menus/inventory/armor.png",
+    "assets/menus/inventory/boots.png",
+    "assets/menus/inventory/buff.png",
+    "assets/menus/inventory/heart.png",
+    "assets/menus/inventory/sword.png",
+    "assets/menus/inventory/target.png",
 };
 
 static const int SIZE_TAB = (sizeof(IMG_PATH)) / sizeof(char *);
@@ -264,7 +276,13 @@ static const sfVector2f IMG_SIZE[] = {
     {50, 50},
     {50, 50},
     {298, 643},
-    {70, 70}
+    {70, 70},
+    {32, 32},
+    {32, 32},
+    {32, 32},
+    {30, 26},
+    {32, 32},
+    {36, 36}
 };
 
 //Image desired size
@@ -346,7 +364,13 @@ static const sfVector2f RESIZE[] = {
     {50, 50},
     {50, 50},
     {298, 643},
-    {70, 70}
+    {70, 70},
+    {32, 32},
+    {32, 32},
+    {32, 32},
+    {30, 26},
+    {32, 32},
+    {36, 36}
 };
 
 //sprite position
@@ -427,7 +451,13 @@ static const sfVector2f POSITION[] = {
     {1156, 820},
     {0, 0},
     {-1000, -1000},
-    {383, 830}
+    {383, 830},
+    {0, 0},
+    {0, 0},
+    {0, 0},
+    {0, 0},
+    {0, 0},
+    {0, 0}
 };
 
 #endif

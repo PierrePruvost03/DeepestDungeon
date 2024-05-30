@@ -30,7 +30,8 @@ static void display_item_select(display_t *display, entity_t *player,
     sfText_setCharacterSize(text, ITEM_DESCRIPTION_SIZE);
     sfText_setPosition(text, ITEM_DESCRIPTION_POS);
     sfRenderWindow_drawText(display->window, text, NULL);
-    display_stats(display, text, ITEM_STATS[id], STATS_POS[ITEM_STATS_POS]);
+    display_part_stats(display, text, ITEM_STATS[id],
+        STATS_POS[ITEM_STATS_POS]);
 }
 
 static void display_member_select(display_t *display, entity_t *player,
