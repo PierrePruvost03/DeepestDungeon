@@ -85,6 +85,8 @@ void inventory(display_t *display, entity_t *player)
     sfFont *font = sfFont_createFromFile(MENU_FONT);
     sfText *text = init_text(font, (sfVector2f){0, 0}, sfWhite, 25);
 
+    player->inventory[0] = 0;
+    player->inventory[1] = 13;
     while (sfRenderWindow_isOpen(display->window) && menu == true) {
         display_inventory(display, player, text, selection);
         sfRenderWindow_display(display->window);

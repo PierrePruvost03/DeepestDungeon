@@ -199,6 +199,7 @@ void display_part_stats(display_t *display, sfText *text, stats_t stats,
 void check_eq_item(display_t *display, sfVector2f member_pos, sfVector2i pos,
     int index);
 void remove_item(entity_t *player, int *selection);
+void remove_stats(entity_t *player, int id, int dest);
 
 bool manage_click_spells(display_t *display, entity_t *player,
     int *selection, sfVector2i pos);

@@ -65,6 +65,7 @@ static int find_next_place(int *inv)
 
 static void add_stats(entity_t *player, int id, int dest)
 {
+    player->squad[dest]->mod->HP -= ITEM_STATS[id].HP;
     player->squad[dest]->stats->HP += ITEM_STATS[id].HP;
     player->squad[dest]->stats->ATK += ITEM_STATS[id].ATK;
     player->squad[dest]->stats->SPD += ITEM_STATS[id].SPD;

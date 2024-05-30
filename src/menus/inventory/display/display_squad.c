@@ -73,10 +73,10 @@ static void display_hp_bar(display_t *display, entity_t *member,
     sfVector2f ratio = {(act_hp / member->stats->HP) / 1.2 * 1.08, 1 / 1.2};
     sfVector2f combined = combine_vectors(member_pos, MEMBER_HP_BAR_OFST);
 
-    if (act_hp <= 0) {
+    if (act_hp <= 0)
         ratio.x = 0;
-        act_hp = 0;
-    }
+    if (act_hp > member->stats->HP)
+        ratio.x = 0.9;
     sfSprite_setRotation(display->tab[RED_BAR].sprite, 0);
     sfSprite_setRotation(display->tab[GREEN_BAR].sprite, 0);
     sfSprite_setPosition(display->tab[RED_BAR].sprite, combined);
