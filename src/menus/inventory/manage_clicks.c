@@ -14,16 +14,6 @@
 #include "items.h"
 #include "inventory.h"
 
-static void remove_stats(entity_t *player, int id, int dest)
-{
-    player->squad[dest]->stats->HP -= ITEM_STATS[id].HP;
-    player->squad[dest]->stats->ATK -= ITEM_STATS[id].ATK;
-    player->squad[dest]->stats->SPD -= ITEM_STATS[id].SPD;
-    player->squad[dest]->stats->PRE -= ITEM_STATS[id].PRE;
-    player->squad[dest]->stats->PRO -= ITEM_STATS[id].PRO;
-    player->squad[dest]->stats->CRT -= ITEM_STATS[id].CRT;
-}
-
 static bool check_eq_items_member(entity_t *player, sfVector2i pos, int index)
 {
     sfVector2f combined = {0};

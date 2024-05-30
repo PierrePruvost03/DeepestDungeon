@@ -154,6 +154,24 @@ static const sfVector2f STATS_POS[] = {
     #define STAT_ATTACK_OFST (sfVector2f){200, 3}
     #define STAT_CRITICAL_OFST (sfVector2f){200, 59}
     #define STAT_PRECISION_OFST (sfVector2f){200, 115}
+
+static const sfVector2f STAT_OFST[] = {
+    {58, 3},
+    {200, 3},
+    {58, 59},
+    {200, 59},
+    {58, 115},
+    {200, 115}
+};
+
+static const int STAT_SPR_INDEX[] = {
+    STAT_HEALTH,
+    STAT_ATTACK,
+    STAT_CRITIC,
+    STAT_PRECISION,
+    STAT_PROTECTION,
+    STAT_SPEED
+};
 /* STATS DIFFERENTS INDEXES FOR EACH USAGE IN POSITIONS TAB */
     #define ITEM_STATS_POS 0
     #define MEMBER_STATS_POS 1
@@ -174,11 +192,14 @@ void display_selection(display_t *display, entity_t *player, sfText *text,
     int *selection);
 void display_items(display_t *display, entity_t *player, sfText *text,
     int *selection);
-void display_stats(display_t *display, sfText *text, stats_t stats,
+void display_member_stats(display_t *display, sfText *text, stats_t stats,
+    int *items);
+void display_part_stats(display_t *display, sfText *text, stats_t stats,
     sfVector2f pos);
 void check_eq_item(display_t *display, sfVector2f member_pos, sfVector2i pos,
     int index);
 void remove_item(entity_t *player, int *selection);
+void remove_stats(entity_t *player, int id, int dest);
 
 bool manage_click_spells(display_t *display, entity_t *player,
     int *selection, sfVector2i pos);
