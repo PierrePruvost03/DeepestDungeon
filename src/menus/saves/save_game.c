@@ -72,15 +72,15 @@ static saves_t save_squad_in_struct(entity_t **squad, saves_t save)
     return save;
 }
 
-static char *set_filepath_save(void)
+static char *set_filepath_save(int save_id)
 {
     char date[100];
     time_t time_save = time(NULL);
     char *filepath = NULL;
 
     strftime(date, sizeof(date), "%d-%m-%y_%X", localtime(&time_save));
-    filepath = malloc(sizeof(date) + sizeof(SAVE_FOLDER) + 8);
-    sprintf(filepath, "%sDD_%s.save", SAVE_FOLDER, date);
+    filepath = malloc(sizeof(date) + sizeof(SAVE_FOLDER) + 9);
+    sprintf(filepath, "%sDD%d_%s.save", SAVE_FOLDER, save_id, date);
     return filepath;
 }
 
@@ -88,7 +88,7 @@ int save_game_in_file(dungeon_t *dungeon, entity_t *player)
 {
     FILE *stream = 0;
     saves_t save = {0};
-    char *filepath = set_filepath_save();
+    char *filepath = set_filepath_save(1);
 
     logs(INFO, "Saving game in file...");
     save.player = save_player_in_struct(player);

@@ -70,6 +70,7 @@ void level_up_entity(entity_t *entity, display_t *display,
 
 ////////////// SAVES //////////////
     #define SAVE_FOLDER "src/menus/saves/.game_saves/"
+    #define MAX_SAVE 5
 
 typedef struct save_entity_s {
     int player_id;
