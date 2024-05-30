@@ -10,25 +10,6 @@
 #include <fcntl.h>
 #include <string.h>
 
-static int play_game_from_save(display_t *display, entity_t *player,
-    dungeon_t *dungeon)
-{
-    int fake_to_remove = 0;
-
-    dungeon = setup_dungeon(player);
-    get_sprite_map(dungeon, player);
-    if (!display->window || dungeon == NULL)
-        return 84;
-    sfMusic_play(display->sounds[BG_MUSIC_WAV]);
-    sfMusic_setLoop(display->sounds[BG_MUSIC_WAV], sfTrue);
-    while (sfRenderWindow_isOpen(display->window)) {
-        event_listener(display, player, dungeon, &fake_to_remove);
-        main_display(dungeon, player, display);
-    }
-    sfMusic_stop(display->sounds[BG_MUSIC_WAV]);
-    return 0;
-}
-
 static void setup_malloc_entity(entity_t *player)
 {
     player->display[EXPLO_STATE] = malloc(sizeof(sprite_t));
@@ -143,7 +124,8 @@ sfBool set_save_from_file(display_t *display)
     for (int i = 0; i < INVENTORY_SIZE; ++i)
         player->inventory[i] = save.inventory[i];
     logs(SUCCESS, "File loaded, launching game...");
-    if (play_game_from_save(display, player, dungeon) == 84)
+    dungeon = setup_dungeon(player);
+    if (game(display, player, dungeon) == 84)
         return sfFalse;
     return sfTrue;
 }

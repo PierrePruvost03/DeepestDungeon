@@ -10,9 +10,8 @@
 #include "statics.h"
 #include "my.h"
 
-int game(display_t *display, entity_t *player)
+int game(display_t *display, entity_t *player, dungeon_t *dungeon)
 {
-    dungeon_t *dungeon = setup_dungeon(player);
     int run_game = true;
 
     get_sprite_map(dungeon, player);

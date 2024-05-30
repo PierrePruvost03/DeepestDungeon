@@ -50,7 +50,8 @@ int is_in_hitbox_menu(sfVector2i pos, int index)
 static int launch_game(display_t *display, sprite_t *sprites)
 {
     int hero = 0;
-    entity_t *player = {0};
+    entity_t *player = NULL;
+    dungeon_t *dungeon = NULL;
 
     play_sound(display->sounds[START_WAV]);
     if (tuto_loop(display) == false)
@@ -60,8 +61,9 @@ static int launch_game(display_t *display, sprite_t *sprites)
     if (hero == -1)
         return false;
     player = setting_entity_from_file(hero);
+    dungeon = setup_dungeon(player);
     logs(SUCCESS, "Game entities launched");
-    game(display, player);
+    game(display, player, dungeon);
     destroy_entities(player);
     return true;
 }
