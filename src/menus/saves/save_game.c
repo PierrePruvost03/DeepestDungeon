@@ -16,7 +16,7 @@ static save_dungeon_t save_dungeon_in_struct(dungeon_t *dungeon)
     save.floor = dungeon->floor;
     save.co_map = dungeon->co_map;
     for (int i = 0; i < SIZE_DUNGEON; ++i) {
-        save.maps[i] = dungeon->maps[i];
+        //save.maps[i] = dungeon->maps[i];
     }
     return save;
 }

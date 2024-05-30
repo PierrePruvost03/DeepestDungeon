@@ -8,6 +8,7 @@
 #include "game.h"
 #include "my.h"
 #include <fcntl.h>
+#include <string.h>
 
 static int play_game_from_save(display_t *display, entity_t *player,
     dungeon_t *dungeon)
@@ -61,9 +62,9 @@ static void set_info_entity(entity_t *player, int id)
 
     for (int i = 0; file[i] != NULL; ++i) {
         if (strcmp(file[i], NAME_ENT) == 0 && file[i + 1] != NULL)
-            get_name(file[i + 1], &entity);
+            get_name(file[i + 1], &player);
         if (strcmp(file[i], CAPA_ENT) == 0 && file[i + 1] != NULL)
-            set_spells(file[i + 1], &entity);
+            set_spells(file[i + 1], &player);
     }
 }
 
@@ -82,8 +83,8 @@ static stats_t *set_stats_from_save(stats_t save)
 
 static void set_explo_info(entity_t *player, save_entity_t save)
 {
-    player->pos[0] = save_entity.pos.x, 
-    player->pos[1] = save_entity.pos.y;
+    player->pos[0] = save.pos.x, 
+    player->pos[1] = save.pos.y;
     player->rect = (sfIntRect){0, 0, 32, 32};
     player->status = 0;
 }
@@ -140,7 +141,7 @@ sfBool set_save_from_file(display_t *display)
     player = set_player_from_save(save.player);
     set_player_squad_from_save(save.squad, player);
     for (int i = 0; i < INVENTORY_SIZE; ++i)
-        player->inventory[i] = inventory[i];
+        player->inventory[i] = save.inventory[i];
     logs(SUCCESS, "File loaded, launching game...");
     if (play_game_from_save(display, player, dungeon) == 84)
         return sfFalse;
