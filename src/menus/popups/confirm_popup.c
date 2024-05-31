@@ -15,9 +15,6 @@ static void display_popup(display_t *display, entity_t *player, int *selection,
     sfRenderWindow *window = display->window;
     sprite_t *sprites = display->tab;
 
-    sfRenderWindow_clear(window, BG_DEFAULT_COLOR);
-    display_inventory(display, player, text, selection);
-    sfRenderWindow_drawSprite(window, sprites[COVER].sprite, NULL);
     sfRenderWindow_drawSprite(window, sprites[CONFIRM_POPUP].sprite, NULL);
     sfRenderWindow_drawSprite(window, sprites[PROCEED].sprite, NULL);
     sfRenderWindow_drawSprite(window, sprites[CANCEL].sprite, NULL);
@@ -104,6 +101,8 @@ int confirmation(display_t *display, entity_t *player, int *selection)
     sfFont *font = sfFont_createFromFile(MENU_FONT);
     sfText *text = init_text(font, (sfVector2f){0, 0}, sfWhite, 25);
 
+    sfRenderWindow_drawSprite(display->window, display->tab[COVER].sprite,
+        NULL);
     while (res == false && sfRenderWindow_isOpen(display->window)) {
         manage_popup_events(display, &res);
         display_popup(display, player, selection, text);
