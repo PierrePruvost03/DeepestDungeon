@@ -54,14 +54,20 @@ static void display_popup(display_t *display, entity_t *player, sfText *text,
 {
     sfRenderWindow *window = display->window;
     sprite_t *sprites = display->tab;
+    int text_x = 0;
 
     sfRenderWindow_clear(window, BG_DEFAULT_COLOR);
     sfRenderWindow_drawSprite(window, sprites[BACKGROUND].sprite, NULL);
     sfRenderWindow_drawSprite(window, sprites[COVER].sprite, NULL);
     sfRenderWindow_drawSprite(window, sprites[UP_POPUP].sprite, NULL);
-    sfText_setPosition(text, (sfVector2f){900, 425});
+    sfText_setColor(text, sfRed);
     sfText_setString(text, upgrading->name);
+    sfText_setCharacterSize(text, 48);
+    text_x = (1920 / 2) - ((int)sfText_getLocalBounds(text).width / 2);
+    sfText_setPosition(text, (sfVector2f){text_x, 296});
     sfRenderWindow_drawText(window, text, NULL);
+    sfText_setColor(text, sfBlack);
+    sfText_setCharacterSize(text, 25);
     for (int k = BUT_ATTACK; k <= BUT_CRITIC; k++)
         sfRenderWindow_drawSprite(window, sprites[k].sprite, NULL);
     display_hint(display, player, text, upgrading);
@@ -130,8 +136,9 @@ int chose_stat(display_t *display, entity_t *player, entity_t *upgrading)
     int res = -1;
     sfFont *font = sfFont_createFromFile(MENU_FONT);
     sfText *text = init_text(font, (sfVector2f){900, 425}, sfBlack, 25);
+    int text_x = 0;
 
-    sfText_setString(text, upgrading->name);
+   
     while (res == -1 && sfRenderWindow_isOpen(display->window)) {
         manage_popup_events(display, &res);
         display_popup(display, player, text, upgrading);
