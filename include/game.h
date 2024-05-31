@@ -28,7 +28,7 @@ typedef struct display_s {
 
 //game
 int lobby_loop(display_t *display);
-int game(display_t *display, entity_t *entity);
+int game(display_t *display, entity_t *entity, dungeon_t *dungeon);
 void manage_pnj(dungeon_t *d, entity_t *p, display_t *display, int *run_game);
 display_t *setup_display(sfRenderWindow *window);
 int game_launcher(void);
@@ -69,7 +69,8 @@ void level_up_entity(entity_t *entity, display_t *display,
     int identity, int lvl_gain);
 
 ////////////// SAVES //////////////
-    #define SAVE_FILEPATH "src/menus/saves/deepest_dungeon.save"
+    #define SAVE_FOLDER "src/menus/saves/.game_saves/"
+    #define MAX_SAVE 5
 
 typedef struct save_entity_s {
     int player_id;
