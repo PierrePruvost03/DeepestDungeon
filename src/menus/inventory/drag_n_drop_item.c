@@ -85,6 +85,7 @@ static int check_pos_action(entity_t *player, int id,
             dest = k;
     if (dest == OFF || player->squad[dest] == NULL)
         return OFF;
+    remove_item(player, id);
     next_place = find_next_place(player->squad[dest]->items);
     if (next_place == OFF)
         return 0;

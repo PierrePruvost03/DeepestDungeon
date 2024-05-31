@@ -130,7 +130,7 @@ bool manage_click_items(display_t *display, entity_t *player, int *selection,
     if (is_in_hitbox(pos, REMOVE_ITEM) == true) {
         if (selection[ITEM_SELECT] != OFF &&
             confirmation(display, player, selection) == true) {
-            remove_item(player, selection);
+            remove_item(player, player->inventory[selection[ITEM_SELECT]]);
             player->inventory[selection[ITEM_SELECT]] = EMPTY;
             selection[ITEM_SELECT] = OFF;
         }
