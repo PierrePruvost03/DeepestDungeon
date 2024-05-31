@@ -1,7 +1,7 @@
 ##name
 Lightning Mage
 ##stats
-4;32;2;1;90;0
+4;34;2;1;90;0
 ##capacity
 1;18;19;20
 ##experience

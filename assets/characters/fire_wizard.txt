@@ -1,7 +1,7 @@
 ##name
 Fire Wizard
 ##stats
-6;28;2;5;85;0
+6;30;2;5;90;0
 ##capacity
 1;12;13;14
 ##experience
