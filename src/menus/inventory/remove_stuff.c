@@ -25,10 +25,8 @@ void remove_stats(entity_t *player, int id, int dest)
     player->squad[dest]->stats->CRT -= ITEM_STATS[id].CRT;
 }
 
-static void seek_for_item(entity_t *player, int *selection, int member)
+static void seek_for_item(entity_t *player, int item, int member)
 {
-    int item = player->inventory[selection[ITEM_SELECT]];
-
     for (int k = 0; k < NB_ITEMS_MEMBER; k++) {
         if (item == player->squad[member]->items[k]) {
             player->squad[member]->items[k] = EMPTY;
@@ -37,13 +35,11 @@ static void seek_for_item(entity_t *player, int *selection, int member)
     }
 }
 
-void remove_item(entity_t *player, int *selection)
+void remove_item(entity_t *player, int item)
 {
-    int item = player->inventory[selection[ITEM_SELECT]];
-
-   for (int k = 0; k < NB_ENTITY_SQUAD; k++) {
+    for (int k = 0; k < NB_ENTITY_SQUAD; k++) {
         if (player->squad[k] != NULL) {
-            seek_for_item(player, selection, k);
+            seek_for_item(player, item, k);
         }
     }
 }
