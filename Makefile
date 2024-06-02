@@ -27,6 +27,10 @@ SRC	=	$(SRC_PATH)/game/launcher.c											\
 		$(SRC_PATH)/game/create_dungeons.c									\
 		$(SRC_PATH)/game/create_rooms.c										\
 		$(SRC_PATH)/menus/options/loop.c									\
+		$(SRC_PATH)/menus/options/events.c									\
+		$(SRC_PATH)/menus/options/drag_n_drop_music.c						\
+		$(SRC_PATH)/menus/options/drag_n_drop_effects.c						\
+		$(SRC_PATH)/menus/options/display.c									\
 		$(SRC_PATH)/menus/popups/confirm_popup.c							\
 		$(SRC_PATH)/menus/popups/upgrade_popup.c							\
 		$(SRC_PATH)/menus/inventory/loop.c									\

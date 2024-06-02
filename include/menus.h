@@ -36,7 +36,11 @@ enum menus_sprites {
     OPTIONS = 12,
     RED_CROSS = 13,
     HELP_POP = 14,
-    MAIN_MENU = 15
+    MAIN_MENU = 15,
+    OPTIONS_BG = 16,
+    SPEAKER_ON = 17,
+    SPEAKER_OFF = 18,
+    DRAG_BALL = 19,
 };
 
 //Images paths
@@ -56,7 +60,11 @@ static const char *MENU_IMG_PATH[] = {
     "assets/menus/in_game/options.png",
     "assets/menus/in_game/cross.png",
     "assets/menus/in_game/help_pop.png",
-    "assets/menus/in_game/main_menu.png"
+    "assets/menus/in_game/main_menu.png",
+    "assets/menus/options/background.png",
+    "assets/menus/options/speaker_on.png",
+    "assets/menus/options/speaker_off.png",
+    "assets/menus/options/ball.png"
 };
 
 static const int NB_MENU_IMG = sizeof(MENU_IMG_PATH) / sizeof(char *);
@@ -89,6 +97,10 @@ static const sfIntRect FIRST_RECT[] = {
     {0, 0, 50, 50},
     {0},
     {0, 0, 440, 95},
+    {0},
+    {0, 0, 70, 70},
+    {0, 0, 70, 70},
+    {0, 0, 39, 39}
 };
 
 //Image real size
@@ -109,7 +121,11 @@ static const sfVector2f MENU_IMG_SIZE[] = {
     {440, 95},
     {50, 50},
     {1920, 1080},
-    {440, 95}
+    {440, 95},
+    {1920, 1080},
+    {70, 70},
+    {70, 70},
+    {39, 39}
 };
 
 //Image desired size
@@ -130,7 +146,11 @@ static const sfVector2f MENU_IMG_RESIZE[] = {
     {440, 95},
     {50, 50},
     {1920, 1080},
-    {440, 95}
+    {440, 95},
+    {1920, 1080},
+    {70, 70},
+    {70, 70},
+    {39, 39}
 };
 
 //sprite position
@@ -150,7 +170,11 @@ static const sfVector2f MENU_IMG_POSITION[] = {
     {740, 600},
     {1765, 90},
     {0, 0},
-    {740, 484}
+    {740, 484},
+    {0, 0},
+    {0, 0},
+    {0, 0},
+    {0, 0}
 };
 
 #endif

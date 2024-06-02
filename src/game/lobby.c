@@ -83,6 +83,10 @@ static int manage_menu_click(display_t *display, sprite_t *sprites)
         play_sound(display->sounds[CLICK_WAV]);
         return set_save_from_file(display);
     }
+    if (is_in_hitbox_menu(pos, OPTIONS) == true) {
+        options(display, sprites);
+        return true;
+    }
     if (is_in_hitbox_menu(pos, HELP) == true)
         help_popup(display, sprites);
     return true;

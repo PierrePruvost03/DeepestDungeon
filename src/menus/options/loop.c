@@ -11,14 +11,8 @@
 #include "game.h"
 #include "entity.h"
 #include "my.h"
-
-static void display_menu(sfRenderWindow *window, sprite_t *sprites)
-{
-    sfRenderWindow_clear(window, BG_DEFAULT_COLOR);
-    sfRenderWindow_drawSprite(window, sprites[HELP_POP].sprite, NULL);
-    sfRenderWindow_drawSprite(window, sprites[RED_CROSS].sprite, NULL);
-    sfRenderWindow_display(window);
-}
+#include "sound.h"
+#include "options.h"
 
 static int manage_menu_click(display_t *display, sprite_t *sprites)
 {
@@ -28,6 +22,8 @@ static int manage_menu_click(display_t *display, sprite_t *sprites)
         play_sound(display->sounds[CLICK_WAV]);
         return false;
     }
+    check_speakers(display, sprites, pos);
+    check_balls(display, sprites, pos);
     return true;
 }
 
@@ -53,7 +49,8 @@ static int manage_button_hover(display_t *display, sprite_t *sprites,
 static void manage_options_hover(display_t *display, sprite_t *sprites,
     int *hover)
 {
-    *hover = manage_button_hover(display, sprites, RED_CROSS, hover);
+    if (manage_button_hover(display, sprites, RED_CROSS, hover) == IN)
+        *hover = IN;
 }
 
 static int manage_menu_events(display_t *display, sprite_t *sprites,
@@ -81,10 +78,12 @@ void options(display_t *display, sprite_t *sprites)
 {
     int menu = true;
     int hover = OUT;
+    int old_hover = hover;
 
     play_sound(display->sounds[CLICK_WAV]);
     while (sfRenderWindow_isOpen(display->window) && menu == true) {
+        old_hover = hover;
         menu = manage_menu_events(display, sprites, &hover);
-        display_menu(display->window, sprites);
+        display_options(display, sprites, &hover);
     }
 }
