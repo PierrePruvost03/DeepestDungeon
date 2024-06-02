@@ -6,6 +6,7 @@
 */
 #ifndef MY_H_
     #define MY_H_
+    #include "SFML/System.h"
 
     #define INFO 0
     #define SUCCESS 1
@@ -21,5 +22,6 @@ char **get_file_as_arr(char const *filepath);
 char *my_strdup(char const *src);
 int my_strlen(char *str);
 int my_strcmp(char *s1, char *s2);
+sfBool time_elapse(sfClock *clock, double check_time);
 
 #endif
