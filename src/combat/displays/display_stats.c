@@ -28,21 +28,21 @@ static void display_with_pos(display_t *display, sfText *stats,
 static void display_stats(display_t *display, entity_t *entity,
     sfText *stats)
 {
-    int max_hp = entity->stats->HP;
-    int act_hp = max_hp + entity->mod->HP;
+    int max_hp = entity->stats->hp;
+    int act_hp = max_hp + entity->mod->hp;
     char str[256];
 
     sprintf(str, "Health : %i / %i", act_hp, max_hp);
     display_with_pos(display, stats, STATS_POS_COMBAT[0], str);
-    sprintf(str, "Attack : %i", entity->stats->ATK + entity->mod->ATK);
+    sprintf(str, "Attack : %i", entity->stats->atk + entity->mod->atk);
     display_with_pos(display, stats, STATS_POS_COMBAT[1], str);
-    sprintf(str, "Speed : %i", entity->stats->SPD + entity->mod->SPD);
+    sprintf(str, "Speed : %i", entity->stats->spd + entity->mod->spd);
     display_with_pos(display, stats, STATS_POS_COMBAT[2], str);
-    sprintf(str, "Precision : %i", entity->stats->PRE + entity->mod->PRE);
+    sprintf(str, "Precision : %i", entity->stats->pre + entity->mod->pre);
     display_with_pos(display, stats, STATS_POS_COMBAT[3], str);
-    sprintf(str, "Crit chance : %i", entity->stats->CRT + entity->mod->CRT);
+    sprintf(str, "Crit chance : %i", entity->stats->crt + entity->mod->crt);
     display_with_pos(display, stats, STATS_POS_COMBAT[4], str);
-    sprintf(str, "Protection : %i", entity->stats->PRO + entity->mod->PRO);
+    sprintf(str, "Protection : %i", entity->stats->pro + entity->mod->pro);
     display_with_pos(display, stats, STATS_POS_COMBAT[5], str);
 }
 

@@ -13,6 +13,7 @@ SRC	= 	./sprites/init.c						\
 		./sound/manage_struct.c 				\
 		./sound/play_sound.c 					\
 		./entity/setting_entity.c 				\
+		./entity/set_entity_stats.c				\
 		./entity/clear_entity.c 				\
 		./entity/set_display_entity.c 			\
 		./entity/add_entity_to_squad.c 			\

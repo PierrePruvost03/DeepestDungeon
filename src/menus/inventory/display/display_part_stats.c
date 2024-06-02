@@ -38,8 +38,8 @@ static void display_stat_text(display_t *display, sfText *text, int stat,
 void display_part_stats(display_t *display, sfText *text, stats_t stats,
     sfVector2f pos)
 {
-    int cast_stats[6] = {stats.HP, stats.ATK, stats.CRT, stats.PRE,
-        stats.PRO, stats.SPD};
+    int cast_stats[6] = {stats.hp, stats.atk, stats.crt, stats.pre,
+        stats.pro, stats.spd};
     sfVector2f combined = {0};
     sfSprite *sprite;
     int next = 0;

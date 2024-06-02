@@ -69,7 +69,7 @@ void display_lvl_combat(display_t *display, combat_t *info)
 
 static int get_actual_hp(entity_t *entity)
 {
-    int act_hp = entity->stats->HP + entity->mod->HP;
+    int act_hp = entity->stats->hp + entity->mod->hp;
 
     if (act_hp < 0)
         return 0;
@@ -86,7 +86,7 @@ void display_health_bar(sfRenderWindow *window, sprite_t *sprites,
         if (info->field[i] != NULL) {
             change_hp_pos(info, sprites, i);
             act_hp = get_actual_hp(info->field[i]);
-            ratio = (sfVector2f){(act_hp / info->field[i]->stats->HP)
+            ratio = (sfVector2f){(act_hp / info->field[i]->stats->hp)
                 * 0.5, 1 * 0.75};
             sfSprite_setRotation(sprites[RED_BAR].sprite, -90);
             sfSprite_setRotation(sprites[GREEN_BAR].sprite, -90);

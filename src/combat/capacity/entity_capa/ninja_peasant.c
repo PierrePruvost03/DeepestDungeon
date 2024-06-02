@@ -17,8 +17,8 @@ void np_knif(combat_t *info, int self, int focus, cap_info_t *cap)
 
 void np_bunker(combat_t *info, int self, int focus, cap_info_t *cap)
 {
-    info->field[self]->mod->CRT += 2;
-    info->field[self]->mod->PRO += 5;
+    info->field[self]->mod->crt += 2;
+    info->field[self]->mod->pro += 5;
     cap->entity_hit[self] = 2;
     cap->type[self] = STAT_UP;
 }

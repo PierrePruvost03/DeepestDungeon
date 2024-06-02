@@ -146,13 +146,32 @@ enum stats_enum {
 };
 
 typedef struct stats_s {
-    int ATK;    /*Attack*/
-    int HP;     /*Health*/
-    int SPD;    /*Speed*/
-    int CRT;    /*Critical chance*/
-    int PRE;    /*Precision*/
-    int PRO;    /*Protection*/
+    int atk;    /*Attack*/
+    int hp;     /*Health*/
+    int spd;    /*Speed*/
+    int crt;    /*Critical chance*/
+    int pre;    /*Precision*/
+    int pro;    /*Protection*/
 } stats_t;
+
+///////// EQUIPEMENT /////////
+
+enum every_effects {
+    STUN_EFFECT,
+    BLEED_EFFECT,
+    BURN_EFFECT,
+};
+
+enum effects_struct {
+    NB_TURN_EFFECT = 0,
+    DAMAGES_EFFECT = 1,
+};
+
+typedef struct effects_s {
+    int stun[2];
+    int bleed[2];
+    int burn[2];
+} effects_t;
 
 ///////// EQUIPEMENT /////////
 
@@ -196,9 +215,10 @@ typedef struct entity_s {
     int xp;                         /* Experience to level up */
     stats_t *stats;                 /* Base stats (Combat) */
     stats_t *mod;                   /* Modification stats (Combat) */
+    effects_t effects; 
     int capacities[4];              /* Index of every capacities */
     int inventory[INVENTORY_SIZE];  /* Inventory of the entity */
-    int items[3];                       /* Active Item of the entity */
+    int items[3];                   /* Active Item of the entity */
     struct entity_s **squad;        /* Squad of the entity */
     int orientation;                /* Orientation of the entity (Explo) */
     int movement;                   /* Movement of the entity (Explo) */
@@ -213,6 +233,9 @@ typedef struct entity_s {
 entity_t *setting_entity_from_file(int entity_enum);
 void set_entity_sprite_combat(entity_t *entity, int entity_enum);
 void set_entity_sprite_explo(entity_t *entity, int entity_enum);
+stats_t *set_stats(char *line);
+stats_t *set_mod_empty(void);
+effects_t set_empty_effects(void);
 
 /* Manage */
 void swap_entity(entity_t *player, int index_1, int index_2);

@@ -10,27 +10,6 @@
 #include "maps.h"
 #include <string.h>
 
-static stats_t *set_stats(char *line)
-{
-    char **line_arr = my_str_to_word_arr(line, ';');
-    stats_t *stats = NULL;
-
-    if (len_arr(line_arr) != 6) {
-        logs(ERROR, "Wrong line entity stats");
-        free_arr(line_arr);
-        return NULL;
-    }
-    stats = malloc(sizeof(stats_t));
-    stats->ATK = atoi(line_arr[0]);
-    stats->HP = atoi(line_arr[1]);
-    stats->SPD = atoi(line_arr[2]);
-    stats->CRT = atoi(line_arr[3]);
-    stats->PRE = atoi(line_arr[4]);
-    stats->PRO = atoi(line_arr[5]);
-    free_arr(line_arr);
-    return stats;
-}
-
 static void set_spells(char *line, entity_t **entity)
 {
     char **line_arr = my_str_to_word_arr(line, ';');
@@ -74,19 +53,6 @@ static void set_info_file(entity_t *entity, char **file)
     }
 }
 
-static stats_t *set_mod_empty(void)
-{
-    stats_t *stats = malloc(sizeof(stats_t));
-
-    stats->ATK = 0;
-    stats->HP = 0;
-    stats->SPD = 0;
-    stats->CRT = 0;
-    stats->PRE = 0;
-    stats->PRO = 0;
-    return stats;
-}
-
 static void set_inventory_empty(entity_t *actuall_entity)
 {
     for (int k = 0; k < INVENTORY_SIZE; k++) {
@@ -123,6 +89,7 @@ static entity_t *set_entity(char **file, int entity_enum)
     entity->pos[1] = 10;
     set_entity_sprite_explo(entity, entity_enum);
     set_entity_sprite_combat(entity, entity_enum);
+    entity->effects = set_empty_effects();
     entity->squad = set_entity_squad(entity);
     entity->orientation = RIGHT;
     return entity;

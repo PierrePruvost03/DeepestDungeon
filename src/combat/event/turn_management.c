@@ -14,12 +14,12 @@ static int find_fastest(combat_t *info)
     int index = -1;
 
     for (int i = 0; i < NB_ENTITY_SQUAD * 2; ++i) {
-        if (info->field[i] != NULL && info->field[i]->stats->SPD +
-            info->field[i]->mod->SPD > highest_spd &&
+        if (info->field[i] != NULL && info->field[i]->stats->spd +
+            info->field[i]->mod->spd > highest_spd &&
             info->played[i] == WAIT && info->field[i]->status != DEAD) {
             index = i;
-            highest_spd = info->field[i]->stats->SPD +
-                info->field[i]->mod->SPD;
+            highest_spd = info->field[i]->stats->spd +
+                info->field[i]->mod->spd;
         }
     }
     return index;

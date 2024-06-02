@@ -12,7 +12,7 @@ void k_slow(combat_t *info, int self, int focus, cap_info_t *cap)
 {
     if (info->field[focus] != NULL && info->field[focus]->status != DEAD) {
         attack_entity(info, focus, cap, -2);
-        info->field[focus]->mod->SPD -= 2;
+        info->field[focus]->mod->spd -= 2;
     }
 }
 
@@ -29,10 +29,10 @@ void k_heal(combat_t *info, int self, int focus, cap_info_t *cap)
         heal += 5;
         cap->type[focus] = HEAL;
     }
-    info->field[focus]->mod->HP += heal;
-    if (info->field[focus]->mod->HP > 0) {
-        heal = heal - info->field[focus]->mod->HP;
-        info->field[focus]->mod->HP = 0;
+    info->field[focus]->mod->hp += heal;
+    if (info->field[focus]->mod->hp > 0) {
+        heal = heal - info->field[focus]->mod->hp;
+        info->field[focus]->mod->hp = 0;
     }
     cap->entity_hit[focus] = heal;
 }
@@ -48,10 +48,10 @@ static void heal_entity(combat_t *info, int self, int i, cap_info_t *cap)
         heal += 3;
         cap->type[i] = HEAL;
     }
-    info->field[i]->mod->HP += heal;
-    if (info->field[i]->mod->HP > 0) {
-        heal = heal - info->field[i]->mod->HP;
-        info->field[i]->mod->HP = 0;
+    info->field[i]->mod->hp += heal;
+    if (info->field[i]->mod->hp > 0) {
+        heal = heal - info->field[i]->mod->hp;
+        info->field[i]->mod->hp = 0;
     }
     cap->entity_hit[i] = heal;
 }

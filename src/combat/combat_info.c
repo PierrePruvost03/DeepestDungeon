@@ -73,7 +73,7 @@ void change_sprite_action(entity_t *entity, int action)
 
 sfBool is_alive(entity_t *entity)
 {
-    if (entity->stats->HP + entity->mod->HP > 0)
+    if (entity->stats->hp + entity->mod->hp > 0)
         return sfTrue;
     return sfFalse;
 }

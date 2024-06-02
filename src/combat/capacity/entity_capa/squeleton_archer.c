@@ -17,8 +17,8 @@ void sqa_heavy_arrow(combat_t *info, int self, int focus, cap_info_t *cap)
 
 void sqa_dodge(combat_t *info, int self, int focus, cap_info_t *cap)
 {
-    info->field[self]->mod->SPD += 1;
-    info->field[self]->mod->CRT += 5;
+    info->field[self]->mod->spd += 1;
+    info->field[self]->mod->crt += 5;
     cap->entity_hit[self] = 1;
     cap->type[self] = STAT_UP;
 }

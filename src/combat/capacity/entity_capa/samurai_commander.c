@@ -19,7 +19,7 @@ void sc_motivation(combat_t *info, int self, int focus, cap_info_t *cap)
 {
     for (int i = 0; i < NB_ENTITY_SQUAD; ++i) {
         if (info->field[i] != NULL && info->field[i]->status != DEAD) {
-            info->field[i]->mod->CRT += 2;
+            info->field[i]->mod->crt += 2;
             cap->entity_hit[i] = 2;
             cap->type[i] = STAT_UP;
         }
@@ -30,7 +30,7 @@ void sc_protect(combat_t *info, int self, int focus, cap_info_t *cap)
 {
     for (int i = NB_ENTITY_SQUAD - 2; i < NB_ENTITY_SQUAD; ++i) {
         if (info->field[i] != NULL && info->field[i]->status != DEAD) {
-            info->field[i]->mod->PRO += 5;
+            info->field[i]->mod->pro += 5;
             cap->entity_hit[i] = 5;
             cap->type[i] = STAT_UP;
         }

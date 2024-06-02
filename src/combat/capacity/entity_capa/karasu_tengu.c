@@ -24,8 +24,8 @@ void kt_slash(combat_t *info, int self, int focus, cap_info_t *cap)
 
 void kt_crow_eye(combat_t *info, int self, int focus, cap_info_t *cap)
 {
-    info->field[self]->mod->CRT += 5;
-    info->field[self]->mod->PRE += 5;
+    info->field[self]->mod->crt += 5;
+    info->field[self]->mod->pre += 5;
     cap->entity_hit[self] = 5;
     cap->type[self] = STAT_UP;
 }

@@ -87,7 +87,17 @@ enum capa_type {
     HEAL,
     HEAL_CRIT,
     STAT_UP,
-    STAT_DOWN
+    STAT_DOWN,
+    ATK_UP,
+    ATK_DOWN,
+    SPD_UP,
+    SPD_DOWN,
+    PRO_UP,
+    PRO_DOWN,
+    CRT_UP,
+    CRT_DONW,
+    PRE_UP,
+    PRE_DOWN,
 };
 
 // Boss
@@ -120,7 +130,7 @@ void combat_arrival(combat_t *info, display_t *display);
 void combat_loop(display_t *display, entity_t *player, int boss,
     int *run_game);
 void clock_restart(combat_t *info);
-void clear_combat(combat_t *info);
+void clear_combat(combat_t *info, int player_id);
 
 /* Events */
 void combat_event_manager(display_t *display, combat_t *info, int *run_game,

@@ -42,5 +42,5 @@ void combat_loop(display_t *display, entity_t *player, int boss,
     }
     logs(INFO, "Combat loop end");
     sfMusic_pause(display->sounds[COMBAT_MUSIC_WAV]);
-    clear_combat(info);
+    clear_combat(info, player->id);
 }

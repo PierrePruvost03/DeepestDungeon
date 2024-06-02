@@ -33,6 +33,6 @@ int combat_loop_tuto(display_t *display, entity_t *player, int boss,
     }
     sfMusic_pause(display->sounds[COMBAT_MUSIC_WAV]);
     play_sound(display->sounds[BG_MUSIC_WAV]);
-    clear_combat(info);
+    clear_combat(info, player->id);
     return run_game;
 }

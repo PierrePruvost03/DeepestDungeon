@@ -38,15 +38,15 @@ static void display_hint(display_t *display, entity_t *player, sfText *text,
     sfVector2i pos = sfMouse_getPosition((sfWindow *)display->window);
 
     if (is_in_hitbox(pos, BUT_ATTACK) == true)
-        return display_text_hint(display, text, upgrading->stats->ATK, UP_ATK);
+        return display_text_hint(display, text, upgrading->stats->atk, UP_ATK);
     if (is_in_hitbox(pos, BUT_HEALTH) == true)
-        return display_text_hint(display, text, upgrading->stats->HP, UP_HP);
+        return display_text_hint(display, text, upgrading->stats->hp, UP_HP);
     if (is_in_hitbox(pos, BUT_SPEED) == true)
-        return display_text_hint(display, text, upgrading->stats->SPD, UP_SPD);
+        return display_text_hint(display, text, upgrading->stats->spd, UP_SPD);
     if (is_in_hitbox(pos, BUT_PRECISION) == true)
-        return display_text_hint(display, text, upgrading->stats->PRE, UP_PRE);
+        return display_text_hint(display, text, upgrading->stats->pre, UP_PRE);
     if (is_in_hitbox(pos, BUT_CRITIC) == true)
-        return display_text_hint(display, text, upgrading->stats->CRT, UP_CRT);
+        return display_text_hint(display, text, upgrading->stats->crt, UP_CRT);
 }
 
 static void display_popup(display_t *display, entity_t *player, sfText *text,

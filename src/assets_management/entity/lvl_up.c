@@ -10,15 +10,15 @@
 static void update_stat(entity_t *entity, int stat_to_upd)
 {
     if (stat_to_upd == ATK)
-        entity->stats->ATK += UP_ATK;
+        entity->stats->atk += UP_ATK;
     if (stat_to_upd == HP)
-        entity->stats->HP += UP_HP;
+        entity->stats->hp += UP_HP;
     if (stat_to_upd == SPD)
-        entity->stats->SPD += UP_SPD;
+        entity->stats->spd += UP_SPD;
     if (stat_to_upd == CRT)
-        entity->stats->CRT += UP_CRT;
+        entity->stats->crt += UP_CRT;
     if (stat_to_upd == PRE)
-        entity->stats->PRE += UP_PRE;
+        entity->stats->pre += UP_PRE;
     return;
 }
 
@@ -38,5 +38,5 @@ void level_up_entity(entity_t *entity, display_t *display,
         }
         lvl_gain -= 1;
     }
-    entity->stats->HP += 2;
+    entity->stats->hp += 2;
 }

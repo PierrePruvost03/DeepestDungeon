@@ -18,7 +18,7 @@ void sqs_reach(combat_t *info, int self, int focus, cap_info_t *cap)
 void sqs_break_gruard(combat_t *info, int self, int focus, cap_info_t *cap)
 {
     if (info->field[focus] != NULL && info->field[focus]->status != DEAD) {
-        info->field[focus]->mod->PRO -= 10;
+        info->field[focus]->mod->pro -= 10;
         cap->entity_hit[focus] = -10;
         cap->type[focus] = STAT_DOWN;
     }
@@ -26,7 +26,7 @@ void sqs_break_gruard(combat_t *info, int self, int focus, cap_info_t *cap)
 
 void sqs_protect(combat_t *info, int self, int focus, cap_info_t *cap)
 {
-    info->field[self]->mod->PRO += 5;
+    info->field[self]->mod->pro += 5;
     cap->entity_hit[self] = 5;
     cap->type[self] = STAT_UP;
 }

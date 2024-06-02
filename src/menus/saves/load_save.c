@@ -53,12 +53,12 @@ static stats_t *set_stats_from_save(stats_t save)
 {
     stats_t *stats = malloc(sizeof(stats_t));
 
-    stats->ATK = save.ATK;
-    stats->HP = save.HP;
-    stats->SPD = save.SPD;
-    stats->PRO = save.PRO;
-    stats->PRE = save.PRE;
-    stats->CRT = save.CRT;
+    stats->atk = save.atk;
+    stats->hp = save.hp;
+    stats->spd = save.spd;
+    stats->pro = save.pro;
+    stats->pre = save.pre;
+    stats->crt = save.crt;
     return stats;
 }
 

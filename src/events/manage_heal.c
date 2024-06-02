@@ -49,8 +49,8 @@ sfBool is_close_to_heal(dungeon_t *dungeon, entity_t *player)
 
 static void check_max(entity_t *player)
 {
-    if (player->mod->HP > 0)
-        player->mod->HP = 0;
+    if (player->mod->hp > 0)
+        player->mod->hp = 0;
 }
 
 static void heal_main_player(entity_t *player)
@@ -59,8 +59,8 @@ static void heal_main_player(entity_t *player)
 
     for (int i = 0; i < 4; i++) {
         if (player->squad[i] != NULL) {
-            max_heal = player->squad[i]->stats->HP / 4;
-            player->squad[i]->mod->HP += max_heal;
+            max_heal = player->squad[i]->stats->hp / 4;
+            player->squad[i]->mod->hp += max_heal;
             check_max(player->squad[i]);
         }
     }

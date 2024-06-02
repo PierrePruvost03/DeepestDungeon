@@ -19,12 +19,12 @@ static int *get_item_stats(int *items, int *stats)
 {
     for (int k = 0; k < NB_ITEMS_MEMBER; k++) {
         if (items[k] != EMPTY) {
-            stats[0] += ITEM_STATS[items[k]].HP;
-            stats[1] += ITEM_STATS[items[k]].ATK;
-            stats[2] += ITEM_STATS[items[k]].CRT;
-            stats[3] += ITEM_STATS[items[k]].PRE;
-            stats[4] += ITEM_STATS[items[k]].PRO;
-            stats[5] += ITEM_STATS[items[k]].SPD;
+            stats[0] += ITEM_STATS[items[k]].hp;
+            stats[1] += ITEM_STATS[items[k]].atk;
+            stats[2] += ITEM_STATS[items[k]].crt;
+            stats[3] += ITEM_STATS[items[k]].pre;
+            stats[4] += ITEM_STATS[items[k]].pro;
+            stats[5] += ITEM_STATS[items[k]].spd;
         }
     }
     return stats;
@@ -64,8 +64,8 @@ static void display_stat_sprite(display_t *display, sfVector2f combined, int ind
 void display_member_stats(display_t *display, sfText *text, stats_t stats,
     int *items)
 {
-    int cast_stats[6] = {stats.HP, stats.ATK, stats.CRT, stats.PRE,
-        stats.PRO, stats.SPD};
+    int cast_stats[6] = {stats.hp, stats.atk, stats.crt, stats.pre,
+        stats.pro, stats.spd};
     int items_stat[6] = {0};
     sfVector2f pos = STATS_POS[MEMBER_STATS_POS];
     sfVector2f combined = {0};

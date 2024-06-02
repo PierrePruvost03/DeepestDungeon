@@ -24,7 +24,7 @@ void sqw_bleeder(combat_t *info, int self, int focus, cap_info_t *cap)
 
 void sqw_protect(combat_t *info, int self, int focus, cap_info_t *cap)
 {
-    info->field[self]->mod->PRO += 10;
+    info->field[self]->mod->pro += 10;
     cap->entity_hit[self] = 10;
     cap->type[self] = STAT_UP;
 }

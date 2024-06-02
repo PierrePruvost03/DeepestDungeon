@@ -20,11 +20,11 @@ static void set_stats_mod_back(combat_t *info)
 {
     for (int i = 0; i < NB_ENTITY_SQUAD * 2; ++i) {
         if (info->field[i] != NULL) {
-            info->field[i]->mod->ATK = 0;
-            info->field[i]->mod->CRT = 0;
-            info->field[i]->mod->SPD = 0;
-            info->field[i]->mod->PRE = 0;
-            info->field[i]->mod->PRO = 0;
+            info->field[i]->mod->atk = 0;
+            info->field[i]->mod->crt = 0;
+            info->field[i]->mod->spd = 0;
+            info->field[i]->mod->pre = 0;
+            info->field[i]->mod->pro = 0;
         }
     }
 }
@@ -46,20 +46,21 @@ static void clear_monster_squad(combat_t *info)
     }
 }
 
-static void dead_ally_removing(combat_t *info)
+static void dead_ally_removing(combat_t *info, int player_id)
 {
     for (int i = 0; i < NB_ENTITY_SQUAD; ++i) {
-        if (info->field[i] != NULL && info->field[i]->status == DEAD) {
+        if (info->field[i] != NULL && info->field[i]->status == DEAD &&
+            info->field[i]->id != player_id) {
             destroy_entities(info->field[i]);
             info->field[i] = NULL;
         }
     }
 }
 
-void clear_combat(combat_t *info)
+void clear_combat(combat_t *info, int player_id)
 {
     logs(INFO, "Clearing combat...");
-    dead_ally_removing(info);
+    dead_ally_removing(info, player_id);
     set_rect_back_to_explo(info);
     set_stats_mod_back(info);
     clear_monster_squad(info);

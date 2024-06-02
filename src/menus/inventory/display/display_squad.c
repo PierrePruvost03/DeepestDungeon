@@ -69,13 +69,13 @@ static void display_member_items(display_t *display, entity_t *member,
 static void display_hp_bar(display_t *display, entity_t *member,
     sfVector2f member_pos)
 {
-    double act_hp = member->stats->HP + member->mod->HP;
-    sfVector2f ratio = {(act_hp / member->stats->HP) / 1.2 * 1.08, 1 / 1.2};
+    double act_hp = member->stats->hp + member->mod->hp;
+    sfVector2f ratio = {(act_hp / member->stats->hp) / 1.2 * 1.08, 1 / 1.2};
     sfVector2f combined = combine_vectors(member_pos, MEMBER_HP_BAR_OFST);
 
     if (act_hp <= 0)
         ratio.x = 0;
-    if (act_hp > member->stats->HP)
+    if (act_hp > member->stats->hp)
         ratio.x = 0.9;
     sfSprite_setRotation(display->tab[RED_BAR].sprite, 0);
     sfSprite_setRotation(display->tab[GREEN_BAR].sprite, 0);
@@ -93,8 +93,8 @@ static void display_hp_bar(display_t *display, entity_t *member,
 static void display_hp_txt(display_t *display, entity_t *member, sfText *text,
     sfVector2f member_pos)
 {
-    int max_hp = member->stats->HP;
-    int act_hp = max_hp + member->mod->HP;
+    int max_hp = member->stats->hp;
+    int act_hp = max_hp + member->mod->hp;
     sfVector2f pos = combine_vectors(member_pos, MEMBER_HP_TXT_OFST);
     char str[256];
 

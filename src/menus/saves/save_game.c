@@ -35,12 +35,12 @@ static stats_t get_stats(stats_t *entity_stats)
 {
     stats_t save = {0};
 
-    save.ATK = entity_stats->ATK;
-    save.HP = entity_stats->HP;
-    save.SPD = entity_stats->SPD;
-    save.PRO = entity_stats->PRO;
-    save.PRE = entity_stats->PRE;
-    save.CRT = entity_stats->CRT;
+    save.atk = entity_stats->atk;
+    save.hp = entity_stats->hp;
+    save.spd = entity_stats->spd;
+    save.pro = entity_stats->pro;
+    save.pre = entity_stats->pre;
+    save.crt = entity_stats->crt;
     return save;
 }
 

@@ -65,13 +65,13 @@ static int find_next_place(int *inv)
 
 static void add_stats(entity_t *player, int id, int dest)
 {
-    player->squad[dest]->mod->HP -= ITEM_STATS[id].HP;
-    player->squad[dest]->stats->HP += ITEM_STATS[id].HP;
-    player->squad[dest]->stats->ATK += ITEM_STATS[id].ATK;
-    player->squad[dest]->stats->SPD += ITEM_STATS[id].SPD;
-    player->squad[dest]->stats->PRE += ITEM_STATS[id].PRE;
-    player->squad[dest]->stats->PRO += ITEM_STATS[id].PRO;
-    player->squad[dest]->stats->CRT += ITEM_STATS[id].CRT;
+    player->squad[dest]->mod->hp -= ITEM_STATS[id].hp;
+    player->squad[dest]->stats->hp += ITEM_STATS[id].hp;
+    player->squad[dest]->stats->atk += ITEM_STATS[id].atk;
+    player->squad[dest]->stats->spd += ITEM_STATS[id].spd;
+    player->squad[dest]->stats->pre += ITEM_STATS[id].pre;
+    player->squad[dest]->stats->pro += ITEM_STATS[id].pro;
+    player->squad[dest]->stats->crt += ITEM_STATS[id].crt;
 }
 
 static int check_pos_action(entity_t *player, int id,

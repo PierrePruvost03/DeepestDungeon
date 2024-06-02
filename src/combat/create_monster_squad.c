@@ -27,7 +27,7 @@ static void lvl_up_random_monster(entity_t *monster)
         random_monster = arc4random() % 4;
     }
     monster->squad[random_monster]->level += 1;
-    monster->squad[random_monster]->stats->HP += 3;
+    monster->squad[random_monster]->stats->hp += 3;
     level_up_entity(monster->squad[random_monster], NULL, MONSTER_ENTITY, 1);
 }
 
