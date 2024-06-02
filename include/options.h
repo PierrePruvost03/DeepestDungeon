@@ -38,6 +38,8 @@ static const int BALL_Y[] = {
 
 void display_options(display_t *display, sprite_t *sprites, int *hover);
 void check_speakers(display_t *display, sprite_t *sprites, sfVector2i pos);
+void check_balls(display_t *display, sprite_t *sprites, sfVector2i pos);
 void drag_n_drop_music(display_t *display, sprite_t *sprites);
+void drag_n_drop_effects(display_t *display, sprite_t *sprites);
 
 #endif
