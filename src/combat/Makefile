@@ -23,9 +23,9 @@ SRC	=			./main_loop.c 										\
 				./displays/display_xp_combat.c 						\
 				./displays/display_stats.c 							\
 				./displays/display_capacities.c 					\
+				./effect_loop/effect_loop.c 						\
+				./effect_loop/do_effect.c							\
 				./animation/combat_animation.c 						\
-				./capacity/capa_interaction.c 						\
-				./capacity/basics.c 								\
 
 ## NORMAL COMPILATION OBJECTS
 OBJ	=	$(SRC:.c=.o)

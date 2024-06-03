@@ -5,7 +5,10 @@
 ## MAKEFILE FOR CAPACITIES
 ##
 
-SRC	=			./entity_capa/fire_knight.c 				\
+SRC 	= 		./capa_interaction.c 						\
+				./entity_capa/fire_knight.c 				\
+				./effect_interaction.c						\
+				./basics.c 									\
 				./entity_capa/fire_wizard.c 				\
 				./entity_capa/kunoichi.c 					\
 				./entity_capa/lightning_mage.c 				\

@@ -146,6 +146,13 @@ void next_turn(combat_t *info);
 combat_t *set_combat(entity_t *player, entity_t *monster);
 entity_t *set_monster_squad(entity_t *player, int boss);
 
+/* Effect management */
+void effect_manage(display_t *display, combat_t *info);
+void do_effect_by_type(combat_t *info, int effect);
+void bleed_entity(entity_t *entity, int chance, int damages, int turn);
+void burn_entity(entity_t *entity, int chance, int damages, int turn);
+void stun_entity(entity_t *entity, int chance);
+
 /* Display */
 void draw_filed_entity(sfRenderWindow *window, combat_t *info);
 void draw_combat(display_t *display, combat_t *info);

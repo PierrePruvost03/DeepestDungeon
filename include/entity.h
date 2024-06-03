@@ -154,12 +154,32 @@ typedef struct stats_s {
     int pro;    /*Protection*/
 } stats_t;
 
-///////// EQUIPEMENT /////////
+///////// EFFECTS /////////
+
+    #define SIZE_EFFECT_WANTED 30
 
 enum every_effects {
     STUN_EFFECT,
     BLEED_EFFECT,
     BURN_EFFECT,
+};
+
+static char *EFFECT_FILEPATH[] = {
+    "assets/combat/effects/stun.png",
+    "assets/combat/effects/burn.png",
+    "assets/combat/effects/burn.png",
+};
+
+static int SIZEOF_EFFECT[] = {
+    96,
+    150,
+    150,
+};
+
+static sfVector2i NB_IMAGES_EFFECT[] = {
+    {4, 5},
+    {5, 5},
+    {5, 5},
 };
 
 enum effects_struct {
