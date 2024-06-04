@@ -197,10 +197,6 @@ enum combat_anim {
     CAPA_4,
 };
 
-typedef struct special_state_s {
-
-} special_state_t;
-
 typedef struct animation_s {
     char *path;
     int nb_anim;

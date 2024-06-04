@@ -70,7 +70,7 @@ static sfBool is_move_rect(my_clock_t *clock)
 }
 
 static void display_effect_animation(display_t *display, combat_t *info,
-    int effect)
+    int effect, cap_info_t damages_info)
 {
     my_clock_t *clock = set_clock();
     sfEvent event;
@@ -84,6 +84,7 @@ static void display_effect_animation(display_t *display, combat_t *info,
         clock_restart(info);
         anim_idle_field(info);
         draw_combat(display, info);
+        display_damage_hit(display, info, &damages_info);
         if (is_move_rect(clock) == sfTrue)
             rect = set_rect_effect(sp_effect, rect, info, effect);
         sfRenderWindow_drawSprite(display->window, sp_effect.sprite, NULL);
@@ -93,12 +94,42 @@ static void display_effect_animation(display_t *display, combat_t *info,
     destroy_sprite_effect(sp_effect);
 }
 
+static int get_damages(entity_t *entity, int effect)
+{
+    if (effect == BLEED_EFFECT)
+        return entity->effects.bleed[DAMAGES_EFFECT];
+    if (effect == BURN_EFFECT)
+        return entity->effects.burn[DAMAGES_EFFECT];
+    if (effect == POISON_EFFECT)
+        return entity->effects.poison[DAMAGES_EFFECT];
+    return IGNORE;
+}
+
+static cap_info_t set_damages_display(entity_t *entity, int effect, int index)
+{
+    cap_info_t cap = {0};
+
+    for (int i = 0; i < NB_ENTITY_SQUAD * 2; ++i) {
+        cap.entity_hit[i] = IGNORE;
+        cap.type[i] = IGNORE;
+    }
+    cap.entity_hit[index] = get_damages(entity, effect);
+    if (cap.entity_hit[index] == IGNORE)
+        cap.type[index] = IGNORE;
+    else
+        cap.type[index] = BASIC;
+    return cap;
+}
+
 int launch_effect_animation(display_t *display, combat_t *info, int effect)
 {
+    cap_info_t damages_info = set_damages_display(info->field[info->turn],
+        effect, info->turn);
+
     do_effect_by_type(info, effect);
     if (effect != STUN_EFFECT)
         hit_animation(info, info->turn);
-    display_effect_animation(display, info, effect);
+    display_effect_animation(display, info, effect, damages_info);
     if (info->field[info->turn]->status == DEAD || effect == STUN_EFFECT) {
         next_turn(info);
         return DEAD;
