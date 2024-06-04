@@ -9,10 +9,22 @@
 #include "my.h"
 #include <stdbool.h>
 
+static int get_player_pos(entity_t *player)
+{
+    for (int k = 0; k < NB_ENTITY_SQUAD; k++) {
+        if (player->squad[k] != NULL && player->squad[k]->id == player->id)
+            return k;
+    }
+    return ERROR;
+}
+
 sfBool is_combat_finished(combat_t *info, entity_t *player, display_t *display)
 {
+    int player_pos = get_player_pos(player);
+
     if (player->status == DEAD) {
-        display_xp_gain(info, display);
+        if (player_pos != ERROR)
+            display_death_player(display, player, player_pos);
         return sfTrue;
     }
     for (int i = NB_ENTITY_SQUAD; i < NB_ENTITY_SQUAD * 2; ++i) {

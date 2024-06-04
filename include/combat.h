@@ -74,6 +74,8 @@ static const sfVector2f STATS_POS_COMBAT[] = {
     {250, 950},
 };
 
+    #define DEAD_SCREEN_START (sfVector2f){0, -1080}
+
 // Information combat stats
     #define CRIT_RATIO 1.5
     #define PROT_RATIO 0.1

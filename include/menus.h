@@ -174,7 +174,7 @@ static const sfVector2f MENU_IMG_POSITION[] = {
     {0, 0},
     {0, 0},
     {0, 0},
-    {0, 0}
+    {0, 0},
 };
 
 #endif

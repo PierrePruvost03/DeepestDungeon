@@ -28,6 +28,7 @@ enum sounds {
     BLEED_WAV,
     BURN_WAV,
     POISON_WAV,
+    KEY_PRESS_WAV
 };
 
 //Sounds paths
@@ -50,6 +51,7 @@ static const char *SOUND_PATH[] = {
     "assets/sound/combat/bleed.wav",
     "assets/sound/combat/burn.wav",
     "assets/sound/combat/poison.wav",
+    "assets/sound/key_pressed.wav",
 };
 
 static const double SOUND_VOLUME[] = {
@@ -71,6 +73,7 @@ static const double SOUND_VOLUME[] = {
     20.0,
     70.0,
     35.0,
+    20.0
 };
 
 static const int NB_SOUNDS = sizeof(SOUND_PATH) / sizeof(char *);
