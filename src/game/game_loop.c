@@ -9,14 +9,6 @@
 #include "sprites.h"
 #include "statics.h"
 #include "my.h"
-#include <stdio.h>
-
-static bool end_of_game(entity_t *player, dungeon_t *dungeon)
-{
-    if (player->stats->hp + player->mod->hp <= 0)
-        return false;
-    return true;
-}
 
 int game(display_t *display, entity_t *player, dungeon_t *dungeon)
 {
@@ -27,7 +19,7 @@ int game(display_t *display, entity_t *player, dungeon_t *dungeon)
         return 84;
     while (sfRenderWindow_isOpen(display->window) && run_game == true) {
         event_listener(display, player, dungeon, &run_game);
-        run_game = end_of_game(player, dungeon);
+        run_game = end_of_game(player, dungeon, run_game);
         if (run_game == true)
             main_display(dungeon, player, display);
     }
