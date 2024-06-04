@@ -23,7 +23,11 @@ enum sounds {
     DROP_WAV,
     START_WAV,
     CLICK_WAV,
-    CHEST_WAV
+    CHEST_WAV,
+    STUN_WAV,
+    BLEED_WAV,
+    BURN_WAV,
+    POISON_WAV,
 };
 
 //Sounds paths
@@ -41,7 +45,11 @@ static const char *SOUND_PATH[] = {
     "assets/sound/menus/hover.wav",
     "assets/sound/menus/start.wav",
     "assets/sound/menus/click.wav",
-    "assets/sound/menus/chest_open.wav"
+    "assets/sound/menus/chest_open.wav",
+    "assets/sound/combat/bleed.wav",
+    "assets/sound/combat/bleed.wav",
+    "assets/sound/combat/burn.wav",
+    "assets/sound/combat/poison.wav",
 };
 
 static const double SOUND_VOLUME[] = {
@@ -58,7 +66,11 @@ static const double SOUND_VOLUME[] = {
     3.0,
     15.0,
     15.0,
-    30.0
+    30.0,
+    30.0,
+    20.0,
+    70.0,
+    35.0,
 };
 
 static const int NB_SOUNDS = sizeof(SOUND_PATH) / sizeof(char *);

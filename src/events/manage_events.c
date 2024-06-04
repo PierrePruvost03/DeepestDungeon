@@ -27,6 +27,7 @@ static void manage_keyboard_click(display_t *display, entity_t *player,
         combat_loop(display, player, NO_BOSS, run_game);
         get_an_item(display, player, ITEM_COMBAT_CHANCE);
         sfMusic_play(display->sounds[BG_MUSIC_WAV]);
+        get_sprite_map(dungeon, player);
     }
 }
 

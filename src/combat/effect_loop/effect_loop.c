@@ -62,7 +62,7 @@ static sfIntRect set_rect_effect(sprite_t sp_effect, sfIntRect rect,
 
 static sfBool is_move_rect(my_clock_t *clock)
 {
-    if (time_elapsed(clock->time, clock->index * 0.08) == sfTrue) {
+    if (time_elapsed(clock->time, clock->index * 0.11) == sfTrue) {
         clock->index += 1;
         return sfTrue;
     }
@@ -79,7 +79,7 @@ static void display_effect_animation(display_t *display, combat_t *info,
     sfIntRect rect = {0, 0, SIZEOF_EFFECT[effect], SIZEOF_EFFECT[effect]};
 
     while (sfRenderWindow_isOpen(display->window) &&
-        time_elapsed(clock->time, 0.9) != sfTrue) {
+        time_elapsed(clock->time, 1.2) != sfTrue) {
         close_event(display->window, event);
         clock_restart(info);
         anim_idle_field(info);
@@ -129,6 +129,7 @@ int launch_effect_animation(display_t *display, combat_t *info, int effect)
     do_effect_by_type(info, effect);
     if (effect != STUN_EFFECT)
         hit_animation(info, info->turn);
+    play_sound(display->sounds[14 + effect]);
     display_effect_animation(display, info, effect, damages_info);
     if (info->field[info->turn]->status == DEAD || effect == STUN_EFFECT) {
         next_turn(info);

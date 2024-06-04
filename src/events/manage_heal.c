@@ -107,6 +107,7 @@ void manage_heal(dungeon_t *dungeon, entity_t *player, display_t *display)
     if (sfKeyboard_isKeyPressed(sfKeyE) == sfTrue) {
         if (is_close_to_heal(dungeon, player) == sfTrue) {
             heal_main_player(player);
+            get_sprite_map(dungeon, player);
             display_heal(dungeon, player, display);
         }
     }

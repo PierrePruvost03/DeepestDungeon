@@ -85,6 +85,7 @@ void manage_chest(dungeon_t *dungeon, entity_t *player, display_t *display)
     if (sfKeyboard_isKeyPressed(sfKeyE) == true) {
         if (is_close_to_chest(dungeon, player) == true) {
             get_an_item(display, player, ITEM_CHEST_CHANCE);
+            get_sprite_map(dungeon, player);
         }
     }
 }

@@ -53,6 +53,7 @@ void manage_boss(dungeon_t *dungeon, entity_t *player, display_t *display, int *
         if (is_close_to_boss(dungeon, player) == sfTrue) {
             combat_loop(display, player, BOSS_KARASU, run_game);
             dungeon->floor++;
+            get_sprite_map(dungeon, player);
         }
     }
 }
