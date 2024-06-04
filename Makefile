@@ -33,6 +33,9 @@ SRC	=	$(SRC_PATH)/game/launcher.c											\
 		$(SRC_PATH)/menus/options/display.c									\
 		$(SRC_PATH)/menus/popups/confirm_popup.c							\
 		$(SRC_PATH)/menus/popups/upgrade_popup.c							\
+		$(SRC_PATH)/menus/popups/chest/chest_waiting.c						\
+		$(SRC_PATH)/menus/popups/chest/chest_opening.c						\
+		$(SRC_PATH)/menus/popups/chest/chest_obtained.c						\
 		$(SRC_PATH)/menus/inventory/loop.c									\
 		$(SRC_PATH)/menus/inventory/manage_clicks.c							\
 		$(SRC_PATH)/menus/inventory/display/display.c						\

@@ -22,7 +22,8 @@ enum sounds {
     MISS_WAV,
     DROP_WAV,
     START_WAV,
-    CLICK_WAV
+    CLICK_WAV,
+    CHEST_WAV
 };
 
 //Sounds paths
@@ -40,6 +41,7 @@ static const char *SOUND_PATH[] = {
     "assets/sound/menus/hover.wav",
     "assets/sound/menus/start.wav",
     "assets/sound/menus/click.wav",
+    "assets/sound/menus/chest_open.wav"
 };
 
 static const double SOUND_VOLUME[] = {
@@ -56,6 +58,7 @@ static const double SOUND_VOLUME[] = {
     3.0,
     15.0,
     15.0,
+    30.0
 };
 
 static const int NB_SOUNDS = sizeof(SOUND_PATH) / sizeof(char *);
