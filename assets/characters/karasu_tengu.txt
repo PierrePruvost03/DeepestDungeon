@@ -5,4 +5,4 @@ Karasu Tengu
 ##capacity
 1;42;43;44
 ##experience
-1;100
+9;100
