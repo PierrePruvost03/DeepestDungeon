@@ -30,7 +30,7 @@
     #define MAP_FLOOR ' '
     #define MAP_HEAL 'H'
     #define SIZE_MAP 20
-    #define MOVE_EXPLO_ANIM 0.2
+    #define MOVE_EXPLO_ANIM (double)1/6
 
 //Mapping inside the dungeon
     #define ACTUAL_MAP dungeon->maps[dungeon->co_map.y][dungeon->co_map.x]
