@@ -29,7 +29,7 @@ static void set_pos_text_fight(pnj_t *pnj)
 
     sfSprite_setPosition(pnj->text[DIALOGUE]->sprite->sprite,
         (sfVector2f){0, 100});
-    sfText_setPosition(pnj->text[DIALOGUE]->text, (sfVector2f){100, 150});
+    sfText_setPosition(pnj->text[DIALOGUE]->text, (sfVector2f){100, 170});
     pos = sfSprite_getPosition(pnj->text[DIALOGUE]->sprite->sprite);
     pos.x += 180;
     pos.y += 15;
