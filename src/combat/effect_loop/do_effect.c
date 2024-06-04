@@ -23,6 +23,5 @@ void do_effect_by_type(combat_t *info, int effect)
     }
     if (effect == STUN_EFFECT) {
         info->field[info->turn]->effects.stun[NB_TURN_EFFECT] = -1;
-        next_turn(info);
     }
 }

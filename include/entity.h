@@ -166,7 +166,7 @@ enum every_effects {
 
 static char *EFFECT_FILEPATH[] = {
     "assets/combat/effects/stun.png",
-    "assets/combat/effects/burn.png",
+    "assets/combat/effects/bleed.png",
     "assets/combat/effects/burn.png",
 };
 
@@ -178,7 +178,7 @@ static int SIZEOF_EFFECT[] = {
 
 static sfVector2i NB_IMAGES_EFFECT[] = {
     {4, 5},
-    {5, 5},
+    {5, 6},
     {5, 5},
 };
 

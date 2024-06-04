@@ -16,7 +16,6 @@ void kf_fire_ball(combat_t *info, int self, int focus, cap_info_t *cap)
     info->field[self]->mod->atk += 1;
     cap->entity_hit[self] = 1;
     cap->type[self] = STAT_UP;
-    stun_entity(info->field[focus], 100);
 }
 
 void kf_flame_blade(combat_t *info, int self, int focus, cap_info_t *cap)
@@ -33,7 +32,7 @@ void kf_flame_blade(combat_t *info, int self, int focus, cap_info_t *cap)
 
 void kf_block(combat_t *info, int self, int focus, cap_info_t *cap)
 {
-    info->field[focus]->mod->pro += 5;
-    cap->entity_hit[focus] = 5;
+    info->field[focus]->mod->pro += 8;
+    cap->entity_hit[focus] = 8;
     cap->type[focus] = STAT_UP;
 }
