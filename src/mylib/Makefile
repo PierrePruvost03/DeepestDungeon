@@ -15,7 +15,7 @@ SRC 	=	my/my_str_to_word_arr.c	\
 			my/my_strdup.c 	\
 			my/my_strlen.c	\
 			my/my_strcmp.c	\
-			my/clock_time.c	\
+			my/clock_manage.c	\
 
 ## NORMAL COMPILATION OBJECTS
 OBJ	=	$(SRC:.c=.o)
