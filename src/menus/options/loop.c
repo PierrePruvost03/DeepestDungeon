@@ -86,4 +86,5 @@ void options(display_t *display, sprite_t *sprites)
         menu = manage_menu_events(display, sprites, &hover);
         display_options(display, sprites, &hover);
     }
+    sfSprite_setTextureRect(sprites[RED_CROSS].sprite, get_rect_menu(RED_CROSS, 0));
 }
