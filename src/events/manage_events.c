@@ -8,6 +8,7 @@
 #include "game.h"
 #include "combat.h"
 #include "sprites.h"
+#include "items.h"
 
 static void manage_keyboard_click(display_t *display, entity_t *player,
     dungeon_t *dungeon, int *run_game)
@@ -24,7 +25,7 @@ static void manage_keyboard_click(display_t *display, entity_t *player,
     if (is_combat_start(dungeon, player) == sfTrue) {
         sfMusic_pause(display->sounds[BG_MUSIC_WAV]);
         combat_loop(display, player, NO_BOSS, run_game);
-        get_an_item(player, 10);
+        get_an_item(display, player, ITEM_COMBAT_CHANCE);
         sfMusic_play(display->sounds[BG_MUSIC_WAV]);
     }
 }
@@ -49,6 +50,7 @@ void event_listener(display_t *display, entity_t *player, dungeon_t *dungeon,
             manage_pnj(dungeon, player, display, run_game);
             manage_heal(dungeon, player, display);
             manage_chest(dungeon, player, display);
+            manage_boss(dungeon, player, display, run_game);
         }
     }
 }

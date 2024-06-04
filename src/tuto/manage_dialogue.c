@@ -18,7 +18,8 @@ static void set_next_dialogue(pnj_t *pnj)
     else {
         pnj->dialogue_line++;
         pnj->text[DIALOGUE]->dialogue = pnj->dialogue[pnj->dialogue_line];
-        sfText_setString(pnj->text[DIALOGUE]->text, pnj->text[DIALOGUE]->dialogue);
+        sfText_setString(pnj->text[DIALOGUE]->text,
+            pnj->text[DIALOGUE]->dialogue);
     }
 }
 
@@ -26,7 +27,8 @@ static void set_pos_text_fight(pnj_t *pnj)
 {
     sfVector2f pos;
 
-    sfSprite_setPosition(pnj->text[DIALOGUE]->sprite->sprite, (sfVector2f){0, 100});
+    sfSprite_setPosition(pnj->text[DIALOGUE]->sprite->sprite,
+        (sfVector2f){0, 100});
     sfText_setPosition(pnj->text[DIALOGUE]->text, (sfVector2f){100, 150});
     pos = sfSprite_getPosition(pnj->text[DIALOGUE]->sprite->sprite);
     pos.x += 180;
@@ -38,7 +40,8 @@ static void reset_pos_text(pnj_t *pnj)
 {
     sfVector2f pos;
 
-    sfSprite_setPosition(pnj->text[DIALOGUE]->sprite->sprite, (sfVector2f){0, 765});
+    sfSprite_setPosition(pnj->text[DIALOGUE]->sprite->sprite,
+        (sfVector2f){0, 765});
     sfText_setPosition(pnj->text[DIALOGUE]->text, (sfVector2f){100, 830});
     pos = sfSprite_getPosition(pnj->text[DIALOGUE]->sprite->sprite);
     pos.x += 180;
@@ -97,7 +100,8 @@ int dialogue_in_combat(display_t *display, entity_t *player, pnj_t *pnj,
             pnj->dialogue_line + 1 > ID_DIALOGUE_TUTO_END)
             return END;
         pnj->text[DIALOGUE]->dialogue = pnj->dialogue[pnj->dialogue_line];
-        sfText_setString(pnj->text[DIALOGUE]->text, pnj->text[DIALOGUE]->dialogue);
+        sfText_setString(pnj->text[DIALOGUE]->text,
+            pnj->text[DIALOGUE]->dialogue);
     }
     return IN_PROGRESS;
 }
@@ -113,9 +117,10 @@ void dialogue_combat_tuto(display_t *display, entity_t *player, pnj_t *pnj,
         clock_restart(info);
         anim_idle_field(info);
         draw_combat(display, info);
-        sfRenderWindow_drawSprite(display->window, pnj->text[DIALOGUE]->sprite->sprite,
+        sfRenderWindow_drawSprite(display->window,
+            pnj->text[DIALOGUE]->sprite->sprite, NULL);
+        sfRenderWindow_drawText(display->window, pnj->text[DIALOGUE]->text,
             NULL);
-        sfRenderWindow_drawText(display->window, pnj->text[DIALOGUE]->text, NULL);
         sfRenderWindow_drawText(display->window, pnj->text[NAME]->text, NULL);
         sfRenderWindow_display(display->window);
     }
@@ -152,12 +157,14 @@ void manage_pnj_tuto(dungeon_t *d, entity_t *p, display_t *display,
 
     if (sfKeyboard_isKeyPressed(sfKeyE)) {
         if (is_close_to_pnj(pnj, p) == true) {
-            sfSprite_setScale(pnj->display[COMBAT_STATE]->sprite, (sfVector2f){4, 4});
+            sfSprite_setScale(pnj->display[COMBAT_STATE]->sprite,
+                (sfVector2f){4, 4});
             pnj->is_talking = true;
             pnj->rect = (sfIntRect){0, 0,
                 COMBAT_ANIMATION[pnj->type]->frame_x,
                 COMBAT_ANIMATION[pnj->type]->y_max};
-            sfSprite_setTextureRect(pnj->display[COMBAT_STATE]->sprite, pnj->rect);
+            sfSprite_setTextureRect(pnj->display[COMBAT_STATE]->sprite,
+                pnj->rect);
             dialogue_tuto(d, pnj, display, p);
         }
     }

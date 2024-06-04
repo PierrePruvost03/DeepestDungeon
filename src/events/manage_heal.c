@@ -2,7 +2,7 @@
 ** EPITECH PROJECT, 2024
 ** pnj
 ** File description:
-** functions to manage_pnj
+** functions to manage space heal stations
 */
 
 #include <stdio.h>

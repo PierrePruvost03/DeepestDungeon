@@ -35,6 +35,7 @@
 //Mapping inside the dungeon
     #define ACTUAL_MAP dungeon->maps[dungeon->co_map.y][dungeon->co_map.x]
     #define SIZE_DUNGEON 21
+    #define BOSS_TO_WIN 1
 
 typedef enum much_doors_e {
     L_T_R = 10,
@@ -160,7 +161,7 @@ typedef struct maps_s {
 } maps_t;
 
 typedef struct dungeon_s {
-    int floor;
+    size_t floor;
     sprite_t *display;
     sfVector2i co_map;
     maps_t maps[SIZE_DUNGEON][SIZE_DUNGEON];

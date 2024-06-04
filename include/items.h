@@ -14,6 +14,13 @@
     #define ACTIVE 1
     #define PASSIVE 2
 
+    #define ITEM_CHEST_CHANCE 90
+    #define ITEM_COMBAT_CHANCE 10
+    #define ITEM_CHEST_START_POS (sfVector2f){910, 700}
+    #define ITEM_CHEST_END_POS (sfVector2f){910, 500}
+    #define CHEST_ANIMATION_SPEED 0.10
+    #define OBTAINED_ITEM_STATS_POS (sfVector2f){850, 300}
+
 static const int ITEM_SPRITE[NB_ITEMS] = {
     BLACK_BOOK,
     BLUE_RELIC,

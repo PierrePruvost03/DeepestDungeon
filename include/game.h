@@ -27,6 +27,7 @@ typedef struct display_s {
 } display_t;
 
 //game
+bool end_of_game(entity_t *player, dungeon_t *dungeon, int run_game);
 int lobby_loop(display_t *display);
 int game(display_t *display, entity_t *entity, dungeon_t *dungeon);
 void manage_pnj(dungeon_t *d, entity_t *p, display_t *display, int *run_game);
@@ -44,7 +45,11 @@ void event_listener(display_t *display, entity_t *entity, dungeon_t *dungeon,
     int *run_game);
 void manage_heal(dungeon_t *dungeon, entity_t *player, display_t *display);
 void manage_chest(dungeon_t *dungeon, entity_t *player, display_t *display);
-void get_an_item(entity_t *player, int chance);
+void get_an_item(display_t *display, entity_t *player, int chance);
+void chest_opening(display_t *display, int item);
+void anim_chest_opening(display_t *display, sfText *text, int item);
+void display_chest_obtained(display_t *display, sfText *text, int item);
+void manage_boss(dungeon_t *dungeon, entity_t *player, display_t *display, int *run_game);
 
 //menus
 void pause_menu(display_t *display, int *run_game);
@@ -52,6 +57,8 @@ void options(display_t *display, sprite_t *sprites);
 void inventory(display_t *display, entity_t *player);
 void display_inventory(display_t *display, entity_t *player, sfText *text,
     int *selection);
+void display_part_stats(display_t *display, sfText *text, stats_t stats,
+    sfVector2f pos);
 int chose_stat(display_t *display, entity_t *player, entity_t *upgrading);
 int hero_selection(display_t *display, sprite_t *sprites);
 int is_in_hitbox_menu(sfVector2i pos, int index);
