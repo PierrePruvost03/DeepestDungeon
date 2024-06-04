@@ -30,6 +30,7 @@ dungeon_t *init_tuto(entity_t *player)
     dungeon->pnjs[0]->pos[0] = 18;
     dungeon->pnjs[0]->pos[1] = 10;
     pars_pnj_file(dungeon->pnjs[0], ID_TUTO_PNJ_FILE);
+    sfText_setString(dungeon->pnjs[0]->text[NAME]->text, dungeon->pnjs[0]->name);
     dungeon->co_map = (sfVector2i){0, 0};
     dungeon->maps[0][0].char_map = get_map_from_file(MAP_TUTO_ID);
     get_sprite_map(dungeon, player);
