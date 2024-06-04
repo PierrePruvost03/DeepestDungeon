@@ -29,7 +29,6 @@ void combat_loop(display_t *display, entity_t *player, int boss,
 
     logs(INFO, "Combat loop start");
     combat_arrival(info, display);
-    next_turn(info);
     while (sfRenderWindow_isOpen(display->window) && run_combat == true &&
         is_combat_finished(info, player, display) != sfTrue) {
         combat_event_manager(display, info, run_game, &run_combat);

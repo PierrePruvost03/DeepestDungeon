@@ -156,30 +156,37 @@ typedef struct stats_s {
 
 ///////// EFFECTS /////////
 
-    #define SIZE_EFFECT_WANTED 30
+    #define SIZE_EFFECT_WANTED 150
+    #define POS_EFFECT_Y 230
+    #define MONSTER_POS_EFFECT_X -240
+    #define ALLY_POS_EFFECT_X 0
 
 enum every_effects {
     STUN_EFFECT,
     BLEED_EFFECT,
     BURN_EFFECT,
+    POISON_EFFECT,
 };
 
 static char *EFFECT_FILEPATH[] = {
     "assets/combat/effects/stun.png",
     "assets/combat/effects/bleed.png",
     "assets/combat/effects/burn.png",
+    "assets/combat/effects/poison.png",
 };
 
 static int SIZEOF_EFFECT[] = {
-    96,
+    32,
     150,
-    150,
+    32,
+    32,
 };
 
 static sfVector2i NB_IMAGES_EFFECT[] = {
-    {4, 5},
+    {6, 2},
     {5, 6},
-    {5, 5},
+    {6, 2},
+    {6, 2},
 };
 
 enum effects_struct {
@@ -191,6 +198,7 @@ typedef struct effects_s {
     int stun[2];
     int bleed[2];
     int burn[2];
+    int poison[2];
 } effects_t;
 
 ///////// EQUIPEMENT /////////
@@ -235,7 +243,7 @@ typedef struct entity_s {
     int xp;                         /* Experience to level up */
     stats_t *stats;                 /* Base stats (Combat) */
     stats_t *mod;                   /* Modification stats (Combat) */
-    effects_t effects; 
+    effects_t effects;              /* Effect that impact the entity */
     int capacities[4];              /* Index of every capacities */
     int inventory[INVENTORY_SIZE];  /* Inventory of the entity */
     int items[3];                   /* Active Item of the entity */

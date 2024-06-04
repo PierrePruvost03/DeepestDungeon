@@ -49,7 +49,8 @@ void get_an_item(display_t *display, entity_t *player, int chance);
 void chest_opening(display_t *display, int item);
 void anim_chest_opening(display_t *display, sfText *text, int item);
 void display_chest_obtained(display_t *display, sfText *text, int item);
-void manage_boss(dungeon_t *dungeon, entity_t *player, display_t *display, int *run_game);
+void manage_boss(dungeon_t *dungeon, entity_t *player,
+    display_t *display, int *run_game);
 
 //menus
 void pause_menu(display_t *display, int *run_game);

@@ -73,7 +73,6 @@ static entity_t *set_random_monster(entity_t *player)
     int index = 0;
     int add_entity = 0;
 
-    logs(INFO, "Setting monsters for combat...");
     monster = setting_entity_from_file(get_random_nb(SQ_WARRIOR, SQ_ARC));
     index = get_place_monster(monster, monster->id);
     swap_entity(monster, NB_ENTITY_SQUAD - 1, index);

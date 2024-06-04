@@ -52,5 +52,7 @@ effects_t set_empty_effects(void)
     effects.bleed[DAMAGES_EFFECT] = 0;
     effects.burn[NB_TURN_EFFECT] = 0;
     effects.burn[DAMAGES_EFFECT] = 0;
+    effects.poison[NB_TURN_EFFECT] = 0;
+    effects.poison[DAMAGES_EFFECT] = 0;
     return effects;
 }

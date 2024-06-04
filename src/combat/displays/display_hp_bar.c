@@ -90,7 +90,8 @@ void display_health_bar(sfRenderWindow *window, sprite_t *sprites,
                 * 0.5, 1 * 0.75};
             sfSprite_setRotation(sprites[RED_BAR].sprite, -90);
             sfSprite_setRotation(sprites[GREEN_BAR].sprite, -90);
-            sfSprite_setScale(sprites[RED_BAR].sprite, (sfVector2f){0.5, 0.75});
+            sfSprite_setScale(sprites[RED_BAR].sprite,
+                (sfVector2f){0.5, 0.75});
             sfSprite_setScale(sprites[GREEN_BAR].sprite, ratio);
             sfRenderWindow_drawSprite(window, sprites[HP_BAR_1].sprite, NULL);
             sfRenderWindow_drawSprite(window, sprites[RED_BAR].sprite, NULL);

@@ -32,7 +32,7 @@ OBJ	=	$(SRC:.c=.o)
 
 ## COMMON FLAGS
 CPPFLAGS 	=	-I ../../include
-LIBS	=	-L./capacity -lcapa 
+LIBS	=	-L./capacity -lcapa
 LIB	=	libcombat.a
 
 ## NORMAL MAIN COMPILATION

@@ -151,6 +151,7 @@ void effect_manage(display_t *display, combat_t *info);
 void do_effect_by_type(combat_t *info, int effect);
 void bleed_entity(entity_t *entity, int chance, int damages, int turn);
 void burn_entity(entity_t *entity, int chance, int damages, int turn);
+void poison_entity(entity_t *entity, int chance, int damages, int turn);
 void stun_entity(entity_t *entity, int chance);
 
 /* Display */

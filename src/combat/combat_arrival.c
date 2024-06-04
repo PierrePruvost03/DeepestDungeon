@@ -6,6 +6,7 @@
 */
 
 #include "combat.h"
+#include "my.h"
 
 static void close_event(sfRenderWindow *window, sfEvent event)
 {
@@ -17,15 +18,12 @@ static void close_event(sfRenderWindow *window, sfEvent event)
 void combat_arrival(combat_t *info, display_t *display)
 {
     sfClock *clock = sfClock_create();
-    sfTime time;
-    float seconds = 0;
     sfEvent event;
 
     play_sound(display->sounds[COMBAT_MUSIC_WAV]);
     sfMusic_setLoop(display->sounds[COMBAT_MUSIC_WAV], sfTrue);
-    while (sfRenderWindow_isOpen(display->window) && seconds < 1) {
-        time = sfClock_getElapsedTime(clock);
-        seconds = time.microseconds / 1000000.0;
+    while (sfRenderWindow_isOpen(display->window) &&
+        time_elapsed(clock, 1.0) != sfTrue) {
         close_event(display->window, event);
         sfRenderWindow_clear(display->window, sfBlack);
         clock_restart(info);
@@ -36,4 +34,5 @@ void combat_arrival(combat_t *info, display_t *display)
         sfRenderWindow_display(display->window);
     }
     sfClock_destroy(clock);
+    next_turn(info);
 }

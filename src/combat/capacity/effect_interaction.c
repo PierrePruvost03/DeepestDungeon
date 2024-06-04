@@ -40,3 +40,17 @@ void bleed_entity(entity_t *entity, int chance, int damages, int turn)
         entity->effects.bleed[DAMAGES_EFFECT] = damages;
     }
 }
+
+void poison_entity(entity_t *entity, int chance, int damages, int turn)
+{
+    int chance_hit = arc4random() % 100;
+
+    if (chance_hit > chance)
+        return;
+    if (entity->effects.poison[NB_TURN_EFFECT] > 0)
+        entity->effects.poison[DAMAGES_EFFECT] += damages;
+    else {
+        entity->effects.poison[NB_TURN_EFFECT] = turn;
+        entity->effects.poison[DAMAGES_EFFECT] = damages;
+    }
+}

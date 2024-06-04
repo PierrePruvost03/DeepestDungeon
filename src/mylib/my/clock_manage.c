@@ -30,6 +30,6 @@ sfBool time_elapsed(sfClock *clock, double check_time)
     double seconds = time.microseconds / 1000000.0;
 
     if (seconds < check_time)
-        return sfTrue;
-    return sfFalse;
+        return sfFalse;
+    return sfTrue;
 }
