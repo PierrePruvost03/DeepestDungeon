@@ -103,7 +103,8 @@ static char *ENTITY_EXPLO_SPRITE_FILEPATH[] = {
     "assets/characters/pnj_idle_left.png",
     "assets/characters/pnj_idle_left.png",
     "assets/characters/pnj_idle_left.png",
-    "assets/characters/pnj_idle_left.png"
+    "assets/characters/pnj_idle_left.png",
+    "assets/characters/pnj_idle_left.png",
 };
 
 static char *PNJS_FILE[] = {
