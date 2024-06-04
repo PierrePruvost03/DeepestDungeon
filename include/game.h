@@ -27,6 +27,7 @@ typedef struct display_s {
 } display_t;
 
 //game
+bool end_of_game(entity_t *player, dungeon_t *dungeon, int run_game);
 int lobby_loop(display_t *display);
 int game(display_t *display, entity_t *entity, dungeon_t *dungeon);
 void manage_pnj(dungeon_t *d, entity_t *p, display_t *display, int *run_game);
@@ -44,6 +45,7 @@ void event_listener(display_t *display, entity_t *entity, dungeon_t *dungeon,
     int *run_game);
 void manage_heal(dungeon_t *dungeon, entity_t *player, display_t *display);
 void manage_chest(dungeon_t *dungeon, entity_t *player, display_t *display);
+void manage_boss(dungeon_t *dungeon, entity_t *player, display_t *display, int *run_game);
 void get_an_item(entity_t *player, int chance);
 
 //menus

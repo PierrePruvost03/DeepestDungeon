@@ -13,19 +13,22 @@ SRC	=	$(SRC_PATH)/game/launcher.c											\
 		$(SRC_PATH)/game/init_game.c 										\
 		$(SRC_PATH)/game/game_loop.c										\
 		$(SRC_PATH)/game/destroy_dungeon.c									\
+		$(SRC_PATH)/game/create_dungeons.c									\
+		$(SRC_PATH)/game/create_rooms.c										\
+		$(SRC_PATH)/game/lobby.c											\
+		$(SRC_PATH)/game/check_end_game.c									\
 		$(SRC_PATH)/display/display_game.c									\
 		$(SRC_PATH)/display/display_entities.c								\
 		$(SRC_PATH)/events/manage_events.c									\
 		$(SRC_PATH)/events/manage_player_moves.c							\
 		$(SRC_PATH)/events/manage_heal.c									\
 		$(SRC_PATH)/events/manage_chests.c									\
+		$(SRC_PATH)/events/manage_boss.c									\
 		$(SRC_PATH)/map_management/get_map_from_file.c 						\
 		$(SRC_PATH)/map_management/setup_dungeon.c 							\
 		$(SRC_PATH)/map_management/links_maps.c 							\
 		$(SRC_PATH)/map_management/draw_map.c								\
 		$(SRC_PATH)/map_management/get_new_map.c 							\
-		$(SRC_PATH)/game/create_dungeons.c									\
-		$(SRC_PATH)/game/create_rooms.c										\
 		$(SRC_PATH)/menus/options/loop.c									\
 		$(SRC_PATH)/menus/options/events.c									\
 		$(SRC_PATH)/menus/options/drag_n_drop_music.c						\
@@ -51,7 +54,6 @@ SRC	=	$(SRC_PATH)/game/launcher.c											\
 		$(SRC_PATH)/menus/help.c											\
 		$(SRC_PATH)/menus/saves/load_save.c 								\
 		$(SRC_PATH)/menus/saves/save_game.c 								\
-		$(SRC_PATH)/game/lobby.c											\
 		$(SRC_PATH)/utils.c													\
 		$(SRC_PATH)/tuto/init_tuto.c 										\
 		$(SRC_PATH)/tuto/tuto_loop.c 										\

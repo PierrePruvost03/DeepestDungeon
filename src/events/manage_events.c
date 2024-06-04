@@ -49,6 +49,7 @@ void event_listener(display_t *display, entity_t *player, dungeon_t *dungeon,
             manage_pnj(dungeon, player, display, run_game);
             manage_heal(dungeon, player, display);
             manage_chest(dungeon, player, display);
+            manage_boss(dungeon, player, display, run_game);
         }
     }
 }
