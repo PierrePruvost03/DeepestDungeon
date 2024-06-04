@@ -4,6 +4,8 @@
 ** File description:
 ** display_combat.c
 */
+
+#include <stdio.h>
 #include "combat.h"
 #include "capacity.h"
 #include "my.h"
@@ -76,6 +78,30 @@ void draw_filed_entity(sfRenderWindow *window, combat_t *info)
         }
 }
 
+static void draw_position_hud(display_t *display)
+{
+    sfText *text = sfText_create();
+    sfFont *font = sfFont_createFromFile(FONT);
+    sfVector2f pos = {0, 0};
+    char index[3];
+
+    sfText_setFont(text, font);
+    sfText_setCharacterSize(text, 20);
+    sfText_setColor(text, (sfColor){130, 130, 130, 255});
+    for (int i = 0; i < NB_ENTITY_SQUAD * 2; ++i) {
+        sprintf(index, "%d", i + 1);
+        sfText_setString(text, index);
+        pos = (sfVector2f){(i * ENTITY_DISTANCE) +
+            96, ENTITY_POS_Y + COMBAT_SPRITE_SIZE + 20};
+        if (i >= NB_ENTITY_SQUAD)
+            pos.x += COMBAT_SPRITE_SIZE;
+        sfText_setPosition(text, pos);
+        sfRenderWindow_drawText(display->window, text, NULL);
+    }
+    sfText_destroy(text);
+    sfFont_destroy(font);
+}
+
 void draw_combat(display_t *display, combat_t *info)
 {
     sfRenderWindow_clear(display->window, sfBlack);
@@ -87,6 +113,7 @@ void draw_combat(display_t *display, combat_t *info)
     }
     display_health_bar(display->window, display->tab, info);
     display_lvl_combat(display, info);
+    draw_position_hud(display);
     draw_filed_entity(display->window, info);
     draw_turn_entity(display, info);
     draw_focus(display, info);
