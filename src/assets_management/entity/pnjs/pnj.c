@@ -71,6 +71,7 @@ static void dialogue_if_squad_not_full(pnj_t *pnj, display_t *display,
         add_pnj_to_squad(player, pnj);
         combat_loop(display, player, NO_BOSS, run_game);
         pnj->is_talking = false;
+        pnj->status_quest = DONE;
     }
     if (sfKeyboard_isKeyPressed(sfKeyN) &&
         pnj->dialogue[pnj->dialogue_line + 1] == NULL) {
