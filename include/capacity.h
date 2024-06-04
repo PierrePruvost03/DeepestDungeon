@@ -170,7 +170,7 @@ enum type_target {
 
 typedef struct capa_s {
     int type;
-    char description[1000];
+    char name[120];
     int range[NB_ENTITY_SQUAD * 2];
     int focus[NB_ENTITY_SQUAD * 2];
     void (*func)(combat_t *info, int self, int focus, cap_info_t *cap);
@@ -181,271 +181,271 @@ typedef struct capa_s {
 static capa_t CAPACITY[] = {
     {
         0,
-        "NULL",
+        "Void",
         {0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0},
         NULL
     },
     {
         DEFINED,
-        "",
+        "Basic Attack",
         {1, 1, 1, 1, 0, 0, 0, 0}, {0, 0, 0, 0, 1, 1, 1, 1},
         &ally_basic_attack
     },
     {
         DEFINED,
-        "",
+        "Monster Basic Attack",
         {0, 0, 0, 0, 1, 1, 1, 1}, {1, 1, 1, 1, 0, 0, 0, 0},
         &monster_basic_attack
     },
     {
         DEFINED,
-        "",
+        "Smoke Screen",
         {1, 1, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 1, 1, 0},
         &ww_smoke_screen
     },
     {
         DEFINED,
-        "",
+        "Aspiration",
         {1, 1, 0, 0, 0, 0, 0, 0}, {1, 1, 1, 1, 0, 0, 0, 0},
         &ww_air_speed
     },
     {
         DEFINED,
-        "",
+        "Wind Slash",
         {1, 1, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 1, 1, 1, 1},
         &ww_wind_slash
     },
     {
         SELECT,
-        "",
+        "Bleeder",
         {0, 0, 0, 0, 1, 1, 0, 0}, {0, 1, 1, 1, 0, 0, 0, 0},
         &sqw_bleeder
     },
     {
         SELECT,
-        "",
+        "Breaker",
         {0, 0, 0, 0, 1, 1, 0, 0}, {0, 1, 1, 1, 0, 0, 0, 0},
         &sqw_breaker
     },
     {
         SELF,
-        "",
+        "Shield",
         {0, 0, 0, 0, 1, 1, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0},
         &sqw_protect
     },
     {
         SELECT,
-        "",
+        "Eruption",
         {0, 0, 1, 1, 0, 0, 0, 0}, {0, 0, 0, 0, 1, 1, 0, 0},
         &kf_fire_ball
     },
     {
         SELECT,
-        "",
+        "Fire Protection",
         {0, 0, 1, 1, 0, 0, 0, 0}, {0, 0, 1, 1, 0, 0, 0, 0},
         &kf_block
     },
     {
         DEFINED,
-        "",
+        "Volcan Blade",
         {0, 0, 1, 1, 0, 0, 0, 0}, {0, 0, 0, 0, 1, 1, 0, 0},
         &kf_flame_blade
     },
     {
         DEFINED,
-        "",
+        "Back Slash",
         {1, 1, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 1, 1, 1, 1},
         &fw_back_slash
     },
     {
         DEFINED,
-        "",
+        "Fire Ball",
         {1, 1, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 1, 1},
         &fw_fire_ball
     },
     {
         DEFINED,
-        "",
+        "Flame Throw",
         {1, 1, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 1, 1, 0, 0},
         &fw_flame_throw
     },
     {
         SELECT,
-        "",
+        "Ankle Catcher",
         {1, 1, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 1, 1, 1, 0},
         &k_slow
     },
     {
         DEFINED,
-        "",
+        "Enscent",
         {1, 1, 0, 0, 0, 0, 0, 0}, {1, 1, 1, 1, 0, 0, 0, 0},
         &k_throw_enscent
     },
     {
         SELECT,
-        "",
+        "Eating",
         {1, 1, 0, 0, 0, 0, 0, 0}, {1, 1, 1, 1, 0, 0, 0, 0},
         &k_heal
     },
     {
         DEFINED,
-        "",
+        "Blinding Spark",
         {0, 1, 1, 1, 0, 0, 0, 0}, {0, 0, 0, 0, 1, 1, 0, 0},
         &lm_blind_spark
     },
     {
         DEFINED,
-        "",
+        "Lightning Ball",
         {0, 1, 1, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 1, 1, 1, 1},
         &lm_light_ball
     },
     {
         DEFINED,
-        "",
+        "Paralyze",
         {0, 1, 1, 1, 0, 0, 0, 0}, {0, 0, 0, 0, 1, 1, 0, 0},
         &lm_paralyze
     },
     {
         DEFINED,
-        "",
+        "Assassinate",
         {0, 1, 1, 1, 0, 0, 0, 0}, {0, 0, 0, 0, 1, 0, 0, 0},
         &nm_kill_front
     },
     {
         SELECT,
-        "",
+        "Shadow Blade",
         {0, 0, 1, 1, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 1, 1},
         &nm_backblade
     },
     {
         SELF,
-        "",
+        "Canalisation",
         {1, 1, 1, 1, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0},
         &nm_canalisation
     },
     {
         SELECT,
-        "",
+        "Pocket Kniff",
         {1, 1, 1, 1, 0, 0, 0, 0}, {0, 0, 0, 0, 1, 1, 1, 0},
         &np_knif
     },
     {
         SELF,
-        "",
+        "Hiding Spot",
         {1, 1, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0},
         &np_bunker
     },
     {
         SELECT,
-        "",
+        "Poison Dart",
         {1, 1, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 1, 1, 1, 1},
         &np_dart
     },
     {
         DEFINED,
-        "",
+        "Bleeding Slash",
         {0, 0, 1, 1, 0, 0, 0, 0}, {0, 0, 0, 0, 1, 0, 0, 0},
         &sa_slash
     },
     {
         SELECT,
-        "",
+        "Hard Hit",
         {0, 0, 1, 1, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 1, 1, 0},
         &sa_hit
     },
     {
         DEFINED,
-        "",
+        "Arrow",
         {1, 1, 1, 1, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 1},
         &sa_arrow
     },
     {
         SELECT,
-        "",
+        "Hit",
         {0, 0, 1, 1, 0, 0, 0, 0}, {0, 0, 0, 0, 1, 1, 1, 0},
         &sc_basic
     },
     {
         DEFINED,
-        "",
+        "Galvanisation",
         {1, 1, 1, 1, 0, 0, 0, 0}, {1, 1, 1, 1, 0, 0, 0, 0},
         &sc_motivation
     },
     {
         DEFINED,
-        "",
+        "Protection",
         {1, 1, 1, 1, 0, 0, 0, 0}, {0, 0, 1, 1, 0, 0, 0, 0},
         &sc_protect
     },
     {
         SELECT,
-        "",
+        "Heavy Blade",
         {0, 0, 1, 1, 0, 0, 0, 0}, {0, 0, 0, 0, 1, 1, 0, 0},
         &s_heavy_hit
     },
     {
         SELECT,
-        "",
+        "Blinding Powder",
         {0, 0, 1, 1, 0, 0, 0, 0}, {0, 0, 0, 0, 1, 1, 0, 0},
         &s_blind
     },
     {
         SELF,
-        "",
+        "Protect",
         {1, 1, 1, 1, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0},
         &s_protect
     },
     {
         DEFINED,
-        "",
+        "Double Arrow",
         {0, 0, 0, 0, 0, 0, 1, 1}, {1, 1, 0, 0, 0, 0, 0, 0},
         &sqa_double_arr
     },
     {
         SELECT,
-        "",
+        "Heavy Arrow",
         {0, 0, 0, 0, 0, 0, 1, 1}, {1, 1, 1, 1, 0, 0, 0, 0},
         &sqa_heavy_arrow
     },
     {
         SELF,
-        "",
+        "Dodge",
         {0, 0, 0, 0, 0, 0, 1, 1}, {0, 0, 0, 0, 0, 0, 0, 0},
         &sqa_dodge
     },
     {
         SELECT,
-        "",
+        "Spear Reach",
         {0, 0, 0, 0, 1, 1, 1, 0}, {1, 1, 1, 0, 0, 0, 0, 0},
         &sqs_reach
     },
     {
         SELECT,
-        "",
+        "Guard Breaker",
         {0, 0, 0, 0, 1, 1, 1, 0}, {0, 1, 1, 1, 0, 0, 0, 0},
         &sqs_break_gruard
     },
     {
         SELF,
-        "",
+        "Defensive manouver",
         {0, 0, 0, 0, 1, 1, 1, 0}, {0, 0, 0, 0, 0, 0, 0, 0},
         &sqs_protect
     },
     {
         SELECT,
-        "",
+        "Bleeder",
         {0, 0, 0, 0, 1, 1, 0, 0}, {0, 0, 1, 1, 0, 0, 0, 0},
         &kt_bleeder
     },
     {
         DEFINED,
-        "",
+        "Slash",
         {0, 0, 0, 0, 1, 1, 0, 0}, {1, 1, 1, 1, 0, 0, 0, 0},
         &kt_slash
     },
     {
         SELF,
-        "",
+        "Crow Eye",
         {0, 0, 0, 0, 1, 1, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0},
         &kt_crow_eye
     },
