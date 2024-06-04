@@ -138,9 +138,9 @@ static void dialogue(dungeon_t *d, entity_t *p, display_t *display,
     sfSprite_setScale(pnj->display[COMBAT_STATE]->sprite, (sfVector2f){3, 3});
 }
 
-void manage_pnj(dungeon_t *d, entity_t *p, display_t *display, int *run_game)
+void manage_pnj(dungeon_t *dungeon, entity_t *p, display_t *display, int *run_game)
 {
-    pnj_t *pnj = find_pnj(d);
+    pnj_t *pnj = find_pnj(dungeon);
 
     if (pnj == NULL)
         return;
@@ -151,7 +151,9 @@ void manage_pnj(dungeon_t *d, entity_t *p, display_t *display, int *run_game)
                 COMBAT_ANIMATION[pnj->type]->frame_x,
                 COMBAT_ANIMATION[pnj->type]->y_max};
             sfSprite_setTextureRect(pnj->display[COMBAT_STATE]->sprite, pnj->rect);
-            dialogue(d, p, display, run_game);
+            dialogue(dungeon, p, display, run_game);
         }
     }
+    if (pnj->status_quest == DONE)
+        ACTUAL_MAP.char_map[pnj->pos[0]][pnj->pos[1]] = ' ';
 }
