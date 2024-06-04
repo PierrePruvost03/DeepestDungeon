@@ -10,9 +10,21 @@
 #include "sprites.h"
 #include "items.h"
 
+static void display_indication(display_t *display, sfText *text)
+{
+    sfVector2f pos = {1800, 900};
+
+    sfText_setCharacterSize(text, 30);
+    sfText_setString(text, "Press [SPACE] to skip");
+    pos.x -= sfText_getLocalBounds(text).width;
+    sfText_setPosition(text, pos);
+    sfRenderWindow_drawText(display->window, text, NULL);
+}
+
 static void display_chest(display_t *display, sfText *text, int item)
 {
     sfRenderWindow_clear(display->window, sfBlack);
+    display_indication(display, text);
     if (item != -1) {
         sfRenderWindow_drawSprite(display->window,
             display->tab[ITEM_SPRITE[item]].sprite, NULL);
@@ -29,9 +41,8 @@ static bool manage_popup_events(display_t *display)
     while (sfRenderWindow_pollEvent(display->window, &event)) {
         if (event.type == sfEvtClosed)
             sfRenderWindow_close(display->window);
-        if (event.type == sfEvtMouseButtonPressed)
-            return false;
-        if (event.type == sfEvtKeyPressed)
+        if (event.type == sfEvtKeyPressed &&
+            sfKeyboard_isKeyPressed(sfKeySpace) == true)
             return false;
     }
     return true;
@@ -61,14 +72,22 @@ static void change_animation(display_t *display, sfClock *clock, int *anim,
     
     sfVector2f pos;
 
-    if (seconds > CHEST_ANIMATION_SPEED) {
-        *anim += 1;
-        sfClock_restart(clock);
-    } else
-        return;
+    if (*anim < 4) {
+        if (seconds > CHEST_ANIMATION_SPEED) {
+            *anim += 1;
+            sfClock_restart(clock);
+        } else
+            return;
+    } else {
+        if (seconds > ITEM_SPAWNING_SPEED) {
+            *anim += 1;
+            sfClock_restart(clock);
+        } else
+            return;
+    }
     if (*anim < 4)
         sfSprite_setTextureRect(sprite_chest, get_rect(CHEST_OPENING, *anim));
-    if (*anim >= 3 && item != -1)
+    if (*anim > 3 && item != -1)
         animate_item_sprite(display, *anim, item);
 }
 
@@ -79,6 +98,7 @@ void anim_chest_opening(display_t *display, sfText *text, int item)
     sfClock *clock = sfClock_create();
 
     play_sound(display->sounds[CHEST_WAV]);
+    usleep(500000);
     while (keep == 1 && sfRenderWindow_isOpen(display->window)) {
         change_animation(display, clock, &animation, item);
         display_chest(display, text, item);

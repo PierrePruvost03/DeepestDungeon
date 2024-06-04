@@ -12,11 +12,33 @@
 #include "sprites.h"
 #include "items.h"
 
+static void display_indication(display_t *display, sfText *text)
+{
+    sfVector2f pos = {1800, 900};
+
+    sfText_setCharacterSize(text, 30);
+    sfText_setString(text, "Press [SPACE] to close");
+    pos.x -= sfText_getLocalBounds(text).width;
+    sfText_setPosition(text, pos);
+    sfRenderWindow_drawText(display->window, text, NULL);
+}
+
+static void display_stats_title(display_t *display, sfText *text)
+{
+    sfVector2f pos = {100, 850};
+
+    sfText_setCharacterSize(text, 30);
+    sfText_setString(text, "Item stats :");
+    sfText_setPosition(text, pos);
+    sfRenderWindow_drawText(display->window, text, NULL);
+}
+
 static void display_item_name(display_t *display, sfText *text, int item)
 {
     char str[256];
-    sfVector2f pos = {960, 200};
+    sfVector2f pos = CHEST_OPEN_ITEM_NAME;
 
+    display_indication(display, text);
     sfText_setCharacterSize(text, 40);
     if (item != -1)
         sprintf(str, "Congratulations, you obtained the %s", ITEM_NAME[item]);
@@ -34,7 +56,8 @@ static void display_chest(display_t *display, sfText *text, int item)
     display_item_name(display, text, item);
     if (item != -1) {
         sfRenderWindow_drawSprite(display->window,
-            display->tab[ITEM_SPRITE[item]].sprite, NULL);        
+            display->tab[ITEM_SPRITE[item]].sprite, NULL);
+        display_stats_title(display, text);
         display_part_stats(display, text, ITEM_STATS[item],
             OBTAINED_ITEM_STATS_POS);
     }
@@ -50,9 +73,8 @@ static bool manage_popup_events(display_t *display)
     while (sfRenderWindow_pollEvent(display->window, &event)) {
         if (event.type == sfEvtClosed)
             sfRenderWindow_close(display->window);
-        if (event.type == sfEvtMouseButtonPressed)
-            return false;
-        if (event.type == sfEvtKeyPressed)
+        if (event.type == sfEvtKeyPressed &&
+            sfKeyboard_isKeyPressed(sfKeySpace) == true)
             return false;
     }
     return true;

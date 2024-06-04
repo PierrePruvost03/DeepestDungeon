@@ -19,7 +19,9 @@
     #define ITEM_CHEST_START_POS (sfVector2f){910, 700}
     #define ITEM_CHEST_END_POS (sfVector2f){910, 500}
     #define CHEST_ANIMATION_SPEED 0.10
-    #define OBTAINED_ITEM_STATS_POS (sfVector2f){850, 300}
+    #define ITEM_SPAWNING_SPEED 0.02
+    #define OBTAINED_ITEM_STATS_POS (sfVector2f){100, 900}
+    #define CHEST_OPEN_ITEM_NAME (sfVector2f){960, 100}
 
 static const int ITEM_SPRITE[NB_ITEMS] = {
     BLACK_BOOK,

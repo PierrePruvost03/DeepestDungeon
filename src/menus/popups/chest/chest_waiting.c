@@ -10,11 +10,23 @@
 #include "sprites.h"
 #include "items.h"
 
-static void display_chest(display_t *display)
+static void display_indication(display_t *display, sfText *text)
+{
+    sfVector2f pos = {1800, 900};
+
+    sfText_setCharacterSize(text, 30);
+    sfText_setString(text, "Press [SPACE] to open");
+    pos.x -= sfText_getLocalBounds(text).width;
+    sfText_setPosition(text, pos);
+    sfRenderWindow_drawText(display->window, text, NULL);
+}
+
+static void display_chest(display_t *display, sfText *text)
 {
     sfRenderWindow_clear(display->window, sfBlack);
+    display_indication(display, text);
     sfRenderWindow_drawSprite(display->window,
-        display->tab[CHEST_OPENING].sprite, NULL);    
+        display->tab[CHEST_OPENING].sprite, NULL);
     sfRenderWindow_display(display->window);
 }
 
@@ -25,9 +37,8 @@ static bool manage_popup_events(display_t *display)
     while (sfRenderWindow_pollEvent(display->window, &event)) {
         if (event.type == sfEvtClosed)
             sfRenderWindow_close(display->window);
-        if (event.type == sfEvtMouseButtonPressed)
-            return false;
-        if (event.type == sfEvtKeyPressed)
+        if (event.type == sfEvtKeyPressed &&
+            sfKeyboard_isKeyPressed(sfKeySpace) == true)
             return false;
     }
     return true;
@@ -52,7 +63,7 @@ void chest_opening(display_t *display, int item)
 
     set_item_sprite(display, item);
     while (keep == true && sfRenderWindow_isOpen(display->window)) {
-        display_chest(display);
+        display_chest(display, text);
         keep = manage_popup_events(display);
     }
     anim_chest_opening(display, text, item);
