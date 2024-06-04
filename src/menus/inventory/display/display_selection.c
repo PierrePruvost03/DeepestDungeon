@@ -97,7 +97,7 @@ static void display_spell_select(display_t *display, entity_t *player,
         sfSprite_setScale(display->tab[k].sprite, FULL_SIZE);
     sfText_setCharacterSize(text, ITEM_NAME_SIZE);
     sfText_setPosition(text, SPELL_NAME);
-    sfText_setString(text, "Jules mets des noms\naux spells stp");
+    sfText_setString(text, CAPACITY[spell_index].name);
     sfRenderWindow_drawText(display->window, text, NULL);
     display_range(display, spell.range);
     display_focus(display, spell.focus);
