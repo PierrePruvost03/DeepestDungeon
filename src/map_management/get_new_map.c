@@ -36,7 +36,7 @@ void get_sprite_map(dungeon_t *dungeon, entity_t *player)
     logs(INFO, "Setting new dungeon map...");
     dungeon->nb_entity = get_nb_entity_in_map(map);
     dungeon->display = malloc(sizeof(sprite_t) *
-        (SIZE_MAP * SIZE_MAP + dungeon->nb_entity));
+        ((SIZE_MAP * SIZE_MAP) + dungeon->nb_entity));
     for (int y = 0; map[y] != NULL; ++y) {
         for (int x = 0; map[y][x] != '\0'; ++x) {
             i = draw_square(dungeon, i, x, y);
