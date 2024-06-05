@@ -108,7 +108,8 @@ enum sprites {
     STAT_PRECISION,
     STAT_UP_ARROW,
     STAT_DOWN_ARROW,
-    CHEST_OPENING
+    CHEST_OPENING,
+    BACK_TO_LOBBY
 };
 
 //Images paths
@@ -198,7 +199,8 @@ static const char *IMG_PATH[] = {
     "assets/menus/inventory/target.png",
     "assets/menus/inventory/up.png",
     "assets/menus/inventory/down.png",
-    "assets/popups/chest/chest_opening.png"
+    "assets/popups/chest/chest_opening.png",
+    "assets/menus/lobby/back_to_lobby.png"
 };
 
 static const int SIZE_TAB = (sizeof(IMG_PATH)) / sizeof(char *);
@@ -291,7 +293,8 @@ static const sfVector2f IMG_SIZE[] = {
     {36, 36},
     {20, 23},
     {20, 23},
-    {180, 100}
+    {180, 100},
+    {440, 95},
 };
 
 //Image desired size
@@ -382,7 +385,8 @@ static const sfVector2f RESIZE[] = {
     {36, 36},
     {20, 23},
     {20, 23},
-    {180, 100}
+    {180, 100},
+    {440, 95},
 };
 
 //sprite position
@@ -472,7 +476,8 @@ static const sfVector2f POSITION[] = {
     {0, 0},
     {0, 0},
     {0, 0},
-    {730, 500}
+    {730, 500},
+    {740, 800},
 };
 
 #endif

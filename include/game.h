@@ -33,6 +33,8 @@ int game(display_t *display, entity_t *entity, dungeon_t *dungeon);
 void manage_pnj(dungeon_t *d, entity_t *p, display_t *display, int *run_game);
 display_t *setup_display(sfRenderWindow *window);
 int game_launcher(void);
+void display_death_player(display_t *display, entity_t *player,
+    int player_pos);
 void destroy_dungeon(dungeon_t *dungeon);
 
 //display
