@@ -10,6 +10,29 @@
 #include "sprites.h"
 #include "items.h"
 
+void next_to_monster(dungeon_t *dungeon, entity_t *player, int x, int y)
+{
+    if (player->pos[1] + y >= 0 && player->pos[0] + x <= 19 &&
+        player->pos[0] + x >= 0 && player->pos[1] + y <= 19) {
+        if (ACTUAL_MAP.char_map[player->pos[1] + y][player->pos[0] + x]
+            == MAP_MONSTER) {
+            ACTUAL_MAP.char_map[player->pos[1] + y][player->pos[0] + x] = ' ';
+        }
+    }
+}
+
+void pos_monster(dungeon_t *dungeon, entity_t *player)
+{
+    next_to_monster(dungeon, player, -1, -1);
+    next_to_monster(dungeon, player, -1, 0);
+    next_to_monster(dungeon, player, -1, 1);
+    next_to_monster(dungeon, player, 0, -1);
+    next_to_monster(dungeon, player, 0, 1);
+    next_to_monster(dungeon, player, 1, -1);
+    next_to_monster(dungeon, player, 1, 0);
+    next_to_monster(dungeon, player, 1, 1);
+}
+
 static void manage_keyboard_click(display_t *display, entity_t *player,
     dungeon_t *dungeon, int *run_game)
 {
@@ -25,6 +48,7 @@ static void manage_keyboard_click(display_t *display, entity_t *player,
     if (is_combat_start(dungeon, player) == sfTrue) {
         sfMusic_pause(display->sounds[BG_MUSIC_WAV]);
         combat_loop(display, player, NO_BOSS, run_game);
+        pos_monster(dungeon, player);
         get_an_item(display, player, ITEM_COMBAT_CHANCE);
         sfMusic_play(display->sounds[BG_MUSIC_WAV]);
         get_sprite_map(dungeon, player);
