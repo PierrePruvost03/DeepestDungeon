@@ -50,7 +50,7 @@ static sfVector2f COMBAT_BG_POS = {0, -93};
     #define MONSTER_HIT_INDI_X -140
 
 // Capacity description
-static const sfVector2f POS_DESCRIPTION_COMBAT = {1000, 870};
+static const sfVector2f POS_DESCRIPTION_COMBAT = {990, 850};
 
 /*                          */
 

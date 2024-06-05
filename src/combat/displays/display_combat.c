@@ -68,13 +68,20 @@ static void draw_description_capacity(display_t *display, combat_t *info)
 {
     sfText *text = NULL;
     sfFont *font = NULL;
+    sfVector2f pos = POS_DESCRIPTION_COMBAT;
 
     if (info->capa_pressed == 0)
         return;
     text = sfText_create();
     font = sfFont_createFromFile(MENU_FONT);
     sfText_setFont(text, font);
-    sfText_setPosition(text, POS_DESCRIPTION_COMBAT);
+    sfText_setPosition(text, pos);
+    sfText_setString(text, CAPACITY[info->field[info->turn]->
+        capacities[info->capa_pressed - 3]].name);
+    sfRenderWindow_drawText(display->window, text, NULL);
+    pos.y += 50;
+    sfText_setCharacterSize(text, 20);
+    sfText_setPosition(text, pos);
     sfText_setString(text, CAPACITY[info->field[info->turn]->
         capacities[info->capa_pressed - 3]].description);
     sfRenderWindow_drawText(display->window, text, NULL);

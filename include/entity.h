@@ -160,7 +160,7 @@ typedef struct stats_s {
     #define SIZE_EFFECT_WANTED 150
     #define POS_EFFECT_Y 230
     #define MONSTER_POS_EFFECT_X -240
-    #define ALLY_POS_EFFECT_X 0
+    #define ALLY_POS_EFFECT_X 130
 
 enum every_effects {
     STUN_EFFECT,
