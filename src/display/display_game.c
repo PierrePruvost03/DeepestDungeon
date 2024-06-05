@@ -62,11 +62,11 @@ static void change_coordinates(dungeon_t *dungeon, entity_t *player)
     }
 }
 
-static void destroy_map_display(sprite_t *map)
+static void destroy_map_display(dungeon_t *dungeon)
 {
-    for (int i = 0; i < SIZE_MAP * SIZE_MAP; ++i) {
-        sfSprite_destroy(map[i].sprite);
-        sfTexture_destroy(map[i].texture);
+    for (int i = 0; i < (SIZE_MAP * SIZE_MAP) + dungeon->nb_entity; ++i) {
+        sfSprite_destroy(dungeon->display[i].sprite);
+        sfTexture_destroy(dungeon->display[i].texture);
     }
 }
 
@@ -75,7 +75,7 @@ void change_map(dungeon_t *dungeon, entity_t *player)
     if (ACTUAL_MAP.char_map[player->pos[1]]
         [player->pos[0]] == MAP_DOOR) {
         if (dungeon->display != NULL) {
-            destroy_map_display(dungeon->display);
+            destroy_map_display(dungeon);
         }
         change_coordinates(dungeon, player);
         get_sprite_map(dungeon, player);
