@@ -68,6 +68,7 @@ static void destroy_map_display(dungeon_t *dungeon)
         sfSprite_destroy(dungeon->display[i].sprite);
         sfTexture_destroy(dungeon->display[i].texture);
     }
+    free(dungeon->display);
 }
 
 void change_map(dungeon_t *dungeon, entity_t *player)

@@ -33,7 +33,7 @@ static sprite_t create_entity_square(int asset, int x, int y)
     square.sprite = sfSprite_create();
     square.texture = sfTexture_createFromFile(BG_FILEPATH_ASSETS[asset],
         NULL);
-    sfSprite_setTexture(square.sprite, square.texture, sfFalse);
+    sfSprite_setTexture(square.sprite, square.texture, sfTrue);
     sfSprite_setTextureRect(square.sprite, (sfIntRect){0, 0, 32, 32});
     sfSprite_setPosition(square.sprite,
         (sfVector2f){x * MAP_SQUARE, y * MAP_SQUARE});
