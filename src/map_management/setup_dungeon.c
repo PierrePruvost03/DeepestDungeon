@@ -53,6 +53,8 @@ static maps_t get_map_from_room(room_t room, int x, int y)
 static void get_another_boss(sfVector2i *far, sfVector2i *cmp,
     room_t rooms[21][21])
 {
+    cmp->x = 0;
+    cmp->y = 0;
     while (cmp->y < 21) {
         if (rooms[cmp->y][cmp->x] >= ROOM_LEFT_TOP
         && rooms[cmp->y][cmp->x] <= TWO_DOOR_END &&
