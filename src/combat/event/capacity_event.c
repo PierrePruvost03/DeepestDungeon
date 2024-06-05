@@ -105,6 +105,6 @@ void capacity_event(display_t *display, combat_t *info, int key,
         info->field[info->turn]->capacities[key - 3], key);
     info->capa_pressed = 0;
     interaction_display_loop(display, info, cap);
-    next_turn(info);
+    next_turn(display, info);
     free(cap);
 }

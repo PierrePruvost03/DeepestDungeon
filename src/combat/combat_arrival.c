@@ -34,5 +34,5 @@ void combat_arrival(combat_t *info, display_t *display)
         sfRenderWindow_display(display->window);
     }
     sfClock_destroy(clock);
-    next_turn(info);
+    next_turn(display, info);
 }

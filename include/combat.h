@@ -142,7 +142,7 @@ sfBool can_focus(combat_t *info, int focus);
 void capacity_event(display_t *display, combat_t *info, int key,
     int focus);
 void monster_capacity_event(display_t *display, combat_t *info);
-void next_turn(combat_t *info);
+void next_turn(display_t *display, combat_t *info);
 
 /* Set up */
 combat_t *set_combat(entity_t *player, entity_t *monster);

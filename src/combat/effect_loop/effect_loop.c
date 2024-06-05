@@ -132,7 +132,7 @@ int launch_effect_animation(display_t *display, combat_t *info, int effect)
     play_sound(display->sounds[14 + effect]);
     display_effect_animation(display, info, effect, damages_info);
     if (info->field[info->turn]->status == DEAD || effect == STUN_EFFECT) {
-        next_turn(info);
+        next_turn(display, info);
         return DEAD;
     }
     return IDLE;

@@ -26,7 +26,7 @@ int combat_loop_tuto(display_t *display, entity_t *player, int boss,
     int run_combat = true;
 
     combat_arrival(info, display);
-    next_turn(info);
+    next_turn(display, info);
     dialogue_combat_tuto(display, player, pnj, info);
     while (sfRenderWindow_isOpen(display->window) && run_combat == true &&
         is_combat_finished(info, player, display) != sfTrue) {

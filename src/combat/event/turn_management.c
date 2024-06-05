@@ -25,7 +25,7 @@ static int find_fastest(combat_t *info)
     return index;
 }
 
-void next_turn(combat_t *info)
+void next_turn(display_t *display, combat_t *info)
 {
     int highest_spd = 0;
     int index = -1;
@@ -40,4 +40,5 @@ void next_turn(combat_t *info)
     }
     logs(INFO, "Next turn...");
     info->turn = index;
+    effect_manage(display, info);
 }
