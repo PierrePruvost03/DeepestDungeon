@@ -23,6 +23,7 @@ void fw_fire_ball(combat_t *info, int self, int focus, cap_info_t *cap)
     for (int i = 7; i >= NB_ENTITY_SQUAD + 2; --i) {
         if (info->field[i] != NULL && info->field[i]->status != DEAD) {
             attack_entity(info, i, cap, -2);
+            burn_entity(info->field[i], 60, 2, 2);
         }
     }
 }

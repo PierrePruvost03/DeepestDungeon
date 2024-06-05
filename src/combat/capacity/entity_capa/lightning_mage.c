@@ -12,8 +12,8 @@ void lm_blind_spark(combat_t *info, int self, int focus, cap_info_t *cap)
 {
     for (int i = NB_ENTITY_SQUAD; i < NB_ENTITY_SQUAD + 2; ++i) {
         if (info->field[i] != NULL && info->field[i]->status != DEAD) {
-            info->field[i]->mod->pre -= 3;
-            cap->entity_hit[i] = -3;
+            info->field[i]->mod->pre -= 4;
+            cap->entity_hit[i] = -4;
             cap->type[i] = STAT_DOWN;
         }
     }

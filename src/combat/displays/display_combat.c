@@ -64,6 +64,24 @@ static void draw_focus(display_t *display, combat_t *info)
     }
 }
 
+static void draw_description_capacity(display_t *display, combat_t *info)
+{
+    sfText *text = NULL;
+    sfFont *font = NULL;
+
+    if (info->capa_pressed == 0)
+        return;
+    text = sfText_create();
+    font = sfFont_createFromFile(MENU_FONT);
+    sfText_setFont(text, font);
+    sfText_setPosition(text, POS_DESCRIPTION_COMBAT);
+    sfText_setString(text, CAPACITY[info->field[info->turn]->
+        capacities[info->capa_pressed - 3]].description);
+    sfRenderWindow_drawText(display->window, text, NULL);
+    sfText_destroy(text);
+    sfFont_destroy(font);
+}
+
 void draw_filed_entity(sfRenderWindow *window, combat_t *info)
 {
     for (int i = 0; i < NB_ENTITY_SQUAD; ++i)
@@ -117,4 +135,5 @@ void draw_combat(display_t *display, combat_t *info)
     draw_filed_entity(display->window, info);
     draw_turn_entity(display, info);
     draw_focus(display, info);
+    draw_description_capacity(display, info);
 }
