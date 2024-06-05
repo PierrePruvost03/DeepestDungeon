@@ -100,7 +100,6 @@ sprite_t get_ground(int map_x, int map_y)
 
 int draw_square(dungeon_t *dungeon, int index, int x, int y)
 {
-    printf("char: \'%c\'\n", ACTUAL_MAP.char_map[y][x]);
     if (ACTUAL_MAP.char_map[y][x] == MAP_WALL && y != 0 && x != 0 && y != 19 && x != 19)
         dungeon->display[index] = get_wall(x, y);
     else if (ACTUAL_MAP.char_map[y][x] == MAP_FLOOR)
