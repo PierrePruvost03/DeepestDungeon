@@ -5,8 +5,8 @@
 ** chose_focus_capa.c
 */
 
-#include "combat.h"
 #include "capacity.h"
+#include "my.h"
 
 
 static void close_event(sfRenderWindow *window, sfEvent event)
@@ -37,15 +37,12 @@ static void set_sound_type(sfMusic **sounds, cap_info_t *cap)
 static void interaction_display_loop(display_t *display,
     combat_t *info, cap_info_t *cap)
 {
-    sfClock *clock_combat = sfClock_create();
-    sfTime time;
-    float seconds = 0;
+    my_clock_t *clock = set_clock();
     sfEvent event;
 
     set_sound_type(display->sounds, cap);
-    while (sfRenderWindow_isOpen(display->window) && seconds < 2.2) {
-        time = sfClock_getElapsedTime(clock_combat);
-        seconds = time.microseconds / 1000000.0;
+    while (sfRenderWindow_isOpen(display->window) &&
+        time_elapsed(clock->time, 2.2) != sfTrue) {
         close_event(display->window, event);
         clock_restart(info);
         anim_idle_field(info);
@@ -53,7 +50,7 @@ static void interaction_display_loop(display_t *display,
         display_damage_hit(display, info, cap);
         sfRenderWindow_display(display->window);
     }
-    sfClock_destroy(clock_combat);
+    destory_clock(clock);
 }
 
 sfBool can_focus(combat_t *info, int focus)

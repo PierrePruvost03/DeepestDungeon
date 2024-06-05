@@ -26,6 +26,7 @@ SRC	=			./main_loop.c 										\
 				./effect_loop/effect_loop.c 						\
 				./effect_loop/do_effect.c							\
 				./animation/combat_animation.c 						\
+				./animation/impact_frame.c 							\
 
 ## NORMAL COMPILATION OBJECTS
 OBJ	=	$(SRC:.c=.o)

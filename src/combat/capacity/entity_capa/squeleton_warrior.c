@@ -12,16 +12,16 @@ void sqw_breaker(combat_t *info, int self, int focus, cap_info_t *cap)
 {
     if (info->field[focus] != NULL && info->field[focus]->status != DEAD) {
         attack_entity(info, focus, cap, -1);
+        stun_entity(info->field[focus], 50);
     }
-    stun_entity(info->field[focus], 60);
 }
 
 void sqw_bleeder(combat_t *info, int self, int focus, cap_info_t *cap)
 {
     if (info->field[focus] != NULL && info->field[focus]->status != DEAD) {
         attack_entity(info, focus, cap, -1);
+        bleed_entity(info->field[focus], 70, 2, 2);
     }
-    bleed_entity(info->field[focus], 70, 2, 2);
 }
 
 void sqw_protect(combat_t *info, int self, int focus, cap_info_t *cap)

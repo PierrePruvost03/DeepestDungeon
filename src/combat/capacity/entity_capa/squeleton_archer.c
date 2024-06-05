@@ -12,6 +12,7 @@ void sqa_heavy_arrow(combat_t *info, int self, int focus, cap_info_t *cap)
 {
     if (info->field[focus] != NULL && info->field[focus]->status != DEAD) {
         attack_entity(info, focus, cap, 1);
+        bleed_entity(info->field[focus], 60, 2, 1);
     }
 }
 
