@@ -19,7 +19,7 @@ sfBool next_to_chest(dungeon_t *dungeon, entity_t *player, int x, int y)
         player->pos[0] + x >= 0 && player->pos[0] + x <= 19) {
         if (ACTUAL_MAP.char_map[player->pos[1] + y][player->pos[0] + x]
             == MAP_CHEST) {
-            ACTUAL_MAP.char_map[player->pos[1] + y][player->pos[0] + x] = EMPTY;
+            ACTUAL_MAP.char_map[player->pos[1] + y][player->pos[0] + x] = ' ';
             return true;
         }
     }
@@ -85,7 +85,7 @@ void manage_chest(dungeon_t *dungeon, entity_t *player, display_t *display)
     if (sfKeyboard_isKeyPressed(sfKeyE) == true) {
         if (is_close_to_chest(dungeon, player) == true) {
             get_an_item(display, player, ITEM_CHEST_CHANCE);
-            //get_sprite_map(dungeon, player);
+            get_sprite_map(dungeon, player);
         }
     }
 }
