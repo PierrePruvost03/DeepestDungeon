@@ -78,6 +78,8 @@ static void draw_description_capacity(display_t *display, combat_t *info)
     sfText_setString(text, CAPACITY[info->field[info->turn]->
         capacities[info->capa_pressed - 3]].description);
     sfRenderWindow_drawText(display->window, text, NULL);
+    sfText_destroy(text);
+    sfFont_destroy(font);
 }
 
 void draw_filed_entity(sfRenderWindow *window, combat_t *info)
