@@ -155,5 +155,6 @@ void manage_pnj(dungeon_t *dungeon, entity_t *p, display_t *display, int *run_ga
         }
     }
     if (pnj->status_quest == DONE)
-        ACTUAL_MAP.char_map[pnj->pos[0]][pnj->pos[1]] = ' ';
+        ACTUAL_MAP.char_map[pnj->pos[1]][pnj->pos[0]] = ' ';
+    get_sprite_map(dungeon, p);
 }

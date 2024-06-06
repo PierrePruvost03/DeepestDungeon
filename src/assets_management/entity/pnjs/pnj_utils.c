@@ -33,7 +33,7 @@ static bool is_all_pnj_used(pnj_t **pnjs)
     int nb_used = 0;
 
     for (size_t i = 0; i < NB_PNJ; i++) {
-        if (pnjs[i]->pos[0] == -1)
+        if (pnjs[i]->pos[0] != -1)
             nb_used++;
     }
     if (nb_used == NB_PNJ)
@@ -49,7 +49,7 @@ pnj_t *find_p_not_used(pnj_t **pnjs, entity_t *player)
     if (is_all_pnj_used(pnjs) == true)
         return find_pnj_not_in_squad(pnjs, player);
     while (1) {
-        id = arc4random() % (NB_PNJ - 1);
+        id = arc4random() % (NB_PNJ);
         if (pnjs[id]->pos[0] == -1)
             return pnjs[id];
     }
