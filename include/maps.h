@@ -163,15 +163,17 @@ typedef struct maps_s {
 } maps_t;
 
 typedef struct map_display_s {
-    sprite_t background;
-    sprite_t *pnj;
-    sprite_t *monster;
-    sprite_t *assets;
+    int number;
+    sprite_t *display;
+    sfVector2f *pos;
 } map_display_t;
 
 typedef struct dungeon_s {
     size_t floor;
-    map_display_t display;
+    sprite_t background;
+    map_display_t monster;
+    map_display_t pnj;
+    map_display_t assets;
     sfVector2i co_map;
     maps_t maps[SIZE_DUNGEON][SIZE_DUNGEON];
     pnj_t **pnjs;
@@ -181,7 +183,7 @@ typedef struct dungeon_s {
 
 /* MAP MANAGEMENT */
 void get_sprite_map(dungeon_t *dungeon, entity_t *player);
-void move_sprites_map(dungeon_t *dungeon, double x, double y);
+void move_map(dungeon_t *dungeon, double x, double y);
 void change_map(dungeon_t *dungeon, entity_t *player);
 void destroy_map_display(dungeon_t *dungeon);
 

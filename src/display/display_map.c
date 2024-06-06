@@ -7,7 +7,8 @@
 
 #include "game.h"
 
-void display_map(display_t *display, map_display_t map)
+void display_map(display_t *display, dungeon_t *dungeon)
 {
-    sfRenderWindow_drawSprite(display->window, map.background.sprite, NULL);
+    sfRenderWindow_drawSprite(display->window,
+        dungeon->background.sprite, NULL);
 }

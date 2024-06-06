@@ -10,8 +10,8 @@
 
 void destroy_map_display(dungeon_t *dungeon)
 {
-    sfSprite_destroy(dungeon->display.background.sprite);
-    sfTexture_destroy(dungeon->display.background.texture);
+    sfSprite_destroy(dungeon->background.sprite);
+    sfTexture_destroy(dungeon->background.texture);
 }
 
 static sfImage *set_square_background(char **map, int x, int y)
@@ -57,11 +57,8 @@ void get_sprite_map(dungeon_t *dungeon, entity_t *player)
     int i = 0;
 
     logs(INFO, "Setting new dungeon map...");
-    dungeon->display.background = setup_display_map_bg(map);
-    dungeon->display.monster = NULL;
-    dungeon->display.pnj = NULL;
-    dungeon->display.assets = NULL;
+    dungeon->background = setup_display_map_bg(map);
     logs(SUCCESS, "Map set OK");
-    move_sprites_map(dungeon, (MAP_VISIBLE_X / 2) / MAP_SQUARE
+    move_map(dungeon, (MAP_VISIBLE_X / 2) / MAP_SQUARE
         - player->pos[0], (MAP_VISIBLE_Y / 2) / MAP_SQUARE - player->pos[1]);
 }

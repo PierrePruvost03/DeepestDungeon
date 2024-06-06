@@ -38,7 +38,7 @@ static void destroy_pnjs(pnj_t **pnjs)
 void destroy_dungeon(dungeon_t *dungeon)
 {
     destroy_pnjs(dungeon->pnjs);
-    sfTexture_destroy(dungeon->display.background.texture);
-    sfSprite_destroy(dungeon->display.background.sprite);
+    sfTexture_destroy(dungeon->background.texture);
+    sfSprite_destroy(dungeon->background.sprite);
     free(dungeon);
 }

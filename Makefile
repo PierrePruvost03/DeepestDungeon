@@ -26,6 +26,7 @@ SRC	=	$(SRC_PATH)/game/launcher.c											\
 		$(SRC_PATH)/events/manage_chests.c									\
 		$(SRC_PATH)/events/manage_boss.c									\
 		$(SRC_PATH)/map_management/get_map_from_file.c 						\
+		$(SRC_PATH)/map_management/move_map.c 								\
 		$(SRC_PATH)/map_management/setup_dungeon.c 							\
 		$(SRC_PATH)/map_management/links_maps.c 							\
 		$(SRC_PATH)/map_management/get_new_map.c 							\
