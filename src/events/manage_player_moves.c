@@ -26,17 +26,10 @@ static void set_rect_entity(entity_t *player)
 
 void move_sprites_map(dungeon_t *dungeon, double x, double y)
 {
-    sfVector2f pos;
+    sfVector2f pos = sfSprite_getPosition(dungeon->display.background.sprite);
 
-    logs(INFO, "Moving dungeon map [EXPLO STATE]");
-    for (int i = 0; i < (SIZE_MAP * SIZE_MAP) + dungeon->nb_entity; i++) {
-        if (dungeon->display[i].sprite != NULL) {
-            pos = sfSprite_getPosition(dungeon->display[i].sprite);
-            sfSprite_setPosition(dungeon->display[i].sprite,
-                (sfVector2f){x * MAP_SQUARE + pos.x, y * MAP_SQUARE + pos.y});
-        }
-    }
-    logs(SUCCESS, "Dungeon moved OK");
+    sfSprite_setPosition(dungeon->display.background.sprite,
+        (sfVector2f){x * MAP_SQUARE + pos.x, y * MAP_SQUARE + pos.y});
 }
 
 static void actu_rect_dungeon(dungeon_t *dungeon, entity_t *entity, int i)
@@ -81,7 +74,7 @@ static double run_rect_sprite(entity_t *entity, display_t *display,
         index += move_rect(dungeon, entity, time_player, i);
         sfSprite_setTextureRect(entity->display[EXPLO_STATE]->sprite,
             entity->rect);
-        display_map(dungeon->display, display);
+        display_map(display, dungeon->display);
         sfRenderWindow_drawSprite(display->window,
             entity->display[EXPLO_STATE]->sprite, NULL);
         sfRenderWindow_display(display->window);

@@ -8,24 +8,47 @@
 #include "game.h"
 #include "my.h"
 
-static int is_entity(char **map, int x, int y)
+void destroy_map_display(dungeon_t *dungeon)
 {
-    if (map[x][y] == MAP_PNJ || map[x][y] == MAP_MONSTER ||
-        map[x][y] == MAP_BOSS)
-        return 1;
-    return 0;
+    sfSprite_destroy(dungeon->display.background.sprite);
+    sfTexture_destroy(dungeon->display.background.texture);
 }
 
-static int get_nb_entity_in_map(char **map)
+static sfImage *set_square_background(char **map, int x, int y)
 {
-    int nb_entity = 0;
+    if (map[y][x] == MAP_WALL)
+        return sfImage_createFromFile(BG_FILEPATH_ASSETS[WALL]);
+    return sfImage_createFromFile(BG_FILEPATH_ASSETS[ROCK_GROUND_1]);
+}
 
-    for (int x = 0; x < SIZE_MAP; ++x) {
-        for (int y = 0; y < SIZE_MAP; ++y) {
-            nb_entity += is_entity(map, x, y);            
+static sfTexture *set_texture_from_map(char **map)
+{
+    sfTexture *texture = sfTexture_create(SIZE_MAP * ASSET_MAP_SIZE,
+        SIZE_MAP * ASSET_MAP_SIZE);
+    sfImage *image = NULL;
+
+    for (int y = 0; y < SIZE_MAP; ++y) {
+        for (int x = 0; x < SIZE_MAP; ++x) {
+            image = set_square_background(map, x, y);
+            sfTexture_updateFromImage(texture, image, x * ASSET_MAP_SIZE, y * ASSET_MAP_SIZE);
+            sfImage_destroy(image);
         }
     }
-    return nb_entity;
+    return texture;
+}
+
+static sprite_t setup_display_map_bg(char **map)
+{
+    sprite_t background = {0};
+    sfVector2f ratio = {0, 0};
+
+    background.sprite = sfSprite_create();
+    background.texture = set_texture_from_map(map);
+    sfSprite_setTexture(background.sprite, background.texture, sfTrue);
+    ratio.x = MAP_SQUARE / ASSET_MAP_SIZE;
+    ratio.y = MAP_SQUARE / ASSET_MAP_SIZE;
+    sfSprite_setScale(background.sprite, ratio);
+    return background;
 }
 
 void get_sprite_map(dungeon_t *dungeon, entity_t *player)
@@ -34,14 +57,10 @@ void get_sprite_map(dungeon_t *dungeon, entity_t *player)
     int i = 0;
 
     logs(INFO, "Setting new dungeon map...");
-    dungeon->nb_entity = get_nb_entity_in_map(map);
-    dungeon->display = malloc(sizeof(sprite_t) *
-        ((SIZE_MAP * SIZE_MAP) + dungeon->nb_entity));
-    for (int y = 0; map[y] != NULL; ++y) {
-        for (int x = 0; map[y][x] != '\0'; ++x) {
-            i = draw_square(dungeon, i, x, y);
-        }
-    }
+    dungeon->display.background = setup_display_map_bg(map);
+    dungeon->display.monster = NULL;
+    dungeon->display.pnj = NULL;
+    dungeon->display.assets = NULL;
     logs(SUCCESS, "Map set OK");
     move_sprites_map(dungeon, (MAP_VISIBLE_X / 2) / MAP_SQUARE
         - player->pos[0], (MAP_VISIBLE_Y / 2) / MAP_SQUARE - player->pos[1]);

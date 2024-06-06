@@ -62,20 +62,11 @@ static void change_coordinates(dungeon_t *dungeon, entity_t *player)
     }
 }
 
-static void destroy_map_display(dungeon_t *dungeon)
-{
-    for (int i = 0; i < (SIZE_MAP * SIZE_MAP) + dungeon->nb_entity; ++i) {
-        sfSprite_destroy(dungeon->display[i].sprite);
-        sfTexture_destroy(dungeon->display[i].texture);
-    }
-    free(dungeon->display);
-}
-
 void change_map(dungeon_t *dungeon, entity_t *player)
 {
     if (ACTUAL_MAP.char_map[player->pos[1]]
         [player->pos[0]] == MAP_DOOR) {
-        if (dungeon->display != NULL) {
+        if (dungeon->display.background.sprite != NULL) {
             destroy_map_display(dungeon);
         }
         change_coordinates(dungeon, player);
@@ -84,17 +75,10 @@ void change_map(dungeon_t *dungeon, entity_t *player)
     }
 }
 
-void display_map(sprite_t *map, display_t *display)
-{
-    for (int i = 0; i < SIZE_MAP * SIZE_MAP; ++i) {
-        sfRenderWindow_drawSprite(display->window, map[i].sprite, NULL);
-    }
-}
-
 void main_display(dungeon_t *dungeon, entity_t *player, display_t *display)
 {
     change_map(dungeon, player);
-    display_map(dungeon->display, display);
+    display_map(display, dungeon->display);
     player->rect = display_entity(display->window, player->clock,
         player->display[EXPLO_STATE], player->rect);
     sfRenderWindow_display(display->window);

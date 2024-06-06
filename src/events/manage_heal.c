@@ -93,7 +93,7 @@ void display_heal(dungeon_t *dungeon, entity_t *player, display_t *display)
     sfText_setString(text, "Healed!");
     while (sfRenderWindow_isOpen(display->window) && continu == 0) {
         continu = get_event(display);
-        display_map(dungeon->display, display);
+        display_map(display, dungeon->display);
         player->rect = display_entity(display->window, player->clock,
         player->display[EXPLO_STATE], player->rect);
         sfRenderWindow_drawText(display->window, text, NULL);

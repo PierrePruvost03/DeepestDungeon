@@ -20,6 +20,8 @@
     #define MAP_VISIBLE_X 1920
     #define MAP_VISIBLE_Y 1080
 
+    #define ASSET_MAP_SIZE 50
+
 //Reading map char
     #define MAP_PNJ 'P'
     #define MAP_CHEST 'C'
@@ -160,12 +162,18 @@ typedef struct maps_s {
     char **char_map;
 } maps_t;
 
+typedef struct map_display_s {
+    sprite_t background;
+    sprite_t *pnj;
+    sprite_t *monster;
+    sprite_t *assets;
+} map_display_t;
+
 typedef struct dungeon_s {
     size_t floor;
-    sprite_t *display;
+    map_display_t display;
     sfVector2i co_map;
     maps_t maps[SIZE_DUNGEON][SIZE_DUNGEON];
-    int nb_entity;
     pnj_t **pnjs;
 } dungeon_t;
 
@@ -175,8 +183,7 @@ typedef struct dungeon_s {
 void get_sprite_map(dungeon_t *dungeon, entity_t *player);
 void move_sprites_map(dungeon_t *dungeon, double x, double y);
 void change_map(dungeon_t *dungeon, entity_t *player);
-int draw_square(dungeon_t *dungeon, int index, int x, int y);
-sprite_t get_ground(int map_x, int map_y);
+void destroy_map_display(dungeon_t *dungeon);
 
 /* SETTING UP */
 char **get_boss_file(int map_enum);
