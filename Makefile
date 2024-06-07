@@ -19,15 +19,18 @@ SRC	=	$(SRC_PATH)/game/launcher.c											\
 		$(SRC_PATH)/game/check_end_game.c									\
 		$(SRC_PATH)/display/display_game.c									\
 		$(SRC_PATH)/display/display_entities.c								\
+		$(SRC_PATH)/display/display_map.c 									\
+		$(SRC_PATH)/display/animation_map.c 								\
 		$(SRC_PATH)/events/manage_events.c									\
 		$(SRC_PATH)/events/manage_player_moves.c							\
 		$(SRC_PATH)/events/manage_heal.c									\
 		$(SRC_PATH)/events/manage_chests.c									\
 		$(SRC_PATH)/events/manage_boss.c									\
 		$(SRC_PATH)/map_management/get_map_from_file.c 						\
+		$(SRC_PATH)/map_management/setup_map_assets.c 						\
+		$(SRC_PATH)/map_management/move_map.c 								\
 		$(SRC_PATH)/map_management/setup_dungeon.c 							\
 		$(SRC_PATH)/map_management/links_maps.c 							\
-		$(SRC_PATH)/map_management/draw_map.c								\
 		$(SRC_PATH)/map_management/get_new_map.c 							\
 		$(SRC_PATH)/menus/options/loop.c									\
 		$(SRC_PATH)/menus/options/events.c									\

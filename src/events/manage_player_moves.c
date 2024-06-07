@@ -24,31 +24,16 @@ static void set_rect_entity(entity_t *player)
         player->display[EXPLO_STATE]->texture, sfTrue);
 }
 
-void move_sprites_map(dungeon_t *dungeon, double x, double y)
-{
-    sfVector2f pos;
-
-    logs(INFO, "Moving dungeon map [EXPLO STATE]");
-    for (int i = 0; i < (SIZE_MAP * SIZE_MAP) + dungeon->nb_entity; i++) {
-        if (dungeon->display[i].sprite != NULL) {
-            pos = sfSprite_getPosition(dungeon->display[i].sprite);
-            sfSprite_setPosition(dungeon->display[i].sprite,
-                (sfVector2f){x * MAP_SQUARE + pos.x, y * MAP_SQUARE + pos.y});
-        }
-    }
-    logs(SUCCESS, "Dungeon moved OK");
-}
-
 static void actu_rect_dungeon(dungeon_t *dungeon, entity_t *entity, int i)
 {
     if (entity->movement == RIGHT)
-        move_sprites_map(dungeon, -(MOVE_EXPLO_ANIM), 0);
+        move_map(dungeon, -(MOVE_EXPLO_ANIM), 0);
     if (entity->movement == LEFT)
-        move_sprites_map(dungeon, (MOVE_EXPLO_ANIM), 0);
+        move_map(dungeon, (MOVE_EXPLO_ANIM), 0);
     if (entity->movement == UP)
-        move_sprites_map(dungeon, 0, (MOVE_EXPLO_ANIM));
+        move_map(dungeon, 0, (MOVE_EXPLO_ANIM));
     if (entity->movement == DOWN)
-        move_sprites_map(dungeon, 0, -(MOVE_EXPLO_ANIM));
+        move_map(dungeon, 0, -(MOVE_EXPLO_ANIM));
 }
 
 static double move_rect(dungeon_t *dungeon, entity_t *entity, sfTime time,
@@ -81,7 +66,7 @@ static double run_rect_sprite(entity_t *entity, display_t *display,
         index += move_rect(dungeon, entity, time_player, i);
         sfSprite_setTextureRect(entity->display[EXPLO_STATE]->sprite,
             entity->rect);
-        display_map(dungeon->display, display);
+        display_map(display, dungeon);
         sfRenderWindow_drawSprite(display->window,
             entity->display[EXPLO_STATE]->sprite, NULL);
         sfRenderWindow_display(display->window);
@@ -107,13 +92,13 @@ static void move_in_map(entity_t *p, display_t *display, dungeon_t *dungeon,
         p->pos[1] -= 1;
         p->movement = UP;
         index = run_rect_sprite(p, display, dungeon);
-        move_sprites_map(dungeon, 0, 1 - index);
+        move_map(dungeon, 0, 1 - index);
     }
     if (side == DOWN) {
         p->pos[1] += 1;
         p->movement = DOWN;
         index = run_rect_sprite(p, display, dungeon);
-        move_sprites_map(dungeon, 0, -1 + index);
+        move_map(dungeon, 0, -1 + index);
     }
 }
 
@@ -128,14 +113,14 @@ static void move_in_map_right_left(entity_t *player, display_t *display,
         player->orientation = LEFT;
         player->movement = LEFT;
         index = run_rect_sprite(player, display, dungeon);
-        move_sprites_map(dungeon, 1 - index, 0);
+        move_map(dungeon, 1 - index, 0);
     }
     if (side == RIGHT) {
         player->pos[0] += 1;
         player->orientation = RIGHT;
         player->movement = RIGHT;
         index = run_rect_sprite(player, display, dungeon);
-        move_sprites_map(dungeon, -1 + index, 0);
+        move_map(dungeon, -1 + index, 0);
     }
 }
 

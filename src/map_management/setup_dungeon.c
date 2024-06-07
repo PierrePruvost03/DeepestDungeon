@@ -98,7 +98,7 @@ static void get_dungeon_boss(dungeon_t *dungeon, room_t rooms[21][21])
 
 static int setup_maps(dungeon_t *dungeon)
 {
-    room_t rooms[21][21];
+    room_t rooms[SIZE_DUNGEON][SIZE_DUNGEON];
 
     generate_room(rooms);
     logs(INFO, "Setting up maps...");
@@ -127,6 +127,7 @@ dungeon_t *setup_dungeon(entity_t *player)
     if (setup_maps(dungeon) == ERROR)
         return NULL;
     dungeon->pnjs = setup_pnjs(player);
+    dungeon->clock = set_clock();
     logs(SUCCESS, "Setting up dungeon OK");
     return dungeon;
 }

@@ -11,6 +11,7 @@
     #define MAPS_H_
 
     #include "sprites.h"
+    #include "my.h"
     #include <SFML/Graphics.h>
 
 //////////////// STATICS MAP READ ////////////////
@@ -19,6 +20,8 @@
     #define MAP_SQUARE 100
     #define MAP_VISIBLE_X 1920
     #define MAP_VISIBLE_Y 1080
+
+    #define ASSET_MAP_SIZE 50
 
 //Reading map char
     #define MAP_PNJ 'P'
@@ -31,6 +34,9 @@
     #define MAP_HEAL 'H'
     #define SIZE_MAP 20
     #define MOVE_EXPLO_ANIM (double)1/6
+
+//Map assets animation
+    #define MAP_ASSET_ANIMATION_SPEED 0.3
 
 //Mapping inside the dungeon
     #define ACTUAL_MAP dungeon->maps[dungeon->co_map.y][dungeon->co_map.x]
@@ -160,12 +166,24 @@ typedef struct maps_s {
     char **char_map;
 } maps_t;
 
+typedef struct map_display_s {
+    int index;
+    int number;
+    sprite_t *display;
+    sfVector2f *pos;
+    sfIntRect *rect;
+} map_display_t;
+
 typedef struct dungeon_s {
     size_t floor;
-    sprite_t *display;
+    sprite_t background;
+    my_clock_t *clock;
+    map_display_t monster;
+    map_display_t interaction;
+    map_display_t pnj;
+    map_display_t assets;
     sfVector2i co_map;
     maps_t maps[SIZE_DUNGEON][SIZE_DUNGEON];
-    int nb_entity;
     pnj_t **pnjs;
 } dungeon_t;
 
@@ -173,10 +191,10 @@ typedef struct dungeon_s {
 
 /* MAP MANAGEMENT */
 void get_sprite_map(dungeon_t *dungeon, entity_t *player);
-void move_sprites_map(dungeon_t *dungeon, double x, double y);
+void setup_map_assets(dungeon_t *dungeon, char **map);
+void move_map(dungeon_t *dungeon, double x, double y);
 void change_map(dungeon_t *dungeon, entity_t *player);
-int draw_square(dungeon_t *dungeon, int index, int x, int y);
-sprite_t get_ground(int map_x, int map_y);
+void destroy_map_display(dungeon_t *dungeon);
 
 /* SETTING UP */
 char **get_boss_file(int map_enum);

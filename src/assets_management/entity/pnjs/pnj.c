@@ -108,7 +108,7 @@ static void manage_dialogue(pnj_t *pnj, display_t *display, entity_t *player,
 void display_dialogue(dungeon_t *dungeon, entity_t *player,
     display_t *display, pnj_t *pnj)
 {
-    display_map(dungeon->display, display);
+    display_map(display, dungeon);
     player->rect = display_entity(display->window, player->clock,
         player->display[EXPLO_STATE], player->rect);
     sfRenderWindow_drawSprite(display->window,

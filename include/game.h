@@ -39,7 +39,8 @@ void destroy_dungeon(dungeon_t *dungeon);
 
 //display
 void main_display(dungeon_t *dungeon, entity_t *player, display_t *display);
-void display_map(sprite_t *map, display_t *display);
+void display_map(display_t *display, dungeon_t *dungeon);
+void animation_map_assets(dungeon_t *dungeon);
 
 //events
 void move_key(entity_t *player, display_t *display, dungeon_t *dungeon);
