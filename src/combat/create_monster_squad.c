@@ -69,7 +69,7 @@ static entity_t *set_random_monster(entity_t *player)
 {
     entity_t *monster = NULL;
     int diff_squad = get_difficulty_squad(player->squad);
-    int difficulty = arc4random() % (0 - (-1) + 1) + (-1) + diff_squad;
+    int difficulty = arc4random() % (0 - (-1) + 1) + (-1) + diff_squad - 1;
     int index = 0;
     int add_entity = 0;
 

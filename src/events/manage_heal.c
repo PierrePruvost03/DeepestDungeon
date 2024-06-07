@@ -58,7 +58,7 @@ static void heal_main_player(entity_t *player)
 
     for (int i = 0; i < 4; i++) {
         if (player->squad[i] != NULL) {
-            max_heal = player->squad[i]->stats->hp / 4;
+            max_heal = player->squad[i]->stats->hp / 2;
             player->squad[i]->mod->hp += max_heal;
             check_max(player->squad[i]);
         }

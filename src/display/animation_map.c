@@ -29,4 +29,8 @@ void animation_map_assets(dungeon_t *dungeon)
         move_asset_rect(dungeon->pnj);
         dungeon->clock->index += 1;
     }
+    if (time_elapsed(dungeon->clock->time, 5.0) == sfTrue) {
+        sfClock_restart(dungeon->clock->time);
+        dungeon->clock->index = 0;
+    }
 }
