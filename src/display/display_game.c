@@ -6,7 +6,6 @@
 */
 
 #include "game.h"
-#include "entity.h"
 
 #include <stdio.h>
 
@@ -81,6 +80,7 @@ void main_display(dungeon_t *dungeon, entity_t *player, display_t *display)
     display_map(display, dungeon);
     player->rect = display_entity(display->window, player->clock,
         player->display[EXPLO_STATE], player->rect);
+    animation_map_assets(dungeon);
     sfRenderWindow_display(display->window);
     sfRenderWindow_clear(display->window, BG_DEFAULT_COLOR);
 }

@@ -127,6 +127,7 @@ dungeon_t *setup_dungeon(entity_t *player)
     if (setup_maps(dungeon) == ERROR)
         return NULL;
     dungeon->pnjs = setup_pnjs(player);
+    dungeon->clock = set_clock();
     logs(SUCCESS, "Setting up dungeon OK");
     return dungeon;
 }

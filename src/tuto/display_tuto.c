@@ -10,6 +10,7 @@
 void display_tuto(dungeon_t *dungeon, display_t *display, entity_t *player,
     sprite_t *popup)
 {
+    animation_map_assets(dungeon);
     display_map(display, dungeon);
     sfRenderWindow_drawSprite(display->window, popup->sprite, NULL);
     player->rect = display_entity(display->window, player->clock,

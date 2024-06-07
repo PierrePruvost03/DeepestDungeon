@@ -8,10 +8,27 @@
 #include "game.h"
 #include "my.h"
 
+static void destroy_assets_in_map(map_display_t asset)
+{
+    if (asset.number <= 0)
+        return;
+    for (int i = 0; i < asset.number; ++i) {
+        sfSprite_destroy(asset.display[i].sprite);
+        sfTexture_destroy(asset.display[i].texture);
+    }
+    free(asset.display);
+    free(asset.pos);
+    free(asset.rect);
+}
+
 void destroy_map_display(dungeon_t *dungeon)
 {
     sfSprite_destroy(dungeon->background.sprite);
     sfTexture_destroy(dungeon->background.texture);
+    destroy_assets_in_map(dungeon->interaction);
+    destroy_assets_in_map(dungeon->monster);
+    destroy_assets_in_map(dungeon->pnj);
+    destroy_assets_in_map(dungeon->assets);
 }
 
 static sfImage *set_square_background(char **map, int x, int y)
@@ -58,6 +75,7 @@ void get_sprite_map(dungeon_t *dungeon, entity_t *player)
 
     logs(INFO, "Setting new dungeon map...");
     dungeon->background = setup_display_map_bg(map);
+    setup_map_assets(dungeon, map);
     logs(SUCCESS, "Map set OK");
     move_map(dungeon, (MAP_VISIBLE_X / 2) / MAP_SQUARE
         - player->pos[0], (MAP_VISIBLE_Y / 2) / MAP_SQUARE - player->pos[1]);
